@@ -1,0 +1,1 @@
+Upload the contents of this folder to your existing website deployment. IMPORTANT: also include your existing assets/ folder (logo.png and hero-concept.png) from your current website; it was not part of the files attached in this chat. Do not delete assets/. Google verification meta tag is preserved in index.html. Admin dashboard and Supabase files are included unchanged.
