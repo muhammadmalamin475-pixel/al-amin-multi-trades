@@ -151,7 +151,7 @@ const first=images[0]||'';
 const details=[x.location,x.condition].filter(Boolean).join(' · ');
 const enquiry='Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.';
 
-return `<article class="card">
+return `<article class="card" id="car-${safe(x.id)}">
 <div class="photo-wrap">
 ${first?`<img class="main-photo" src="${safe(first)}" alt="${safe(x.title)}" data-gallery="${index}" loading="lazy">`:'<div class="main-photo" style="display:flex;align-items:center;justify-content:center;color:#687580">No photo available</div>'}
 ${images.length?`<span class="photo-count">View ${images.length} photo${images.length===1?'':'s'}</span>`:''}
