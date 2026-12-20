@@ -46,7 +46,27 @@
 <a class="wa-float" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20MULTI%20TRADES">WhatsApp Us</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-(async()=>{const url=window.ALAMIN_SUPABASE_URL,key=window.ALAMIN_SUPABASE_ANON_KEY,root=document.getElementById('catalogue-listings');if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_'))return;try{const client=window.supabase.createClient(url,key);const {data,error}=await client.from('listings').select('*').eq('status','available').order('created_at',{ascending:false});if(error||!data?.length){root.innerHTML='<p class="note">No products are listed right now. Please contact us on WhatsApp for current availability.</p>';return}const wa='https://wa.me/2349166606745?text=';root.innerHTML=data.map(x=>{const image=x.image_urls?.[0]||'';const details=[x.location,x.condition].filter(Boolean).join(' · ');return `<article class="card" style="padding:16px"><img src="${String(image).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" alt="${String(x.title).replace(/[&<>"]/g,'')}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;background:#222"><div class="eyebrow" style="margin-top:14px">${x.category==='property'?'REAL ESTATE':x.category.toUpperCase()}</div><h3>${String(x.title).replace(/</g,'&lt;')}</h3><p style="color:var(--gold2);font-weight:900;font-size:19px">₦${String(x.price).replace(/</g,'&lt;')}</p><p>${String(x.description||'').replace(/</g,'&lt;')}</p><p class="note">${String(details).replace(/</g,'&lt;')}</p><a class="btn" href="${wa+encodeURIComponent('Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.')}">Enquire on WhatsApp →</a></article>`}).join('')}catch(e){console.warn('Catalogue could not load',e)}})();
+(async()=>{
+  const url=window.ALAMIN_SUPABASE_URL;
+  const key=window.ALAMIN_SUPABASE_ANON_KEY;
+  const root=document.getElementById('catalogue-listings');
+  if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_'))return;
+  try{
+    const client=window.supabase.createClient(url,key);
+    const {data,error}=await client.from('listings').select('*').eq('status','available').order('created_at',{ascending:false});
+    if(error||!data?.length){
+      root.innerHTML='<p class="note">No products are listed right now. Please contact us on WhatsApp for current availability.</p>';
+      return;
+    }
+    const wa='https://wa.me/2349166606745?text=';
+    root.innerHTML=data.map(x=>{
+      const images=(Array.isArray(x.image_urls)?x.image_urls:[]).filter(Boolean);
+      const gallery=images.map((image,i)=>`<img src="${String(image).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" alt="${String(x.title).replace(/[&<>"]/g,'')} photo ${i+1}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;background:#222">`).join('');
+      const details=[x.location,x.condition].filter(Boolean).join(' · ');
+      return `<article class="card" style="padding:16px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${gallery}</div><div class="eyebrow" style="margin-top:14px">${x.category==='property'?'REAL ESTATE':x.category.toUpperCase()}</div><h3>${String(x.title).replace(/</g,'&lt;')}</h3><p style="color:var(--gold2);font-weight:900;font-size:19px">₦${String(x.price).replace(/</g,'&lt;')}</p><p>${String(x.description||'').replace(/</g,'&lt;')}</p><p class="note">${String(details).replace(/</g,'&lt;')}</p><a class="btn" href="${wa+encodeURIComponent('Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.')}">Enquire on WhatsApp →</a></article>`;
+    }).join('');
+  }catch(e){console.warn('Catalogue could not load',e)}
+})();
 </script>
 
 </body></html>
