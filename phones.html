@@ -1,6 +1,236 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="Phones at AL-AMIN MULTI TRADES. Browse available smartphones. Contact us directly to confirm price and availability."><title>Phones | AL-AMIN MULTI TRADES</title><style>
-:root{--gold:#e9b82e;--gold2:#ffdf7a;--bg:#080808;--panel:#151515;--muted:#c9c5b9;--green:#20c768}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.6 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.top{padding:9px 6%;background:#111;border-bottom:1px solid #49380f;color:var(--muted);font-size:13px}header{padding:14px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#090909;border-bottom:1px solid #49380f}.brand{font-weight:900;color:var(--gold2);font-size:20px}nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:bold;font-size:14px}nav a:hover{color:var(--gold2)}.hero{padding:55px 6%;background:linear-gradient(120deg,#211a09,#080808 70%)}.eyebrow{color:var(--gold2);letter-spacing:3px;font-weight:bold}h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:8px 0;color:var(--gold2)}.hero p{color:var(--muted);max-width:700px}.btn{display:inline-block;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#111;padding:11px 18px;border-radius:25px;font-weight:900}main{padding:42px 6%}.heading{text-align:center;margin-bottom:28px}.heading h2{color:var(--gold2);font-size:30px;margin:0}.heading p,.empty{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #594516;border-radius:16px;padding:16px}.card img{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#222}.card h3{color:var(--gold2);margin:10px 0 3px}.price{color:var(--gold2);font-size:19px;font-weight:900}.muted{color:var(--muted)}footer{padding:24px 6%;border-top:1px solid #594516;color:var(--muted)}.wa{position:fixed;right:16px;bottom:16px;background:var(--green);padding:12px 17px;border-radius:30px;font-weight:bold}@media(max-width:600px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}}
-</style></head><body><div class="top">AL-AMIN MULTI TRADES · WhatsApp: +234 916 660 6745</div><header><a class="brand" href="index.html">AL-AMIN MULTI TRADES</a><nav><a href="index.html">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a><a href="real-estate.html">Real Estate</a></nav></header><section class="hero"><div class="eyebrow">📱 NEW • FAIRLY USED</div><h1>Phones</h1><p>Browse available smartphones. Contact us directly to confirm price and availability.</p><a class="btn" href="index.html">← Back to Home</a></section><main><div class="heading"><h2>Available Phones</h2><p>Listings added by AL-AMIN MULTI TRADES will appear here.</p></div><div id="listings" class="cards"><p class="empty">Loading available listings…</p></div></main><footer>© 2026 AL-AMIN MULTI TRADES · Drive • Connect • Own</footer><a class="wa" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20MULTI%20TRADES%2C%20I%20am%20interested%20in%20Phones.">WhatsApp Us</a>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-(async()=>{const root=document.getElementById('listings');try{const client=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);const {data,error}=await client.from('listings').select('*').eq('category','phone').eq('status','available').order('created_at',{ascending:false});if(error)throw error;if(!data||!data.length){root.innerHTML='<p class="empty">No phones are listed right now. Please contact us on WhatsApp for current availability.</p>';return}root.innerHTML=data.map(x=>{const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const img=x.image_urls?.[0];return `<article class="card">${img?`<img src="${safe(img)}" alt="${safe(x.title)}">`:''}<h3>${safe(x.title)}</h3><div class="price">₦${safe(x.price)}</div><p class="muted">${safe([x.location,x.condition].filter(Boolean).join(' · '))}</p><p>${safe(x.description)}</p><a class="btn" href="https://wa.me/2349166606745?text=${encodeURIComponent('Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.')}">Enquire on WhatsApp →</a></article>`}).join('')}catch(e){root.innerHTML='<p class="empty">We could not load listings just now. Please contact us on WhatsApp.</p>';console.error(e)}})();
-</script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142638">
+<meta name="description" content="Browse new and fairly used smartphones at AL-AMIN MULTI TRADES. View phone photos, prices and details. Contact us in Kaduna, Nigeria.">
+<title>Smartphones for Sale | AL-AMIN MULTI TRADES</title>
+
+<style>
+:root{--navy:#142638;--navy2:#1d354b;--gold:#b89450;--goldlight:#d6bb83;--white:#fff;--cream:#f6f5f1;--text:#263442;--muted:#687580;--border:#e5e7e8;--green:#159b59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--text);font:16px/1.7 Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+.top{padding:8px 6%;background:var(--navy);color:#e7edf2;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top strong{color:var(--goldlight)}
+header{padding:13px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.brand{font-weight:800;color:var(--navy);font-size:19px;display:flex;align-items:center;gap:10px}
+.brand img{width:45px;height:45px;object-fit:contain}
+nav{display:flex;gap:19px;flex-wrap:wrap;font-weight:700;font-size:14px}
+nav a:hover{color:var(--gold)}
+nav .contact-link{background:var(--navy);color:#fff;padding:9px 15px;border-radius:4px}
+.hero{padding:65px 6%;background:var(--navy);color:#fff}
+.eyebrow{color:var(--goldlight);font-weight:800;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(36px,6vw,57px);line-height:1.15;margin:12px 0}
+.hero p{color:#d9e0e5;max-width:650px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;padding:11px 18px;border-radius:4px;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn:hover{background:#98763a}
+main{padding:55px 6%;max-width:1450px;margin:auto}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{color:var(--navy);font-size:clamp(27px,4vw,38px);margin:0}
+.heading p{color:var(--muted);margin:7px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--border);border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--gold)}
+.photo-wrap{position:relative;background:#e9ecef}
+.main-photo{width:100%;height:220px;object-fit:cover;display:block;cursor:pointer}
+.photo-count{position:absolute;bottom:10px;right:10px;background:#142638ed;color:#fff;padding:5px 10px;border-radius:3px;font-size:12px}
+.card-body{padding:19px;display:flex;flex-direction:column;flex:1}
+.category{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.card h3{color:var(--navy);font-size:21px;margin:7px 0}
+.price{color:var(--navy);font-size:21px;font-weight:800}
+.details{color:var(--muted);font-size:14px;margin:7px 0}
+.description{color:#52606b;font-size:14px;white-space:pre-line}
+.card .btn{align-self:flex-start;margin-top:auto}
+.empty{color:var(--muted);text-align:center;grid-column:1/-1;padding:35px}
+footer{background:#0d1c29;color:#d1d9df;padding:25px 6%;font-size:13px}
+.wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;padding:12px 17px;border-radius:30px;font-weight:800;z-index:20;box-shadow:0 4px 15px #0003}
+.gallery{display:none;position:fixed;inset:0;background:#000f;z-index:100;align-items:center;justify-content:center;padding:55px 15px 65px}
+.gallery.open{display:flex}
+.gallery img{max-width:100%;max-height:80vh;object-fit:contain}
+.gallery button{position:absolute;border:0;background:#263442;color:#fff;font-size:25px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.gallery .close{top:13px;right:15px}
+.gallery .prev{left:12px;top:50%;transform:translateY(-50%)}
+.gallery .next{right:12px;top:50%;transform:translateY(-50%)}
+.gallery-caption{position:absolute;bottom:17px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.main-photo{height:210px}}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+<span>AL-AMIN MULTI TRADES</span>
+<span>Call or WhatsApp: <strong>+234 916 660 6745</strong></span>
+</div>
+
+<header>
+<a class="brand" href="index.html">
+<img src="assets/logo.png" alt="AL-AMIN logo">
+<span>AL-AMIN MULTI TRADES</span>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="cars.html">Cars</a>
+<a href="phones.html">Phones</a>
+<a href="real-estate.html">Real Estate</a>
+<a class="contact-link" href="https://wa.me/2349166606745">Contact Us</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">SMARTPHONES</div>
+<h1>Explore Available Phones</h1>
+<p>Looking for a smartphone? Browse our available phones, view photos and details, and contact us directly.</p>
+<a class="btn" href="index.html">Back to Homepage</a>
+</section>
+
+<main>
+<div class="heading">
+<div class="eyebrow">OUR PHONE COLLECTION</div>
+<h2>Available Phones</h2>
+<p>Explore new and fairly used smartphones. Contact us to confirm availability and price.</p>
+</div>
+<div id="listings" class="cards">
+<p class="empty">Loading available phones...</p>
+</div>
+</main>
+
+<footer>
+<div>© 2026 AL-AMIN MULTI TRADES. All rights reserved.</div>
+<div>DRIVE • CONNECT • OWN</div>
+</footer>
+
+<a class="wa" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20MULTI%20TRADES%2C%20I%20am%20interested%20in%20your%20phones.">WhatsApp Us</a>
+
+<div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Phone photo gallery">
+<button class="close" id="closeGallery" aria-label="Close gallery">×</button>
+<button class="prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+<img id="galleryImage" src="" alt="Phone photo">
+<button class="next" id="nextPhoto" aria-label="Next photo">›</button>
+<div class="gallery-caption" id="galleryCaption"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(async()=>{
+const root=document.getElementById('listings');
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa='https://wa.me/2349166606745?text=';
+
+let phones=[];
+
+try{
+if(!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY)throw new Error('Supabase configuration missing');
+
+const client=window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
+
+const {data,error}=await client.from('listings')
+.select('*')
+.eq('category','phone')
+.eq('status','available')
+.order('created_at',{ascending:false});
+
+if(error)throw error;
+
+if(!data||!data.length){
+root.innerHTML='<p class="empty">No phones are listed right now. Please contact us on WhatsApp for current availability.</p>';
+return;
+}
+
+phones=data;
+
+root.innerHTML=phones.map((x,index)=>{
+const images=Array.isArray(x.image_urls)?x.image_urls.filter(Boolean):[];
+const first=images[0]||'';
+const details=[x.location,x.condition].filter(Boolean).join(' · ');
+const enquiry='Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.';
+
+return `<article class="card">
+<div class="photo-wrap">
+${first?`<img class="main-photo" src="${safe(first)}" alt="${safe(x.title)}" data-gallery="${index}" loading="lazy">`:'<div class="main-photo" style="display:flex;align-items:center;justify-content:center;color:#687580">No photo available</div>'}
+${images.length?`<span class="photo-count">View ${images.length} photo${images.length===1?'':'s'}</span>`:''}
+</div>
+<div class="card-body">
+<div class="category">AVAILABLE SMARTPHONE</div>
+<h3>${safe(x.title)}</h3>
+<div class="price">${safe(x.price||'Contact us')}</div>
+<div class="details">${safe(details)}</div>
+<p class="description">${safe(x.description||'Contact us for more information about this phone.')}</p>
+${images.length>1?`<button class="btn gallery-link" type="button" data-gallery="${index}" style="margin-bottom:12px">View All Photos</button>`:''}
+<a class="btn" href="${wa+encodeURIComponent(enquiry)}">Enquire on WhatsApp</a>
+</div>
+</article>`;
+}).join('');
+
+}catch(error){
+console.error('Phones could not load:',error);
+root.innerHTML='<p class="empty">We could not load phone listings just now. Please contact us on WhatsApp.</p>';
+}
+
+const gallery=document.getElementById('gallery');
+const galleryImage=document.getElementById('galleryImage');
+const galleryCaption=document.getElementById('galleryCaption');
+let activePhone=0;
+let activePhoto=0;
+
+function showPhoto(){
+const images=phones[activePhone]?.image_urls?.filter(Boolean)||[];
+if(!images.length)return;
+galleryImage.src=images[activePhoto];
+galleryCaption.textContent=(phones[activePhone].title||'Phone')+' — Photo '+(activePhoto+1)+' of '+images.length;
+}
+
+function openGallery(index){
+const images=phones[index]?.image_urls?.filter(Boolean)||[];
+if(!images.length)return;
+activePhone=index;
+activePhoto=0;
+showPhoto();
+gallery.classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+function closeGallery(){
+gallery.classList.remove('open');
+galleryImage.src='';
+document.body.style.overflow='';
+}
+
+function changePhoto(direction){
+const images=phones[activePhone]?.image_urls?.filter(Boolean)||[];
+if(!images.length)return;
+activePhoto=(activePhoto+direction+images.length)%images.length;
+showPhoto();
+}
+
+root.addEventListener('click',e=>{
+const button=e.target.closest('[data-gallery]');
+if(button)openGallery(Number(button.dataset.gallery));
+});
+
+document.getElementById('closeGallery').addEventListener('click',closeGallery);
+document.getElementById('prevPhoto').addEventListener('click',()=>changePhoto(-1));
+document.getElementById('nextPhoto').addEventListener('click',()=>changePhoto(1));
+
+gallery.addEventListener('click',e=>{
+if(e.target===gallery)closeGallery();
+});
+
+document.addEventListener('keydown',e=>{
+if(!gallery.classList.contains('open'))return;
+if(e.key==='Escape')closeGallery();
+if(e.key==='ArrowLeft')changePhoto(-1);
+if(e.key==='ArrowRight')changePhoto(1);
+});
+})();
+</script>
+
+</body>
+</html>
