@@ -15,6 +15,45 @@ async function showApp(){$('login').classList.add('hidden');$('app').classList.r
 $('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)message('loginMsg',error.message,true)};
 $('logout').onclick=()=>sb.auth.signOut();$('cancelEdit').onclick=clearForm;
 $('listingForm').onsubmit=async e=>{e.preventDefault();const btn=$('saveBtn');btn.disabled=true;btn.textContent='Saving…';try{let urls=[];const id=$('listingId').value; if(id){const {data:old}=await sb.from('listings').select('image_urls').eq('id',id).single();urls=old?.image_urls||[]}const files=[...$('images').files].slice(0,5);for(const file of files){const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'');const path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await sb.storage.from('listing-images').upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const {data}=sb.storage.from('listing-images').getPublicUrl(path);urls.push(data.publicUrl)}const row={category:$('category').value,title:$('title').value.trim(),price:$('price').value.trim(),location:$('location').value.trim(),condition:$('condition').value.trim(),description:$('description').value.trim(),status:$('status').value,image_urls:urls};const result=id?await sb.from('listings').update(row).eq('id',id):await sb.from('listings').insert(row);if(result.error)throw result.error;clearForm();message('formMsg','Product saved successfully.');await loadListings()}catch(err){message('formMsg',err.message||'Could not save product.',true)}finally{btn.disabled=false;btn.textContent=$('listingId').value?'Update product':'Save product'}};
-$('listingItems').onclick=async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const {data,error}=await sb.from('listings').select('*').eq('id',edit).single();if(error)return alert(error.message);$('listingId').value=data.id;$('category').value=data.category;$('status').value=data.status;$('title').value=data.title;$('price').value=data.price;$('location').value=data.location||'';$('condition').value=data.condition||'';$('description').value=data.description||'';$('formTitle').textContent='Edit listing';$('saveBtn').textContent='Update product';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}if(del&&confirm('Delete this listing from your website?')){const {error}=await sb.from('listings').delete().eq('id',del);if(error)alert(error.message);else await loadListings()}};
+$('listingItems').onclick=async function(e){
+  const button=e.target.closest('button');
+  if(!button)return;
+
+  const edit=button.getAttribute('data-edit');
+  const del=button.getAttribute('data-delete');
+
+  if(edit){
+    const {data,error}=await sb.from('listings')
+      .select('*')
+      .eq('id',edit)
+      .single();
+
+    if(error){
+      alert(error.message);
+      return;
+    }
+
+    $('listingId').value=data.id;
+    $('category').value=data.category;
+    $('status').value=data.status;
+    $('title').value=data.title;
+    $('price').value=data.price;
+    $('location').value=data.location||'';
+    $('condition').value=data.condition||'';
+    $('description').value=data.description||'';
+
+    $('formTitle').textContent='Edit listing';
+    $('saveBtn').textContent='Update product';
+    $('cancelEdit').classList.remove('hidden');
+
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  if(del && confirm('Delete this listing from your website?')){
+    const {error}=await sb.from('listings').delete().eq('id',del);
+    if(error)alert(error.message);
+    else await loadListings();
+  }
+};
 start();
 </script></body></html>
