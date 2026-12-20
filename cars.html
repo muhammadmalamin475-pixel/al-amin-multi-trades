@@ -150,7 +150,8 @@ const images=Array.isArray(x.image_urls)?x.image_urls.filter(Boolean):[];
 const first=images[0]||'';
 const details=[x.location,x.condition].filter(Boolean).join(' · ');
 const enquiry='Hello AL-AMIN MULTI TRADES, I am interested in '+x.title+'. Please share more details.';
-
+const shareUrl=window.location.origin+window.location.pathname+'#car-'+x.id;
+const shareText='Check out this car at AL-AMIN MULTI TRADES: '+x.title+' — '+shareUrl;
 return `<article class="card" id="car-${safe(x.id)}">
 <div class="photo-wrap">
 ${first?`<img class="main-photo" src="${safe(first)}" alt="${safe(x.title)}" data-gallery="${index}" loading="lazy">`:'<div class="main-photo" style="display:flex;align-items:center;justify-content:center;color:#687580">No photo available</div>'}
@@ -164,6 +165,7 @@ ${images.length?`<span class="photo-count">View ${images.length} photo${images.l
 <p class="description">${safe(x.description||'Contact us for more information about this vehicle.')}</p>
 ${images.length>1?`<button class="btn gallery-link" type="button" data-gallery="${index}" style="margin-bottom:12px;cursor:pointer">View All Photos</button>`:''}
 <a class="btn" href="${wa+encodeURIComponent(enquiry)}">Enquire on WhatsApp</a>
+<button class="btn" type="button" onclick="navigator.share ? navigator.share({title:${JSON.stringify(x.title)},text:${JSON.stringify(shareText)},url:${JSON.stringify(shareUrl)}}).catch(()=>{}) : window.open('https://wa.me/?text='+encodeURIComponent(shareText),'_blank')" style="margin-bottom:12px;cursor:pointer">Share This Car</button>
 </div>
 </article>`;
 }).join('');
