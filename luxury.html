@@ -129,6 +129,10 @@ h1{
   transition:.2s;
 }
 .category:hover{
+.category.active{
+  border-color:var(--gold);
+  background:#f7f2e8;
+}
   border-color:var(--gold);
   transform:translateY(-3px);
 }
@@ -324,18 +328,43 @@ footer{
   </div>
 
   <div class="categories">
-    <a class="category" href="#products"><span>⌚</span><strong>Wristwatches</strong></a>
-    <a class="category" href="#products"><span>◈</span><strong>Perfumes</strong></a>
-    <a class="category" href="#products"><span>🕶</span><strong>Sunglasses</strong></a>
-    <a class="category" href="#products"><span>👜</span><strong>Bags & Wallets</strong></a>
-    <a class="category" href="#products"><span>✦</span><strong>Accessories</strong></a>
+    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
+    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
+    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
+    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
+    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
   </div>
 </section>
 
 <section class="section" id="products">
   <div class="section-heading">
     <span class="eyebrow">Our Products</span>
-    <h2>Available Wristwatches</h2>
+    <h2>Available Luxury Products</h2>
     <p>Explore our latest available collection.</p>
   </div>
   <div class="products" id="product-list">
@@ -389,7 +418,26 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const WHATSAPP = '2349166606745';
 const productList = document.getElementById('product-list');
+let allLuxuryProducts = [];
+let selectedLuxuryCategory = 'all';
 
+document.querySelectorAll('.category[data-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    selectedLuxuryCategory = button.dataset.filter;
+
+    document.querySelectorAll('.category[data-filter]').forEach(item=>{
+      item.classList.toggle('active',item === button);
+    });
+
+    const filtered = selectedLuxuryCategory === 'all'
+      ? allLuxuryProducts
+      : allLuxuryProducts.filter(item =>
+          item.subcategory === selectedLuxuryCategory
+        );
+
+    renderProducts(filtered);
+  });
+});
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -489,7 +537,8 @@ async function loadLuxuryProducts(){
       .order('created_at',{ascending:false});
 
     if(error) throw error;
-    renderProducts(data || []);
+    allLuxuryProducts = data || [];
+renderProducts(allLuxuryProducts);
 
   }catch(error){
     console.error('Luxury products error:',error);
