@@ -45,14 +45,51 @@ a.muted:hover{color:var(--navy);text-decoration:underline}
 <div id="setup" class="panel hidden"><h2>Connect your database first</h2><p>Open <b>config.js</b> and add your Supabase project URL and anon/public key, then redeploy the website.</p></div>
 <section id="login" class="panel hidden"><h1>Admin login</h1><p class="muted">Sign in with the admin email and password created in Supabase.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Sign in</button><div id="loginMsg" class="msg hidden"></div></section>
 <section id="app" class="hidden"><div class="top"><div><h1>Admin dashboard</h1><div id="who" class="muted small"></div><p class="muted small">Manage cars, phones, real estate and luxury products from one place.</p></div><button id="logout" class="secondary">Sign out</button></div><div class="grid" style="margin:16px 0"><div class="panel"><div class="muted small">Total listings</div><h2 id="totalCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Available listings</div><h2 id="availableCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Sold listings</div><h2 id="soldCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Rented listings</div><h2 id="rentedCount" style="margin:4px 0 0">0</h2></div></div>
-<div class="panel"><h2 id="formTitle">Add a product</h2><form id="listingForm"><input type="hidden" id="listingId"><div class="grid"><div><label>Category</label><select id="category" required><option value="car">Car</option><option value="phone">Phone</option><option value="property">House / Land</option><option value="luxury">Luxury &amp; Accessories</option></select></div><div><label>Status</label><select id="status"><option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="hidden">Hidden</option></select></div></div><label>Product name / title</label><input id="title" required placeholder="e.g. Toyota Camry 2018"><div class="grid"><div><label>Price (₦)</label><input id="price" required placeholder="e.g. 18,500,000"></div><div><label>Location</label><input id="location" placeholder="e.g. Kaduna"></div></div><label>Condition / extra details</label><input id="condition" placeholder="e.g. Foreign used · 128GB · 3 bedrooms"><label>Description</label><textarea id="description" placeholder="Add useful details for customers"></textarea><label>Existing pictures</label><div id="existingPhotos" class="items"></div><p id="photoCount" class="muted small">0 of 12 pictures</p><label>Add more pictures</label><input id="images" type="file" accept="image/*" multiple><p class="muted small">Use clear pictures you own or are allowed to advertise. Maximum 12 pictures in total per listing. Remove an existing picture above before adding a replacement if the listing already has 12.</p><button id="saveBtn" type="submit">Save product</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button><div id="formMsg" class="msg hidden"></div></form></div>
+<div class="panel"><h2 id="formTitle">Add a product</h2><form id="listingForm"><input type="hidden" id="listingId"><div <div class="grid">
+  <div>
+    <label>Category</label>
+    <select id="category" required>
+      <option value="car">Car</option>
+      <option value="phone">Phone</option>
+      <option value="property">House / Land</option>
+      <option value="luxury">Luxury &amp; Accessories</option>
+    </select>
+  </div>
+  <div>
+    <label>Status</label>
+    <select id="status">
+      <option value="available">Available</option>
+      <option value="sold">Sold</option>
+      <option value="rented">Rented</option>
+      <option value="hidden">Hidden</option>
+    </select>
+  </div>
+</div>
+
+<div id="subcategoryWrap" class="hidden">
+  <label>Luxury subcategory</label>
+  <select id="subcategory">
+    <option value="">Choose a luxury category</option>
+    <option value="wristwatch">Wristwatches</option>
+    <option value="perfume">Perfumes</option>
+    <option value="sunglasses">Sunglasses</option>
+    <option value="bags-wallets">Bags &amp; Wallets</option>
+    <option value="accessories">Accessories</option>
+  </select>
+</div><label>Product name / title</label><input id="title" required placeholder="e.g. Toyota Camry 2018"><div class="grid"><div><label>Price (₦)</label><input id="price" required placeholder="e.g. 18,500,000"></div><div><label>Location</label><input id="location" placeholder="e.g. Kaduna"></div></div><label>Condition / extra details</label><input id="condition" placeholder="e.g. Foreign used · 128GB · 3 bedrooms"><label>Description</label><textarea id="description" placeholder="Add useful details for customers"></textarea><label>Existing pictures</label><div id="existingPhotos" class="items"></div><p id="photoCount" class="muted small">0 of 12 pictures</p><label>Add more pictures</label><input id="images" type="file" accept="image/*" multiple><p class="muted small">Use clear pictures you own or are allowed to advertise. Maximum 12 pictures in total per listing. Remove an existing picture above before adding a replacement if the listing already has 12.</p><button id="saveBtn" type="submit">Save product</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button><div id="formMsg" class="msg hidden"></div></form></div>
 <div class="panel"><h2>Your listings</h2><div class="grid"><div><label for="listingSearch">Search listings</label><input id="listingSearch" type="search" placeholder="Search by name, category or location"></div><div><label for="listingFilter">Filter by category</label><select id="listingFilter"><option value="">All categories</option><option value="car">Cars</option><option value="phone">Phones</option><option value="property">Real estate</option><option value="luxury">Luxury &amp; Accessories</option></select></div></div><div id="listingItems" class="items">Loading…</div></div>
 <div class="panel" id="ordersPanel"><h2>Orders management</h2><p class="muted small">Customer orders appear here. Update each order as it moves through your business.</p><button id="refreshOrders" type="button" class="secondary">Refresh orders</button><div id="ordersMsg" class="msg hidden"></div><div id="orderItems" class="items">Loading orders…</div></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
 const $=id=>document.getElementById(id);
 let sb,user,existingImageUrls=[],allListings=[];
 const MAX_PHOTOS=12;
-const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories'};
+const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories'};function updateSubcategoryVisibility(){
+  const isLuxury=$('category').value==='luxury';
+  $('subcategoryWrap').classList.toggle('hidden',!isLuxury);
+  $('subcategory').required=isLuxury;
+}
+
+$('category').addEventListener('change',updateSubcategoryVisibility);
 const configured=window.ALAMIN_SUPABASE_URL&&window.ALAMIN_SUPABASE_ANON_KEY&&!window.ALAMIN_SUPABASE_URL.includes('PASTE_')&&!window.ALAMIN_SUPABASE_ANON_KEY.includes('PASTE_');
 
 function message(id,text,error=false){
@@ -215,7 +252,17 @@ $('listingForm').onsubmit=async e=>{
       urls.push(data.publicUrl);
     }
     const row={
-      category:$('category').value,
+      category:$('category').value,const row={
+  category:$('category').value,
+  subcategory:$('category').value==='luxury' ? $('subcategory').value : null,
+  title:$('title').value.trim(),
+  price:$('price').value.trim(),
+  location:$('location').value.trim(),
+  condition:$('condition').value.trim(),
+  description:$('description').value.trim(),
+  status:$('status').value,
+  image_urls:urls
+};
       title:$('title').value.trim(),
       price:$('price').value.trim(),
       location:$('location').value.trim(),
@@ -248,7 +295,8 @@ $('listingItems').onclick=async e=>{
     const {data,error}=await sb.from('listings').select('*').eq('id',edit).single();
     if(error){alert(error.message);return}
     $('listingId').value=data.id;
-    $('category').value=data.category;
+    $('category').value=data.category;updateSubcategoryVisibility();
+$('subcategory').value=data.subcategory||'';
     $('status').value=data.status;
     $('title').value=data.title;
     $('price').value=data.price;
@@ -272,5 +320,6 @@ $('listingItems').onclick=async e=>{
 };
 
 renderExistingPhotos();
+updateSubcategoryVisibility();
 start();
 </script></body></html>
