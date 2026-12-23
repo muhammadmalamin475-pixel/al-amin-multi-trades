@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18324b"><meta name="description" content="Luxury products at AL-AMIN LUXE GROUP. Discover perfumes, watches, sunglasses, bags and selected luxury accessories at AL-AMIN LUXE GROUP. Browse available products and contact us to confirm price and availability."><title>Luxury & Accessories | AL-AMIN LUXE GROUP</title><style>
+
+:root{
+  --navy:#18324b;
+  --navy-dark:#102638;
+  --ink:#263746;
+  --muted:#687887;
+  --line:#e2e8ee;
+  --soft:#f5f7f9;
+  --white:#ffffff;
+  --green:#16834a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--ink);
+  font:16px/1.65 Arial,Helvetica,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.top{
+  padding:9px 6%;
+  background:#f4f6f8;
+  border-bottom:1px solid var(--line);
+  color:#586979;
+  font-size:13px;
+}
+header{
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  color:var(--navy);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#405365}
+nav a:hover{color:#1d5b86}
+.hero{
+  padding:58px 6%;
+  background:linear-gradient(115deg,#f4f7fa 0%,#ffffff 75%);
+  border-bottom:1px solid var(--line);
+}
+.eyebrow{
+  color:#52718a;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:700;
+}
+h1{
+  color:var(--navy);
+  font-size:clamp(34px,6vw,54px);
+  line-height:1.12;
+  margin:9px 0 12px;
+}
+.hero p{color:var(--muted);max-width:680px;margin:0 0 22px}
+.btn{
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  padding:11px 18px;
+  border-radius:7px;
+  font-weight:700;
+  transition:background .2s ease;
+}
+.btn:hover{background:var(--navy-dark)}
+main{padding:46px 6%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{color:var(--navy);font-size:29px;margin:0 0 5px}
+.heading p,.empty{color:var(--muted)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
+  align-items:start;
+}
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 5px 18px rgba(24,50,75,.055);
+}
+.card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  border-radius:8px;
+  background:var(--soft);
+}
+.card h3{color:var(--navy);font-size:19px;margin:12px 0 4px}
+.price{color:var(--navy);font-size:19px;font-weight:800}
+.muted{color:var(--muted)}
+footer{
+  padding:24px 6%;
+  background:#f6f8fa;
+  border-top:1px solid var(--line);
+  color:#687887;
+  font-size:14px;
+}
+.wa{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  background:var(--green);
+  color:#fff;
+  padding:12px 17px;
+  border-radius:7px;
+  font-weight:700;
+  box-shadow:0 4px 14px rgba(0,0,0,.14);
+}
+.listing-gallery{margin:0 0 12px}
+.gallery-main{position:relative}
+.gallery-main img{
+  display:block;
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  border-radius:8px;
+  background:var(--soft);
+}
+.gallery-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:9px;
+}
+.gallery-controls button,.gallery-thumbs button{
+  border:1px solid #ccd6df;
+  background:#f5f7f9;
+  color:var(--navy);
+  border-radius:6px;
+  padding:7px 11px;
+  font:700 13px Arial,sans-serif;
+  cursor:pointer;
+}
+.gallery-controls button:hover,.gallery-thumbs button:hover{background:#eaf0f5}
+.gallery-controls button:disabled{opacity:.4;cursor:not-allowed}
+.gallery-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.gallery-thumbs{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:8px 1px 2px;
+  scrollbar-width:thin;
+}
+.gallery-thumbs button{
+  padding:2px;
+  flex:0 0 54px;
+  width:54px;
+  height:46px;
+  overflow:hidden;
+}
+.gallery-thumbs button[aria-current="true"]{
+  outline:2px solid #52718a;
+  outline-offset:1px;
+}
+.gallery-thumbs img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:4px;
+  display:block;
+}
+.gallery-empty{
+  height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column}
+  nav{gap:12px}
+  .hero{padding:43px 6%}
+  main{padding:36px 6%}
+  .gallery-main img{height:200px}
+  .gallery-empty{height:200px}
+}
+
+
+.motto{color:var(--navy);font-weight:800;letter-spacing:.3px;margin:0 0 20px}
+.service-note{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:28px 6%;background:#f8fafb;border-bottom:1px solid var(--line)}
+.service-note h2{margin:0 0 7px;color:var(--navy);font-size:21px}
+.service-note p{max-width:690px;margin:0;color:var(--muted)}
+.service-points{display:grid;gap:8px;min-width:210px;color:#405365;font-size:14px;font-weight:700}
+.service-points span:before{content:'✓';color:#16834a;margin-right:9px}
+@media(max-width:650px){.service-note{display:block}.service-points{margin-top:16px}}
+
+</style></head><body><div class="top">AL-AMIN LUXE GROUP · WhatsApp: +234 916 660 6745</div><header><a class="brand" href="index.html">AL-AMIN LUXE GROUP</a><nav><a href="index.html">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a><a href="real-estate.html">Real Estate</a><a href="luxury.html">Luxury</a></nav></header><section class="hero"><div class="eyebrow">✦ LUXURY • ACCESSORIES</div><h1>Luxury &amp; Accessories</h1><p>Discover perfumes, watches, sunglasses, bags and selected luxury accessories at AL-AMIN LUXE GROUP. Browse available products and contact us to confirm price and availability.</p><p class="motto">Where Excellence Meets Elegance.</p><a class="btn" href="#listings">Browse Luxury Collection</a></section><section class="service-note"><div><h2>A considered collection of luxury essentials</h2><p>Explore each listing for product details, condition, price and location. Contact us on WhatsApp to confirm availability, product specifications and delivery arrangements.</p></div><div class="service-points"><span>Selected luxury products</span><span>Multiple product photos</span><span>Direct WhatsApp enquiries</span></div></section><main><div class="heading"><h2>Available Luxury Products</h2><p>Browse the current collection and contact us to confirm the latest details.</p></div><div id="listings" class="cards"><p class="empty">Loading available listings…</p></div></main><footer>© 2026 AL-AMIN LUXE GROUP · Where Excellence Meets Elegance.</footer><a class="wa" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20MULTI%20TRADES%2C%20I%20am%20interested%20in%20Phones.">WhatsApp Us</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
+
+function safe(s=''){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function getListingImages(listing){
+  let value=listing?.image_urls;
+  if(typeof value==='string'){
+    try{value=JSON.parse(value)}catch(_){value=[value]}
+  }
+  if(!Array.isArray(value)) value=value?[value]:[];
+  return value.map(v=>{
+    if(typeof v==='string') return v.trim();
+    if(v&&typeof v==='object') return String(v.url||v.publicUrl||v.public_url||'').trim();
+    return '';
+  }).filter(Boolean);
+}
+function galleryHtml(listing){
+  const images=getListingImages(listing);
+  const id=safe(String(listing.id||('listing-'+Math.random().toString(36).slice(2))));
+  const title=safe(listing.title||'Listing photo');
+  if(!images.length) return '<div class="gallery-empty">No photos available</div>';
+  const encoded=encodeURIComponent(JSON.stringify(images));
+  return `<div class="listing-gallery" data-gallery-id="${id}" data-images="${encoded}" data-index="0">
+    <div class="gallery-main"><img src="${safe(images[0])}" alt="${title} photo 1" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;gallery-empty&quot;>This photo could not be loaded</div>')"></div>
+    ${images.length>1?`<div class="gallery-controls">
+      <button type="button" data-gallery-prev aria-label="Previous photo">← Previous</button>
+      <span class="gallery-count">1 / ${images.length}</span>
+      <button type="button" data-gallery-next aria-label="Next photo">Next →</button>
+    </div>
+    <div class="gallery-thumbs" aria-label="All listing photos">${images.map((url,i)=>`<button type="button" data-gallery-go="${i}" aria-label="Show photo ${i+1}" aria-current="${i===0?'true':'false'}"><img src="${safe(url)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+  </div>`;
+}
+function moveGallery(gallery,nextIndex){
+  let images=[];
+  try{images=JSON.parse(decodeURIComponent(gallery.dataset.images||'%5B%5D'))}catch(_){}
+  if(!images.length)return;
+  const index=(nextIndex+images.length)%images.length;
+  gallery.dataset.index=String(index);
+  const main=gallery.querySelector('.gallery-main');
+  main.innerHTML=`<img src="${safe(images[index])}" alt="Listing photo ${index+1}" loading="lazy" decoding="async">`;
+  const count=gallery.querySelector('.gallery-count');
+  if(count)count.textContent=`${index+1} / ${images.length}`;
+  gallery.querySelectorAll('[data-gallery-go]').forEach(button=>{
+    button.setAttribute('aria-current',Number(button.dataset.galleryGo)===index?'true':'false');
+  });
+}
+function attachGalleryControls(root){
+  root.addEventListener('click',event=>{
+    const gallery=event.target.closest('[data-gallery-id]');
+    if(!gallery)return;
+    const next=event.target.closest('[data-gallery-next]');
+    const prev=event.target.closest('[data-gallery-prev]');
+    const thumb=event.target.closest('[data-gallery-go]');
+    const current=Number(gallery.dataset.index||0);
+    if(next)moveGallery(gallery,current+1);
+    else if(prev)moveGallery(gallery,current-1);
+    else if(thumb)moveGallery(gallery,Number(thumb.dataset.galleryGo));
+  });
+}
+
+(async()=>{
+  const root=document.getElementById('listings');
+  attachGalleryControls(root);
+  try{
+    if(!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
+      throw new Error('The website database configuration is missing.');
+    }
+    const client=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
+    const {data,error}=await client.from('listings').select('*')
+      .eq('category',"luxury").eq('status','available').order('created_at',{ascending:false});
+    if(error)throw error;
+    if(!data||!data.length){
+      root.innerHTML='<p class="empty">No luxury products are listed right now. Please contact us on WhatsApp for current availability.</p>'
+      return;
+    }
+    root.innerHTML=data.map(x=>{
+      const title=safe(x.title);
+      const details=[x.location,x.condition].filter(Boolean).join(' · ');
+      const enquiry='https://wa.me/2349166606745?text='+encodeURIComponent('Hello AL-AMIN LUXE GROUP, I am interested in '+(x.title||'this listing')+'. Please share more details.');
+      return `<article class="card">
+        ${galleryHtml(x)}
+        <h3>${title}</h3>
+        <div class="price">₦${safe(x.price)}</div>
+        <p class="muted">${safe(details)}</p>
+        <p>${safe(x.description)}</p>
+        <a class="btn" href="${enquiry}">Enquire on WhatsApp →</a>
+      </article>`;
+    }).join('');
+  }catch(error){
+    root.innerHTML='<p class="empty">We could not load listings just now. Please contact us on WhatsApp. Please try again later.</p>';
+    console.error('Listing display error:',error);
+  }
+})();
+
+</script></body></html>
