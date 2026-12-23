@@ -1,0 +1,18 @@
+{
+  "name": "AL-AMIN LUXE GROUP",
+  "short_name": "AL-AMIN LUXE",
+  "description": "Where Excellence Meets Elegance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#101d35",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
