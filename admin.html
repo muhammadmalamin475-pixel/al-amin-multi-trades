@@ -133,7 +133,9 @@ $('loginBtn').onclick=async()=>{
   if(error)message('loginMsg',error.message,true);
 };
 $('logout').onclick=()=>sb.auth.signOut();
-$('cancelEdit').onclick=clearForm;\n$('listingSearch').addEventListener('input',renderListings);\n$('listingFilter').addEventListener('change',renderListings);
+$('cancelEdit').onclick=clearForm;
+$('listingSearch').addEventListener('input',renderListings);
+$('listingFilter').addEventListener('change',renderListings);
 
 $('images').addEventListener('change',()=>{
   updatePhotoCount();
