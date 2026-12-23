@@ -1183,5 +1183,110 @@
     }
   </script>
 
+<style>
+#alamin-account-btn {
+  position:fixed;right:18px;bottom:20px;z-index:9998;
+  background:#c5a45b;color:#172b38;border:0;border-radius:30px;
+  padding:14px 22px;font-weight:bold;cursor:pointer;
+}
+#alamin-auth {
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#000b;align-items:center;justify-content:center;padding:18px;
+}
+#alamin-auth-box {
+  background:#fff;color:#172b38;padding:25px;border-radius:15px;
+  width:100%;max-width:390px;position:relative;
+}
+#alamin-auth-box input {
+  width:100%;box-sizing:border-box;padding:13px;margin:7px 0;
+  border:1px solid #ccc;border-radius:7px;
+}
+#alamin-auth-box button {
+  width:100%;padding:13px;margin-top:10px;border:0;
+  border-radius:7px;background:#172b38;color:white;font-weight:bold;
+}
+#alamin-auth-box .google {background:#c5a45b;color:#172b38;}
+#alamin-auth-box .close {background:#eee;color:#172b38;}
+#alamin-auth-message {font-size:13px;margin-top:12px;}
+</style>
+
+<button id="alamin-account-btn">My Account / Login</button>
+
+<div id="alamin-auth">
+  <div id="alamin-auth-box">
+    <h2>AL-AMIN LUXE GROUP</h2>
+    <p>Welcome! Create your customer account or log in.</p>
+
+    <input id="alamin-email" type="email" placeholder="Email address">
+    <input id="alamin-password" type="password" placeholder="Password">
+
+    <button id="alamin-signup">Create Account</button>
+    <button id="alamin-login">Login</button>
+    <button id="alamin-google" class="google">Continue with Google</button>
+    <button id="alamin-close" class="close">Close</button>
+    <p id="alamin-auth-message"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const box = document.getElementById("alamin-auth");
+  const message = document.getElementById("alamin-auth-message");
+
+  if (!window.supabase || !window.ALAMIN_SUPABASE_URL ||
+      !window.ALAMIN_SUPABASE_ANON_KEY) {
+    message.textContent = "Supabase configuration is missing.";
+    return;
+  }
+
+  const authClient = window.supabase.createClient(
+    window.ALAMIN_SUPABASE_URL,
+    window.ALAMIN_SUPABASE_ANON_KEY
+  );
+
+  document.getElementById("alamin-account-btn").onclick = () => {
+    box.style.display = "flex";
+  };
+
+  document.getElementById("alamin-close").onclick = () => {
+    box.style.display = "none";
+  };
+
+  document.getElementById("alamin-signup").onclick = async () => {
+    const email = document.getElementById("alamin-email").value.trim();
+    const password = document.getElementById("alamin-password").value;
+
+    if (!email || password.length < 6) {
+      message.textContent = "Enter your email and a password of at least 6 characters.";
+      return;
+    }
+
+    const { error } = await authClient.auth.signUp({ email, password });
+    message.textContent = error ? error.message :
+      "Account created! Check your email if confirmation is required.";
+  };
+
+  document.getElementById("alamin-login").onclick = async () => {
+    const email = document.getElementById("alamin-email").value.trim();
+    const password = document.getElementById("alamin-password").value;
+
+    const { error } = await authClient.auth.signInWithPassword({
+      email, password
+    });
+
+    message.textContent = error ? error.message : "Login successful!";
+  };
+
+  document.getElementById("alamin-google").onclick = async () => {
+    const { error } = await authClient.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin }
+    });
+
+    if (error) message.textContent = error.message;
+  };
+})();
+</script>
+
 </body>
 </html>
