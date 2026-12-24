@@ -18,11 +18,11 @@ async function getCustomer(request, env) {
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
   if (!token) {
-    throw new Error("Please sign in to continue.");
+    throw new Error("No customer login token was received.");
   }
 
   if (!env.SUPABASE_ANON_KEY) {
-    throw new Error("Payment server authentication is not configured.");
+    throw new Error("SUPABASE_ANON_KEY is missing in Cloudflare.");
   }
 
   const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
@@ -34,17 +34,22 @@ async function getCustomer(request, env) {
   });
 
   if (!response.ok) {
-    throw new Error("Your login session is invalid. Please sign in again.");
+    const details = await response.text();
+
+    console.error("Supabase authentication error:", response.status, details);
+
+    throw new Error(
+      `Supabase rejected the login. HTTP ${response.status}: ${details}`
+    );
   }
 
   const customer = await response.json();
 
   if (!customer.id || !customer.email) {
-    throw new Error("Your customer account could not be verified.");
+    throw new Error("Customer account could not be verified.");
   }
 
   return customer;
-}
 }
 
 function readPrice(price) {
@@ -149,13 +154,16 @@ async function initializePayment(request, env) {
   });
 
   if (!orderResponse.ok) {
+    console.error("Order creation failed:", await orderResponse.text());
     throw new Error("Could not create your order. Please try again.");
   }
 
   const orders = await orderResponse.json();
   const order = orders[0];
 
-  if (!order) throw new Error("The order could not be saved.");
+  if (!order) {
+    throw new Error("The order could not be saved.");
+  }
 
   const reference = "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
 
@@ -240,12 +248,16 @@ async function verifyPayment(reference, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!orderResponse.ok) throw new Error("Could not locate the order.");
+  if (!orderResponse.ok) {
+    throw new Error("Could not locate the order.");
+  }
 
   const orders = await orderResponse.json();
   const order = orders[0];
 
-  if (!order) throw new Error("No order matches this payment reference.");
+  if (!order) {
+    throw new Error("No order matches this payment reference.");
+  }
 
   const expectedKobo = Math.round(Number(order.total_amount) * 100);
 
@@ -321,6 +333,8 @@ export default {
           303
         );
       } catch (error) {
+        console.error("Payment verification error:", error);
+
         return Response.redirect(
           new URL("/account.html?payment=failed", request.url), 303
         );
