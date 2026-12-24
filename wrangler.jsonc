@@ -1,7 +1,12 @@
+
 {
   "name": "frosty-band-2854",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-19",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }
+
