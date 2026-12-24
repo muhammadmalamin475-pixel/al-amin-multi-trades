@@ -1,325 +1,913 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin Dashboard | AL-AMIN LUXE GROUP</title><style>
 
-:root{--navy:#18324b;--navy-dark:#102638;--ink:#263746;--muted:#687887;--line:#e0e7ed;--soft:#f4f7f9;--white:#fff;--green:#16834a;--red:#b93838}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102638">
+<title>Admin Dashboard | AL-AMIN LUXE GROUP</title>
+
+<style>
+:root {
+  --navy:#18324b;
+  --navy-dark:#102638;
+  --ink:#263746;
+  --muted:#687887;
+  --line:#e0e7ed;
+  --soft:#f4f7f9;
+  --white:#fff;
+  --green:#16834a;
+  --red:#b93838;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:#f4f6f8;
+  color:var(--ink);
+  font:15px/1.6 Arial,Helvetica,sans-serif;
+}
 .wrap{max-width:1080px;margin:auto;padding:26px 18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
-.brand{font-weight:800;color:var(--navy);font-size:21px;letter-spacing:.1px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:22px;margin:18px 0;box-shadow:0 4px 16px rgba(24,50,75,.045)}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;
+  margin-bottom:24px;
+}
+.brand{font-weight:800;color:var(--navy);font-size:21px}
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 4px 16px rgba(24,50,75,.045);
+}
 .hidden{display:none!important}
 h1,h2{color:var(--navy);line-height:1.25}
 h1{font-size:27px;margin:0 0 8px}
 h2{font-size:21px;margin:0 0 16px}
-label{display:block;margin:13px 0 6px;color:#435667;font-weight:700;font-size:14px}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:7px;border:1px solid #ccd6df;background:#fff;color:var(--ink);font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#527b9b;box-shadow:0 0 0 3px rgba(82,123,155,.12)}
+label{
+  display:block;
+  margin:13px 0 6px;
+  color:#435667;
+  font-weight:700;
+  font-size:14px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px 13px;
+  border-radius:7px;
+  border:1px solid #ccd6df;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#527b9b;
+  box-shadow:0 0 0 3px rgba(82,123,155,.12);
+}
 input[type=file]{padding:9px;background:var(--soft)}
 textarea{min-height:100px;resize:vertical}
-button,.btn{border:0;border-radius:7px;padding:10px 15px;background:var(--navy);font-weight:700;color:#fff;cursor:pointer;margin:8px 6px 0 0;font:700 14px Arial,sans-serif}
-button:hover,.btn:hover{background:var(--navy-dark)}
-button.danger{background:var(--red);color:#fff}
-button.danger:hover{background:#982d2d}
-button.secondary{background:#e9eef2;color:#31485b;border:1px solid #d6dfe6}
-button.secondary:hover{background:#dce5eb}
+button{
+  border:0;
+  border-radius:7px;
+  padding:11px 15px;
+  background:var(--navy);
+  font-weight:700;
+  color:#fff;
+  cursor:pointer;
+  margin:8px 6px 0 0;
+  font:700 14px Arial,sans-serif;
+}
+button:hover{background:var(--navy-dark)}
+button.danger{background:var(--red)}
+button.secondary{
+  background:#e9eef2;
+  color:#31485b;
+  border:1px solid #d6dfe6;
+}
 button:disabled{opacity:.55;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.item{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px;min-width:0}
-.item img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+}
+.item{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:13px;
+  min-width:0;
+}
+.item img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:6px;
+  background:var(--soft);
+}
 .item b{display:block;color:var(--navy);margin-top:9px}
-.photo-item{position:relative;min-width:0;background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:7px}
-.photo-item img{width:100%;height:110px;object-fit:cover;border-radius:5px;background:#e9eef2}
+.photo-item{
+  background:#f8fafb;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:7px;
+}
+.photo-item img{
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  border-radius:5px;
+}
 .photo-item button{width:100%;margin:7px 0 0;padding:8px}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+  gap:10px;
+  margin:10px 0;
+}
 .muted{color:var(--muted)}
-.msg{padding:11px 13px;border-radius:7px;background:#f0f3f6;border:1px solid var(--line);margin:12px 0}
+.small{font-size:13px}
+.msg{
+  padding:11px 13px;
+  border-radius:7px;
+  background:#f0f3f6;
+  border:1px solid var(--line);
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
 .ok{color:#176b3c}
 .err{color:#a52f2f}
-.small{font-size:13px}
 a.muted{color:#526a7d;text-decoration:none}
-a.muted:hover{color:var(--navy);text-decoration:underline}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px}.panel{padding:16px}.top{align-items:flex-start}}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .wrap{padding:16px 12px}
+  .panel{padding:16px}
+  .top{align-items:flex-start}
+}
+</style>
+</head>
 
-</style></head><body><div class="wrap"><div class="top"><div><div class="brand">AL-AMIN LUXE GROUP · ADMIN</div><div class="muted small">Where Excellence Meets Elegance.</div></div><a href="/" class="muted">View public website ↗</a></div>
-<div id="setup" class="panel hidden"><h2>Connect your database first</h2><p>Open <b>config.js</b> and add your Supabase project URL and anon/public key, then redeploy the website.</p></div>
-<section id="login" class="panel hidden"><h1>Admin login</h1><p class="muted">Sign in with the admin email and password created in Supabase.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Sign in</button><div id="loginMsg" class="msg hidden"></div></section>
-<section id="app" class="hidden"><div class="top"><div><h1>Admin dashboard</h1><div id="who" class="muted small"></div><p class="muted small">Manage cars, phones, real estate and luxury products from one place.</p></div><button id="logout" class="secondary">Sign out</button></div><div class="grid" style="margin:16px 0"><div class="panel"><div class="muted small">Total listings</div><h2 id="totalCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Available listings</div><h2 id="availableCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Sold listings</div><h2 id="soldCount" style="margin:4px 0 0">0</h2></div><div class="panel"><div class="muted small">Rented listings</div><h2 id="rentedCount" style="margin:4px 0 0">0</h2></div></div>
-<div class="panel"><h2 id="formTitle">Add a product</h2><form id="listingForm"><input type="hidden" id="listingId"><div <div class="grid">
-  <div>
-    <label>Category</label>
-    <select id="category" required>
-      <option value="car">Car</option>
-      <option value="phone">Phone</option>
-      <option value="property">House / Land</option>
-      <option value="luxury">Luxury &amp; Accessories</option>
-    </select>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="brand">AL-AMIN LUXE GROUP · ADMIN</div>
+      <div class="muted small">Where Excellence Meets Elegance.</div>
+    </div>
+    <a href="/" class="muted">View public website ↗</a>
   </div>
-  <div>
-    <label>Status</label>
-    <select id="status">
-      <option value="available">Available</option>
-      <option value="sold">Sold</option>
-      <option value="rented">Rented</option>
-      <option value="hidden">Hidden</option>
-    </select>
+
+  <div id="loading" class="panel">
+    Connecting to your admin dashboard…
   </div>
+
+  <div id="setup" class="panel hidden">
+    <h2>Connect your database first</h2>
+    <p>Open <b>config.js</b> and add your Supabase project URL and anon/public key. Then redeploy your website.</p>
+  </div>
+
+  <section id="login" class="panel hidden">
+    <h1>Admin login</h1>
+    <p class="muted">Sign in with your admin email and password.</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+
+      <button id="loginBtn" type="submit">Sign in</button>
+    </form>
+
+    <div id="loginMsg" class="msg hidden"></div>
+  </section>
+
+  <section id="app" class="hidden">
+
+    <div class="top">
+      <div>
+        <h1>Admin dashboard</h1>
+        <div id="who" class="muted small"></div>
+        <p class="muted small">Manage cars, phones, real estate and luxury products from one place.</p>
+      </div>
+      <button id="logout" class="secondary" type="button">Sign out</button>
+    </div>
+
+    <div class="grid" style="margin:16px 0">
+      <div class="panel">
+        <div class="muted small">Total listings</div>
+        <h2 id="totalCount">0</h2>
+      </div>
+      <div class="panel">
+        <div class="muted small">Available listings</div>
+        <h2 id="availableCount">0</h2>
+      </div>
+      <div class="panel">
+        <div class="muted small">Sold listings</div>
+        <h2 id="soldCount">0</h2>
+      </div>
+      <div class="panel">
+        <div class="muted small">Rented listings</div>
+        <h2 id="rentedCount">0</h2>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">Add a product</h2>
+
+      <form id="listingForm">
+        <input type="hidden" id="listingId">
+
+        <div class="grid">
+          <div>
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="car">Car</option>
+              <option value="phone">Phone</option>
+              <option value="property">House / Land</option>
+              <option value="luxury">Luxury &amp; Accessories</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+              <option value="rented">Rented</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="subcategoryWrap" class="hidden">
+          <label for="subcategory">Luxury subcategory</label>
+          <select id="subcategory">
+            <option value="">Choose a luxury category</option>
+            <option value="wristwatch">Wristwatches</option>
+            <option value="perfume">Perfumes</option>
+            <option value="sunglasses">Sunglasses</option>
+            <option value="bags-wallets">Bags &amp; Wallets</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </div>
+
+        <label for="title">Product name / title</label>
+        <input id="title" required placeholder="e.g. Toyota Camry 2018">
+
+        <div class="grid">
+          <div>
+            <label for="price">Price (₦)</label>
+            <input id="price" required placeholder="e.g. 18,500,000">
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <input id="location" placeholder="e.g. Kaduna">
+          </div>
+        </div>
+
+        <label for="condition">Condition / extra details</label>
+        <input id="condition" placeholder="e.g. Foreign used · 128GB · 3 bedrooms">
+
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Add useful details for customers"></textarea>
+
+        <label>Existing pictures</label>
+        <div id="existingPhotos" class="photo-grid"></div>
+        <p id="photoCount" class="muted small">0 of 12 pictures</p>
+
+        <label for="images">Add more pictures</label>
+        <input id="images" type="file" accept="image/*" multiple>
+        <p class="muted small">
+          Maximum 12 pictures per listing. You can remove existing pictures before adding replacements.
+        </p>
+
+        <button id="saveBtn" type="submit">Save product</button>
+        <button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button>
+        <div id="formMsg" class="msg hidden"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Your listings</h2>
+
+      <div class="grid">
+        <div>
+          <label for="listingSearch">Search listings</label>
+          <input id="listingSearch" type="search" placeholder="Search by name, category or location">
+        </div>
+        <div>
+          <label for="listingFilter">Filter by category</label>
+          <select id="listingFilter">
+            <option value="">All categories</option>
+            <option value="car">Cars</option>
+            <option value="phone">Phones</option>
+            <option value="property">Real estate</option>
+            <option value="luxury">Luxury &amp; Accessories</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="listingItems" class="items">Loading listings…</div>
+    </div>
+
+    <div class="panel" id="ordersPanel">
+      <h2>Orders management</h2>
+      <p class="muted small">View customer orders and update their order status.</p>
+
+      <button id="refreshOrders" type="button" class="secondary">Refresh orders</button>
+
+      <div id="ordersMsg" class="msg hidden"></div>
+      <div id="orderItems" class="items">Loading orders…</div>
+    </div>
+
+  </section>
 </div>
 
-<div id="subcategoryWrap" class="hidden">
-  <label>Luxury subcategory</label>
-  <select id="subcategory">
-    <option value="">Choose a luxury category</option>
-    <option value="wristwatch">Wristwatches</option>
-    <option value="perfume">Perfumes</option>
-    <option value="sunglasses">Sunglasses</option>
-    <option value="bags-wallets">Bags &amp; Wallets</option>
-    <option value="accessories">Accessories</option>
-  </select>
-</div><label>Product name / title</label><input id="title" required placeholder="e.g. Toyota Camry 2018"><div class="grid"><div><label>Price (₦)</label><input id="price" required placeholder="e.g. 18,500,000"></div><div><label>Location</label><input id="location" placeholder="e.g. Kaduna"></div></div><label>Condition / extra details</label><input id="condition" placeholder="e.g. Foreign used · 128GB · 3 bedrooms"><label>Description</label><textarea id="description" placeholder="Add useful details for customers"></textarea><label>Existing pictures</label><div id="existingPhotos" class="items"></div><p id="photoCount" class="muted small">0 of 12 pictures</p><label>Add more pictures</label><input id="images" type="file" accept="image/*" multiple><p class="muted small">Use clear pictures you own or are allowed to advertise. Maximum 12 pictures in total per listing. Remove an existing picture above before adding a replacement if the listing already has 12.</p><button id="saveBtn" type="submit">Save product</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button><div id="formMsg" class="msg hidden"></div></form></div>
-<div class="panel"><h2>Your listings</h2><div class="grid"><div><label for="listingSearch">Search listings</label><input id="listingSearch" type="search" placeholder="Search by name, category or location"></div><div><label for="listingFilter">Filter by category</label><select id="listingFilter"><option value="">All categories</option><option value="car">Cars</option><option value="phone">Phones</option><option value="property">Real estate</option><option value="luxury">Luxury &amp; Accessories</option></select></div></div><div id="listingItems" class="items">Loading…</div></div>
-<div class="panel" id="ordersPanel"><h2>Orders management</h2><p class="muted small">Customer orders appear here. Update each order as it moves through your business.</p><button id="refreshOrders" type="button" class="secondary">Refresh orders</button><div id="ordersMsg" class="msg hidden"></div><div id="orderItems" class="items">Loading orders…</div></div></section></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const $=id=>document.getElementById(id);
-let sb,user,existingImageUrls=[],allListings=[];
-const MAX_PHOTOS=12;
-const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories'};function updateSubcategoryVisibility(){
-  const isLuxury=$('category').value==='luxury';
-  $('subcategoryWrap').classList.toggle('hidden',!isLuxury);
-  $('subcategory').required=isLuxury;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+let sb = null;
+let user = null;
+let existingImageUrls = [];
+let allListings = [];
+let loadingDashboard = false;
+
+const MAX_PHOTOS = 12;
+
+const categoryNames = {
+  car: 'Cars',
+  phone: 'Phones',
+  property: 'Real estate',
+  luxury: 'Luxury & Accessories'
+};
+
+function esc(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
 }
 
-$('category').addEventListener('change',updateSubcategoryVisibility);
-const configured=window.ALAMIN_SUPABASE_URL&&window.ALAMIN_SUPABASE_ANON_KEY&&!window.ALAMIN_SUPABASE_URL.includes('PASTE_')&&!window.ALAMIN_SUPABASE_ANON_KEY.includes('PASTE_');
+function safeImage(url) {
+  const value = String(url || '');
+  return /^https?:\/\//i.test(value) ? value : '';
+}
 
-function message(id,text,error=false){
-  const e=$(id);
-  e.textContent=text;
-  e.classList.remove('hidden','ok','err');
-  e.classList.add(error?'err':'ok');
+function message(id, text, error = false) {
+  const element = $(id);
+  element.textContent = text;
+  element.classList.remove('hidden', 'ok', 'err');
+  element.classList.add(error ? 'err' : 'ok');
 }
-function updatePhotoCount(){
-  const added=$('images').files?.length||0;
-  $('photoCount').textContent=`${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS} pictures`;
+
+function updateSubcategoryVisibility() {
+  const isLuxury = $('category').value === 'luxury';
+
+  $('subcategoryWrap').classList.toggle('hidden', !isLuxury);
+  $('subcategory').required = isLuxury;
 }
-function renderExistingPhotos(){
-  const root=$('existingPhotos');
-  if(!existingImageUrls.length){
-    root.innerHTML='<p class="muted small">No saved pictures on this listing yet.</p>';
-  }else{
-    root.innerHTML=existingImageUrls.map((url,index)=>`
+
+function updatePhotoCount() {
+  const added = $('images').files?.length || 0;
+  const total = existingImageUrls.length + added;
+
+  $('photoCount').textContent =
+    `${existingImageUrls.length} existing + ${added} selected = ${total} of ${MAX_PHOTOS} pictures`;
+}
+
+function renderExistingPhotos() {
+  const root = $('existingPhotos');
+
+  if (!existingImageUrls.length) {
+    root.innerHTML = '<p class="muted small">No saved pictures on this listing yet.</p>';
+  } else {
+    root.innerHTML = existingImageUrls.map((url, index) => `
       <div class="photo-item">
-        <img src="${esc(url)}" alt="Listing photo ${index+1}">
-        <button type="button" class="danger" data-remove-photo="${index}">Remove photo</button>
-      </div>`).join('');
+        <img src="${esc(safeImage(url))}" alt="Listing photo ${index + 1}">
+        <button type="button" class="danger" data-remove-photo="${index}">
+          Remove photo
+        </button>
+      </div>
+    `).join('');
   }
+
   updatePhotoCount();
 }
-function clearForm(){
+
+function clearForm() {
   $('listingForm').reset();
-  $('listingId').value='';
-  existingImageUrls=[];
+  $('listingId').value = '';
+  existingImageUrls = [];
+
+  updateSubcategoryVisibility();
   renderExistingPhotos();
-  $('formTitle').textContent='Add a product';
-  $('saveBtn').textContent='Save product';
+
+  $('formTitle').textContent = 'Add a product';
+  $('saveBtn').textContent = 'Save product';
   $('cancelEdit').classList.add('hidden');
   $('formMsg').classList.add('hidden');
 }
-function esc(s=''){
-  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function renderListings(){
-  const query=($('listingSearch')?.value||'').trim().toLowerCase();
-  const category=$('listingFilter')?.value||'';
-  const filtered=allListings.filter(x=>{
-    const text=[x.title,x.category,x.location,x.condition,x.status].join(' ').toLowerCase();
-    return (!query||text.includes(query))&&(!category||x.category===category);
+
+function renderListings() {
+  const query = ($('listingSearch').value || '').trim().toLowerCase();
+  const category = $('listingFilter').value || '';
+
+  const filtered = allListings.filter(item => {
+    const searchable = [
+      item.title,
+      item.category,
+      item.location,
+      item.condition,
+      item.status
+    ].join(' ').toLowerCase();
+
+    return (!query || searchable.includes(query)) &&
+      (!category || item.category === category);
   });
-  if(!filtered.length){
-    $('listingItems').textContent=allListings.length?'No listings match your search.':'No listings yet. Add your first listing above.';
+
+  if (!filtered.length) {
+    $('listingItems').textContent = allListings.length
+      ? 'No listings match your search.'
+      : 'No listings yet. Add your first listing above.';
     return;
   }
-  $('listingItems').innerHTML=filtered.map(x=>`<article class="item"><img src="${esc(x.image_urls?.[0]||'')}" alt=""><b>${esc(x.title)}</b><div class="muted">${esc(categoryNames[x.category]||x.category)} · ₦${esc(x.price)} · ${esc(x.status)}</div><p class="small">${esc(x.location||'')}${x.condition?' · '+esc(x.condition):''}</p><button data-edit="${x.id}">Edit</button><button class="danger" data-delete="${x.id}">Delete</button></article>`).join('');
+
+  $('listingItems').innerHTML = filtered.map(item => {
+    const image = safeImage(item.image_urls?.[0]);
+
+    return `
+      <article class="item">
+        ${image ? `<img src="${esc(image)}" alt="${esc(item.title)}">` : ''}
+        <b>${esc(item.title)}</b>
+        <div class="muted">
+          ${esc(categoryNames[item.category] || item.category)}
+          · ₦${esc(item.price)}
+          · ${esc(item.status)}
+        </div>
+        <p class="small">
+          ${esc(item.location || '')}
+          ${item.condition ? ' · ' + esc(item.condition) : ''}
+        </p>
+        <button type="button" data-edit="${esc(item.id)}">Edit</button>
+        <button type="button" class="danger" data-delete="${esc(item.id)}">Delete</button>
+      </article>
+    `;
+  }).join('');
 }
-async function loadListings(){
-  const {data,error}=await sb.from('listings').select('*').order('created_at',{ascending:false});
-  if(error){$('listingItems').textContent=error.message;return}
-  allListings=data||[];
-  $('totalCount').textContent=allListings.length;
-  $('availableCount').textContent=allListings.filter(x=>x.status==='available').length;
-  $('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
-  $('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
+
+async function loadListings() {
+  $('listingItems').textContent = 'Loading listings…';
+
+  const { data, error } = await sb
+    .from('listings')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('listingItems').textContent = 'Could not load listings: ' + error.message;
+    return;
+  }
+
+  allListings = data || [];
+
+  $('totalCount').textContent = allListings.length;
+  $('availableCount').textContent =
+    allListings.filter(item => item.status === 'available').length;
+  $('soldCount').textContent =
+    allListings.filter(item => item.status === 'sold').length;
+  $('rentedCount').textContent =
+    allListings.filter(item => item.status === 'rented').length;
+
   renderListings();
 }
-function renderOrders(orders){
-  const root=$('orderItems');
-  if(!orders.length){root.innerHTML='<p class="muted">No customer orders yet.</p>';return}
-  root.innerHTML=orders.map(o=>`<article class="item">
-    <b>${esc(o.product_name||'Order')}</b>
-    <p class="small">Customer: ${esc(o.customer_name||'—')}<br>Phone: ${esc(o.customer_phone||'—')}<br>Quantity: ${esc(o.quantity??1)}<br>Total: ₦${esc(o.total_amount??0)}<br>Address: ${esc(o.delivery_address||'Not provided')}<br>Notes: ${esc(o.notes||'—')}<br>Received: ${o.created_at?esc(new Date(o.created_at).toLocaleString()):'—'}</p>
-    <label for="order-status-${esc(o.id)}">Order status</label>
-    <select id="order-status-${esc(o.id)}" data-order-status="${esc(o.id)}">
-      ${['pending','confirmed','processing','completed','cancelled'].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st.charAt(0).toUpperCase()+st.slice(1)}</option>`).join('')}
-    </select>
-    <button type="button" data-save-order="${esc(o.id)}">Save status</button>
-  </article>`).join('');
+
+function renderOrders(orders) {
+  const root = $('orderItems');
+
+  if (!orders.length) {
+    root.innerHTML = '<p class="muted">No customer orders yet.</p>';
+    return;
+  }
+
+  root.innerHTML = orders.map(order => `
+    <article class="item">
+      <b>${esc(order.product_name || 'Order')}</b>
+
+      <p class="small">
+        Order number: ${esc(order.order_number || '—')}<br>
+        Customer account ID: ${esc(order.user_id || '—')}<br>
+        Quantity: ${esc(order.quantity ?? 1)}<br>
+        Total: ₦${esc(order.total_amount ?? 0)}<br>
+        Payment: ${esc(order.payment_status || 'pending')}<br>
+        Order status: ${esc(order.order_status || 'processing')}<br>
+        Received: ${order.created_at
+          ? esc(new Date(order.created_at).toLocaleString())
+          : '—'}
+      </p>
+
+      <label for="order-status-${esc(order.id)}">Update order status</label>
+
+      <select id="order-status-${esc(order.id)}">
+        ${['processing', 'completed', 'cancelled'].map(status => `
+          <option value="${status}" ${
+            (order.order_status || 'processing') === status ? 'selected' : ''
+          }>
+            ${status.charAt(0).toUpperCase() + status.slice(1)}
+          </option>
+        `).join('')}
+      </select>
+
+      <button type="button" data-save-order="${esc(order.id)}">
+        Save status
+      </button>
+    </article>
+  `).join('');
 }
-async function loadOrders(){
-  $('orderItems').textContent='Loading orders…';
+
+async function loadOrders() {
+  $('orderItems').textContent = 'Loading orders…';
   $('ordersMsg').classList.add('hidden');
-  const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false});
-  if(error){$('orderItems').textContent='Could not load orders: '+error.message;return}
-  renderOrders(data||[]);
+
+  const { data, error } = await sb
+    .from('customer_orders')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('orderItems').textContent =
+      'Could not load orders: ' + error.message;
+    return;
+  }
+
+  renderOrders(data || []);
 }
-async function start(){
-  if(!configured){$('setup').classList.remove('hidden');return}
-  sb=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-  const {data:{session}}=await sb.auth.getSession();
-  if(session){user=session.user;showApp()}else $('login').classList.remove('hidden');
-  sb.auth.onAuthStateChange((_e,s)=>{
-    if(s){user=s.user;showApp()}
-    else{user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')}
-  });
-}
-async function showApp(){
+
+async function showApp() {
+  if (loadingDashboard || !user) return;
+
+  loadingDashboard = true;
+
+  $('loading').classList.add('hidden');
   $('login').classList.add('hidden');
+  $('setup').classList.add('hidden');
   $('app').classList.remove('hidden');
-  $('who').textContent=user?.email||'';
-  await loadListings();
-  await loadOrders();
+
+  $('who').textContent = user.email || '';
+
+  try {
+    await Promise.all([
+      loadListings(),
+      loadOrders()
+    ]);
+  } catch (error) {
+    console.error('Dashboard loading error:', error);
+  } finally {
+    loadingDashboard = false;
+  }
 }
-$('loginBtn').onclick=async()=>{
-  const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
-  if(error)message('loginMsg',error.message,true);
-};
-$('logout').onclick=()=>sb.auth.signOut();
-$('cancelEdit').onclick=clearForm;
-$('listingSearch').addEventListener('input',renderListings);
-$('listingFilter').addEventListener('change',renderListings);
-$('refreshOrders').addEventListener('click',loadOrders);
-$('orderItems').addEventListener('click',async e=>{
-  const button=e.target.closest('button[data-save-order]');
-  if(!button)return;
-  const id=button.getAttribute('data-save-order');
-  const select=$(`order-status-${id}`);
-  if(!select)return;
-  button.disabled=true;button.textContent='Saving…';
-  const {error}=await sb.from('orders').update({status:select.value}).eq('id',id);
-  button.disabled=false;button.textContent='Save status';
-  if(error){message('ordersMsg','Could not update order: '+error.message,true);return;}
-  message('ordersMsg','Order status updated successfully.');
+
+async function start() {
+  try {
+    const url = window.ALAMIN_SUPABASE_URL;
+    const key = window.ALAMIN_SUPABASE_ANON_KEY;
+
+    if (
+      !url ||
+      !key ||
+      url.includes('PASTE_') ||
+      key.includes('PASTE_')
+    ) {
+      $('loading').classList.add('hidden');
+      $('setup').classList.remove('hidden');
+      return;
+    }
+
+    if (!window.supabase) {
+      throw new Error('Supabase library could not load. Check your internet connection.');
+    }
+
+    sb = window.supabase.createClient(url, key);
+
+    const { data, error } = await sb.auth.getSession();
+
+    if (error) throw error;
+
+    $('loading').classList.add('hidden');
+
+    if (data.session) {
+      user = data.session.user;
+      await showApp();
+    } else {
+      $('login').classList.remove('hidden');
+    }
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        user = session.user;
+        showApp();
+      } else {
+        user = null;
+        $('app').classList.add('hidden');
+        $('login').classList.remove('hidden');
+      }
+    });
+
+  } catch (error) {
+    console.error(error);
+    $('loading').textContent = 'Dashboard startup error: ' + error.message;
+  }
+}
+
+/* ADMIN LOGIN */
+
+$('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!sb) return;
+
+  const button = $('loginBtn');
+  button.disabled = true;
+  button.textContent = 'Signing in…';
+  $('loginMsg').classList.add('hidden');
+
+  try {
+    const { error } = await sb.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value
+    });
+
+    if (error) throw error;
+
+  } catch (error) {
+    message('loginMsg', error.message || 'Login failed.', true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Sign in';
+  }
 });
 
-$('images').addEventListener('change',()=>{
+$('logout').addEventListener('click', async () => {
+  if (!sb) return;
+
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+  }
+});
+
+/* PRODUCT FORM */
+
+$('category').addEventListener('change', updateSubcategoryVisibility);
+
+$('cancelEdit').addEventListener('click', clearForm);
+
+$('listingSearch').addEventListener('input', renderListings);
+$('listingFilter').addEventListener('change', renderListings);
+
+$('images').addEventListener('change', () => {
   updatePhotoCount();
-  const total=existingImageUrls.length+($('images').files?.length||0);
-  if(total>MAX_PHOTOS){
-    message('formMsg',`Too many pictures. This listing can have at most ${MAX_PHOTOS}. You currently have ${existingImageUrls.length} saved pictures, so select no more than ${MAX_PHOTOS-existingImageUrls.length} new pictures.`,true);
-  }else{
+
+  const total =
+    existingImageUrls.length + ($('images').files?.length || 0);
+
+  if (total > MAX_PHOTOS) {
+    message(
+      'formMsg',
+      `Maximum ${MAX_PHOTOS} pictures per listing. Remove an existing picture or select fewer new pictures.`,
+      true
+    );
+  } else {
     $('formMsg').classList.add('hidden');
   }
 });
 
-$('existingPhotos').addEventListener('click',e=>{
-  const button=e.target.closest('button[data-remove-photo]');
-  if(!button)return;
-  const index=Number(button.getAttribute('data-remove-photo'));
-  if(!Number.isInteger(index)||index<0||index>=existingImageUrls.length)return;
-  existingImageUrls.splice(index,1);
+$('existingPhotos').addEventListener('click', event => {
+  const button = event.target.closest('[data-remove-photo]');
+  if (!button) return;
+
+  const index = Number(button.dataset.removePhoto);
+
+  if (!Number.isInteger(index) || index < 0 || index >= existingImageUrls.length) {
+    return;
+  }
+
+  existingImageUrls.splice(index, 1);
   renderExistingPhotos();
   $('formMsg').classList.add('hidden');
 });
 
-$('listingForm').onsubmit=async e=>{
-  e.preventDefault();
-  const btn=$('saveBtn');
-  const id=$('listingId').value;
-  const selectedFiles=[...$('images').files];
-  if(existingImageUrls.length+selectedFiles.length>MAX_PHOTOS){
-    message('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing. Remove an existing picture or select fewer new pictures.`,true);
+$('listingForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!sb) return;
+
+  const button = $('saveBtn');
+  const id = $('listingId').value;
+  const selectedFiles = [...$('images').files];
+
+  if (existingImageUrls.length + selectedFiles.length > MAX_PHOTOS) {
+    message('formMsg', `Maximum ${MAX_PHOTOS} pictures per listing.`, true);
     return;
   }
-  btn.disabled=true;
-  btn.textContent='Saving…';
-  try{
-    const urls=[...existingImageUrls];
-    for(const file of selectedFiles){
-      const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';
-      const path=`${crypto.randomUUID()}.${ext}`;
-      const {error:upErr}=await sb.storage.from('listing-images').upload(path,file,{upsert:false,contentType:file.type});
-      if(upErr)throw upErr;
-      const {data}=sb.storage.from('listing-images').getPublicUrl(path);
+
+  button.disabled = true;
+  button.textContent = 'Saving…';
+
+  try {
+    const urls = [...existingImageUrls];
+
+    for (const file of selectedFiles) {
+      if (!file.type.startsWith('image/')) {
+        throw new Error('Please select image files only.');
+      }
+
+      const extension =
+        (file.name.split('.').pop() || 'jpg')
+          .replace(/[^a-z0-9]/gi, '') || 'jpg';
+
+      const path = `${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await sb.storage
+        .from('listing-images')
+        .upload(path, file, {
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = sb.storage
+        .from('listing-images')
+        .getPublicUrl(path);
+
       urls.push(data.publicUrl);
     }
-    const row={
-      category:$('category').value,const row={
-  category:$('category').value,
-  subcategory:$('category').value==='luxury' ? $('subcategory').value : null,
-  title:$('title').value.trim(),
-  price:$('price').value.trim(),
-  location:$('location').value.trim(),
-  condition:$('condition').value.trim(),
-  description:$('description').value.trim(),
-  status:$('status').value,
-  image_urls:urls
-};
-      title:$('title').value.trim(),
-      price:$('price').value.trim(),
-      location:$('location').value.trim(),
-      condition:$('condition').value.trim(),
-      description:$('description').value.trim(),
-      status:$('status').value,
-      image_urls:urls
-    };
-    const result=id
-      ?await sb.from('listings').update(row).eq('id',id)
-      :await sb.from('listings').insert(row);
-    if(result.error)throw result.error;
-    clearForm();
-    message('formMsg','Product saved successfully.');
-    await loadListings();
-  }catch(err){
-    message('formMsg',err.message||'Could not save product.',true);
-  }finally{
-    btn.disabled=false;
-    btn.textContent=$('listingId').value?'Update product':'Save product';
-  }
-};
 
-$('listingItems').onclick=async e=>{
-  const button=e.target.closest('button');
-  if(!button)return;
-  const edit=button.getAttribute('data-edit');
-  const del=button.getAttribute('data-delete');
-  if(edit){
-    const {data,error}=await sb.from('listings').select('*').eq('id',edit).single();
-    if(error){alert(error.message);return}
-    $('listingId').value=data.id;
-    $('category').value=data.category;updateSubcategoryVisibility();
-$('subcategory').value=data.subcategory||'';
-    $('status').value=data.status;
-    $('title').value=data.title;
-    $('price').value=data.price;
-    $('location').value=data.location||'';
-    $('condition').value=data.condition||'';
-    $('description').value=data.description||'';
-    existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];
-    $('images').value='';
-    renderExistingPhotos();
-    $('formTitle').textContent='Edit listing';
-    $('saveBtn').textContent='Update product';
-    $('cancelEdit').classList.remove('hidden');
-    $('formMsg').classList.add('hidden');
-    window.scrollTo({top:0,behavior:'smooth'});
+    const row = {
+      category: $('category').value,
+      subcategory: $('category').value === 'luxury'
+        ? $('subcategory').value
+        : null,
+      title: $('title').value.trim(),
+      price: $('price').value.trim(),
+      location: $('location').value.trim(),
+      condition: $('condition').value.trim(),
+      description: $('description').value.trim(),
+      status: $('status').value,
+      image_urls: urls
+    };
+
+    const result = id
+      ? await sb.from('listings').update(row).eq('id', id)
+      : await sb.from('listings').insert(row);
+
+    if (result.error) throw result.error;
+
+    clearForm();
+    message('formMsg', 'Product saved successfully.');
+    await loadListings();
+
+  } catch (error) {
+    message('formMsg', error.message || 'Could not save product.', true);
+  } finally {
+    button.disabled = false;
+    button.textContent = $('listingId').value
+      ? 'Update product'
+      : 'Save product';
   }
-  if(del&&confirm('Delete this listing from your website?')){
-    const {error}=await sb.from('listings').delete().eq('id',del);
-    if(error)alert(error.message);
-    else await loadListings();
+});
+
+/* EDIT AND DELETE PRODUCTS */
+
+$('listingItems').addEventListener('click', async event => {
+  const button = event.target.closest('button');
+  if (!button || !sb) return;
+
+  const editId = button.dataset.edit;
+  const deleteId = button.dataset.delete;
+
+  if (editId) {
+    try {
+      const { data, error } = await sb
+        .from('listings')
+        .select('*')
+        .eq('id', editId)
+        .single();
+
+      if (error) throw error;
+
+      $('listingId').value = data.id;
+      $('category').value = data.category || 'car';
+      updateSubcategoryVisibility();
+
+      $('subcategory').value = data.subcategory || '';
+      $('status').value = data.status || 'available';
+      $('title').value = data.title || '';
+      $('price').value = data.price || '';
+      $('location').value = data.location || '';
+      $('condition').value = data.condition || '';
+      $('description').value = data.description || '';
+
+      existingImageUrls = Array.isArray(data.image_urls)
+        ? [...data.image_urls]
+        : [];
+
+      $('images').value = '';
+      renderExistingPhotos();
+
+      $('formTitle').textContent = 'Edit listing';
+      $('saveBtn').textContent = 'Update product';
+      $('cancelEdit').classList.remove('hidden');
+      $('formMsg').classList.add('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (error) {
+      alert('Could not open product: ' + error.message);
+    }
   }
-};
+
+  if (deleteId && confirm('Delete this listing from your website?')) {
+    try {
+      const { error } = await sb
+        .from('listings')
+        .delete()
+        .eq('id', deleteId);
+
+      if (error) throw error;
+
+      await loadListings();
+
+    } catch (error) {
+      alert('Could not delete listing: ' + error.message);
+    }
+  }
+});
+
+/* CUSTOMER ORDER MANAGEMENT */
+
+$('refreshOrders').addEventListener('click', loadOrders);
+
+$('orderItems').addEventListener('click', async event => {
+  const button = event.target.closest('[data-save-order]');
+  if (!button || !sb) return;
+
+  const id = button.dataset.saveOrder;
+  const select = document.getElementById(`order-status-${id}`);
+
+  if (!select) return;
+
+  button.disabled = true;
+  button.textContent = 'Saving…';
+
+  try {
+    const { error } = await sb
+      .from('customer_orders')
+      .update({ order_status: select.value })
+      .eq('id', id);
+
+    if (error) throw error;
+
+    message('ordersMsg', 'Order status updated successfully.');
+
+  } catch (error) {
+    message('ordersMsg', 'Could not update order: ' + error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Save status';
+  }
+});
+
+/* START DASHBOARD */
 
 renderExistingPhotos();
 updateSubcategoryVisibility();
 start();
-</script></body></html>
+
+</script>
+</body>
+</html>
