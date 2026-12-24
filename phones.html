@@ -7,8 +7,10 @@
 <meta name="theme-color" content="#102638">
 <meta name="description" content="Discover premium smartphones and technology at AL-AMIN LUXE GROUP.">
 <title>Phones & Technology | AL-AMIN LUXE GROUP</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--navy:#102638;--gold:#b99a62;--cream:#f7f5f0;--ink:#202b32;--muted:#74808a;--line:#e8e5de}
 *{box-sizing:border-box}
@@ -26,7 +28,7 @@ nav a:hover{color:var(--gold)}
 .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
 h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:18px 0}
 .hero p{color:#e0e4e6;line-height:1.8;max-width:520px}
-.gold-button{display:inline-block;background:var(--gold);color:#172532;padding:14px 23px;margin-top:15px;font-weight:700;font-size:13px}
+.gold-button{display:inline-block;background:var(--gold);color:#172532;padding:14px 23px;margin-top:15px;font-weight:700;font-size:13px;border:0;cursor:pointer}
 .section{padding:65px 6%}
 .section-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font-family:'Playfair Display',serif;font-size:35px;color:var(--navy);margin:10px 0}
@@ -46,8 +48,11 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-heig
 .product-info h3{font-family:'Playfair Display',serif;font-size:21px;margin:0 0 9px;color:var(--navy)}
 .product-info p{color:var(--muted);font-size:13px;line-height:1.7}
 .price{color:var(--navy);font-weight:700;margin:14px 0}
-.enquire{display:block;text-align:center;background:var(--navy);color:white;padding:13px;font-size:12px;font-weight:700}
+.enquire,.buy-button{display:block;text-align:center;padding:13px;font-size:12px;font-weight:700;border:0;width:100%;cursor:pointer}
+.enquire{background:var(--navy);color:white;margin-top:9px}
 .enquire:hover{background:var(--gold);color:var(--navy)}
+.buy-button{background:var(--gold);color:var(--navy);margin-top:10px}
+.buy-button:hover{background:var(--navy);color:white}
 .status{text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1;line-height:1.8}
 .collections{background:#eeeae1}
 .collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -60,14 +65,34 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-heig
 .contact p{color:#d2d9dd;line-height:1.8}
 footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font-size:12px}
 .whatsapp{position:fixed;right:18px;bottom:20px;background:#168b56;color:white;padding:14px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:5;box-shadow:0 5px 20px #0003}
+
+/* Secure checkout modal */
+.modal{display:none;position:fixed;inset:0;background:#071521cc;z-index:20;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal.show{display:flex}
+.modal-box{background:white;width:100%;max-width:470px;padding:27px;border-radius:8px;position:relative;margin:auto}
+.modal-box h2{font-family:'Playfair Display',serif;color:var(--navy);margin:0 0 8px}
+.modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
+.close-modal{position:absolute;right:17px;top:13px;border:0;background:none;font-size:27px;cursor:pointer;color:var(--navy)}
+.checkout-field{margin:15px 0}
+.checkout-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:var(--navy)}
+.checkout-field input,.checkout-field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;font:14px 'DM Sans',sans-serif}
+.checkout-field textarea{min-height:75px;resize:vertical}
+.checkout-submit{width:100%;border:0;background:var(--navy);color:white;padding:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.checkout-submit:disabled{opacity:.6;cursor:wait}
+.checkout-note{font-size:11px!important;text-align:center;margin-top:12px}
+#checkout-message{font-size:13px;color:#a33327;margin-top:12px;line-height:1.5}
 @media(max-width:850px){.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header{padding:14px 5%}nav{gap:12px}.hero{min-height:350px;padding:55px 6%}.section{padding:48px 5%}.products{grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}.product-image{height:300px}}
+@media(max-width:560px){header{padding:14px 5%}nav{gap:12px}.hero{min-height:350px;padding:55px 6%}.section{padding:48px 5%}.products{grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}.product-image{height:300px}.modal-box{padding:23px 18px}}
 </style>
 </head>
+
 <body>
 
 <header>
-<a class="brand" href="index.html"><img src="logo.png" alt="Logo" onerror="this.style.display='none'"><strong>AL-AMIN LUXE GROUP</strong></a>
+<a class="brand" href="index.html">
+<img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+<strong>AL-AMIN LUXE GROUP</strong>
+</a>
 <nav>
 <a href="index.html">Home</a>
 <a href="cars.html">Cars</a>
@@ -134,130 +159,307 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <footer>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.<br><br>Where Excellence Meets Elegance.</footer>
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
+<!-- Checkout modal -->
+<div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+<div class="modal-box">
+<button class="close-modal" type="button" onclick="closeCheckout()" aria-label="Close">&times;</button>
+<h2 id="checkout-title">Complete Your Order</h2>
+<p id="checkout-product-name">Product</p>
+
+<form id="checkout-form">
+<div class="checkout-field">
+<label for="customer-name">Full name</label>
+<input id="customer-name" type="text" autocomplete="name" required>
+</div>
+
+<div class="checkout-field">
+<label for="customer-phone">Phone number</label>
+<input id="customer-phone" type="tel" autocomplete="tel" required>
+</div>
+
+<div class="checkout-field">
+<label for="delivery-address">Delivery address</label>
+<textarea id="delivery-address" autocomplete="street-address" required></textarea>
+</div>
+
+<div class="checkout-field">
+<label for="order-quantity">Quantity</label>
+<input id="order-quantity" type="number" min="1" max="50" value="1" required>
+</div>
+
+<button class="checkout-submit" id="checkout-submit" type="submit">CONTINUE TO PAYSTACK</button>
+<div id="checkout-message" role="status"></div>
+<p class="checkout-note">Your payment will be processed securely by Paystack.</p>
+</form>
+</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-const WHATSAPP='2349166606745';
-const productList=document.getElementById('product-list');
+const WHATSAPP = '2349166606745';
+const productList = document.getElementById('product-list');
 
-function escapeHTML(value){
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+let supabaseClient = null;
+let selectedProduct = null;
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
 }
 
-function getImages(item){
-let images=[];
+function getImages(item) {
+  let images = [];
 
-['image_urls','images','photos','gallery','additional_images'].forEach(key=>{
-if(Array.isArray(item[key])){
-images.push(...item[key]);
-}else if(typeof item[key]==='string'){
-try{
-const parsed=JSON.parse(item[key]);
-if(Array.isArray(parsed))images.push(...parsed);
-else images.push(item[key]);
-}catch{
-images.push(item[key]);
-}
-}
-});
+  ['image_urls','images','photos','gallery','additional_images'].forEach(key => {
+    if (Array.isArray(item[key])) {
+      images.push(...item[key]);
+    } else if (typeof item[key] === 'string') {
+      try {
+        const parsed = JSON.parse(item[key]);
+        if (Array.isArray(parsed)) images.push(...parsed);
+        else images.push(item[key]);
+      } catch {
+        images.push(item[key]);
+      }
+    }
+  });
 
-['image_url','image','photo_url'].forEach(key=>{
-if(typeof item[key]==='string'&&item[key]){
-images.unshift(item[key]);
-}
-});
+  ['image_url','image','photo_url'].forEach(key => {
+    if (typeof item[key] === 'string' && item[key]) {
+      images.unshift(item[key]);
+    }
+  });
 
-return [...new Set(
-images.map(x=>typeof x==='string'?x:x?.url).filter(Boolean)
-)];
-}
-
-function renderProducts(items){
-if(!items.length){
-productList.innerHTML='<div class="status">No technology products are currently available.<br>Please check back soon or contact us on WhatsApp.</div>';
-return;
+  return [...new Set(
+    images.map(x => typeof x === 'string' ? x : x?.url).filter(Boolean)
+  )];
 }
 
-window.productImages=items.map(getImages);
-window.photoIndexes=items.map(()=>0);
+function renderProducts(items) {
+  if (!items.length) {
+    productList.innerHTML = '<div class="status">No technology products are currently available.<br>Please check back soon or contact us on WhatsApp.</div>';
+    return;
+  }
 
-productList.innerHTML=items.map((item,index)=>{
-const name=item.name||item.title||item.product_name||'Technology Product';
-const description=item.description||'Contact us for more information about this device.';
-const price=item.price||item.display_price||'';
-const images=window.productImages[index];
+  window.phoneListings = items;
+  window.productImages = items.map(getImages);
+  window.photoIndexes = items.map(() => 0);
 
-const first=images[0]||'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
+  productList.innerHTML = items.map((item,index) => {
+    const name = item.name || item.title || item.product_name || 'Technology Product';
+    const description = item.description || 'Contact us for more information about this device.';
+    const price = item.price || item.display_price || '';
+    const images = window.productImages[index];
 
-const message=`Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
+    const first = images[0] || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
 
-return `
-<article class="product">
-<div class="product-image">
-<img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">
-${images.length>1?`
-<div class="gallery-controls">
-<button type="button" aria-label="Previous photo" onclick="changePhoto(${index},-1)">‹</button>
-<button type="button" aria-label="Next photo" onclick="changePhoto(${index},1)">›</button>
-</div>`:''}
-</div>
-<div class="product-info">
-<h3>${escapeHTML(name)}</h3>
-<p>${escapeHTML(description)}</p>
-${price?`<div class="price">${escapeHTML(price)}</div>`:''}
-<a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
-</div>
-</article>`;
-}).join('');
+    const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
+
+    return `
+      <article class="product">
+        <div class="product-image">
+          <img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">
+          ${images.length > 1 ? `
+            <div class="gallery-controls">
+              <button type="button" aria-label="Previous photo" onclick="changePhoto(${index},-1)">‹</button>
+              <button type="button" aria-label="Next photo" onclick="changePhoto(${index},1)">›</button>
+            </div>` : ''}
+        </div>
+        <div class="product-info">
+          <h3>${escapeHTML(name)}</h3>
+          <p>${escapeHTML(description)}</p>
+          ${price ? `<div class="price">${escapeHTML(price)}</div>` : ''}
+          <button class="buy-button" type="button" onclick="buyPhone(${index})">BUY NOW / PAY SECURELY</button>
+          <a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
+        </div>
+      </article>`;
+  }).join('');
 }
 
-window.changePhoto=function(index,direction){
-const images=window.productImages?.[index]||[];
-if(images.length<2)return;
+window.changePhoto = function(index,direction) {
+  const images = window.productImages?.[index] || [];
+  if (images.length < 2) return;
 
-window.photoIndexes[index]=(window.photoIndexes[index]+direction+images.length)%images.length;
+  window.photoIndexes[index] =
+    (window.photoIndexes[index] + direction + images.length) % images.length;
 
-const img=document.getElementById(`product-image-${index}`);
-if(img)img.src=images[window.photoIndexes[index]];
+  const img = document.getElementById(`product-image-${index}`);
+  if (img) img.src = images[window.photoIndexes[index]];
 };
 
-async function loadPhones(){
-try{
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
-throw new Error('Database configuration missing.');
+function getClient() {
+  if (supabaseClient) return supabaseClient;
+
+  if (
+    !window.supabase ||
+    !window.ALAMIN_SUPABASE_URL ||
+    !window.ALAMIN_SUPABASE_ANON_KEY
+  ) {
+    throw new Error('Database configuration is missing.');
+  }
+
+  supabaseClient = window.supabase.createClient(
+    window.ALAMIN_SUPABASE_URL,
+    window.ALAMIN_SUPABASE_ANON_KEY
+  );
+
+  return supabaseClient;
 }
 
-const client=window.supabase.createClient(
-window.ALAMIN_SUPABASE_URL,
-window.ALAMIN_SUPABASE_ANON_KEY
-);
+window.buyPhone = async function(index) {
+  const product = window.phoneListings?.[index];
+  if (!product) return;
 
-const {data,error}=await client
-.from('listings')
-.select('*')
-.eq('status','available')
-.eq('category','phone')
-.order('created_at',{ascending:false});
+  try {
+    const client = getClient();
+    const { data: { session }, error } = await client.auth.getSession();
 
-if(error)throw error;
+    if (error) throw error;
 
-renderProducts(data||[]);
+    if (!session) {
+      alert('Please sign in to your customer account before placing an order.');
+      window.location.href = 'index.html?returnTo=' + encodeURIComponent('phones.html');
+      return;
+    }
 
-}catch(error){
-console.error('Phone loading error:',error);
-productList.innerHTML='<div class="status">We could not load products right now.<br>Please refresh the page or contact us on WhatsApp.</div>';
-}
+    selectedProduct = product;
+
+    document.getElementById('checkout-product-name').textContent =
+      product.title || product.name || 'Selected product';
+
+    document.getElementById('checkout-message').textContent = '';
+    document.getElementById('checkout-submit').disabled = false;
+    document.getElementById('checkout-submit').textContent = 'CONTINUE TO PAYSTACK';
+    document.getElementById('checkout-form').reset();
+    document.getElementById('order-quantity').value = 1;
+
+    document.getElementById('checkout-modal').classList.add('show');
+
+    // Prefill available customer profile details.
+    const { data: profile } = await client
+      .from('customer_profiles')
+      .select('full_name,phone')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (profile) {
+      document.getElementById('customer-name').value = profile.full_name || '';
+      document.getElementById('customer-phone').value = profile.phone || '';
+    }
+
+  } catch (error) {
+    alert(error.message || 'Could not open checkout. Please try again.');
+  }
+};
+
+window.closeCheckout = function() {
+  document.getElementById('checkout-modal').classList.remove('show');
+};
+
+document.getElementById('checkout-modal').addEventListener('click', function(event) {
+  if (event.target === this) closeCheckout();
+});
+
+document.getElementById('checkout-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  if (!selectedProduct) return;
+
+  const submitButton = document.getElementById('checkout-submit');
+  const message = document.getElementById('checkout-message');
+
+  const customerName = document.getElementById('customer-name').value.trim();
+  const customerPhone = document.getElementById('customer-phone').value.trim();
+  const deliveryAddress = document.getElementById('delivery-address').value.trim();
+  const quantity = Number(document.getElementById('order-quantity').value);
+
+  if (!customerName || !customerPhone || !deliveryAddress) {
+    message.textContent = 'Please complete all your details.';
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+    message.textContent = 'Quantity must be between 1 and 50.';
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'CONNECTING TO PAYSTACK...';
+  message.textContent = '';
+
+  try {
+    const client = getClient();
+    const { data: { session }, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session) {
+      throw new Error('Your session has expired. Please sign in again.');
+    }
+
+    const response = await fetch('/api/paystack/initialize', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        listingId: selectedProduct.id,
+        quantity,
+        customerName,
+        customerPhone,
+        deliveryAddress
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.authorization_url) {
+      throw new Error(result.message || 'Could not start payment. Please try again.');
+    }
+
+    // Send customer to Paystack's hosted payment page.
+    window.location.assign(result.authorization_url);
+
+  } catch (error) {
+    message.textContent = error.message || 'Payment could not be started. Please try again.';
+    submitButton.disabled = false;
+    submitButton.textContent = 'TRY AGAIN';
+  }
+});
+
+async function loadPhones() {
+  try {
+    const client = getClient();
+
+    const { data, error } = await client
+      .from('listings')
+      .select('*')
+      .eq('status','available')
+      .eq('category','phone')
+      .order('created_at',{ascending:false});
+
+    if (error) throw error;
+
+    renderProducts(data || []);
+
+  } catch (error) {
+    console.error('Phone loading error:',error);
+    productList.innerHTML = '<div class="status">We could not load products right now.<br>Please refresh the page or contact us on WhatsApp.</div>';
+  }
 }
 
 loadPhones();
 </script>
+
 </body>
 </html>
