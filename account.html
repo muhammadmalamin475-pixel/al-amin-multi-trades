@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b38">
 <title>My Account | AL-AMIN LUXE GROUP</title>
 <style>
 :root {
@@ -42,6 +43,7 @@ input {
   margin:8px 0;
   border:1px solid #ddd;
   border-radius:7px;
+  font-size:16px;
 }
 button {
   background:var(--navy);
@@ -54,6 +56,11 @@ button {
 }
 .gold {background:var(--gold);color:var(--navy)}
 #message {font-size:14px}
+.order {
+  padding:13px 0;
+  border-bottom:1px solid #ddd;
+}
+.small {font-size:13px;color:#687887}
 </style>
 </head>
 <body>
@@ -64,36 +71,34 @@ button {
 </header>
 
 <main>
-  <section class="card">
-    <h2>My Profile</h2>
-    <p id="customer-email">Loading account...</p>
 
-    <label>Full Name</label>
-    <input id="full-name" placeholder="Your full name">
-
-    <label>Phone Number</label>
-    <input id="phone" type="tel" placeholder="Your phone number">
-
-    <button id="save-profile" class="gold">Save Profile</button>
-    <p id="message"></p>
-  </section>
-
-  
 <section class="card">
-  <h2>My Orders</h2>
-  <div id="my-orders">
-    <p>Loading your orders...</p>
-  </div>
+  <h2>My Profile</h2>
+  <p id="customer-email">Loading account...</p>
+
+  <label>Full Name</label>
+  <input id="full-name" placeholder="Your full name">
+
+  <label>Phone Number</label>
+  <input id="phone" type="tel" placeholder="+234...">
+
+  <button id="save-profile" class="gold">Save Profile</button>
+  <p id="message"></p>
 </section>
 
+<section class="card">
+  <h2>My Orders</h2>
+  <div id="my-orders">Loading your orders...</div>
+</section>
 
-  <section class="card">
-    <h2>Saved Products</h2>
-    <p>Your favourite products will appear here.</p>
-  </section>
+<section class="card">
+  <h2>Saved Products</h2>
+  <p>Your favourite products will appear here.</p>
+</section>
 
-  <button id="logout">Logout</button>
-  <button onclick="location.href='index.html'">Back to Home</button>
+<button id="logout">Logout</button>
+<button onclick="location.href='index.html'">Back to Home</button>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -101,11 +106,13 @@ button {
 
 <script>
 (async function() {
-  const message = document.getElementById("message");
+  const $ = id => document.getElementById(id);
+  const message = $("message");
+  const saveButton = $("save-profile");
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
-    message.textContent = "Supabase configuration missing.";
+    message.textContent = "Database configuration missing.";
     return;
   }
 
@@ -114,15 +121,24 @@ button {
     window.ALAMIN_SUPABASE_ANON_KEY
   );
 
-  const {data:{session}, error} = await db.auth.getSession();
+  const {data:sessionData, error:sessionError} =
+    await db.auth.getSession();
 
-  if (error || !session) {
+  if (sessionError || !sessionData.session) {
     location.href = "index.html";
     return;
   }
 
-  const user = session.user;
-  document.getElementById("customer-email").textContent = user.email || "";
+  const user = sessionData.session.user;
+  const metadata = user.user_metadata || {};
+
+  $("customer-email").textContent =
+    "Email: " + (user.email || "Not available");
+
+  $("full-name").value =
+    metadata.full_name ||
+    metadata.name ||
+    "";
 
   const {data:profile, error:profileError} = await db
     .from("customer_profiles")
@@ -131,19 +147,22 @@ button {
     .maybeSingle();
 
   if (profileError) {
-    message.textContent = profileError.message;
-    return;
+    message.textContent = "Profile loading error: " + profileError.message;
+  } else if (profile) {
+    $("full-name").value = profile.full_name || $("full-name").value;
+    $("phone").value = profile.phone || "";
   }
-  const ordersBox = document.getElementById("my-orders");
 
-  const { data: orders, error: ordersError } = await db
+  const ordersBox = $("my-orders");
+
+  const {data:orders, error:ordersError} = await db
     .from("customer_orders")
     .select("*")
     .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
+    .order("created_at", {ascending:false});
 
   if (ordersError) {
-    ordersBox.textContent = ordersError.message;
+    ordersBox.textContent = "Orders error: " + ordersError.message;
   } else if (!orders || orders.length === 0) {
     ordersBox.textContent = "You have no orders yet.";
   } else {
@@ -151,11 +170,10 @@ button {
 
     orders.forEach(order => {
       const item = document.createElement("div");
-      item.style.padding = "12px 0";
-      item.style.borderBottom = "1px solid #ddd";
+      item.className = "order";
 
       const title = document.createElement("strong");
-      title.textContent = order.product_name;
+      title.textContent = order.product_name || "Order";
 
       const details = document.createElement("p");
       details.textContent =
@@ -166,37 +184,53 @@ button {
       const status = document.createElement("p");
       status.textContent =
         "Payment: " + order.payment_status +
-        " | Delivery: " + order.order_status;
+        " | Order: " + order.order_status;
 
       item.append(title, details, status);
       ordersBox.appendChild(item);
     });
   }
 
+  saveButton.onclick = async function() {
+    const full_name = $("full-name").value.trim();
+    const phone = $("phone").value.trim();
 
-  if (profile) {
-    document.getElementById("full-name").value = profile.full_name || "";
-    document.getElementById("phone").value = profile.phone || "";
-  }
+    if (!full_name) {
+      message.textContent = "Please enter your full name.";
+      return;
+    }
 
-  document.getElementById("save-profile").onclick = async () => {
-    const full_name = document.getElementById("full-name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
+    if (!phone) {
+      message.textContent = "Please enter your phone number.";
+      return;
+    }
 
-    const {error} = await db.from("customer_profiles").upsert({
-      id:user.id,
-      email:user.email,
-      full_name,
-      phone
-    });
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
 
-    message.textContent = error ? error.message : "Profile saved successfully!";
+    const {error} = await db
+      .from("customer_profiles")
+      .upsert({
+        id:user.id,
+        email:user.email || "",
+        full_name,
+        phone,
+        updated_at:new Date().toISOString()
+      }, {onConflict:"id"});
+
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Profile";
+
+    message.textContent = error
+      ? "Could not save: " + error.message
+      : "Your profile has been saved successfully!";
   };
 
-  document.getElementById("logout").onclick = async () => {
+  $("logout").onclick = async function() {
     await db.auth.signOut();
     location.href = "index.html";
   };
+
 })();
 </script>
 
