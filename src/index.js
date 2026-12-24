@@ -1,4 +1,4 @@
-
+// AL-AMIN LUXE GROUP - deployment update
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
 function reply(data, status = 200) {
