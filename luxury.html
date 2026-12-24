@@ -95,6 +95,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 .cancel-order{background:#eee;color:var(--ink)}
 #order-message{font-size:13px;margin-top:12px;line-height:1.6}
 .login-link{display:inline-block;color:var(--navy);font-weight:700;text-decoration:underline;margin-top:8px}
+
 @media(max-width:850px){
   .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -220,7 +221,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
         <div id="order-total" class="price"></div>
 
         <div class="modal-buttons">
-          <button class="submit-order" id="submit-order" type="submit">SUBMIT ORDER</button>
+          <button class="submit-order" id="submit-order" type="submit">CONTINUE TO PAYSTACK</button>
           <button class="cancel-order" type="button" onclick="closeOrder()">CANCEL</button>
         </div>
       </form>
@@ -250,7 +251,11 @@ let currentUser = null;
 
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[char]));
 }
 
@@ -258,7 +263,7 @@ function getImages(item){
   let images = [];
 
   ['images','photos','gallery','additional_images','image_urls'].forEach(key=>{
-    let value = item[key];
+    const value = item[key];
 
     if(Array.isArray(value)){
       images.push(...value);
@@ -285,18 +290,24 @@ function getImages(item){
   }).filter(Boolean))];
 }
 
+function getProductName(item){
+  return item.name || item.title || item.product_name || 'Luxury Item';
+}
+
+function getProductPrice(item){
+  return item.price || item.display_price || '';
+}
+
 function getNumericPrice(price){
-  if(price === null || price === undefined || price === '') return 0;
+  const cleaned = String(price ?? '')
+    .replace(/₦|NGN/gi,'')
+    .replace(/,/g,'')
+    .trim();
 
-  const text = String(price).replace(/,/g,'');
-  const match = text.match(/[0-9]+(?:\.[0-9]+)?/);
+  if(!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) return 0;
 
-  if(!match) return 0;
-
-  if(/[0-9]\s*[kKmMbB]\b/.test(text)) return 0;
-
-  const value = Number(match[0]);
-  return Number.isFinite(value) ? value : 0;
+  const value = Number(cleaned);
+  return Number.isFinite(value) && value > 0 ? value : 0;
 }
 
 function formatNaira(value){
@@ -304,14 +315,6 @@ function formatNaira(value){
     minimumFractionDigits:0,
     maximumFractionDigits:2
   });
-}
-
-function getProductName(item){
-  return item.name || item.title || item.product_name || 'Luxury Item';
-}
-
-function getProductPrice(item){
-  return item.price || item.display_price || '';
 }
 
 function renderProducts(items){
@@ -326,30 +329,45 @@ function renderProducts(items){
     return;
   }
 
+  window.productImages = items.map(getImages);
+  window.photoIndexes = items.map(()=>0);
+
   productList.innerHTML = items.map((item,index)=>{
     const name = getProductName(item);
     const description = item.description || 'Contact us for more information about this item.';
     const price = getProductPrice(item);
-    const images = getImages(item);
-    const firstImage = images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
+    const images = window.productImages[index];
+
+    const firstImage = images[0] ||
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
+
     const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
 
     return `
       <article class="product">
         <div class="product-image">
-          <img id="product-image-${index}" src="${escapeHTML(firstImage)}" alt="${escapeHTML(name)}" loading="lazy">
+          <img id="product-image-${index}"
+            src="${escapeHTML(firstImage)}"
+            alt="${escapeHTML(name)}"
+            loading="lazy">
+
           ${images.length > 1 ? `
             <div class="gallery-controls">
               <button type="button" onclick="changePhoto(${index},-1)" aria-label="Previous photo">‹</button>
               <button type="button" onclick="changePhoto(${index},1)" aria-label="Next photo">›</button>
             </div>` : ''}
         </div>
+
         <div class="product-info">
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
           ${price ? `<div class="price">${escapeHTML(price)}</div>` : ''}
+
           <div class="product-actions">
-            <button class="order-button" type="button" onclick="openOrder(${index})">PLACE ORDER</button>
+            <button class="order-button" type="button" onclick="openOrder(${index})">
+              BUY NOW / PAY SECURELY
+            </button>
+
             <a class="enquire" target="_blank" rel="noopener"
               href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">
               ENQUIRE ON WHATSAPP
@@ -358,9 +376,6 @@ function renderProducts(items){
         </div>
       </article>`;
   }).join('');
-
-  window.productImages = items.map(getImages);
-  window.photoIndexes = items.map(()=>0);
 }
 
 window.changePhoto = function(index,direction){
@@ -393,79 +408,75 @@ document.querySelectorAll('.category[data-filter]').forEach(button=>{
   });
 });
 
-function closeOrder(){
-  orderModal.classList.remove('show');
-  orderForm.reset();
-  document.getElementById('order-message').textContent = '';
-  document.getElementById('order-form-area').style.display = 'block';
-  document.getElementById('submit-order').disabled = false;
-  document.getElementById('submit-order').textContent = 'SUBMIT ORDER';
-  selectedOrderProduct = null;
-  currentUser = null;
-}
-
-window.closeOrder = closeOrder;
-
-/* Send customers to homepage login and return to their selected product. */
+/* Customer login and return */
 function sendToLogin(product){
-  const returnTo = '/luxury.html?placeOrder=' +
-    encodeURIComponent(product.id);
+  const returnTo = '/luxury.html?placeOrder=' + encodeURIComponent(product.id);
 
   window.location.href =
     'index.html?returnTo=' + encodeURIComponent(returnTo);
 }
 
+/* Open checkout */
 window.openOrder = async function(index){
-  selectedOrderProduct = displayedProducts[index];
+  const product = displayedProducts[index];
+  if(!product) return;
 
-  if(!selectedOrderProduct) return;
+  try{
+    const {data,error} = await db.auth.getSession();
 
-  const {data,error} = await db.auth.getUser();
+    if(error) throw error;
 
-  if(error || !data.user){
-    sendToLogin(selectedOrderProduct);
-    return;
-  }
-
-  currentUser = data.user;
-
-  document.getElementById('order-form-area').style.display = 'block';
-  document.getElementById('order-message').textContent = '';
-
-  const name = getProductName(selectedOrderProduct);
-  const price = getProductPrice(selectedOrderProduct);
-
-  document.getElementById('order-product-name').textContent =
-    name + (price ? ' — ' + price : '');
-
-  document.getElementById('customer-name').value =
-    currentUser.user_metadata?.full_name ||
-    currentUser.user_metadata?.name || '';
-
-  document.getElementById('customer-phone').value = '';
-  document.getElementById('delivery-address').value = '';
-  document.getElementById('order-quantity').value = 1;
-
-  updateOrderTotal();
-  orderModal.classList.add('show');
-
-  /* Load saved customer details if available. */
-  const {data:profile} = await db
-    .from('customer_profiles')
-    .select('full_name,phone')
-    .eq('id',currentUser.id)
-    .maybeSingle();
-
-  if(profile && currentUser){
-    if(profile.full_name){
-      document.getElementById('customer-name').value = profile.full_name;
+    if(!data.session){
+      sendToLogin(product);
+      return;
     }
-    if(profile.phone){
-      document.getElementById('customer-phone').value = profile.phone;
+
+    selectedOrderProduct = product;
+    currentUser = data.session.user;
+
+    document.getElementById('order-product-name').textContent =
+      getProductName(product) + ' — Complete your order details.';
+
+    document.getElementById('order-message').textContent = '';
+    document.getElementById('order-form-area').style.display = 'block';
+
+    document.getElementById('customer-name').value =
+      currentUser.user_metadata?.full_name ||
+      currentUser.user_metadata?.name || '';
+
+    document.getElementById('customer-phone').value = '';
+    document.getElementById('delivery-address').value = '';
+    document.getElementById('order-quantity').value = 1;
+
+    document.getElementById('submit-order').disabled = false;
+    document.getElementById('submit-order').textContent = 'CONTINUE TO PAYSTACK';
+
+    updateOrderTotal();
+    orderModal.classList.add('show');
+
+    const {data:profile} = await db
+      .from('customer_profiles')
+      .select('full_name,phone')
+      .eq('id',currentUser.id)
+      .maybeSingle();
+
+    if(profile && currentUser && selectedOrderProduct === product){
+      if(profile.full_name){
+        document.getElementById('customer-name').value = profile.full_name;
+      }
+
+      if(profile.phone){
+        document.getElementById('customer-phone').value = profile.phone;
+      }
     }
+
+  }catch(error){
+    console.error('Checkout error:',error);
+    alert(error.message || 'Could not open checkout. Please try again.');
   }
 };
 
+/* Display estimated order total */
 function updateOrderTotal(){
   if(!selectedOrderProduct) return;
 
@@ -478,16 +489,39 @@ function updateOrderTotal(){
 
   document.getElementById('order-total').textContent = price > 0
     ? 'Estimated total: ' + formatNaira(price * quantity)
-    : 'Total price will be confirmed by our team.';
+    : 'This product needs a fixed price before online payment.';
 }
 
-document.getElementById('order-quantity').addEventListener('input',updateOrderTotal);
+document.getElementById('order-quantity')
+  .addEventListener('input',updateOrderTotal);
 
-/* Submit customer order */
+/* Close checkout */
+window.closeOrder = function(){
+  orderModal.classList.remove('show');
+  orderForm.reset();
+
+  document.getElementById('order-message').textContent = '';
+  document.getElementById('order-form-area').style.display = 'block';
+
+  document.getElementById('submit-order').disabled = false;
+  document.getElementById('submit-order').textContent = 'CONTINUE TO PAYSTACK';
+
+  selectedOrderProduct = null;
+  currentUser = null;
+};
+
+/* Close when customer taps outside the form */
+orderModal.addEventListener('click',function(event){
+  if(event.target === orderModal){
+    closeOrder();
+  }
+});
+
+/* Secure Paystack checkout */
 orderForm.addEventListener('submit',async event=>{
   event.preventDefault();
 
-  if(!selectedOrderProduct || !currentUser) return;
+  if(!selectedOrderProduct) return;
 
   const submitButton = document.getElementById('submit-order');
   const messageBox = document.getElementById('order-message');
@@ -498,76 +532,72 @@ orderForm.addEventListener('submit',async event=>{
   const quantity = Number(document.getElementById('order-quantity').value);
 
   if(!customerName || !customerPhone || !deliveryAddress){
-    messageBox.textContent = 'Please complete all delivery details.';
+    messageBox.textContent = 'Please complete all your delivery details.';
     return;
   }
 
   if(!Number.isInteger(quantity) || quantity < 1 || quantity > 50){
-    messageBox.textContent = 'Please enter a quantity between 1 and 50.';
+    messageBox.textContent = 'Quantity must be between 1 and 50.';
     return;
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = 'SUBMITTING...';
+  submitButton.textContent = 'CONNECTING TO PAYSTACK...';
   messageBox.textContent = '';
 
   try{
-    const {data:authData,error:authError} = await db.auth.getUser();
-
-    if(authError || !authData.user){
-      throw new Error('Your session has expired. Please sign in again.');
-    }
-
-    const productName = getProductName(selectedOrderProduct);
-    const unitPrice = getNumericPrice(getProductPrice(selectedOrderProduct));
-    const totalAmount = unitPrice > 0 ? unitPrice * quantity : 0;
-
-    const orderNumber = 'AL-' + Date.now() + '-' +
-      Math.floor(Math.random() * 1000);
-
-    const orderData = {
-      user_id: authData.user.id,
-      order_number: orderNumber,
-      product_name: productName,
-      quantity: quantity,
-      total_amount: totalAmount,
-      payment_status: 'pending',
-      order_status: 'processing',
-      customer_name: customerName,
-      customer_phone: customerPhone,
-      delivery_address: deliveryAddress
-    };
-
-    const {error} = await db
-      .from('customer_orders')
-      .insert(orderData);
+    const {data,error} = await db.auth.getSession();
 
     if(error) throw error;
 
-    document.getElementById('order-form-area').style.display = 'none';
+    const session = data.session;
 
-    messageBox.innerHTML =
-      '<strong>Your order has been submitted successfully!</strong><br>' +
-      'Order number: ' + escapeHTML(orderNumber) + '<br>' +
-      'You can check its progress in your customer account.<br>' +
-      '<a class="login-link" href="account.html">VIEW MY ACCOUNT</a>';
+    if(!session){
+      throw new Error('Your login session has expired. Please sign in again.');
+    }
+
+    const response = await fetch('/api/paystack/initialize',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        Authorization:`Bearer ${session.access_token}`
+      },
+      body:JSON.stringify({
+        listingId:selectedOrderProduct.id,
+        quantity,
+        customerName,
+        customerPhone,
+        deliveryAddress
+      })
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success || !result.authorization_url){
+      throw new Error(result.message || 'Could not start payment.');
+    }
+
+    window.location.assign(result.authorization_url);
 
   }catch(error){
-    console.error('Order submission error:',error);
+    console.error('Paystack checkout error:',error);
+
     messageBox.textContent =
-      'Order could not be submitted: ' + error.message;
-  }finally{
+      error.message || 'Payment could not be started. Please try again.';
+
     submitButton.disabled = false;
-    submitButton.textContent = 'SUBMIT ORDER';
+    submitButton.textContent = 'TRY AGAIN';
   }
 });
 
-/* Load products from Supabase */
+/* Load luxury products */
 async function loadLuxuryProducts(){
   try{
-    if(!window.supabase ||
-       !window.ALAMIN_SUPABASE_URL ||
-       !window.ALAMIN_SUPABASE_ANON_KEY){
+    if(
+      !window.supabase ||
+      !window.ALAMIN_SUPABASE_URL ||
+      !window.ALAMIN_SUPABASE_ANON_KEY
+    ){
       throw new Error('Database configuration was not found. Check config.js.');
     }
 
@@ -588,7 +618,7 @@ async function loadLuxuryProducts(){
     allLuxuryProducts = data || [];
     renderProducts(allLuxuryProducts);
 
-    /* After login, find and reopen the exact selected product. */
+    /* Reopen selected product after customer signs in */
     const params = new URLSearchParams(window.location.search);
     const productId = params.get('placeOrder');
 
@@ -600,11 +630,9 @@ async function loadLuxuryProducts(){
       if(index !== -1){
         await openOrder(index);
       }else{
-        document.getElementById('order-message').textContent =
-          'That product is no longer available. Please browse the current collection.';
+        alert('That product is no longer available.');
       }
 
-      /* Remove the return parameter after handling it. */
       window.history.replaceState(
         {},
         document.title,
@@ -614,6 +642,7 @@ async function loadLuxuryProducts(){
 
   }catch(error){
     console.error('Luxury products error:',error);
+
     productList.innerHTML = `
       <div class="status">
         We could not load the collection right now.<br>
