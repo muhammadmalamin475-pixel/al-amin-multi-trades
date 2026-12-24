@@ -24,257 +24,76 @@
   --line:#e8e5de;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:'DM Sans',sans-serif;
-}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
 a{text-decoration:none;color:inherit}
-header{
-  background:var(--navy);
-  color:white;
-  padding:16px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.brand img{
-  width:48px;height:48px;
-  object-fit:contain;
-}
-.brand strong{
-  font-family:'Playfair Display',serif;
-  font-size:19px;
-  letter-spacing:1px;
-}
-nav{
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-  font-size:13px;
-}
+header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand strong{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
 nav a{color:#e8e8e8}
 nav a:hover{color:var(--gold)}
-.hero{
-  min-height:390px;
-  padding:75px 7%;
-  color:white;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,rgba(10,25,37,.94),rgba(10,25,37,.55)),
-    url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
+.hero{min-height:390px;padding:75px 7%;color:white;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,25,37,.94),rgba(10,25,37,.55)),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center/cover}
 .hero-content{max-width:650px}
-.eyebrow{
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:11px;
-  font-weight:700;
-}
-h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.12;
-  margin:18px 0;
-}
-.hero p{
-  color:#e0e4e6;
-  line-height:1.8;
-  max-width:520px;
-}
-.gold-button{
-  display:inline-block;
-  background:var(--gold);
-  color:#172532;
-  padding:14px 23px;
-  margin-top:15px;
-  font-weight:700;
-  font-size:13px;
-}
-.section{
-  padding:65px 6%;
-}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:18px 0}
+.hero p{color:#e0e4e6;line-height:1.8;max-width:520px}
+.gold-button{display:inline-block;background:var(--gold);color:#172532;padding:14px 23px;margin-top:15px;font-weight:700;font-size:13px;border:0;cursor:pointer}
+.section{padding:65px 6%}
 .section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{
-  font-family:'Playfair Display',serif;
-  font-size:35px;
-  color:var(--navy);
-  margin:10px 0;
-}
-.section-heading p{
-  color:var(--muted);
-  font-size:14px;
-}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:15px;
-  margin-bottom:55px;
-}
-.category{
-  background:white;
-  padding:22px 10px;
-  text-align:center;
-  border:1px solid var(--line);
-  transition:.2s;
-}
-.category:hover{
-.category.active{
-  border-color:var(--gold);
-  background:#f7f2e8;
-}
-  border-color:var(--gold);
-  transform:translateY(-3px);
-}
-.category span{
-  display:block;
-  font-size:27px;
-  margin-bottom:10px;
-}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:35px;color:var(--navy);margin:10px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
+.category{background:white;padding:22px 10px;text-align:center;border:1px solid var(--line);transition:.2s;cursor:pointer}
+.category:hover{border-color:var(--gold);transform:translateY(-3px)}
+.category.active{border-color:var(--gold);background:#f7f2e8}
+.category span{display:block;font-size:27px;margin-bottom:10px}
 .category strong{font-size:13px}
-.products{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:24px;
-}
-.product{
-  background:white;
-  border:1px solid var(--line);
-  overflow:hidden;
-}
-.product-image{
-  position:relative;
-  height:270px;
-  background:#eeece7;
-}
-.product-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.gallery-controls{
-  position:absolute;
-  bottom:12px;
-  right:12px;
-  display:flex;
-  gap:7px;
-}
-.gallery-controls button{
-  border:0;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  background:white;
-  cursor:pointer;
-  font-size:18px;
-}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.product{background:white;border:1px solid var(--line);overflow:hidden}
+.product-image{position:relative;height:270px;background:#eeece7}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:7px}
+.gallery-controls button{border:0;width:34px;height:34px;border-radius:50%;background:white;cursor:pointer;font-size:20px}
 .product-info{padding:20px}
-.product-info h3{
-  font-family:'Playfair Display',serif;
-  font-size:21px;
-  margin:0 0 9px;
-  color:var(--navy);
-}
-.product-info p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
-.price{
-  color:var(--navy);
-  font-weight:700;
-  margin:14px 0;
-}
-.enquire{
-  display:block;
-  text-align:center;
-  background:var(--navy);
-  color:white;
-  padding:13px;
-  font-size:12px;
-  font-weight:700;
-}
+.product-info h3{font-family:'Playfair Display',serif;font-size:21px;margin:0 0 9px;color:var(--navy)}
+.product-info p{color:var(--muted);font-size:13px;line-height:1.7}
+.price{color:var(--navy);font-weight:700;margin:14px 0}
+.product-actions{display:grid;gap:9px;margin-top:15px}
+.enquire,.order-button{display:block;text-align:center;padding:13px;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.enquire{background:var(--navy);color:white}
 .enquire:hover{background:var(--gold);color:var(--navy)}
-.status{
-  text-align:center;
-  color:var(--muted);
-  padding:35px 10px;
-  grid-column:1/-1;
-  line-height:1.8;
-}
-.collections{
-  background:#eeeae1;
-}
-.collection-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.collection{
-  min-height:220px;
-  display:flex;
-  align-items:end;
-  padding:24px;
-  color:white;
-  background-size:cover;
-  background-position:center;
-  position:relative;
-}
-.collection:before{
-  content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(transparent,rgba(0,0,0,.75));
-}
+.order-button{background:var(--gold);color:var(--navy)}
+.order-button:hover{background:#a98950}
+.status{text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1;line-height:1.8}
+.collections{background:#eeeae1}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.collection{min-height:220px;display:flex;align-items:end;padding:24px;color:white;background-size:cover;background-position:center;position:relative}
+.collection:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .collection div{position:relative}
-.collection h3{
-  font-family:'Playfair Display',serif;
-  font-size:24px;
-  margin:0 0 5px;
-}
-.contact{
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:65px 20px;
-}
-.contact h2{
-  font-family:'Playfair Display',serif;
-  font-size:34px;
-}
+.collection h3{font-family:'Playfair Display',serif;font-size:24px;margin:0 0 5px}
+.contact{background:var(--navy);color:white;text-align:center;padding:65px 20px}
+.contact h2{font-family:'Playfair Display',serif;font-size:34px}
 .contact p{color:#d2d9dd;line-height:1.8}
-footer{
-  background:#0b1c29;
-  color:#b9c1c7;
-  text-align:center;
-  padding:25px 15px;
-  font-size:12px;
-}
-.whatsapp{
-  position:fixed;
-  right:18px;
-  bottom:20px;
-  background:#168b56;
-  color:white;
-  padding:14px 18px;
-  border-radius:30px;
-  font-size:13px;
-  font-weight:700;
-  z-index:5;
-  box-shadow:0 5px 20px #0003;
-}
+footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font-size:12px}
+.whatsapp{position:fixed;right:18px;bottom:20px;background:#168b56;color:white;padding:14px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:5;box-shadow:0 5px 20px #0003}
+
+/* Order form */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
+.modal.show{display:flex}
+.modal-box{background:white;width:100%;max-width:480px;padding:25px;border-radius:8px;max-height:95vh;overflow-y:auto}
+.modal-box h2{font-family:'Playfair Display',serif;color:var(--navy);margin:0 0 8px}
+.modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
+.modal-box label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+.modal-box input,.modal-box textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:14px}
+.modal-box textarea{min-height:85px;resize:vertical}
+.modal-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.modal-buttons button{padding:13px;border:0;cursor:pointer;font-weight:700}
+.submit-order{background:var(--navy);color:white}
+.cancel-order{background:#eee;color:var(--ink)}
+#order-message{font-size:13px;margin-top:12px;line-height:1.6}
+.login-link{display:inline-block;color:var(--navy);font-weight:700;text-decoration:underline;margin-top:8px}
 @media(max-width:850px){
-  .categories{grid-template-columns:repeat(3,1fr)}
   .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
@@ -294,8 +113,7 @@ footer{
 
 <header>
   <a class="brand" href="index.html">
-    <img src="logo.png" alt="AL-AMIN LUXE GROUP"
-      onerror="this.style.display='none'">
+    <img src="logo.png" alt="AL-AMIN LUXE GROUP" onerror="this.style.display='none'">
     <strong>AL-AMIN LUXE GROUP</strong>
   </a>
   <nav>
@@ -311,11 +129,7 @@ footer{
   <div class="hero-content">
     <span class="eyebrow">The Luxury Collection</span>
     <h1>Elegance in Every Detail.</h1>
-    <p>
-      Discover a refined collection of premium perfumes,
-      wristwatches, sunglasses, bags and accessories.
-      Carefully selected for those who appreciate quality.
-    </p>
+    <p>Discover a refined collection of premium perfumes, wristwatches, sunglasses, bags and accessories. Carefully selected for those who appreciate quality.</p>
     <a href="#products" class="gold-button">EXPLORE COLLECTION</a>
   </div>
 </section>
@@ -328,13 +142,13 @@ footer{
   </div>
 
   <div class="categories">
-    <a class="category" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
-<a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
-<a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
-<a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
-<a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
-<a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
-   </div>
+    <a class="category active" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
+    <a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
+    <a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
+    <a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
+    <a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
+    <a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
+  </div>
 </section>
 
 <section class="section" id="products">
@@ -354,7 +168,6 @@ footer{
     <h2>A Touch of Distinction</h2>
     <p>Quality, style and attention to detail.</p>
   </div>
-
   <div class="collection-grid">
     <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85')">
       <div><h3>Timeless Watches</h3><small>Refined craftsmanship</small></div>
@@ -372,9 +185,7 @@ footer{
   <span class="eyebrow">AL-AMIN LUXE GROUP</span>
   <h2>Where Excellence Meets Elegance.</h2>
   <p>Interested in an item? Contact our team for enquiries and assistance.</p>
-  <a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20luxury%20collection.">
-    CONTACT US ON WHATSAPP
-  </a>
+  <a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20luxury%20collection.">CONTACT US ON WHATSAPP</a>
 </section>
 
 <footer>
@@ -382,9 +193,40 @@ footer{
   <br><br>Where Excellence Meets Elegance.
 </footer>
 
-<a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">
-  WhatsApp Us
-</a>
+<a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<!-- Order form -->
+<div class="modal" id="order-modal">
+  <div class="modal-box">
+    <h2>Place Your Order</h2>
+    <p id="order-product-name">Complete your delivery details below.</p>
+
+    <div id="order-form-area">
+      <form id="order-form">
+        <label for="customer-name">Full Name</label>
+        <input id="customer-name" type="text" required placeholder="Enter your full name">
+
+        <label for="customer-phone">Phone Number</label>
+        <input id="customer-phone" type="tel" required placeholder="e.g. 08012345678">
+
+        <label for="delivery-address">Delivery Address</label>
+        <textarea id="delivery-address" required placeholder="Enter your complete delivery address"></textarea>
+
+        <label for="order-quantity">Quantity</label>
+        <input id="order-quantity" type="number" min="1" max="50" value="1" required>
+
+        <div id="order-total" class="price"></div>
+
+        <div class="modal-buttons">
+          <button class="submit-order" id="submit-order" type="submit">SUBMIT ORDER</button>
+          <button class="cancel-order" type="button" onclick="closeOrder()">CANCEL</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="order-message" role="status"></div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -394,26 +236,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const WHATSAPP = '2349166606745';
 const productList = document.getElementById('product-list');
+const orderModal = document.getElementById('order-modal');
+const orderForm = document.getElementById('order-form');
+
+let db;
 let allLuxuryProducts = [];
+let displayedProducts = [];
 let selectedLuxuryCategory = 'all';
+let selectedOrderProduct = null;
+let currentUser = null;
 
-document.querySelectorAll('.category[data-filter]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    selectedLuxuryCategory = button.dataset.filter;
-
-    document.querySelectorAll('.category[data-filter]').forEach(item=>{
-      item.classList.toggle('active',item === button);
-    });
-
-    const filtered = selectedLuxuryCategory === 'all'
-      ? allLuxuryProducts
-      : allLuxuryProducts.filter(item =>
-          item.subcategory === selectedLuxuryCategory
-        );
-
-    renderProducts(filtered);
-  });
-});
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -422,6 +254,7 @@ function escapeHTML(value){
 
 function getImages(item){
   let images = [];
+
   ['images','photos','gallery','additional_images'].forEach(key=>{
     if(Array.isArray(item[key])) images.push(...item[key]);
     else if(typeof item[key] === 'string'){
@@ -429,7 +262,9 @@ function getImages(item){
         const parsed = JSON.parse(item[key]);
         if(Array.isArray(parsed)) images.push(...parsed);
         else images.push(item[key]);
-      }catch{ images.push(item[key]); }
+      }catch{
+        images.push(item[key]);
+      }
     }
   });
 
@@ -442,7 +277,32 @@ function getImages(item){
   }).filter(Boolean))];
 }
 
+function getNumericPrice(price){
+  if(price === null || price === undefined || price === '') return 0;
+
+  const text = String(price).replace(/,/g,'');
+  const match = text.match(/[0-9]+(?:\.[0-9]+)?/);
+
+  if(!match) return 0;
+
+  const value = Number(match[0]);
+
+  // Avoid treating abbreviated prices such as "1.2m" as ₦1.20.
+  if(/[0-9]\s*[kKmMbB]\b/.test(text)) return 0;
+
+  return Number.isFinite(value) ? value : 0;
+}
+
+function formatNaira(value){
+  return '₦' + Number(value).toLocaleString('en-NG',{
+    minimumFractionDigits:0,
+    maximumFractionDigits:2
+  });
+}
+
 function renderProducts(items){
+  displayedProducts = items;
+
   if(!items.length){
     productList.innerHTML = `
       <div class="status">
@@ -457,7 +317,7 @@ function renderProducts(items){
     const description = item.description || 'Contact us for more information about this item.';
     const price = item.price || item.display_price || '';
     const images = getImages(item);
- const firstImage = images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
+    const firstImage = images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
     const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
 
     return `
@@ -474,10 +334,13 @@ function renderProducts(items){
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
           ${price ? `<div class="price">${escapeHTML(price)}</div>` : ''}
-          <a class="enquire" target="_blank" rel="noopener"
-             href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">
-             ENQUIRE ON WHATSAPP
-          </a>
+          <div class="product-actions">
+            <button class="order-button" type="button" onclick="openOrder(${index})">PLACE ORDER</button>
+            <a class="enquire" target="_blank" rel="noopener"
+              href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">
+              ENQUIRE ON WHATSAPP
+            </a>
+          </div>
         </div>
       </article>`;
   }).join('');
@@ -489,23 +352,221 @@ function renderProducts(items){
 window.changePhoto = function(index,direction){
   const images = window.productImages?.[index] || [];
   if(images.length < 2) return;
-  window.photoIndexes[index] = (window.photoIndexes[index] + direction + images.length) % images.length;
+
+  window.photoIndexes[index] =
+    (window.photoIndexes[index] + direction + images.length) % images.length;
+
   const image = document.getElementById(`product-image-${index}`);
   if(image) image.src = images[window.photoIndexes[index]];
 };
 
+document.querySelectorAll('.category[data-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    selectedLuxuryCategory = button.dataset.filter;
+
+    document.querySelectorAll('.category[data-filter]').forEach(item=>{
+      item.classList.toggle('active',item === button);
+    });
+
+    const filtered = selectedLuxuryCategory === 'all'
+      ? allLuxuryProducts
+      : allLuxuryProducts.filter(item =>
+          String(item.subcategory || '').toLowerCase() === selectedLuxuryCategory
+        );
+
+    renderProducts(filtered);
+  });
+});
+
+function closeOrder(){
+  orderModal.classList.remove('show');
+  orderForm.reset();
+  document.getElementById('order-message').textContent = '';
+  document.getElementById('order-form-area').style.display = 'block';
+  selectedOrderProduct = null;
+}
+
+window.closeOrder = closeOrder;
+
+window.openOrder = async function(index){
+  selectedOrderProduct = displayedProducts[index];
+
+  if(!selectedOrderProduct) return;
+
+  const {data,error} = await db.auth.getUser();
+
+  if(error || !data.user){
+    document.getElementById('order-product-name').textContent =
+      'Please sign in before placing your order.';
+
+    document.getElementById('order-form-area').style.display = 'none';
+
+    document.getElementById('order-message').innerHTML =
+      'You need a customer account to place an order.<br>' +
+      '<a class="login-link" href="account.html">SIGN IN / CREATE ACCOUNT</a>';
+
+    orderModal.classList.add('show');
+    return;
+  }
+
+  currentUser = data.user;
+
+  document.getElementById('order-form-area').style.display = 'block';
+  document.getElementById('order-message').textContent = '';
+
+  const name = selectedOrderProduct.name ||
+    selectedOrderProduct.title ||
+    selectedOrderProduct.product_name ||
+    'Luxury Item';
+
+  const price = selectedOrderProduct.price ||
+    selectedOrderProduct.display_price || '';
+
+  document.getElementById('order-product-name').textContent =
+    name + (price ? ' — ' + price : '');
+
+  document.getElementById('customer-name').value =
+    currentUser.user_metadata?.full_name ||
+    currentUser.user_metadata?.name || '';
+
+  document.getElementById('customer-phone').value = '';
+  document.getElementById('delivery-address').value = '';
+  document.getElementById('order-quantity').value = 1;
+
+  updateOrderTotal();
+  orderModal.classList.add('show');
+
+  // Prefill saved customer details when available.
+  const {data:profile} = await db
+    .from('customer_profiles')
+    .select('full_name,phone')
+    .eq('id',currentUser.id)
+    .maybeSingle();
+
+  if(profile){
+    if(profile.full_name) document.getElementById('customer-name').value = profile.full_name;
+    if(profile.phone) document.getElementById('customer-phone').value = profile.phone;
+  }
+};
+
+function updateOrderTotal(){
+  if(!selectedOrderProduct) return;
+
+  const quantity = Math.max(
+    1,
+    Number(document.getElementById('order-quantity').value) || 1
+  );
+
+  const price = getNumericPrice(
+    selectedOrderProduct.price || selectedOrderProduct.display_price || ''
+  );
+
+  document.getElementById('order-total').textContent = price > 0
+    ? 'Estimated total: ' + formatNaira(price * quantity)
+    : 'Total price will be confirmed by our team.';
+}
+
+document.getElementById('order-quantity').addEventListener('input',updateOrderTotal);
+
+orderForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+
+  if(!selectedOrderProduct || !currentUser) return;
+
+  const submitButton = document.getElementById('submit-order');
+  const messageBox = document.getElementById('order-message');
+
+  const customerName = document.getElementById('customer-name').value.trim();
+  const customerPhone = document.getElementById('customer-phone').value.trim();
+  const deliveryAddress = document.getElementById('delivery-address').value.trim();
+  const quantity = Number(document.getElementById('order-quantity').value);
+
+  if(!customerName || !customerPhone || !deliveryAddress){
+    messageBox.textContent = 'Please complete all delivery details.';
+    return;
+  }
+
+  if(!Number.isInteger(quantity) || quantity < 1 || quantity > 50){
+    messageBox.textContent = 'Please enter a quantity between 1 and 50.';
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'SUBMITTING...';
+  messageBox.textContent = '';
+
+  try{
+    const {data:authData,error:authError} = await db.auth.getUser();
+
+    if(authError || !authData.user){
+      throw new Error('Your session has expired. Please sign in again.');
+    }
+
+    const productName = selectedOrderProduct.name ||
+      selectedOrderProduct.title ||
+      selectedOrderProduct.product_name ||
+      'Luxury Item';
+
+    const unitPrice = getNumericPrice(
+      selectedOrderProduct.price || selectedOrderProduct.display_price || ''
+    );
+
+    const totalAmount = unitPrice > 0 ? unitPrice * quantity : 0;
+
+    const orderNumber = 'AL-' + Date.now() + '-' +
+      Math.floor(Math.random() * 1000);
+
+    const orderData = {
+      user_id: authData.user.id,
+      order_number: orderNumber,
+      product_name: productName,
+      quantity: quantity,
+      total_amount: totalAmount,
+      payment_status: 'pending',
+      order_status: 'processing',
+      customer_name: customerName,
+      customer_phone: customerPhone,
+      delivery_address: deliveryAddress
+    };
+
+    const {error} = await db
+      .from('customer_orders')
+      .insert(orderData);
+
+    if(error) throw error;
+
+    document.getElementById('order-form-area').style.display = 'none';
+
+    messageBox.innerHTML =
+      '<strong>Your order has been submitted successfully!</strong><br>' +
+      'Order number: ' + escapeHTML(orderNumber) + '<br>' +
+      'You can check its progress in your customer account.<br>' +
+      '<a class="login-link" href="account.html">VIEW MY ACCOUNT</a>';
+
+  }catch(error){
+    console.error('Order submission error:',error);
+    messageBox.textContent =
+      'Order could not be submitted: ' + error.message;
+  }finally{
+    submitButton.disabled = false;
+    submitButton.textContent = 'SUBMIT ORDER';
+  }
+});
+
 async function loadLuxuryProducts(){
   try{
-    if(!window.supabase || !window.ALAMIN_SUPABASE_URL || !window.ALAMIN_SUPABASE_ANON_KEY){
+    if(!window.supabase ||
+       !window.ALAMIN_SUPABASE_URL ||
+       !window.ALAMIN_SUPABASE_ANON_KEY){
       throw new Error('Database configuration was not found. Check config.js.');
     }
 
-    const client = window.supabase.createClient(
+    db = window.supabase.createClient(
       window.ALAMIN_SUPABASE_URL,
       window.ALAMIN_SUPABASE_ANON_KEY
     );
 
-    const {data,error} = await client
+    const {data,error} = await db
       .from('listings')
       .select('*')
       .eq('status','available')
@@ -513,8 +574,9 @@ async function loadLuxuryProducts(){
       .order('created_at',{ascending:false});
 
     if(error) throw error;
+
     allLuxuryProducts = data || [];
-renderProducts(allLuxuryProducts);
+    renderProducts(allLuxuryProducts);
 
   }catch(error){
     console.error('Luxury products error:',error);
