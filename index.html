@@ -1244,6 +1244,26 @@
     window.ALAMIN_SUPABASE_ANON_KEY
   );
 
+  const params = new URLSearchParams(window.location.search);
+  const requestedReturn = params.get("returnTo");
+
+  function getReturnTo() {
+    if (
+      requestedReturn &&
+      requestedReturn.startsWith("/") &&
+      !requestedReturn.startsWith("//")
+    ) {
+      return requestedReturn;
+    }
+
+    return "/account.html";
+  }
+
+  // Automatically open login when a customer is sent here to sign in.
+  if (requestedReturn) {
+    box.style.display = "flex";
+  }
+
   document.getElementById("alamin-account-btn").onclick = () => {
     box.style.display = "flex";
   };
@@ -1252,42 +1272,73 @@
     box.style.display = "none";
   };
 
+  // CREATE ACCOUNT
   document.getElementById("alamin-signup").onclick = async () => {
     const email = document.getElementById("alamin-email").value.trim();
     const password = document.getElementById("alamin-password").value;
 
+    message.textContent = "Creating your account...";
+
     if (!email || password.length < 6) {
-      message.textContent = "Enter your email and a password of at least 6 characters.";
+      message.textContent =
+        "Enter your email and a password of at least 6 characters.";
       return;
     }
 
-    const { error } = await authClient.auth.signUp({ email, password });
-    message.textContent = error ? error.message :
-      "Account created! Check your email if confirmation is required.";
+    const { data, error } = await authClient.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + getReturnTo()
+      }
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    if (data.session) {
+      window.location.href = getReturnTo();
+    } else {
+      message.textContent =
+        "Account created! Check your email to confirm your account.";
+    }
   };
 
+  // EMAIL LOGIN
   document.getElementById("alamin-login").onclick = async () => {
     const email = document.getElementById("alamin-email").value.trim();
     const password = document.getElementById("alamin-password").value;
 
+    message.textContent = "Signing you in...";
+
     const { error } = await authClient.auth.signInWithPassword({
-      email, password
+      email,
+      password
     });
 
     if (error) {
-  message.textContent = error.message;
-} else {
-  window.location.href = "account.html";
-}
+      message.textContent = error.message;
+    } else {
+      window.location.href = getReturnTo();
+    }
   };
 
+  // GOOGLE LOGIN
   document.getElementById("alamin-google").onclick = async () => {
+    message.textContent = "Connecting to Google...";
+
     const { error } = await authClient.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin + "/account.html" }
+      options: {
+        redirectTo: window.location.origin + getReturnTo()
+      }
     });
 
-    if (error) message.textContent = error.message;
+    if (error) {
+      message.textContent = error.message;
+    }
   };
 })();
 </script>
