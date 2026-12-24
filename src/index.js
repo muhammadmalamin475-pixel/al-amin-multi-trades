@@ -17,13 +17,8 @@ async function getCustomer(request, env) {
   const authorization = request.headers.get("Authorization") || "";
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
-  if (!token) {
-    throw new Error("No customer login token was received.");
-  }
-
-  if (!env.SUPABASE_ANON_KEY) {
-    throw new Error("SUPABASE_ANON_KEY is missing in Cloudflare.");
-  }
+  if (!token) throw new Error("No customer login token was received.");
+  if (!env.SUPABASE_ANON_KEY) throw new Error("SUPABASE_ANON_KEY is missing in Cloudflare.");
 
   const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
     method: "GET",
@@ -35,16 +30,11 @@ async function getCustomer(request, env) {
 
   if (!response.ok) {
     const details = await response.text();
-
     console.error("Supabase authentication error:", response.status, details);
-
-    throw new Error(
-      `Supabase rejected the login. HTTP ${response.status}: ${details}`
-    );
+    throw new Error(`Supabase rejected the login. HTTP ${response.status}: ${details}`);
   }
 
   const customer = await response.json();
-
   if (!customer.id || !customer.email) {
     throw new Error("Customer account could not be verified.");
   }
@@ -63,7 +53,6 @@ function readPrice(price) {
   }
 
   const amount = Number(cleaned);
-
   if (!Number.isFinite(amount) || amount <= 0) {
     throw new Error("This product does not have a valid payment price.");
   }
@@ -89,10 +78,6 @@ async function initializePayment(request, env) {
     return reply({ success: false, message: "Quantity must be between 1 and 50." }, 400);
   }
 
-  if (!customer.email) {
-    return reply({ success: false, message: "Your account needs a valid email address." }, 400);
-  }
-
   const listingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&status=eq.available&select=id,title,price,category`,
     { headers: dbHeaders(env) }
@@ -109,17 +94,14 @@ async function initializePayment(request, env) {
     return reply({ success: false, message: "This product is no longer available." }, 404);
   }
 
-  const allowedCategories = ["phone", "luxury", "car"];
-
-  if (!allowedCategories.includes(listing.category)) {
+  if (!["phone", "luxury", "car"].includes(listing.category)) {
     return reply({
       success: false,
       message: "Online payment is not available for this category. Please contact us."
     }, 400);
   }
 
-  const unitPrice = readPrice(listing.price);
-  const totalAmount = Math.round(unitPrice * quantity * 100) / 100;
+  const totalAmount = Math.round(readPrice(listing.price) * quantity * 100) / 100;
   const amountInKobo = Math.round(totalAmount * 100);
 
   if (!Number.isSafeInteger(amountInKobo) || amountInKobo <= 0) {
@@ -127,9 +109,7 @@ async function initializePayment(request, env) {
   }
 
   const orderNumber = "AL-" + crypto.randomUUID()
-    .replace(/-/g, "")
-    .slice(0, 12)
-    .toUpperCase();
+    .replace(/-/g, "").slice(0, 12).toUpperCase();
 
   const orderResponse = await fetch(`${SUPABASE_URL}/rest/v1/customer_orders`, {
     method: "POST",
@@ -160,10 +140,7 @@ async function initializePayment(request, env) {
 
   const orders = await orderResponse.json();
   const order = orders[0];
-
-  if (!order) {
-    throw new Error("The order could not be saved.");
-  }
+  if (!order) throw new Error("The order could not be saved.");
 
   const reference = "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
 
@@ -201,7 +178,6 @@ async function initializePayment(request, env) {
         body: JSON.stringify({ payment_status: "failed" })
       }
     );
-
     throw new Error(payment.message || "Paystack could not start the payment.");
   }
 
@@ -236,7 +212,6 @@ async function verifyPayment(reference, env) {
   );
 
   const result = await response.json();
-
   if (!response.ok || !result.status || !result.data) {
     throw new Error("Payment verification failed.");
   }
@@ -248,16 +223,11 @@ async function verifyPayment(reference, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!orderResponse.ok) {
-    throw new Error("Could not locate the order.");
-  }
+  if (!orderResponse.ok) throw new Error("Could not locate the order.");
 
   const orders = await orderResponse.json();
   const order = orders[0];
-
-  if (!order) {
-    throw new Error("No order matches this payment reference.");
-  }
+  if (!order) throw new Error("No order matches this payment reference.");
 
   const expectedKobo = Math.round(Number(order.total_amount) * 100);
 
@@ -283,9 +253,7 @@ async function verifyPayment(reference, env) {
       }
     );
 
-    if (!updateResponse.ok) {
-      throw new Error("Could not update the verified payment.");
-    }
+    if (!updateResponse.ok) throw new Error("Could not update the verified payment.");
   }
 
   return true;
@@ -296,20 +264,24 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health" && request.method === "GET") {
-  return reply({
-    success: true,
-    message: "AL-AMIN LUXE GROUP server check",
-    availableBindings: Object.keys(env),
-    checks: {
-      anonKey: Boolean(env.SUPABASE_ANON_KEY),
-      serviceRoleKey: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
-      paystackKey: Boolean(env.PAYSTACK_SECRET_KEY)
+      return reply({
+        success: true,
+        message: "AL-AMIN LUXE GROUP server check",
+        availableBindings: Object.keys(env),
+        checks: {
+          supabaseUrl: Boolean(SUPABASE_URL),
+          anonKey: Boolean(env.SUPABASE_ANON_KEY),
+          serviceRoleKey: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
+          paystackKey: Boolean(env.PAYSTACK_SECRET_KEY)
+        }
+      });
     }
-  });
-}
+
+    if (url.pathname === "/api/paystack/initialize" && request.method === "POST") {
       try {
         return await initializePayment(request, env);
       } catch (error) {
+        console.error("Payment initialization error:", error);
         return reply({
           success: false,
           message: error.message || "Payment initialization failed."
@@ -328,7 +300,6 @@ export default {
 
       try {
         const verified = await verifyPayment(reference, env);
-
         return Response.redirect(
           new URL(
             verified ? "/account.html?payment=success" : "/account.html?payment=failed",
@@ -338,7 +309,6 @@ export default {
         );
       } catch (error) {
         console.error("Payment verification error:", error);
-
         return Response.redirect(
           new URL("/account.html?payment=failed", request.url), 303
         );
