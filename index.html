@@ -1274,13 +1274,17 @@
       email, password
     });
 
-    message.textContent = error ? error.message : "Login successful!";
+    if (error) {
+  message.textContent = error.message;
+} else {
+  window.location.href = "account.html";
+}
   };
 
   document.getElementById("alamin-google").onclick = async () => {
     const { error } = await authClient.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.origin }
+      options: { redirectTo: window.location.origin + "/account.html" }
     });
 
     if (error) message.textContent = error.message;
