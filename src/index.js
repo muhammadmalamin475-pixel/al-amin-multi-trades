@@ -296,11 +296,17 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health" && request.method === "GET") {
-      return reply({
-        success: true,
-        message: "AL-AMIN LUXE GROUP payment server is ready."
-      });
+  return reply({
+    success: true,
+    message: "AL-AMIN LUXE GROUP payment server is ready.",
+    checks: {
+      supabaseUrl: Boolean(SUPABASE_URL),
+      anonKey: Boolean(env.SUPABASE_ANON_KEY),
+      serviceRoleKey: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
+      paystackKey: Boolean(env.PAYSTACK_SECRET_KEY)
     }
+  });
+}
 
     if (url.pathname === "/api/paystack/initialize" && request.method === "POST") {
       try {
