@@ -97,7 +97,7 @@ button {
 </section>
 
 <button id="logout">Logout</button>
-<button onclick="location.href='index.html'">Back to Home</button>
+<button onclick="location.href='/'">Back to Home</button>
 
 </main>
 
@@ -125,7 +125,7 @@ button {
     await db.auth.getSession();
 
   if (sessionError || !sessionData.session) {
-    location.href = "index.html";
+    location.href = "/";
     return;
   }
 
