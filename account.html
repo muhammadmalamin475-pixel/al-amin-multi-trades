@@ -78,10 +78,14 @@ button {
     <p id="message"></p>
   </section>
 
-  <section class="card">
-    <h2>My Orders</h2>
-    <p>Your order history will appear here.</p>
-  </section>
+  
+<section class="card">
+  <h2>My Orders</h2>
+  <div id="my-orders">
+    <p>Loading your orders...</p>
+  </div>
+</section>
+
 
   <section class="card">
     <h2>Saved Products</h2>
@@ -130,6 +134,45 @@ button {
     message.textContent = profileError.message;
     return;
   }
+  const ordersBox = document.getElementById("my-orders");
+
+  const { data: orders, error: ordersError } = await db
+    .from("customer_orders")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (ordersError) {
+    ordersBox.textContent = ordersError.message;
+  } else if (!orders || orders.length === 0) {
+    ordersBox.textContent = "You have no orders yet.";
+  } else {
+    ordersBox.replaceChildren();
+
+    orders.forEach(order => {
+      const item = document.createElement("div");
+      item.style.padding = "12px 0";
+      item.style.borderBottom = "1px solid #ddd";
+
+      const title = document.createElement("strong");
+      title.textContent = order.product_name;
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Order: " + order.order_number +
+        " | Quantity: " + order.quantity +
+        " | Total: ₦" + order.total_amount;
+
+      const status = document.createElement("p");
+      status.textContent =
+        "Payment: " + order.payment_status +
+        " | Delivery: " + order.order_status;
+
+      item.append(title, details, status);
+      ordersBox.appendChild(item);
+    });
+  }
+
 
   if (profile) {
     document.getElementById("full-name").value = profile.full_name || "";
