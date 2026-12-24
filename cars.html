@@ -65,10 +65,15 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 </style>
 </head>
 <body>
+
 <header>
 <a class="brand" href="index.html"><img src="logo.png" alt="Logo" onerror="this.style.display='none'"><strong>AL-AMIN LUXE GROUP</strong></a>
 <nav>
-<a href="index.html">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a><a href="real-estate.html">Real Estate</a><a href="luxury.html">Luxury</a>
+<a href="index.html">Home</a>
+<a href="cars.html">Cars</a>
+<a href="phones.html">Phones</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="luxury.html">Luxury</a>
 </nav>
 </header>
 
@@ -101,7 +106,9 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <h2>Available Automobiles</h2>
 <p>Explore our latest available vehicles.</p>
 </div>
-<div class="products" id="product-list"><div class="status">Loading vehicles...</div></div>
+<div class="products" id="product-list">
+<div class="status">Loading vehicles...</div>
+</div>
 </section>
 
 <section class="section collections">
@@ -123,6 +130,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <p>Contact our team for vehicle availability, details and enquiries.</p>
 <a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20cars.">CONTACT US ON WHATSAPP</a>
 </section>
+
 <footer>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.<br><br>Where Excellence Meets Elegance.</footer>
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
@@ -130,51 +138,125 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <script src="config.js"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
 const WHATSAPP='2349166606745';
 const productList=document.getElementById('product-list');
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
 function getImages(item){
 let images=[];
-['images','photos','gallery','additional_images'].forEach(key=>{
-if(Array.isArray(item[key]))images.push(...item[key]);
-else if(typeof item[key]==='string'){try{const p=JSON.parse(item[key]);if(Array.isArray(p))images.push(...p);else images.push(item[key]);}catch{images.push(item[key]);}}
-});
-['image_url','image','photo_url'].forEach(key=>{if(typeof item[key]==='string'&&item[key])images.unshift(item[key]);});
-return [...new Set(images.map(x=>typeof x==='string'?x:x?.url).filter(Boolean))];
+
+['image_urls','images','photos','gallery','additional_images'].forEach(key=>{
+if(Array.isArray(item[key])){
+images.push(...item[key]);
+}else if(typeof item[key]==='string'){
+try{
+const parsed=JSON.parse(item[key]);
+if(Array.isArray(parsed))images.push(...parsed);
+else images.push(item[key]);
+}catch{
+images.push(item[key]);
 }
+}
+});
+
+['image_url','image','photo_url'].forEach(key=>{
+if(typeof item[key]==='string'&&item[key]){
+images.unshift(item[key]);
+}
+});
+
+return [...new Set(
+images.map(x=>typeof x==='string'?x:x?.url).filter(Boolean)
+)];
+}
+
 function renderProducts(items){
-if(!items.length){productList.innerHTML='<div class="status">No vehicles are currently available.<br>Please check back soon or contact us on WhatsApp.</div>';return;}
+if(!items.length){
+productList.innerHTML='<div class="status">No vehicles are currently available.<br>Please check back soon or contact us on WhatsApp.</div>';
+return;
+}
+
 window.productImages=items.map(getImages);
 window.photoIndexes=items.map(()=>0);
+
 productList.innerHTML=items.map((item,index)=>{
 const name=item.name||item.title||item.product_name||'Automobile';
 const description=item.description||'Contact us for more information about this vehicle.';
 const price=item.price||item.display_price||'';
 const images=window.productImages[index];
+
 const first=images[0]||'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80';
+
 const message=`Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
-return `<article class="product"><div class="product-image"><img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">${images.length>1?`<div class="gallery-controls"><button onclick="changePhoto(${index},-1)">‹</button><button onclick="changePhoto(${index},1)">›</button></div>`:''}</div><div class="product-info"><h3>${escapeHTML(name)}</h3><p>${escapeHTML(description)}</p>${price?`<div class="price">${escapeHTML(price)}</div>`:''}<a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a></div></article>`;
+
+return `
+<article class="product">
+<div class="product-image">
+<img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">
+${images.length>1?`
+<div class="gallery-controls">
+<button type="button" aria-label="Previous photo" onclick="changePhoto(${index},-1)">‹</button>
+<button type="button" aria-label="Next photo" onclick="changePhoto(${index},1)">›</button>
+</div>`:''}
+</div>
+<div class="product-info">
+<h3>${escapeHTML(name)}</h3>
+<p>${escapeHTML(description)}</p>
+${price?`<div class="price">${escapeHTML(price)}</div>`:''}
+<a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
+</div>
+</article>`;
 }).join('');
 }
+
 window.changePhoto=function(index,direction){
 const images=window.productImages?.[index]||[];
 if(images.length<2)return;
+
 window.photoIndexes[index]=(window.photoIndexes[index]+direction+images.length)%images.length;
+
 const img=document.getElementById(`product-image-${index}`);
 if(img)img.src=images[window.photoIndexes[index]];
 };
+
 async function loadVehicles(){
 try{
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY)throw new Error('Database configuration missing.');
-const client=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-const {data,error}=await client.from('listings').select('*').eq('status','available').eq('category','cars').order('created_at',{ascending:false});
+if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
+throw new Error('Database configuration missing.');
+}
+
+const client=window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
+
+const {data,error}=await client
+.from('listings')
+.select('*')
+.eq('status','available')
+.eq('category','car')
+.order('created_at',{ascending:false});
+
 if(error)throw error;
+
 renderProducts(data||[]);
+
 }catch(error){
 console.error('Vehicle loading error:',error);
 productList.innerHTML='<div class="status">We could not load vehicles right now.<br>Please refresh the page or contact us on WhatsApp.</div>';
 }
 }
+
 loadVehicles();
 </script>
 </body>
