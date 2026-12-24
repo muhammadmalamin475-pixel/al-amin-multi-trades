@@ -65,6 +65,7 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-heig
 .enquire:hover{background:var(--gold);color:var(--navy)}
 .order-button{background:var(--gold);color:var(--navy)}
 .order-button:hover{background:#a98950}
+.order-button:disabled{opacity:.6;cursor:not-allowed}
 .status{text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1;line-height:1.8}
 .collections{background:#eeeae1}
 .collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -90,6 +91,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 .modal-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .modal-buttons button{padding:13px;border:0;cursor:pointer;font-weight:700}
 .submit-order{background:var(--navy);color:white}
+.submit-order:disabled{opacity:.6;cursor:not-allowed}
 .cancel-order{background:#eee;color:var(--ink)}
 #order-message{font-size:13px;margin-top:12px;line-height:1.6}
 .login-link{display:inline-block;color:var(--navy);font-weight:700;text-decoration:underline;margin-top:8px}
@@ -255,25 +257,31 @@ function escapeHTML(value){
 function getImages(item){
   let images = [];
 
-  ['images','photos','gallery','additional_images'].forEach(key=>{
-    if(Array.isArray(item[key])) images.push(...item[key]);
-    else if(typeof item[key] === 'string'){
+  ['images','photos','gallery','additional_images','image_urls'].forEach(key=>{
+    let value = item[key];
+
+    if(Array.isArray(value)){
+      images.push(...value);
+    }else if(typeof value === 'string' && value.trim()){
       try{
-        const parsed = JSON.parse(item[key]);
+        const parsed = JSON.parse(value);
         if(Array.isArray(parsed)) images.push(...parsed);
-        else images.push(item[key]);
+        else images.push(value);
       }catch{
-        images.push(item[key]);
+        images.push(value);
       }
     }
   });
 
   ['image_url','image','photo_url'].forEach(key=>{
-    if(typeof item[key] === 'string' && item[key]) images.unshift(item[key]);
+    if(typeof item[key] === 'string' && item[key]){
+      images.unshift(item[key]);
+    }
   });
 
   return [...new Set(images.map(image=>{
-    return typeof image === 'string' ? image : image?.url;
+    if(typeof image === 'string') return image.trim();
+    return image?.url || image?.publicUrl || image?.public_url || '';
   }).filter(Boolean))];
 }
 
@@ -285,11 +293,9 @@ function getNumericPrice(price){
 
   if(!match) return 0;
 
-  const value = Number(match[0]);
-
-  // Avoid treating abbreviated prices such as "1.2m" as ₦1.20.
   if(/[0-9]\s*[kKmMbB]\b/.test(text)) return 0;
 
+  const value = Number(match[0]);
   return Number.isFinite(value) ? value : 0;
 }
 
@@ -298,6 +304,14 @@ function formatNaira(value){
     minimumFractionDigits:0,
     maximumFractionDigits:2
   });
+}
+
+function getProductName(item){
+  return item.name || item.title || item.product_name || 'Luxury Item';
+}
+
+function getProductPrice(item){
+  return item.price || item.display_price || '';
 }
 
 function renderProducts(items){
@@ -313,9 +327,9 @@ function renderProducts(items){
   }
 
   productList.innerHTML = items.map((item,index)=>{
-    const name = item.name || item.title || item.product_name || 'Luxury Item';
+    const name = getProductName(item);
     const description = item.description || 'Contact us for more information about this item.';
-    const price = item.price || item.display_price || '';
+    const price = getProductPrice(item);
     const images = getImages(item);
     const firstImage = images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
     const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
@@ -360,6 +374,7 @@ window.changePhoto = function(index,direction){
   if(image) image.src = images[window.photoIndexes[index]];
 };
 
+/* Product category filters */
 document.querySelectorAll('.category[data-filter]').forEach(button=>{
   button.addEventListener('click',()=>{
     selectedLuxuryCategory = button.dataset.filter;
@@ -383,10 +398,22 @@ function closeOrder(){
   orderForm.reset();
   document.getElementById('order-message').textContent = '';
   document.getElementById('order-form-area').style.display = 'block';
+  document.getElementById('submit-order').disabled = false;
+  document.getElementById('submit-order').textContent = 'SUBMIT ORDER';
   selectedOrderProduct = null;
+  currentUser = null;
 }
 
 window.closeOrder = closeOrder;
+
+/* Send customers to homepage login and return to their selected product. */
+function sendToLogin(product){
+  const returnTo = '/luxury.html?placeOrder=' +
+    encodeURIComponent(product.id);
+
+  window.location.href =
+    'index.html?returnTo=' + encodeURIComponent(returnTo);
+}
 
 window.openOrder = async function(index){
   selectedOrderProduct = displayedProducts[index];
@@ -396,16 +423,7 @@ window.openOrder = async function(index){
   const {data,error} = await db.auth.getUser();
 
   if(error || !data.user){
-    document.getElementById('order-product-name').textContent =
-      'Please sign in before placing your order.';
-
-    document.getElementById('order-form-area').style.display = 'none';
-
-    document.getElementById('order-message').innerHTML =
-      'You need a customer account to place an order.<br>' +
-      '<a class="login-link" href="account.html">SIGN IN / CREATE ACCOUNT</a>';
-
-    orderModal.classList.add('show');
+    sendToLogin(selectedOrderProduct);
     return;
   }
 
@@ -414,13 +432,8 @@ window.openOrder = async function(index){
   document.getElementById('order-form-area').style.display = 'block';
   document.getElementById('order-message').textContent = '';
 
-  const name = selectedOrderProduct.name ||
-    selectedOrderProduct.title ||
-    selectedOrderProduct.product_name ||
-    'Luxury Item';
-
-  const price = selectedOrderProduct.price ||
-    selectedOrderProduct.display_price || '';
+  const name = getProductName(selectedOrderProduct);
+  const price = getProductPrice(selectedOrderProduct);
 
   document.getElementById('order-product-name').textContent =
     name + (price ? ' — ' + price : '');
@@ -436,16 +449,20 @@ window.openOrder = async function(index){
   updateOrderTotal();
   orderModal.classList.add('show');
 
-  // Prefill saved customer details when available.
+  /* Load saved customer details if available. */
   const {data:profile} = await db
     .from('customer_profiles')
     .select('full_name,phone')
     .eq('id',currentUser.id)
     .maybeSingle();
 
-  if(profile){
-    if(profile.full_name) document.getElementById('customer-name').value = profile.full_name;
-    if(profile.phone) document.getElementById('customer-phone').value = profile.phone;
+  if(profile && currentUser){
+    if(profile.full_name){
+      document.getElementById('customer-name').value = profile.full_name;
+    }
+    if(profile.phone){
+      document.getElementById('customer-phone').value = profile.phone;
+    }
   }
 };
 
@@ -457,9 +474,7 @@ function updateOrderTotal(){
     Number(document.getElementById('order-quantity').value) || 1
   );
 
-  const price = getNumericPrice(
-    selectedOrderProduct.price || selectedOrderProduct.display_price || ''
-  );
+  const price = getNumericPrice(getProductPrice(selectedOrderProduct));
 
   document.getElementById('order-total').textContent = price > 0
     ? 'Estimated total: ' + formatNaira(price * quantity)
@@ -468,6 +483,7 @@ function updateOrderTotal(){
 
 document.getElementById('order-quantity').addEventListener('input',updateOrderTotal);
 
+/* Submit customer order */
 orderForm.addEventListener('submit',async event=>{
   event.preventDefault();
 
@@ -502,15 +518,8 @@ orderForm.addEventListener('submit',async event=>{
       throw new Error('Your session has expired. Please sign in again.');
     }
 
-    const productName = selectedOrderProduct.name ||
-      selectedOrderProduct.title ||
-      selectedOrderProduct.product_name ||
-      'Luxury Item';
-
-    const unitPrice = getNumericPrice(
-      selectedOrderProduct.price || selectedOrderProduct.display_price || ''
-    );
-
+    const productName = getProductName(selectedOrderProduct);
+    const unitPrice = getNumericPrice(getProductPrice(selectedOrderProduct));
     const totalAmount = unitPrice > 0 ? unitPrice * quantity : 0;
 
     const orderNumber = 'AL-' + Date.now() + '-' +
@@ -553,6 +562,7 @@ orderForm.addEventListener('submit',async event=>{
   }
 });
 
+/* Load products from Supabase */
 async function loadLuxuryProducts(){
   try{
     if(!window.supabase ||
@@ -577,6 +587,30 @@ async function loadLuxuryProducts(){
 
     allLuxuryProducts = data || [];
     renderProducts(allLuxuryProducts);
+
+    /* After login, find and reopen the exact selected product. */
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('placeOrder');
+
+    if(productId){
+      const index = displayedProducts.findIndex(
+        item => String(item.id) === String(productId)
+      );
+
+      if(index !== -1){
+        await openOrder(index);
+      }else{
+        document.getElementById('order-message').textContent =
+          'That product is no longer available. Please browse the current collection.';
+      }
+
+      /* Remove the return parameter after handling it. */
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+    }
 
   }catch(error){
     console.error('Luxury products error:',error);
