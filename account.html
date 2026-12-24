@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | AL-AMIN LUXE GROUP</title>
+<style>
+:root {
+  --navy:#172b38;
+  --gold:#c5a45b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f5f6;
+  color:var(--navy);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:22px;
+  text-align:center;
+}
+main {
+  max-width:750px;
+  margin:30px auto;
+  padding:18px;
+}
+.card {
+  background:white;
+  padding:24px;
+  border-radius:14px;
+  margin-bottom:20px;
+  box-shadow:0 3px 15px #00000010;
+}
+h2 {margin-top:0}
+input {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ddd;
+  border-radius:7px;
+}
+button {
+  background:var(--navy);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:13px 20px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.gold {background:var(--gold);color:var(--navy)}
+#message {font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AL-AMIN LUXE GROUP</h1>
+  <p>Customer Dashboard</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>My Profile</h2>
+    <p id="customer-email">Loading account...</p>
+
+    <label>Full Name</label>
+    <input id="full-name" placeholder="Your full name">
+
+    <label>Phone Number</label>
+    <input id="phone" type="tel" placeholder="Your phone number">
+
+    <button id="save-profile" class="gold">Save Profile</button>
+    <p id="message"></p>
+  </section>
+
+  <section class="card">
+    <h2>My Orders</h2>
+    <p>Your order history will appear here.</p>
+  </section>
+
+  <section class="card">
+    <h2>Saved Products</h2>
+    <p>Your favourite products will appear here.</p>
+  </section>
+
+  <button id="logout">Logout</button>
+  <button onclick="location.href='index.html'">Back to Home</button>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+(async function() {
+  const message = document.getElementById("message");
+
+  if (!window.ALAMIN_SUPABASE_URL ||
+      !window.ALAMIN_SUPABASE_ANON_KEY) {
+    message.textContent = "Supabase configuration missing.";
+    return;
+  }
+
+  const db = window.supabase.createClient(
+    window.ALAMIN_SUPABASE_URL,
+    window.ALAMIN_SUPABASE_ANON_KEY
+  );
+
+  const {data:{session}, error} = await db.auth.getSession();
+
+  if (error || !session) {
+    location.href = "index.html";
+    return;
+  }
+
+  const user = session.user;
+  document.getElementById("customer-email").textContent = user.email || "";
+
+  const {data:profile, error:profileError} = await db
+    .from("customer_profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    message.textContent = profileError.message;
+    return;
+  }
+
+  if (profile) {
+    document.getElementById("full-name").value = profile.full_name || "";
+    document.getElementById("phone").value = profile.phone || "";
+  }
+
+  document.getElementById("save-profile").onclick = async () => {
+    const full_name = document.getElementById("full-name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    const {error} = await db.from("customer_profiles").upsert({
+      id:user.id,
+      email:user.email,
+      full_name,
+      phone
+    });
+
+    message.textContent = error ? error.message : "Profile saved successfully!";
+  };
+
+  document.getElementById("logout").onclick = async () => {
+    await db.auth.signOut();
+    location.href = "index.html";
+  };
+})();
+</script>
+
+</body>
+</html>
