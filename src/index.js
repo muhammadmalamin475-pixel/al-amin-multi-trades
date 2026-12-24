@@ -14,20 +14,37 @@ function dbHeaders(env) {
 }
 
 async function getCustomer(request, env) {
-  const token = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  const authorization = request.headers.get("Authorization") || "";
+  const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
-  if (!token) throw new Error("Please sign in to continue.");
+  if (!token) {
+    throw new Error("Please sign in to continue.");
+  }
+
+  if (!env.SUPABASE_ANON_KEY) {
+    throw new Error("Payment server authentication is not configured.");
+  }
 
   const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: "GET",
     headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      apikey: env.SUPABASE_ANON_KEY,
       Authorization: `Bearer ${token}`
     }
   });
 
-  if (!response.ok) throw new Error("Your login session is invalid. Please sign in again.");
+  if (!response.ok) {
+    throw new Error("Your login session is invalid. Please sign in again.");
+  }
 
-  return response.json();
+  const customer = await response.json();
+
+  if (!customer.id || !customer.email) {
+    throw new Error("Your customer account could not be verified.");
+  }
+
+  return customer;
+}
 }
 
 function readPrice(price) {
