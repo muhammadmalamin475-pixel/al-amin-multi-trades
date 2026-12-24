@@ -1,0 +1,7 @@
+
+src/
+.git/
+.github/
+wrangler.jsonc
+.assetsignore
+supabase-setup.sql
