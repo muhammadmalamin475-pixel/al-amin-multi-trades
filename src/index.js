@@ -1,19 +1,291 @@
+
+const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
+
+function reply(data, status = 200) {
+  return Response.json(data, { status });
+}
+
+function dbHeaders(env) {
+  return {
+    apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+    Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+    "Content-Type": "application/json"
+  };
+}
+
+async function getCustomer(request, env) {
+  const token = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+
+  if (!token) throw new Error("Please sign in to continue.");
+
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (!response.ok) throw new Error("Your login session is invalid. Please sign in again.");
+
+  return response.json();
+}
+
+function readPrice(price) {
+  const cleaned = String(price ?? "")
+    .replace(/₦|NGN/gi, "")
+    .replace(/,/g, "")
+    .trim();
+
+  if (!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) {
+    throw new Error("This product has an invalid price. Please contact us.");
+  }
+
+  const amount = Number(cleaned);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error("This product does not have a valid payment price.");
+  }
+
+  return amount;
+}
+
+async function initializePayment(request, env) {
+  const customer = await getCustomer(request, env);
+  const body = await request.json();
+
+  const listingId = String(body.listingId || "");
+  const quantity = Number(body.quantity);
+  const customerName = String(body.customerName || "").trim();
+  const customerPhone = String(body.customerPhone || "").trim();
+  const deliveryAddress = String(body.deliveryAddress || "").trim();
+
+  if (!listingId || !customerName || !customerPhone || !deliveryAddress) {
+    return reply({ success: false, message: "Please complete all order details." }, 400);
+  }
+
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
+    return reply({ success: false, message: "Quantity must be between 1 and 50." }, 400);
+  }
+
+  if (!customer.email) {
+    return reply({ success: false, message: "Your account needs a valid email address." }, 400);
+  }
+
+  const listingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&category=eq.luxury&status=eq.available&select=id,title,price`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!listingResponse.ok) throw new Error("Could not check product availability.");
+
+  const listings = await listingResponse.json();
+  const listing = listings[0];
+
+  if (!listing) {
+    return reply({ success: false, message: "This product is no longer available." }, 404);
+  }
+
+  const unitPrice = readPrice(listing.price);
+  const totalAmount = Math.round(unitPrice * quantity * 100) / 100;
+  const amountInKobo = Math.round(totalAmount * 100);
+
+  if (!Number.isSafeInteger(amountInKobo) || amountInKobo <= 0) {
+    throw new Error("The order amount is invalid.");
+  }
+
+  const orderNumber = "AL-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+
+  const orderResponse = await fetch(`${SUPABASE_URL}/rest/v1/customer_orders`, {
+    method: "POST",
+    headers: {
+      ...dbHeaders(env),
+      Prefer: "return=representation"
+    },
+    body: JSON.stringify({
+      user_id: customer.id,
+      order_number: orderNumber,
+      product_name: listing.title,
+      quantity,
+      total_amount: totalAmount,
+      payment_status: "pending",
+      order_status: "processing",
+      customer_name: customerName,
+      customer_phone: customerPhone,
+      delivery_address: deliveryAddress,
+      listing_id: listing.id,
+      payment_currency: "NGN"
+    })
+  });
+
+  if (!orderResponse.ok) {
+    throw new Error("Could not create your order. Please try again.");
+  }
+
+  const orders = await orderResponse.json();
+  const order = orders[0];
+
+  if (!order) throw new Error("The order could not be saved.");
+
+  const reference = "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
+
+  const paystackResponse = await fetch("https://api.paystack.co/transaction/initialize", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email: customer.email,
+      amount: amountInKobo,
+      currency: "NGN",
+      reference,
+      callback_url: new URL("/api/paystack/callback", request.url).toString(),
+      metadata: {
+        order_id: order.id,
+        order_number: orderNumber,
+        customer_id: customer.id
+      }
+    })
+  });
+
+  const payment = await paystackResponse.json();
+
+  if (!paystackResponse.ok || !payment.status || !payment.data?.authorization_url) {
+    await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
+      {
+        method: "PATCH",
+        headers: dbHeaders(env),
+        body: JSON.stringify({ payment_status: "failed" })
+      }
+    );
+
+    throw new Error(payment.message || "Paystack could not start the payment.");
+  }
+
+  const updateResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
+    {
+      method: "PATCH",
+      headers: dbHeaders(env),
+      body: JSON.stringify({ payment_reference: reference })
+    }
+  );
+
+  if (!updateResponse.ok) {
+    throw new Error("Payment was initialized, but the order reference could not be saved. Contact support before trying again.");
+  }
+
+  return reply({
+    success: true,
+    authorization_url: payment.data.authorization_url,
+    order_number: orderNumber
+  });
+}
+
+async function verifyPayment(reference, env) {
+  const response = await fetch(
+    `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`
+      }
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.status || !result.data) {
+    throw new Error("Payment verification failed.");
+  }
+
+  const payment = result.data;
+
+  const orderResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,total_amount,payment_status`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!orderResponse.ok) throw new Error("Could not locate the order.");
+
+  const orders = await orderResponse.json();
+  const order = orders[0];
+
+  if (!order) throw new Error("No order matches this payment reference.");
+
+  const expectedKobo = Math.round(Number(order.total_amount) * 100);
+
+  if (
+    payment.status !== "success" ||
+    payment.currency !== "NGN" ||
+    payment.amount !== expectedKobo
+  ) {
+    return false;
+  }
+
+  if (order.payment_status !== "paid") {
+    const updateResponse = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
+      {
+        method: "PATCH",
+        headers: dbHeaders(env),
+        body: JSON.stringify({
+          payment_status: "paid",
+          paid_at: new Date().toISOString(),
+          payment_currency: "NGN"
+        })
+      }
+    );
+
+    if (!updateResponse.ok) throw new Error("Could not update the verified payment.");
+  }
+
+  return true;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health" && request.method === "GET") {
-      return Response.json({
+      return reply({
         success: true,
         message: "AL-AMIN LUXE GROUP payment server is ready."
       });
     }
 
+    if (url.pathname === "/api/paystack/initialize" && request.method === "POST") {
+      try {
+        return await initializePayment(request, env);
+      } catch (error) {
+        return reply({
+          success: false,
+          message: error.message || "Payment initialization failed."
+        }, 400);
+      }
+    }
+
+    if (url.pathname === "/api/paystack/callback" && request.method === "GET") {
+      const reference = url.searchParams.get("reference");
+
+      if (!reference) {
+        return Response.redirect(new URL("/account.html?payment=failed", request.url), 303);
+      }
+
+      try {
+        const verified = await verifyPayment(reference, env);
+        const destination = verified
+          ? "/account.html?payment=success"
+          : "/account.html?payment=failed";
+
+        return Response.redirect(new URL(destination, request.url), 303);
+      } catch (error) {
+        return Response.redirect(new URL("/account.html?payment=failed", request.url), 303);
+      }
+    }
+
     if (url.pathname.startsWith("/api/")) {
-      return Response.json(
-        { success: false, message: "API endpoint not found." },
-        { status: 404 }
-      );
+      return reply({ success: false, message: "API endpoint not found." }, 404);
     }
 
     return env.ASSETS.fetch(request);
