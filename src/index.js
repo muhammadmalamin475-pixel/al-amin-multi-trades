@@ -14,7 +14,8 @@ function dbHeaders(env) {
 }
 
 async function getCustomer(request, env) {
-  const token = request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  const token = request.headers.get("Authorization")
+    ?.replace(/^Bearer\s+/i, "");
 
   if (!token) throw new Error("Please sign in to continue.");
 
@@ -25,7 +26,9 @@ async function getCustomer(request, env) {
     }
   });
 
-  if (!response.ok) throw new Error("Your login session is invalid. Please sign in again.");
+  if (!response.ok) {
+    throw new Error("Your login session is invalid. Please sign in again.");
+  }
 
   return response.json();
 }
@@ -37,7 +40,9 @@ function readPrice(price) {
     .trim();
 
   if (!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) {
-    throw new Error("This product has an invalid price. Please contact us.");
+    throw new Error(
+      "This product does not have a fixed payment price. Please contact us."
+    );
   }
 
   const amount = Number(cleaned);
@@ -53,38 +58,70 @@ async function initializePayment(request, env) {
   const customer = await getCustomer(request, env);
   const body = await request.json();
 
-  const listingId = String(body.listingId || "");
+  const listingId = String(body.listingId || "").trim();
   const quantity = Number(body.quantity);
   const customerName = String(body.customerName || "").trim();
   const customerPhone = String(body.customerPhone || "").trim();
   const deliveryAddress = String(body.deliveryAddress || "").trim();
 
   if (!listingId || !customerName || !customerPhone || !deliveryAddress) {
-    return reply({ success: false, message: "Please complete all order details." }, 400);
+    return reply({
+      success: false,
+      message: "Please complete all order details."
+    }, 400);
   }
 
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-    return reply({ success: false, message: "Quantity must be between 1 and 50." }, 400);
+    return reply({
+      success: false,
+      message: "Quantity must be between 1 and 50."
+    }, 400);
   }
 
   if (!customer.email) {
-    return reply({ success: false, message: "Your account needs a valid email address." }, 400);
+    return reply({
+      success: false,
+      message: "Your account needs a valid email address."
+    }, 400);
   }
 
+  // Always retrieve the real product and category from Supabase.
   const listingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&category=eq.luxury&status=eq.available&select=id,title,price`,
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&status=eq.available&select=id,title,price,category`,
     { headers: dbHeaders(env) }
   );
 
-  if (!listingResponse.ok) throw new Error("Could not check product availability.");
+  if (!listingResponse.ok) {
+    throw new Error("Could not check product availability.");
+  }
 
   const listings = await listingResponse.json();
   const listing = listings[0];
 
   if (!listing) {
-    return reply({ success: false, message: "This product is no longer available." }, 404);
+    return reply({
+      success: false,
+      message: "This product is no longer available."
+    }, 404);
   }
 
+  const allowedCategories = ["car", "phone", "luxury"];
+
+  if (listing.category === "property") {
+    return reply({
+      success: false,
+      message: "Real estate payments require an agreed deposit. Please contact us on WhatsApp to arrange your reservation."
+    }, 400);
+  }
+
+  if (!allowedCategories.includes(listing.category)) {
+    return reply({
+      success: false,
+      message: "This product category is not enabled for online payment."
+    }, 400);
+  }
+
+  // The price is read from the database, never from the browser.
   const unitPrice = readPrice(listing.price);
   const totalAmount = Math.round(unitPrice * quantity * 100) / 100;
   const amountInKobo = Math.round(totalAmount * 100);
@@ -93,29 +130,33 @@ async function initializePayment(request, env) {
     throw new Error("The order amount is invalid.");
   }
 
-  const orderNumber = "AL-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+  const orderNumber =
+    "AL-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
 
-  const orderResponse = await fetch(`${SUPABASE_URL}/rest/v1/customer_orders`, {
-    method: "POST",
-    headers: {
-      ...dbHeaders(env),
-      Prefer: "return=representation"
-    },
-    body: JSON.stringify({
-      user_id: customer.id,
-      order_number: orderNumber,
-      product_name: listing.title,
-      quantity,
-      total_amount: totalAmount,
-      payment_status: "pending",
-      order_status: "processing",
-      customer_name: customerName,
-      customer_phone: customerPhone,
-      delivery_address: deliveryAddress,
-      listing_id: listing.id,
-      payment_currency: "NGN"
-    })
-  });
+  const orderResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_orders`,
+    {
+      method: "POST",
+      headers: {
+        ...dbHeaders(env),
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({
+        user_id: customer.id,
+        order_number: orderNumber,
+        product_name: listing.title,
+        quantity,
+        total_amount: totalAmount,
+        payment_status: "pending",
+        order_status: "processing",
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        delivery_address: deliveryAddress,
+        listing_id: listing.id,
+        payment_currency: "NGN"
+      })
+    }
+  );
 
   if (!orderResponse.ok) {
     throw new Error("Could not create your order. Please try again.");
@@ -124,33 +165,46 @@ async function initializePayment(request, env) {
   const orders = await orderResponse.json();
   const order = orders[0];
 
-  if (!order) throw new Error("The order could not be saved.");
+  if (!order) {
+    throw new Error("The order could not be saved.");
+  }
 
-  const reference = "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
+  const reference =
+    "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
 
-  const paystackResponse = await fetch("https://api.paystack.co/transaction/initialize", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      email: customer.email,
-      amount: amountInKobo,
-      currency: "NGN",
-      reference,
-      callback_url: new URL("/api/paystack/callback", request.url).toString(),
-      metadata: {
-        order_id: order.id,
-        order_number: orderNumber,
-        customer_id: customer.id
-      }
-    })
-  });
+  const paystackResponse = await fetch(
+    "https://api.paystack.co/transaction/initialize",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: customer.email,
+        amount: amountInKobo,
+        currency: "NGN",
+        reference,
+        callback_url: new URL(
+          "/api/paystack/callback",
+          request.url
+        ).toString(),
+        metadata: {
+          order_id: order.id,
+          order_number: orderNumber,
+          customer_id: customer.id
+        }
+      })
+    }
+  );
 
   const payment = await paystackResponse.json();
 
-  if (!paystackResponse.ok || !payment.status || !payment.data?.authorization_url) {
+  if (
+    !paystackResponse.ok ||
+    !payment.status ||
+    !payment.data?.authorization_url
+  ) {
     await fetch(
       `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
       {
@@ -160,7 +214,9 @@ async function initializePayment(request, env) {
       }
     );
 
-    throw new Error(payment.message || "Paystack could not start the payment.");
+    throw new Error(
+      payment.message || "Paystack could not start the payment."
+    );
   }
 
   const updateResponse = await fetch(
@@ -173,7 +229,9 @@ async function initializePayment(request, env) {
   );
 
   if (!updateResponse.ok) {
-    throw new Error("Payment was initialized, but the order reference could not be saved. Contact support before trying again.");
+    throw new Error(
+      "Payment was initialized, but the order reference could not be saved. Contact support before trying again."
+    );
   }
 
   return reply({
@@ -206,12 +264,16 @@ async function verifyPayment(reference, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!orderResponse.ok) throw new Error("Could not locate the order.");
+  if (!orderResponse.ok) {
+    throw new Error("Could not locate the order.");
+  }
 
   const orders = await orderResponse.json();
   const order = orders[0];
 
-  if (!order) throw new Error("No order matches this payment reference.");
+  if (!order) {
+    throw new Error("No order matches this payment reference.");
+  }
 
   const expectedKobo = Math.round(Number(order.total_amount) * 100);
 
@@ -237,7 +299,9 @@ async function verifyPayment(reference, env) {
       }
     );
 
-    if (!updateResponse.ok) throw new Error("Could not update the verified payment.");
+    if (!updateResponse.ok) {
+      throw new Error("Could not update the verified payment.");
+    }
   }
 
   return true;
@@ -254,7 +318,10 @@ export default {
       });
     }
 
-    if (url.pathname === "/api/paystack/initialize" && request.method === "POST") {
+    if (
+      url.pathname === "/api/paystack/initialize" &&
+      request.method === "POST"
+    ) {
       try {
         return await initializePayment(request, env);
       } catch (error) {
@@ -265,27 +332,43 @@ export default {
       }
     }
 
-    if (url.pathname === "/api/paystack/callback" && request.method === "GET") {
+    if (
+      url.pathname === "/api/paystack/callback" &&
+      request.method === "GET"
+    ) {
       const reference = url.searchParams.get("reference");
 
       if (!reference) {
-        return Response.redirect(new URL("/account.html?payment=failed", request.url), 303);
+        return Response.redirect(
+          new URL("/account.html?payment=failed", request.url),
+          303
+        );
       }
 
       try {
         const verified = await verifyPayment(reference, env);
+
         const destination = verified
           ? "/account.html?payment=success"
           : "/account.html?payment=failed";
 
-        return Response.redirect(new URL(destination, request.url), 303);
+        return Response.redirect(
+          new URL(destination, request.url),
+          303
+        );
       } catch (error) {
-        return Response.redirect(new URL("/account.html?payment=failed", request.url), 303);
+        return Response.redirect(
+          new URL("/account.html?payment=failed", request.url),
+          303
+        );
       }
     }
 
     if (url.pathname.startsWith("/api/")) {
-      return reply({ success: false, message: "API endpoint not found." }, 404);
+      return reply({
+        success: false,
+        message: "API endpoint not found."
+      }, 404);
     }
 
     return env.ASSETS.fetch(request);
