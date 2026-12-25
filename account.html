@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,13 +62,19 @@ h2 {
   font-size:20px;
 }
 
-input {
+input, textarea {
   width:100%;
   padding:13px;
   margin:8px 0 15px;
   border:1px solid #d9e0e5;
   border-radius:7px;
   font-size:16px;
+  font-family:Arial,sans-serif;
+}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
 }
 
 button {
@@ -286,6 +293,45 @@ button:disabled {
   margin-top:15px;
 }
 
+/* CUSTOMER SUPPORT */
+
+.support-message {
+  padding:12px 14px;
+  border-radius:10px;
+  margin:12px 0;
+  max-width:90%;
+  line-height:1.5;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.support-message.customer {
+  background:#eaf1f6;
+  margin-left:auto;
+}
+
+.support-message.admin {
+  background:#e2f5e9;
+  margin-right:auto;
+}
+
+.support-message small {
+  display:block;
+  margin-top:7px;
+  color:#71808c;
+  font-size:11px;
+}
+
+.support-conversation {
+  max-height:450px;
+  overflow-y:auto;
+  padding:5px;
+  margin:12px 0;
+  border:1px solid #e3e8ec;
+  border-radius:9px;
+}
+
 footer {
   text-align:center;
   padding:20px;
@@ -354,6 +400,43 @@ footer {
   </div>
 </section>
 
+<!-- CUSTOMER SUPPORT CENTRE -->
+
+<section class="card">
+  <h2>Customer Support Centre</h2>
+
+  <p class="small">
+    Need assistance? Send us a message or complaint.
+    Our support team will reply here.
+  </p>
+
+  <div id="support-messages" class="support-conversation" aria-live="polite">
+    Loading your support conversation...
+  </div>
+
+  <label for="support-subject">Subject</label>
+  <input
+    id="support-subject"
+    placeholder="e.g. Payment issue, delivery, product enquiry"
+  >
+
+  <label for="support-text">Your Message</label>
+  <textarea
+    id="support-text"
+    placeholder="Write your message here..."
+  ></textarea>
+
+  <button id="send-support" class="gold">
+    Send Message
+  </button>
+
+  <button id="refresh-support" class="secondary">
+    Refresh Conversation
+  </button>
+
+  <p id="support-status" class="small" aria-live="polite"></p>
+</section>
+
 <section class="card">
   <h2>My Orders</h2>
 
@@ -410,6 +493,13 @@ footer {
   const refreshNotifications = $("refresh-notifications");
   const markAllReadButton = $("mark-all-read");
   const unreadCount = $("unread-count");
+
+  const supportBox = $("support-messages");
+  const supportText = $("support-text");
+  const supportSubject = $("support-subject");
+  const sendSupport = $("send-support");
+  const refreshSupport = $("refresh-support");
+  const supportStatus = $("support-status");
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
@@ -845,9 +935,146 @@ footer {
 
   refreshButton.onclick = loadOrders;
 
+  // CUSTOMER SUPPORT CENTRE
+
+  let currentTicketId = null;
+
+  function displaySupportMessage(item) {
+    const bubble = document.createElement("div");
+
+    bubble.className =
+      "support-message " +
+      (item.sender === "admin" ? "admin" : "customer");
+
+    const heading = document.createElement("strong");
+    heading.textContent =
+      item.sender === "admin"
+        ? "AL-AMIN Support"
+        : "You";
+
+    const content = document.createElement("div");
+    content.textContent = item.message || "";
+
+    const date = document.createElement("small");
+    date.textContent = item.created_at
+      ? new Date(item.created_at).toLocaleString("en-NG")
+      : "";
+
+    bubble.append(heading, content, date);
+    supportBox.appendChild(bubble);
+  }
+
+  async function loadSupportMessages() {
+    supportBox.textContent = "Loading conversation...";
+
+    const {data, error} = await db
+      .from("customer_support_messages")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", {ascending:false});
+
+    if (error) {
+      supportBox.textContent =
+        "Could not load support messages: " + error.message;
+      return;
+    }
+
+    supportBox.replaceChildren();
+
+    if (!data || data.length === 0) {
+      currentTicketId = null;
+
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "No support conversation yet. Send us a message to get started.";
+
+      supportBox.appendChild(empty);
+      return;
+    }
+
+    currentTicketId = data[0].ticket_id;
+
+    const conversation = data
+      .filter(item => item.ticket_id === currentTicketId)
+      .reverse();
+
+    conversation.forEach(displaySupportMessage);
+
+    const note = document.createElement("p");
+    note.className = "small";
+    note.textContent =
+      "You are viewing your latest support conversation.";
+
+    supportBox.appendChild(note);
+
+    supportBox.scrollTop = supportBox.scrollHeight;
+  }
+
+  sendSupport.onclick = async function() {
+    const text = supportText.value.trim();
+    const subject = supportSubject.value.trim();
+
+    if (!text) {
+      supportStatus.textContent = "Please enter your message.";
+      return;
+    }
+
+    if (!currentTicketId && !subject) {
+      supportStatus.textContent =
+        "Please enter a subject for your first message.";
+      return;
+    }
+
+    sendSupport.disabled = true;
+    sendSupport.textContent = "Sending...";
+    supportStatus.textContent = "";
+
+    try {
+      if (!currentTicketId) {
+        if (!crypto.randomUUID) {
+          throw new Error(
+            "Your browser does not support secure ticket creation. Please update your browser."
+          );
+        }
+        currentTicketId = crypto.randomUUID();
+      }
+
+      const {error} = await db
+        .from("customer_support_messages")
+        .insert({
+          ticket_id: currentTicketId,
+          user_id: user.id,
+          subject: subject || "Customer Support",
+          message: text,
+          sender: "customer"
+        });
+
+      if (error) throw error;
+
+      supportText.value = "";
+      supportSubject.value = "";
+
+      supportStatus.textContent =
+        "Your message has been sent successfully!";
+
+      await loadSupportMessages();
+
+    } catch (error) {
+      supportStatus.textContent =
+        "Could not send message: " + error.message;
+    } finally {
+      sendSupport.disabled = false;
+      sendSupport.textContent = "Send Message";
+    }
+  };
+
+  refreshSupport.onclick = loadSupportMessages;
+
   await Promise.all([
     loadOrders(),
-    loadNotifications()
+    loadNotifications(),
+    loadSupportMessages()
   ]);
 
   // LIVE CUSTOMER ORDER UPDATES
@@ -893,6 +1120,27 @@ footer {
       console.log("Notification updates:", status);
     });
 
+  // LIVE CUSTOMER SUPPORT REPLIES
+
+  const supportChannel = db
+    .channel("customer-support-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "customer_support_messages",
+        filter: "user_id=eq." + user.id
+      },
+      async function(payload) {
+        console.log("Support update received:", payload);
+        await loadSupportMessages();
+      }
+    )
+    .subscribe(function(status) {
+      console.log("Support updates:", status);
+    });
+
   // SAVE PROFILE
 
   saveButton.onclick = async function() {
@@ -936,6 +1184,7 @@ footer {
   $("logout").onclick = async function() {
     await db.removeChannel(orderChannel);
     await db.removeChannel(notificationChannel);
+    await db.removeChannel(supportChannel);
 
     const {error} = await db.auth.signOut();
 
