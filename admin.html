@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -61,11 +60,26 @@ button.gold{background:#c5a45b;color:#172b38}
 .photo-item img{width:100%;height:110px;object-fit:cover;border-radius:5px}
 .photo-item button{width:100%;margin:7px 0 0;padding:8px}
 a.muted{color:#526a7d;text-decoration:none}
+
+/* CUSTOMER SUPPORT */
+.support-ticket{border:1px solid var(--line);border-radius:10px;padding:15px;margin:14px 0;background:#fff}
+.support-ticket h3{overflow-wrap:anywhere}
+.support-meta{font-size:13px;color:var(--muted);margin:5px 0}
+.support-conversation{background:#f5f7f9;border-radius:8px;padding:12px;margin:12px 0;max-height:420px;overflow-y:auto}
+.support-message{padding:11px 13px;border-radius:9px;margin:9px 0;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap}
+.support-message.customer{background:#fff;border:1px solid var(--line);margin-right:auto}
+.support-message.admin{background:#e5eff8;border:1px solid #cbddeb;margin-left:auto}
+.support-message strong{display:block;font-size:12px;margin-bottom:5px;color:var(--navy)}
+.support-message time{display:block;font-size:11px;color:var(--muted);margin-top:7px}
+.support-reply{margin-top:12px}
+.support-reply textarea{min-height:75px}
+.support-unread{background:#fff3dc;color:#805400}
 @media(max-width:650px){
 .grid,.order-controls{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wrap{padding:15px 11px}
 .panel{padding:15px}
+.support-message{max-width:100%}
 }
 </style>
 </head>
@@ -107,7 +121,7 @@ a.muted{color:#526a7d;text-decoration:none}
   <div>
     <h1>Admin dashboard</h1>
     <div id="who" class="muted small"></div>
-    <p class="muted small">Manage products and customer orders.</p>
+    <p class="muted small">Manage products, customer orders and support messages.</p>
   </div>
   <button id="logout" class="secondary" type="button">Sign out</button>
 </div>
@@ -240,6 +254,16 @@ a.muted{color:#526a7d;text-decoration:none}
 <div id="orderItems">Loading customer orders…</div>
 </div>
 
+<!-- CUSTOMER SUPPORT INBOX -->
+<div class="panel" id="supportPanel">
+  <h2>Customer Support Inbox</h2>
+  <p class="muted small">Read customer complaints and questions, then reply directly from here.</p>
+
+  <button id="refreshSupport" class="secondary" type="button">Refresh support messages</button>
+  <div id="supportMsg" class="msg hidden"></div>
+  <div id="supportItems">Loading customer support messages…</div>
+</div>
+
 </section>
 </div>
 
@@ -256,6 +280,7 @@ let user = null;
 let existingImageUrls = [];
 let allListings = [];
 let allOrders = [];
+let allSupportMessages = [];
 let dashboardReady = false;
 const MAX_PHOTOS = 12;
 
@@ -464,6 +489,134 @@ async function loadOrders() {
   renderOrders();
 }
 
+/* CUSTOMER SUPPORT INBOX */
+
+function groupSupportTickets(messages) {
+  const groups=new Map();
+
+  messages.forEach(message=>{
+    const key=message.ticket_id||('message-'+message.id);
+
+    if(!groups.has(key)) {
+      groups.set(key,{
+        ticket_id:message.ticket_id,
+        user_id:message.user_id,
+        subject:message.subject||'Customer support request',
+        messages:[]
+      });
+    }
+
+    groups.get(key).messages.push(message);
+  });
+
+  return [...groups.values()].sort((a,b)=>{
+    const latestA=new Date(a.messages[a.messages.length-1]?.created_at||0).getTime();
+    const latestB=new Date(b.messages[b.messages.length-1]?.created_at||0).getTime();
+    return latestB-latestA;
+  });
+}
+
+function renderSupport() {
+  const root=$('supportItems');
+  const tickets=groupSupportTickets(allSupportMessages);
+
+  if(!tickets.length) {
+    root.innerHTML='<p class="muted">No customer support messages yet.</p>';
+    return;
+  }
+
+  root.innerHTML=tickets.map((ticket,index)=>{
+    const latest=ticket.messages[ticket.messages.length-1];
+    const unread=ticket.messages.some(m=>m.sender==='customer'&&!m.is_read);
+
+    return `
+      <article class="support-ticket">
+        <h3>${esc(ticket.subject)}</h3>
+        <div class="support-meta">
+          Ticket: ${esc(ticket.ticket_id||'—')}
+        </div>
+        <div class="support-meta">
+          Customer account: ${esc(ticket.user_id||'—')}
+        </div>
+        <div class="support-meta">
+          Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}
+        </div>
+        ${unread?'<span class="tag support-unread">New customer message</span>':''}
+        <p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
+        <button type="button" data-open-ticket="${index}">Open conversation</button>
+
+        <div id="support-thread-${index}" class="hidden">
+          <div class="support-conversation">
+            ${ticket.messages.map(message=>`
+              <div class="support-message ${message.sender==='admin'?'admin':'customer'}">
+                <strong>${message.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>
+                ${esc(message.message||'')}
+                <time>${message.created_at?esc(new Date(message.created_at).toLocaleString('en-NG')):''}</time>
+              </div>
+            `).join('')}
+          </div>
+
+          <form class="support-reply" data-reply-ticket="${index}">
+            <label for="reply-${index}">Your reply</label>
+            <textarea id="reply-${index}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea>
+            <button type="submit">Send reply</button>
+            <button type="button" class="secondary" data-close-ticket="${index}">Close conversation</button>
+          </form>
+          <div id="reply-msg-${index}" class="msg hidden"></div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function loadSupportMessages() {
+  $('supportItems').textContent='Loading customer support messages…';
+  $('supportMsg').classList.add('hidden');
+
+  const {data,error}=await sb.from('customer_support_messages')
+    .select('*')
+    .order('created_at',{ascending:true});
+
+  if(error) {
+    $('supportItems').textContent='Could not load support messages: '+error.message;
+    showMessage('supportMsg','Check the customer_support_messages table permissions: '+error.message,true);
+    return;
+  }
+
+  allSupportMessages=data||[];
+  renderSupport();
+}
+
+async function sendSupportReply(ticket,reply,button,index) {
+  const message=reply.trim();
+  if(!message) return;
+
+  button.disabled=true;
+  button.textContent='Sending…';
+
+  try {
+    const {error}=await sb.from('customer_support_messages').insert({
+      ticket_id:ticket.ticket_id,
+      user_id:ticket.user_id,
+      subject:ticket.subject,
+      message:message,
+      sender:'admin',
+      is_read:false
+    });
+
+    if(error) throw error;
+
+    await loadSupportMessages();
+    showMessage('supportMsg','Your reply was sent successfully.');
+
+  } catch(error) {
+    showMessage('reply-msg-'+index,'Could not send reply: '+error.message,true);
+  } finally {
+    button.disabled=false;
+    button.textContent='Send reply';
+  }
+}
+
 /* VERIFY ADMIN ACCOUNT */
 
 async function verifyAdmin() {
@@ -500,7 +653,11 @@ async function showApp() {
     $('app').classList.remove('hidden');
     dashboardReady=true;
 
-    await Promise.all([loadListings(),loadOrders()]);
+    await Promise.all([
+      loadListings(),
+      loadOrders(),
+      loadSupportMessages()
+    ]);
 
   } catch(error) {
     $('app').classList.add('hidden');
@@ -592,6 +749,7 @@ $('listingFilter').addEventListener('change',renderListings);
 $('orderSearch').addEventListener('input',renderOrders);
 $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
+$('refreshSupport').addEventListener('click',loadSupportMessages);
 
 $('images').addEventListener('change',()=>{
   updatePhotoCount();
@@ -758,6 +916,78 @@ $('orderItems').addEventListener('click',async event=>{
     button.disabled=false;
     button.textContent='Save order updates';
   }
+});
+
+/* OPEN AND CLOSE SUPPORT CONVERSATIONS */
+
+$('supportItems').addEventListener('click',async event=>{
+  const openButton=event.target.closest('[data-open-ticket]');
+  const closeButton=event.target.closest('[data-close-ticket]');
+
+  if(openButton) {
+    const index=Number(openButton.dataset.openTicket);
+    const thread=$('support-thread-'+index);
+
+    if(thread) {
+      thread.classList.toggle('hidden');
+      openButton.textContent=thread.classList.contains('hidden')
+        ?'Open conversation'
+        :'Hide conversation';
+    }
+
+    const ticket=groupSupportTickets(allSupportMessages)[index];
+
+    if(ticket) {
+      const unreadIds=ticket.messages
+        .filter(m=>m.sender==='customer'&&!m.is_read)
+        .map(m=>m.id);
+
+      if(unreadIds.length) {
+        const {error}=await sb.from('customer_support_messages')
+          .update({is_read:true})
+          .in('id',unreadIds);
+
+        if(!error) {
+          allSupportMessages=allSupportMessages.map(m=>
+            unreadIds.includes(m.id)?{...m,is_read:true}:m
+          );
+          renderSupport();
+          const refreshed=$('support-thread-'+index);
+          if(refreshed) refreshed.classList.remove('hidden');
+        }
+      }
+    }
+  }
+
+  if(closeButton) {
+    const index=Number(closeButton.dataset.closeTicket);
+    const thread=$('support-thread-'+index);
+    if(thread) thread.classList.add('hidden');
+
+    const open=$('supportItems').querySelector(`[data-open-ticket="${index}"]`);
+    if(open) open.textContent='Open conversation';
+  }
+});
+
+/* SEND ADMIN REPLIES */
+
+$('supportItems').addEventListener('submit',async event=>{
+  const form=event.target.closest('[data-reply-ticket]');
+  if(!form) return;
+
+  event.preventDefault();
+
+  const index=Number(form.dataset.replyTicket);
+  const ticket=groupSupportTickets(allSupportMessages)[index];
+  const textarea=$('reply-'+index);
+  const button=form.querySelector('button[type="submit"]');
+
+  if(!ticket||!textarea||!textarea.value.trim()) return;
+
+  const reply=textarea.value;
+  await sendSupportReply(ticket,reply,button,index);
+
+  if(!button.disabled) textarea.value='';
 });
 
 renderExistingPhotos();
