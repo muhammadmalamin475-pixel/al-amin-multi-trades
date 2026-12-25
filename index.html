@@ -1,6 +1,3 @@
-File: "index.html"
-
-Replace your existing "index.html" with the complete code below.
 
 <!doctype html>
 <html lang="en">
@@ -448,7 +445,7 @@ Replace your existing "index.html" with the complete code below.
     const requestedReturn = params.get("returnTo");
     const referralInput = document.getElementById("alamin-referral-code");
 
-    // Read a referral code from the incoming link and keep it during this visit.
+    // Capture a referral code from the link and retain it during this visit.
     const incomingReferral =
       params.get("ref") ||
       sessionStorage.getItem("alamin_referral_code") ||
