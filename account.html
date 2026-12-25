@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -175,13 +174,17 @@ button:disabled {
 }
 
 .status.delivered,
-.status.paid {
+.status.paid,
+.status.completed,
+.status.qualified,
+.status.approved {
   background:#e2f5e9;
   color:#167442;
 }
 
 .status.cancelled,
-.status.failed {
+.status.failed,
+.status.rejected {
   background:#fde9e7;
   color:#a52b22;
 }
@@ -293,7 +296,7 @@ button:disabled {
   margin-top:15px;
 }
 
-/* CUSTOMER LOYALTY WALLET */
+/* LOYALTY WALLET */
 
 .loyalty-card {
   background:linear-gradient(135deg,#172b38,#29495e);
@@ -320,7 +323,8 @@ button:disabled {
   font-size:12px;
 }
 
-.loyalty-stats {
+.loyalty-stats,
+.referral-stats {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
@@ -360,12 +364,92 @@ button:disabled {
   font-size:14px;
 }
 
-.points-earned {
-  color:var(--green);
+.points-earned {color:var(--green)}
+.points-redeemed {color:var(--red)}
+
+/* REFERRAL PROGRAMME */
+
+.referral-intro {
+  background:#f3f6f8;
+  border-radius:10px;
+  padding:16px;
+  line-height:1.6;
+  font-size:14px;
+  color:#526270;
+  margin-bottom:18px;
 }
 
-.points-redeemed {
-  color:var(--red);
+.referral-code-box {
+  background:#f3f6f8;
+  border:1px dashed #c5a45b;
+  border-radius:10px;
+  padding:17px;
+  margin:15px 0;
+}
+
+.referral-code {
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.referral-link {
+  font-size:13px;
+  color:#526270;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+}
+
+.referral-stat {
+  background:#f3f6f8;
+  border:1px solid #e3e8ec;
+  border-radius:9px;
+  padding:15px;
+}
+
+.referral-stat strong {
+  display:block;
+  font-size:22px;
+  margin-top:7px;
+}
+
+.referral-entry {
+  border-bottom:1px solid #e3e8ec;
+  padding:14px 0;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.referral-entry:last-child {
+  border-bottom:0;
+}
+
+.referral-entry strong {
+  display:block;
+}
+
+.referral-status {
+  display:inline-block;
+  border-radius:20px;
+  padding:5px 9px;
+  background:#edf1f4;
+  font-size:12px;
+  font-weight:bold;
+  text-transform:capitalize;
+}
+
+.referral-status.pending {
+  background:#fff4d9;
+  color:#805b12;
+}
+
+.referral-status.qualified,
+.referral-status.approved,
+.referral-status.completed {
+  background:#e2f5e9;
+  color:#167442;
 }
 
 /* CUSTOMER SUPPORT */
@@ -424,6 +508,7 @@ footer {
     height:85px;
   }
   .loyalty-balance {font-size:32px}
+  .referral-code {font-size:21px}
 }
 </style>
 </head>
@@ -464,14 +549,8 @@ footer {
 
   <div class="loyalty-card">
     <div class="loyalty-label">AVAILABLE POINTS</div>
-
-    <div id="loyalty-balance" class="loyalty-balance">
-      0
-    </div>
-
-    <div class="loyalty-subtitle">
-      AL-AMIN REWARDS
-    </div>
+    <div id="loyalty-balance" class="loyalty-balance">0</div>
+    <div class="loyalty-subtitle">AL-AMIN REWARDS</div>
   </div>
 
   <div class="loyalty-stats">
@@ -496,6 +575,81 @@ footer {
     Refresh Rewards
   </button>
 </section>
+
+<!-- CUSTOMER REFERRAL PROGRAMME -->
+
+<section class="card" id="referral-programme">
+  <h2>Invite Friends & Earn Rewards</h2>
+
+  <div class="referral-intro">
+    Share AL-AMIN LUXE GROUP with your friends and family.
+    When someone creates an account using your referral link,
+    their referral will appear in your dashboard.
+    <br><br>
+    Referral rewards are only credited after the required
+    qualifying activity is securely verified.
+  </div>
+
+  <h3>Your Referral Code</h3>
+
+  <div class="referral-code-box">
+    <div class="small">YOUR PERSONAL CODE</div>
+    <div id="my-referral-code" class="referral-code">
+      Loading...
+    </div>
+
+    <button id="copy-referral-code" class="secondary" disabled>
+      Copy Referral Code
+    </button>
+  </div>
+
+  <h3>Your Referral Link</h3>
+
+  <input
+    id="my-referral-link"
+    type="text"
+    readonly
+    placeholder="Your referral link will appear here"
+  >
+
+  <div class="actions">
+    <button id="copy-referral-link" class="gold" disabled>
+      Copy Referral Link
+    </button>
+
+    <button id="share-referral-link" class="secondary" disabled>
+      Share Referral Link
+    </button>
+  </div>
+
+  <p id="referral-message" class="small" aria-live="polite">
+    Preparing your referral account...
+  </p>
+
+  <div class="referral-stats">
+    <div class="referral-stat">
+      <span class="small">People Referred</span>
+      <strong id="referral-total">0</strong>
+    </div>
+
+    <div class="referral-stat">
+      <span class="small">Qualified Referrals</span>
+      <strong id="referral-qualified">0</strong>
+    </div>
+  </div>
+
+  <h3>Referral Activity</h3>
+
+  <div id="referral-history" aria-live="polite" class="small">
+    Loading referral activity...
+  </div>
+
+  <button id="refresh-referrals" class="secondary">
+    Refresh Referrals
+  </button>
+</section>
+
+<!-- CUSTOMER NOTIFICATIONS -->
 
 <section class="card">
   <h2>
@@ -546,16 +700,15 @@ footer {
     placeholder="Write your message here..."
   ></textarea>
 
-  <button id="send-support" class="gold">
-    Send Message
-  </button>
-
+  <button id="send-support" class="gold">Send Message</button>
   <button id="refresh-support" class="secondary">
     Refresh Conversation
   </button>
 
   <p id="support-status" class="small" aria-live="polite"></p>
 </section>
+
+<!-- CUSTOMER ORDERS -->
 
 <section class="card">
   <h2>My Orders</h2>
@@ -628,6 +781,22 @@ footer {
   const loyaltyRedeemed = $("loyalty-redeemed");
   const loyaltyHistory = $("loyalty-history");
   const refreshLoyalty = $("refresh-loyalty");
+
+  // REFERRAL ELEMENTS
+
+  const referralCodeBox = $("my-referral-code");
+  const referralLinkBox = $("my-referral-link");
+  const referralMessage = $("referral-message");
+  const referralTotal = $("referral-total");
+  const referralQualified = $("referral-qualified");
+  const referralHistory = $("referral-history");
+  const copyReferralCode = $("copy-referral-code");
+  const copyReferralLink = $("copy-referral-link");
+  const shareReferralLink = $("share-referral-link");
+  const refreshReferrals = $("refresh-referrals");
+
+  let myReferralCode = "";
+  let myReferralLink = "";
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
@@ -896,6 +1065,231 @@ footer {
 
   refreshLoyalty.onclick = loadLoyaltyWallet;
 
+  // CUSTOMER REFERRAL PROGRAMME
+
+  async function loadReferralCode() {
+    referralMessage.textContent = "Preparing your referral code...";
+    copyReferralCode.disabled = true;
+    copyReferralLink.disabled = true;
+    shareReferralLink.disabled = true;
+
+    try {
+      const {data, error} = await db.rpc("get_my_referral_code");
+
+      if (error) throw error;
+
+      if (!data || typeof data !== "string") {
+        throw new Error("The referral code could not be generated.");
+      }
+
+      myReferralCode = data.trim().toUpperCase();
+
+      if (!myReferralCode) {
+        throw new Error("Your referral code is empty.");
+      }
+
+      myReferralLink =
+        window.location.origin +
+        "/?ref=" +
+        encodeURIComponent(myReferralCode);
+
+      referralCodeBox.textContent = myReferralCode;
+      referralLinkBox.value = myReferralLink;
+
+      copyReferralCode.disabled = false;
+      copyReferralLink.disabled = false;
+      shareReferralLink.disabled = false;
+
+      referralMessage.textContent =
+        "Your personal referral code is ready. Share your link with friends.";
+
+    } catch (error) {
+      referralCodeBox.textContent = "Unavailable";
+      referralLinkBox.value = "";
+      referralMessage.textContent =
+        "Could not load your referral code: " + error.message;
+
+      console.error("Referral code error:", error);
+    }
+  }
+
+  async function copyReferralText(value, successMessage) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const temporary = document.createElement("textarea");
+        temporary.value = value;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+
+        const copied = document.execCommand("copy");
+        temporary.remove();
+
+        if (!copied) {
+          throw new Error("Copy was not successful.");
+        }
+      }
+
+      referralMessage.textContent = successMessage;
+
+    } catch (error) {
+      referralMessage.textContent =
+        "Copy failed. Please select and copy the text manually.";
+
+      console.error("Copy error:", error);
+    }
+  }
+
+  copyReferralCode.onclick = async function() {
+    if (!myReferralCode) return;
+
+    await copyReferralText(
+      myReferralCode,
+      "Your referral code has been copied."
+    );
+  };
+
+  copyReferralLink.onclick = async function() {
+    if (!myReferralLink) return;
+
+    await copyReferralText(
+      myReferralLink,
+      "Your referral link has been copied. Share it with your friends."
+    );
+  };
+
+  shareReferralLink.onclick = async function() {
+    if (!myReferralLink) return;
+
+    const shareData = {
+      title: "Join AL-AMIN LUXE GROUP",
+      text: "Discover cars, phones, real estate and luxury products with AL-AMIN LUXE GROUP. Use my referral link to create your account:",
+      url: myReferralLink
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        referralMessage.textContent =
+          "Referral link shared successfully.";
+      } else {
+        await copyReferralText(
+          myReferralLink,
+          "Sharing is not available on this browser. Your referral link has been copied instead."
+        );
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        referralMessage.textContent =
+          "Could not open sharing. Please copy your referral link instead.";
+      }
+    }
+  };
+
+  async function loadReferrals() {
+    referralHistory.textContent = "Loading referral activity...";
+    refreshReferrals.disabled = true;
+
+    try {
+      const {data, error} = await db
+        .from("referral_rewards")
+        .select("referral_code,reward_points,reward_status,created_at,qualified_at")
+        .eq("referrer_id", user.id)
+        .order("created_at", {ascending:false});
+
+      if (error) throw error;
+
+      const referrals = data || [];
+
+      const qualified = referrals.filter(item => {
+        const status = String(item.reward_status || "")
+          .toLowerCase();
+
+        return [
+          "qualified",
+          "approved",
+          "completed",
+          "paid"
+        ].includes(status);
+      }).length;
+
+      referralTotal.textContent =
+        referrals.length.toLocaleString("en-NG");
+
+      referralQualified.textContent =
+        qualified.toLocaleString("en-NG");
+
+      referralHistory.replaceChildren();
+
+      if (referrals.length === 0) {
+        referralHistory.textContent =
+          "No referrals yet. Share your personal link to invite your first customer.";
+        return;
+      }
+
+      referrals.forEach((item, index) => {
+        const entry = document.createElement("div");
+        entry.className = "referral-entry";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Referral #" + (index + 1);
+
+        const statusText = String(item.reward_status || "pending")
+          .toLowerCase()
+          .replace(/_/g, " ");
+
+        const status = document.createElement("span");
+        status.className =
+          "referral-status " +
+          statusText.replace(/[^a-z0-9_-]/g, "");
+        status.textContent = statusText;
+
+        const points = document.createElement("div");
+        points.textContent =
+          "Reward points: " + Number(item.reward_points || 0);
+
+        const date = document.createElement("div");
+        date.className = "small";
+        date.textContent = item.created_at
+          ? "Joined: " +
+            new Date(item.created_at).toLocaleDateString("en-NG")
+          : "";
+
+        entry.append(heading, status, points, date);
+
+        if (item.qualified_at) {
+          const qualifiedDate = document.createElement("div");
+          qualifiedDate.className = "small";
+          qualifiedDate.textContent =
+            "Qualified: " +
+            new Date(item.qualified_at).toLocaleDateString("en-NG");
+          entry.appendChild(qualifiedDate);
+        }
+
+        referralHistory.appendChild(entry);
+      });
+
+    } catch (error) {
+      referralHistory.textContent =
+        "Could not load referral activity: " + error.message;
+
+      console.error("Referral history error:", error);
+
+    } finally {
+      refreshReferrals.disabled = false;
+    }
+  }
+
+  refreshReferrals.onclick = async function() {
+    await Promise.all([
+      loadReferralCode(),
+      loadReferrals()
+    ]);
+  };
+
   // CUSTOMER NOTIFICATIONS
 
   async function loadNotifications() {
@@ -918,7 +1312,6 @@ footer {
       ).length;
 
       unreadCount.textContent = unread + " unread";
-
       markAllReadButton.disabled = unread === 0;
 
       if (!notifications || notifications.length === 0) {
@@ -1234,7 +1627,6 @@ footer {
       "You are viewing your latest support conversation.";
 
     supportBox.appendChild(note);
-
     supportBox.scrollTop = supportBox.scrollHeight;
   }
 
@@ -1304,7 +1696,9 @@ footer {
     loadOrders(),
     loadNotifications(),
     loadSupportMessages(),
-    loadLoyaltyWallet()
+    loadLoyaltyWallet(),
+    loadReferralCode(),
+    loadReferrals()
   ]);
 
   // LIVE CUSTOMER ORDER UPDATES
@@ -1392,6 +1786,27 @@ footer {
       console.log("Loyalty updates:", status);
     });
 
+  // LIVE REFERRAL UPDATES
+
+  const referralChannel = db
+    .channel("customer-referrals-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "referral_rewards",
+        filter: "referrer_id=eq." + user.id
+      },
+      async function(payload) {
+        console.log("Referral update received:", payload);
+        await loadReferrals();
+      }
+    )
+    .subscribe(function(status) {
+      console.log("Referral updates:", status);
+    });
+
   // SAVE PROFILE
 
   saveButton.onclick = async function() {
@@ -1437,7 +1852,8 @@ footer {
       db.removeChannel(orderChannel),
       db.removeChannel(notificationChannel),
       db.removeChannel(supportChannel),
-      db.removeChannel(loyaltyChannel)
+      db.removeChannel(loyaltyChannel),
+      db.removeChannel(referralChannel)
     ]);
 
     const {error} = await db.auth.signOut();
