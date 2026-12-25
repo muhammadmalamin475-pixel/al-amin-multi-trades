@@ -114,8 +114,39 @@ button:disabled {
   margin:14px 0;
 }
 
+.product-row {
+  display:flex;
+  gap:15px;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.product-image {
+  width:105px;
+  height:105px;
+  object-fit:cover;
+  border-radius:9px;
+  background:#edf1f4;
+  border:1px solid #e3e8ec;
+  flex-shrink:0;
+}
+
+.image-missing {
+  width:105px;
+  height:105px;
+  border-radius:9px;
+  background:#edf1f4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  flex-shrink:0;
+}
+
 .order h3 {
-  margin:0 0 10px;
+  margin:0 0 8px;
   font-size:17px;
 }
 
@@ -222,6 +253,11 @@ footer {
   .card {padding:17px}
   .tracker {gap:2px}
   .step {font-size:9px}
+  .product-image,
+  .image-missing {
+    width:85px;
+    height:85px;
+  }
 }
 </style>
 </head>
@@ -238,9 +274,7 @@ footer {
 <section class="card">
   <h2>My Profile</h2>
 
-  <p id="customer-email" class="small">
-    Loading account...
-  </p>
+  <p id="customer-email" class="small">Loading account...</p>
 
   <label for="full-name">Full Name</label>
   <input id="full-name" placeholder="Enter your full name">
@@ -248,9 +282,7 @@ footer {
   <label for="phone">Phone Number</label>
   <input id="phone" type="tel" placeholder="+234...">
 
-  <button id="save-profile" class="gold">
-    Save Profile
-  </button>
+  <button id="save-profile" class="gold">Save Profile</button>
 
   <p id="message" aria-live="polite"></p>
 </section>
@@ -259,7 +291,7 @@ footer {
   <h2>My Orders</h2>
 
   <p class="small">
-    View your purchases and follow their delivery progress.
+    View your purchases, product pictures and delivery progress.
   </p>
 
   <button id="refresh-orders" class="secondary">
@@ -309,8 +341,7 @@ footer {
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
-    message.textContent =
-      "Database configuration is missing.";
+    message.textContent = "Database configuration is missing.";
     return;
   }
 
@@ -354,28 +385,23 @@ footer {
 
   function formatMoney(amount) {
     const number = Number(amount);
-
     if (!Number.isFinite(number)) return "To be confirmed";
-
     return "₦" + number.toLocaleString("en-NG");
   }
 
   function makeStatus(value) {
     const status = String(value || "pending")
-      .toLowerCase()
-      .trim();
+      .toLowerCase().trim();
 
     const span = document.createElement("span");
     span.className = "status " +
       status.replace(/[^a-z0-9_-]/g, "");
 
     span.textContent = status.replace(/_/g, " ");
-
     return span;
   }
 
   function makeTracker(orderStatus) {
-
     const steps = [
       "pending",
       "processing",
@@ -384,11 +410,9 @@ footer {
     ];
 
     const current = String(orderStatus || "pending")
-      .toLowerCase()
-      .trim();
+      .toLowerCase().trim();
 
     const currentIndex = steps.indexOf(current);
-
     const tracker = document.createElement("div");
     tracker.className = "tracker";
 
@@ -410,7 +434,6 @@ footer {
     }
 
     steps.forEach((step, index) => {
-
       const item = document.createElement("div");
       item.className = "step";
 
@@ -432,102 +455,197 @@ footer {
     return tracker;
   }
 
-  async function loadOrders() {
+  function getFirstImage(imageUrls) {
+    if (Array.isArray(imageUrls)) {
+      return imageUrls.find(url =>
+        typeof url === "string" && url.trim()
+      ) || "";
+    }
 
+    if (typeof imageUrls === "string") {
+      const value = imageUrls.trim();
+
+      if (!value) return "";
+
+      try {
+        const parsed = JSON.parse(value);
+        if (Array.isArray(parsed)) {
+          return parsed.find(url =>
+            typeof url === "string" && url.trim()
+          ) || "";
+        }
+      } catch (_) {
+        return value;
+      }
+    }
+
+    return "";
+  }
+
+  function makeProductImage(url) {
+    if (url && /^https?:\/\//i.test(url)) {
+      const image = document.createElement("img");
+      image.className = "product-image";
+      image.alt = "Purchased product";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      image.src = url;
+
+      image.onerror = function() {
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-missing";
+        placeholder.textContent = "Image unavailable";
+        image.replaceWith(placeholder);
+      };
+
+      return image;
+    }
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "image-missing";
+    placeholder.textContent = "Image unavailable";
+    return placeholder;
+  }
+
+  async function loadOrders() {
     ordersBox.textContent = "Loading your orders...";
     refreshButton.disabled = true;
     refreshButton.textContent = "Refreshing...";
 
-    const {data:orders, error} = await db
-      .from("customer_orders")
-      .select("*")
-      .eq("user_id", user.id)
-      .order("created_at", {ascending:false});
+    try {
+      const {data:orders, error} = await db
+        .from("customer_orders")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", {ascending:false});
 
-    refreshButton.disabled = false;
-    refreshButton.textContent = "Refresh Orders";
+      if (error) throw error;
 
-    if (error) {
+      ordersBox.replaceChildren();
+
+      if (!orders || orders.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+          "You have no orders yet. Visit our store to discover something special.";
+        ordersBox.appendChild(empty);
+        return;
+      }
+
+      // Retrieve product pictures using each order's listing_id.
+      const listingIds = [...new Set(
+        orders
+          .map(order => order.listing_id)
+          .filter(Boolean)
+      )];
+
+      let listingsById = {};
+
+      if (listingIds.length) {
+        const {data:listings, error:listingError} = await db
+          .from("listings")
+          .select("id,image_urls")
+          .in("id", listingIds);
+
+        if (!listingError && listings) {
+          listings.forEach(listing => {
+            listingsById[String(listing.id)] = listing;
+          });
+        } else {
+          console.warn("Product pictures could not be loaded:",
+            listingError?.message);
+        }
+      }
+
+      orders.forEach(order => {
+        const card = document.createElement("article");
+        card.className = "order";
+
+        const listing = order.listing_id
+          ? listingsById[String(order.listing_id)]
+          : null;
+
+        const imageUrl = getFirstImage(listing?.image_urls);
+
+        const productRow = document.createElement("div");
+        productRow.className = "product-row";
+
+        productRow.appendChild(makeProductImage(imageUrl));
+
+        const productInfo = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent =
+          order.product_name || "Product Order";
+
+        const category = document.createElement("p");
+        category.className = "small";
+        category.textContent = listing
+          ? "Product image loaded from your store"
+          : "Product order";
+
+        productInfo.append(title, category);
+        productRow.appendChild(productInfo);
+
+        const details = document.createElement("div");
+        details.className = "order-details";
+
+        const number = document.createElement("div");
+        number.textContent =
+          "Order Number: " + (order.order_number || "Pending");
+
+        const quantity = document.createElement("div");
+        quantity.textContent =
+          "Quantity: " + (order.quantity || 1);
+
+        const total = document.createElement("div");
+        total.textContent =
+          "Total: " + formatMoney(order.total_amount);
+
+        const date = document.createElement("div");
+        date.textContent = order.created_at
+          ? "Date: " + new Date(order.created_at)
+              .toLocaleDateString("en-NG")
+          : "Date: Not available";
+
+        details.append(number, quantity, total, date);
+
+        const paymentLabel = document.createElement("p");
+        paymentLabel.textContent = "Payment: ";
+        paymentLabel.appendChild(
+          makeStatus(order.payment_status)
+        );
+
+        const orderLabel = document.createElement("p");
+        orderLabel.textContent = "Order status: ";
+        orderLabel.appendChild(
+          makeStatus(order.order_status)
+        );
+
+        card.append(
+          productRow,
+          details,
+          paymentLabel,
+          orderLabel,
+          makeTracker(order.order_status)
+        );
+
+        ordersBox.appendChild(card);
+      });
+
+    } catch (error) {
       ordersBox.textContent =
         "Could not load orders: " + error.message;
-      return;
+    } finally {
+      refreshButton.disabled = false;
+      refreshButton.textContent = "Refresh Orders";
     }
-
-    ordersBox.replaceChildren();
-
-    if (!orders || orders.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent =
-        "You have no orders yet. Visit our store to discover something special.";
-      ordersBox.appendChild(empty);
-      return;
-    }
-
-    orders.forEach(order => {
-
-      const card = document.createElement("article");
-      card.className = "order";
-
-      const title = document.createElement("h3");
-      title.textContent = order.product_name || "Product Order";
-
-      const details = document.createElement("div");
-      details.className = "order-details";
-
-      const number = document.createElement("div");
-      number.textContent =
-        "Order Number: " + (order.order_number || "Pending");
-
-      const quantity = document.createElement("div");
-      quantity.textContent =
-        "Quantity: " + (order.quantity || 1);
-
-      const total = document.createElement("div");
-      total.textContent =
-        "Total: " + formatMoney(order.total_amount);
-
-      const date = document.createElement("div");
-      date.textContent = order.created_at
-        ? "Date: " + new Date(order.created_at).toLocaleDateString("en-NG")
-        : "Date: Not available";
-
-      details.append(number, quantity, total, date);
-
-      const paymentLabel = document.createElement("p");
-      paymentLabel.textContent = "Payment: ";
-
-      paymentLabel.appendChild(
-        makeStatus(order.payment_status)
-      );
-
-      const orderLabel = document.createElement("p");
-      orderLabel.textContent = "Order status: ";
-
-      orderLabel.appendChild(
-        makeStatus(order.order_status)
-      );
-
-      const tracker = makeTracker(order.order_status);
-
-      card.append(
-        title,
-        details,
-        paymentLabel,
-        orderLabel,
-        tracker
-      );
-
-      ordersBox.appendChild(card);
-    });
   }
 
   refreshButton.onclick = loadOrders;
-
   await loadOrders();
 
   saveButton.onclick = async function() {
-
     const full_name = $("full-name").value.trim();
     const phone = $("phone").value.trim();
 
@@ -564,11 +682,11 @@ footer {
   };
 
   $("logout").onclick = async function() {
-
     const {error} = await db.auth.signOut();
 
     if (error) {
-      message.textContent = "Logout error: " + error.message;
+      message.textContent =
+        "Logout error: " + error.message;
       return;
     }
 
