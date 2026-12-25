@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,38 +17,25 @@
   --red:#c0392b;
 }
 * {box-sizing:border-box}
-
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--navy);
 }
-
 header {
   background:var(--navy);
   color:white;
   padding:25px 15px;
   text-align:center;
 }
-
 header h1 {
   margin:0;
   font-size:23px;
   letter-spacing:1px;
 }
-
-header p {
-  margin:8px 0 0;
-  color:#d6e0e6;
-}
-
-main {
-  max-width:850px;
-  margin:25px auto;
-  padding:15px;
-}
-
+header p {margin:8px 0 0;color:#d6e0e6}
+main {max-width:850px;margin:25px auto;padding:15px}
 .card {
   background:white;
   padding:22px;
@@ -55,13 +43,8 @@ main {
   margin-bottom:20px;
   box-shadow:0 3px 15px #0000000c;
 }
-
-h2 {
-  margin:0 0 17px;
-  font-size:20px;
-}
-
-input, textarea {
+h2 {margin:0 0 17px;font-size:20px}
+input,textarea {
   width:100%;
   padding:13px;
   margin:8px 0 15px;
@@ -70,12 +53,7 @@ input, textarea {
   font-size:16px;
   font-family:Arial,sans-serif;
 }
-
-textarea {
-  min-height:110px;
-  resize:vertical;
-}
-
+textarea {min-height:110px;resize:vertical}
 button {
   background:var(--navy);
   color:white;
@@ -86,427 +64,172 @@ button {
   font-size:14px;
   font-weight:bold;
 }
-
-button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-
-.gold {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.secondary {
-  background:#e9eef2;
-  color:var(--navy);
-}
-
-#message {
-  font-size:14px;
-  line-height:1.5;
-}
-
-.small {
-  font-size:13px;
-  color:var(--muted);
-}
-
+button:disabled {opacity:.6;cursor:not-allowed}
+.gold {background:var(--gold);color:var(--navy)}
+.secondary {background:#e9eef2;color:var(--navy)}
+#message {font-size:14px;line-height:1.5}
+.small {font-size:13px;color:var(--muted)}
 .order {
   border:1px solid #e3e8ec;
   border-radius:10px;
   padding:17px;
   margin:14px 0;
 }
-
-.product-row {
-  display:flex;
-  gap:15px;
-  align-items:center;
-  margin-bottom:15px;
-}
-
+.product-row {display:flex;gap:15px;align-items:center;margin-bottom:15px}
 .product-image {
-  width:105px;
-  height:105px;
-  object-fit:cover;
-  border-radius:9px;
-  background:#edf1f4;
-  border:1px solid #e3e8ec;
-  flex-shrink:0;
+  width:105px;height:105px;object-fit:cover;
+  border-radius:9px;background:#edf1f4;
+  border:1px solid #e3e8ec;flex-shrink:0;
 }
-
 .image-missing {
-  width:105px;
-  height:105px;
-  border-radius:9px;
-  background:#edf1f4;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  flex-shrink:0;
+  width:105px;height:105px;border-radius:9px;
+  background:#edf1f4;display:flex;align-items:center;
+  justify-content:center;text-align:center;
+  color:var(--muted);font-size:12px;flex-shrink:0;
 }
-
-.order h3 {
-  margin:0 0 8px;
-  font-size:17px;
-}
-
-.order-details {
-  font-size:14px;
-  line-height:1.8;
-  color:#526270;
-}
-
+.order h3 {margin:0 0 8px;font-size:17px}
+.order-details {font-size:14px;line-height:1.8;color:#526270}
 .status {
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:20px;
-  background:#edf1f4;
-  color:#435363;
-  font-size:12px;
-  font-weight:bold;
-  text-transform:capitalize;
-  margin:4px 4px 4px 0;
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  background:#edf1f4;color:#435363;font-size:12px;
+  font-weight:bold;text-transform:capitalize;margin:4px 4px 4px 0;
 }
-
-.status.delivered,
-.status.paid,
-.status.completed,
-.status.qualified,
-.status.approved {
-  background:#e2f5e9;
-  color:#167442;
+.status.delivered,.status.paid,.status.completed,
+.status.qualified,.status.approved {
+  background:#e2f5e9;color:#167442;
 }
-
-.status.cancelled,
-.status.failed,
-.status.rejected {
-  background:#fde9e7;
-  color:#a52b22;
+.status.cancelled,.status.failed,.status.rejected {
+  background:#fde9e7;color:#a52b22;
 }
-
-.tracker {
-  display:flex;
-  justify-content:space-between;
-  gap:5px;
-  margin:20px 0 8px;
-}
-
-.step {
-  flex:1;
-  text-align:center;
-  font-size:10px;
-  color:#8996a0;
-  position:relative;
-}
-
+.tracker {display:flex;justify-content:space-between;gap:5px;margin:20px 0 8px}
+.step {flex:1;text-align:center;font-size:10px;color:#8996a0;position:relative}
 .step-dot {
-  width:19px;
-  height:19px;
-  border-radius:50%;
-  background:#dce2e7;
-  margin:0 auto 7px;
-  position:relative;
-  z-index:1;
+  width:19px;height:19px;border-radius:50%;
+  background:#dce2e7;margin:0 auto 7px;position:relative;z-index:1;
 }
-
-.step.done {
-  color:var(--green);
-  font-weight:bold;
-}
-
-.step.done .step-dot {
-  background:var(--green);
-}
-
+.step.done {color:var(--green);font-weight:bold}
+.step.done .step-dot {background:var(--green)}
 .step:not(:last-child)::after {
-  content:"";
-  height:3px;
-  background:#dce2e7;
-  position:absolute;
-  top:8px;
-  left:60%;
-  width:80%;
+  content:"";height:3px;background:#dce2e7;
+  position:absolute;top:8px;left:60%;width:80%;
 }
-
-.step.done:not(:last-child)::after {
-  background:var(--green);
-}
-
+.step.done:not(:last-child)::after {background:var(--green)}
 .notification {
-  border:1px solid #e3e8ec;
-  border-left:4px solid var(--gold);
-  border-radius:9px;
-  padding:15px;
-  margin:12px 0;
-  background:white;
+  border:1px solid #e3e8ec;border-left:4px solid var(--gold);
+  border-radius:9px;padding:15px;margin:12px 0;background:white;
 }
-
-.notification.unread {
-  background:#f1f6fa;
-  border-left-color:var(--navy);
-}
-
-.notification h3 {
-  margin:0 0 7px;
-  font-size:16px;
-}
-
-.notification p {
-  margin:5px 0;
-  font-size:14px;
-  line-height:1.5;
-  color:#526270;
-}
-
-.notification .small {
-  font-size:12px;
-}
-
-.notification-actions {
-  margin-top:10px;
-}
-
+.notification.unread {background:#f1f6fa;border-left-color:var(--navy)}
+.notification h3 {margin:0 0 7px;font-size:16px}
+.notification p {margin:5px 0;font-size:14px;line-height:1.5;color:#526270}
+.notification .small {font-size:12px}
+.notification-actions {margin-top:10px}
 .unread-count {
-  display:inline-block;
-  background:#e2f5e9;
-  color:#167442;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  margin-left:7px;
+  display:inline-block;background:#e2f5e9;color:#167442;
+  padding:5px 10px;border-radius:20px;font-size:12px;
+  font-weight:bold;margin-left:7px;
 }
-
-.empty {
-  padding:20px 5px;
-  text-align:center;
-  color:var(--muted);
-  line-height:1.6;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:15px;
-}
+.empty {padding:20px 5px;text-align:center;color:var(--muted);line-height:1.6}
+.actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
 
 /* LOYALTY WALLET */
-
 .loyalty-card {
   background:linear-gradient(135deg,#172b38,#29495e);
-  color:white;
-  padding:23px;
-  border-radius:12px;
-  margin:15px 0;
+  color:white;padding:23px;border-radius:12px;margin:15px 0;
 }
-
-.loyalty-label {
-  color:#d6e0e6;
-  font-size:12px;
-  letter-spacing:1px;
+.loyalty-label {color:#d6e0e6;font-size:12px;letter-spacing:1px}
+.loyalty-balance {font-size:38px;font-weight:bold;margin:10px 0}
+.loyalty-subtitle {color:#d6e0e6;font-size:12px}
+.loyalty-stats,.referral-stats {
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;
 }
-
-.loyalty-balance {
-  font-size:38px;
-  font-weight:bold;
-  margin:10px 0;
-}
-
-.loyalty-subtitle {
-  color:#d6e0e6;
-  font-size:12px;
-}
-
-.loyalty-stats,
-.referral-stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:18px 0;
-}
-
 .loyalty-stat {
-  background:#f3f6f8;
-  border:1px solid #e3e8ec;
-  border-radius:9px;
-  padding:15px;
+  background:#f3f6f8;border:1px solid #e3e8ec;
+  border-radius:9px;padding:15px;
 }
-
-.loyalty-stat strong {
-  display:block;
-  font-size:20px;
-  margin-top:7px;
-}
-
-.loyalty-entry {
-  padding:13px 0;
-  border-bottom:1px solid #e3e8ec;
-}
-
-.loyalty-entry:last-child {
-  border-bottom:0;
-}
-
-.loyalty-entry-title {
-  font-weight:bold;
-  font-size:14px;
-}
-
-.loyalty-points {
-  font-weight:bold;
-  margin:6px 0;
-  font-size:14px;
-}
-
+.loyalty-stat strong {display:block;font-size:20px;margin-top:7px}
+.loyalty-entry {padding:13px 0;border-bottom:1px solid #e3e8ec}
+.loyalty-entry:last-child {border-bottom:0}
+.loyalty-entry-title {font-weight:bold;font-size:14px}
+.loyalty-points {font-weight:bold;margin:6px 0;font-size:14px}
 .points-earned {color:var(--green)}
 .points-redeemed {color:var(--red)}
 
-/* REFERRAL PROGRAMME */
-
-.referral-intro {
-  background:#f3f6f8;
-  border-radius:10px;
-  padding:16px;
-  line-height:1.6;
-  font-size:14px;
-  color:#526270;
-  margin-bottom:18px;
+/* LOYALTY REDEMPTION */
+.redemption-box {
+  background:#f3f6f8;border:1px solid #e3e8ec;
+  border-radius:10px;padding:17px;margin:18px 0;
 }
-
-.referral-code-box {
-  background:#f3f6f8;
-  border:1px dashed #c5a45b;
-  border-radius:10px;
-  padding:17px;
-  margin:15px 0;
+.redemption-box label {
+  display:block;font-weight:bold;font-size:14px;margin-bottom:5px;
 }
-
-.referral-code {
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin:10px 0;
-  overflow-wrap:anywhere;
+.redemption-estimate {font-size:14px;color:#526270;margin:8px 0 15px}
+.redemption-entry {
+  border-bottom:1px solid #e3e8ec;padding:14px 0;
+  font-size:14px;line-height:1.7;
 }
-
-.referral-link {
-  font-size:13px;
-  color:#526270;
-  overflow-wrap:anywhere;
-  line-height:1.5;
-}
-
-.referral-stat {
-  background:#f3f6f8;
-  border:1px solid #e3e8ec;
-  border-radius:9px;
-  padding:15px;
-}
-
-.referral-stat strong {
-  display:block;
-  font-size:22px;
-  margin-top:7px;
-}
-
-.referral-entry {
-  border-bottom:1px solid #e3e8ec;
-  padding:14px 0;
-  font-size:14px;
-  line-height:1.7;
-}
-
-.referral-entry:last-child {
-  border-bottom:0;
-}
-
-.referral-entry strong {
-  display:block;
-}
-
-.referral-status {
-  display:inline-block;
-  border-radius:20px;
-  padding:5px 9px;
-  background:#edf1f4;
-  font-size:12px;
-  font-weight:bold;
+.redemption-entry:last-child {border-bottom:0}
+.redemption-entry strong {display:block}
+.redemption-status {
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#edf1f4;font-size:12px;font-weight:bold;
   text-transform:capitalize;
 }
-
-.referral-status.pending {
-  background:#fff4d9;
-  color:#805b12;
+.redemption-status.approved,.redemption-status.completed {
+  background:#e2f5e9;color:#167442;
 }
+.redemption-status.rejected {background:#fde9e7;color:#a52b22}
+.redemption-status.pending {background:#fff4d9;color:#805b12}
 
-.referral-status.qualified,
-.referral-status.approved,
-.referral-status.completed {
-  background:#e2f5e9;
-  color:#167442;
+/* REFERRAL PROGRAMME */
+.referral-intro {
+  background:#f3f6f8;border-radius:10px;padding:16px;
+  line-height:1.6;font-size:14px;color:#526270;margin-bottom:18px;
+}
+.referral-code-box {
+  background:#f3f6f8;border:1px dashed #c5a45b;
+  border-radius:10px;padding:17px;margin:15px 0;
+}
+.referral-code {
+  font-size:25px;font-weight:bold;letter-spacing:2px;
+  margin:10px 0;overflow-wrap:anywhere;
+}
+.referral-link {font-size:13px;color:#526270;overflow-wrap:anywhere;line-height:1.5}
+.referral-stat {
+  background:#f3f6f8;border:1px solid #e3e8ec;
+  border-radius:9px;padding:15px;
+}
+.referral-stat strong {display:block;font-size:22px;margin-top:7px}
+.referral-entry {border-bottom:1px solid #e3e8ec;padding:14px 0;font-size:14px;line-height:1.7}
+.referral-entry:last-child {border-bottom:0}
+.referral-entry strong {display:block}
+.referral-status {
+  display:inline-block;border-radius:20px;padding:5px 9px;
+  background:#edf1f4;font-size:12px;font-weight:bold;text-transform:capitalize;
+}
+.referral-status.pending {background:#fff4d9;color:#805b12}
+.referral-status.qualified,.referral-status.approved,.referral-status.completed {
+  background:#e2f5e9;color:#167442;
 }
 
 /* CUSTOMER SUPPORT */
-
 .support-message {
-  padding:12px 14px;
-  border-radius:10px;
-  margin:12px 0;
-  max-width:90%;
-  line-height:1.5;
-  font-size:14px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+  padding:12px 14px;border-radius:10px;margin:12px 0;
+  max-width:90%;line-height:1.5;font-size:14px;
+  white-space:pre-wrap;overflow-wrap:anywhere;
 }
-
-.support-message.customer {
-  background:#eaf1f6;
-  margin-left:auto;
-}
-
-.support-message.admin {
-  background:#e2f5e9;
-  margin-right:auto;
-}
-
-.support-message small {
-  display:block;
-  margin-top:7px;
-  color:#71808c;
-  font-size:11px;
-}
-
+.support-message.customer {background:#eaf1f6;margin-left:auto}
+.support-message.admin {background:#e2f5e9;margin-right:auto}
+.support-message small {display:block;margin-top:7px;color:#71808c;font-size:11px}
 .support-conversation {
-  max-height:450px;
-  overflow-y:auto;
-  padding:5px;
-  margin:12px 0;
-  border:1px solid #e3e8ec;
-  border-radius:9px;
+  max-height:450px;overflow-y:auto;padding:5px;
+  margin:12px 0;border:1px solid #e3e8ec;border-radius:9px;
 }
-
-footer {
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
-  font-size:12px;
-}
-
+footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:450px) {
   .card {padding:17px}
   .tracker {gap:2px}
   .step {font-size:9px}
-  .product-image,
-  .image-missing {
-    width:85px;
-    height:85px;
-  }
+  .product-image,.image-missing {width:85px;height:85px}
   .loyalty-balance {font-size:32px}
   .referral-code {font-size:21px}
 }
@@ -514,7 +237,6 @@ footer {
 </head>
 
 <body>
-
 <header>
   <h1>AL-AMIN LUXE GROUP</h1>
   <p>My Customer Dashboard</p>
@@ -524,63 +246,61 @@ footer {
 
 <section class="card">
   <h2>My Profile</h2>
-
   <p id="customer-email" class="small">Loading account...</p>
-
   <label for="full-name">Full Name</label>
   <input id="full-name" placeholder="Enter your full name">
-
   <label for="phone">Phone Number</label>
   <input id="phone" type="tel" placeholder="+234...">
-
   <button id="save-profile" class="gold">Save Profile</button>
-
   <p id="message" aria-live="polite"></p>
 </section>
 
-<!-- CUSTOMER LOYALTY WALLET -->
-
 <section class="card" id="loyalty-wallet">
   <h2>My Loyalty Wallet</h2>
-
-  <p class="small">
-    Earn rewards when you shop with AL-AMIN LUXE GROUP.
-  </p>
-
+  <p class="small">Earn rewards when you shop with AL-AMIN LUXE GROUP.</p>
   <div class="loyalty-card">
     <div class="loyalty-label">AVAILABLE POINTS</div>
     <div id="loyalty-balance" class="loyalty-balance">0</div>
     <div class="loyalty-subtitle">AL-AMIN REWARDS</div>
   </div>
-
   <div class="loyalty-stats">
     <div class="loyalty-stat">
       <span class="small">Total Points Earned</span>
       <strong id="loyalty-earned">0</strong>
     </div>
-
     <div class="loyalty-stat">
       <span class="small">Total Points Redeemed</span>
       <strong id="loyalty-redeemed">0</strong>
     </div>
   </div>
-
   <h3>Recent Points Activity</h3>
-
-  <div id="loyalty-history" aria-live="polite" class="small">
-    Loading rewards history...
-  </div>
-
-  <button id="refresh-loyalty" class="secondary">
-    Refresh Rewards
-  </button>
+  <div id="loyalty-history" aria-live="polite" class="small">Loading rewards history...</div>
+  <button id="refresh-loyalty" class="secondary">Refresh Rewards</button>
 </section>
 
-<!-- CUSTOMER REFERRAL PROGRAMME -->
+<!-- LOYALTY REDEMPTION -->
+<section class="card" id="loyalty-redemption">
+  <h2>Redeem Your Points</h2>
+  <p class="small">
+    Convert your loyalty points into a discount request.
+    Every 100 points is worth ₦100.
+  </p>
+  <div class="redemption-box">
+    <label for="redemption-points">Points you want to redeem</label>
+    <input id="redemption-points" type="number" min="100" step="100" placeholder="Example: 100">
+    <p class="redemption-estimate">
+      Estimated discount: <strong id="redemption-estimate">₦0</strong>
+    </p>
+    <button id="request-redemption" class="gold">Request Redemption</button>
+    <p id="redemption-message" class="small" aria-live="polite"></p>
+  </div>
+  <h3>My Redemption Requests</h3>
+  <div id="redemption-history" aria-live="polite">Loading redemption requests...</div>
+  <button id="refresh-redemptions" class="secondary">Refresh Redemption Requests</button>
+</section>
 
 <section class="card" id="referral-programme">
   <h2>Invite Friends & Earn Rewards</h2>
-
   <div class="referral-intro">
     Share AL-AMIN LUXE GROUP with your friends and family.
     When someone creates an account using your referral link,
@@ -589,163 +309,75 @@ footer {
     Referral rewards are only credited after the required
     qualifying activity is securely verified.
   </div>
-
   <h3>Your Referral Code</h3>
-
   <div class="referral-code-box">
     <div class="small">YOUR PERSONAL CODE</div>
-    <div id="my-referral-code" class="referral-code">
-      Loading...
-    </div>
-
-    <button id="copy-referral-code" class="secondary" disabled>
-      Copy Referral Code
-    </button>
+    <div id="my-referral-code" class="referral-code">Loading...</div>
+    <button id="copy-referral-code" class="secondary" disabled>Copy Referral Code</button>
   </div>
-
   <h3>Your Referral Link</h3>
-
-  <input
-    id="my-referral-link"
-    type="text"
-    readonly
-    placeholder="Your referral link will appear here"
-  >
-
+  <input id="my-referral-link" type="text" readonly placeholder="Your referral link will appear here">
   <div class="actions">
-    <button id="copy-referral-link" class="gold" disabled>
-      Copy Referral Link
-    </button>
-
-    <button id="share-referral-link" class="secondary" disabled>
-      Share Referral Link
-    </button>
+    <button id="copy-referral-link" class="gold" disabled>Copy Referral Link</button>
+    <button id="share-referral-link" class="secondary" disabled>Share Referral Link</button>
   </div>
-
-  <p id="referral-message" class="small" aria-live="polite">
-    Preparing your referral account...
-  </p>
-
+  <p id="referral-message" class="small" aria-live="polite">Preparing your referral account...</p>
   <div class="referral-stats">
     <div class="referral-stat">
       <span class="small">People Referred</span>
       <strong id="referral-total">0</strong>
     </div>
-
     <div class="referral-stat">
       <span class="small">Qualified Referrals</span>
       <strong id="referral-qualified">0</strong>
     </div>
   </div>
-
   <h3>Referral Activity</h3>
-
-  <div id="referral-history" aria-live="polite" class="small">
-    Loading referral activity...
-  </div>
-
-  <button id="refresh-referrals" class="secondary">
-    Refresh Referrals
-  </button>
+  <div id="referral-history" aria-live="polite" class="small">Loading referral activity...</div>
+  <button id="refresh-referrals" class="secondary">Refresh Referrals</button>
 </section>
-
-<!-- CUSTOMER NOTIFICATIONS -->
 
 <section class="card">
-  <h2>
-    Notifications
-    <span id="unread-count" class="unread-count">0 unread</span>
-  </h2>
-
-  <p class="small">
-    Get updates when your payment is confirmed or your order status changes.
-  </p>
-
-  <button id="refresh-notifications" class="secondary">
-    Refresh Notifications
-  </button>
-
-  <button id="mark-all-read" class="gold">
-    Mark All as Read
-  </button>
-
-  <div id="my-notifications" aria-live="polite">
-    Loading notifications...
-  </div>
+  <h2>Notifications <span id="unread-count" class="unread-count">0 unread</span></h2>
+  <p class="small">Get updates when your payment is confirmed or your order status changes.</p>
+  <button id="refresh-notifications" class="secondary">Refresh Notifications</button>
+  <button id="mark-all-read" class="gold">Mark All as Read</button>
+  <div id="my-notifications" aria-live="polite">Loading notifications...</div>
 </section>
-
-<!-- CUSTOMER SUPPORT CENTRE -->
 
 <section class="card">
   <h2>Customer Support Centre</h2>
-
-  <p class="small">
-    Need assistance? Send us a message or complaint.
-    Our support team will reply here.
-  </p>
-
-  <div id="support-messages" class="support-conversation" aria-live="polite">
-    Loading your support conversation...
-  </div>
-
+  <p class="small">Need assistance? Send us a message or complaint. Our support team will reply here.</p>
+  <div id="support-messages" class="support-conversation" aria-live="polite">Loading your support conversation...</div>
   <label for="support-subject">Subject</label>
-  <input
-    id="support-subject"
-    placeholder="e.g. Payment issue, delivery, product enquiry"
-  >
-
+  <input id="support-subject" placeholder="e.g. Payment issue, delivery, product enquiry">
   <label for="support-text">Your Message</label>
-  <textarea
-    id="support-text"
-    placeholder="Write your message here..."
-  ></textarea>
-
+  <textarea id="support-text" placeholder="Write your message here..."></textarea>
   <button id="send-support" class="gold">Send Message</button>
-  <button id="refresh-support" class="secondary">
-    Refresh Conversation
-  </button>
-
+  <button id="refresh-support" class="secondary">Refresh Conversation</button>
   <p id="support-status" class="small" aria-live="polite"></p>
 </section>
 
-<!-- CUSTOMER ORDERS -->
-
 <section class="card">
   <h2>My Orders</h2>
-
-  <p class="small">
-    View your purchases, product pictures and delivery progress.
-  </p>
-
-  <button id="refresh-orders" class="secondary">
-    Refresh Orders
-  </button>
-
-  <div id="my-orders" aria-live="polite">
-    Loading your orders...
-  </div>
+  <p class="small">View your purchases, product pictures and delivery progress.</p>
+  <button id="refresh-orders" class="secondary">Refresh Orders</button>
+  <div id="my-orders" aria-live="polite">Loading your orders...</div>
 </section>
 
 <section class="card">
   <h2>Saved Products</h2>
-  <p class="small">
-    Your favourite products will appear here when the
-    saved-products feature is available.
-  </p>
+  <p class="small">Your favourite products will appear here when the saved-products feature is available.</p>
 </section>
 
 <div class="actions">
   <button id="logout">Logout</button>
-  <button class="secondary" onclick="location.href='/'">
-    Back to Home
-  </button>
+  <button class="secondary" onclick="location.href='/'">Back to Home</button>
 </div>
-
 </main>
 
 <footer>
-  AL-AMIN LUXE GROUP
-  <br>
+  AL-AMIN LUXE GROUP<br>
   Where Excellence Meets Elegance.
 </footer>
 
@@ -754,19 +386,16 @@ footer {
 
 <script>
 (async function() {
-
   const $ = id => document.getElementById(id);
 
   const message = $("message");
   const saveButton = $("save-profile");
   const ordersBox = $("my-orders");
   const refreshButton = $("refresh-orders");
-
   const notificationsBox = $("my-notifications");
   const refreshNotifications = $("refresh-notifications");
   const markAllReadButton = $("mark-all-read");
   const unreadCount = $("unread-count");
-
   const supportBox = $("support-messages");
   const supportText = $("support-text");
   const supportSubject = $("support-subject");
@@ -774,15 +403,19 @@ footer {
   const refreshSupport = $("refresh-support");
   const supportStatus = $("support-status");
 
-  // LOYALTY WALLET ELEMENTS
-
   const loyaltyBalance = $("loyalty-balance");
   const loyaltyEarned = $("loyalty-earned");
   const loyaltyRedeemed = $("loyalty-redeemed");
   const loyaltyHistory = $("loyalty-history");
   const refreshLoyalty = $("refresh-loyalty");
 
-  // REFERRAL ELEMENTS
+  const redemptionPointsInput = $("redemption-points");
+  const redemptionEstimate = $("redemption-estimate");
+  const redemptionButton = $("request-redemption");
+  const redemptionMessage = $("redemption-message");
+  const redemptionHistory = $("redemption-history");
+  const refreshRedemptions = $("refresh-redemptions");
+  let currentAvailablePoints = 0;
 
   const referralCodeBox = $("my-referral-code");
   const referralLinkBox = $("my-referral-link");
@@ -798,8 +431,7 @@ footer {
   let myReferralCode = "";
   let myReferralLink = "";
 
-  if (!window.ALAMIN_SUPABASE_URL ||
-      !window.ALAMIN_SUPABASE_ANON_KEY) {
+  if (!window.ALAMIN_SUPABASE_URL || !window.ALAMIN_SUPABASE_ANON_KEY) {
     message.textContent = "Database configuration is missing.";
     return;
   }
@@ -809,8 +441,7 @@ footer {
     window.ALAMIN_SUPABASE_ANON_KEY
   );
 
-  const {data:sessionData, error:sessionError} =
-    await db.auth.getSession();
+  const {data:sessionData,error:sessionError} = await db.auth.getSession();
 
   if (sessionError || !sessionData.session) {
     location.href = "index.html";
@@ -820,25 +451,19 @@ footer {
   const user = sessionData.session.user;
   const metadata = user.user_metadata || {};
 
-  $("customer-email").textContent =
-    "Email: " + (user.email || "Not available");
+  $("customer-email").textContent = "Email: " + (user.email || "Not available");
+  $("full-name").value = metadata.full_name || metadata.name || "";
 
-  $("full-name").value =
-    metadata.full_name || metadata.name || "";
-
-  const {data:profile, error:profileError} = await db
+  const {data:profile,error:profileError} = await db
     .from("customer_profiles")
     .select("*")
-    .eq("id", user.id)
+    .eq("id",user.id)
     .maybeSingle();
 
   if (profileError) {
-    message.textContent =
-      "Profile loading error: " + profileError.message;
+    message.textContent = "Profile loading error: " + profileError.message;
   } else if (profile) {
-    $("full-name").value =
-      profile.full_name || $("full-name").value;
-
+    $("full-name").value = profile.full_name || $("full-name").value;
     $("phone").value = profile.phone || "";
   }
 
@@ -849,28 +474,16 @@ footer {
   }
 
   function makeStatus(value) {
-    const status = String(value || "pending")
-      .toLowerCase().trim();
-
+    const status = String(value || "pending").toLowerCase().trim();
     const span = document.createElement("span");
-    span.className = "status " +
-      status.replace(/[^a-z0-9_-]/g, "");
-
-    span.textContent = status.replace(/_/g, " ");
+    span.className = "status " + status.replace(/[^a-z0-9_-]/g,"");
+    span.textContent = status.replace(/_/g," ");
     return span;
   }
 
   function makeTracker(orderStatus) {
-    const steps = [
-      "pending",
-      "processing",
-      "shipped",
-      "delivered"
-    ];
-
-    const current = String(orderStatus || "pending")
-      .toLowerCase().trim();
-
+    const steps = ["pending","processing","shipped","delivered"];
+    const current = String(orderStatus || "pending").toLowerCase().trim();
     const currentIndex = steps.indexOf(current);
     const tracker = document.createElement("div");
     tracker.className = "tracker";
@@ -886,58 +499,39 @@ footer {
     if (currentIndex === -1) {
       const text = document.createElement("p");
       text.className = "small";
-      text.textContent =
-        "Order status: " + current.replace(/_/g, " ");
+      text.textContent = "Order status: " + current.replace(/_/g," ");
       tracker.appendChild(text);
       return tracker;
     }
 
-    steps.forEach((step, index) => {
+    steps.forEach((step,index) => {
       const item = document.createElement("div");
       item.className = "step";
-
-      if (index <= currentIndex) {
-        item.classList.add("done");
-      }
-
+      if (index <= currentIndex) item.classList.add("done");
       const dot = document.createElement("div");
       dot.className = "step-dot";
-
       const label = document.createElement("div");
-      label.textContent =
-        step.charAt(0).toUpperCase() + step.slice(1);
-
-      item.append(dot, label);
+      label.textContent = step.charAt(0).toUpperCase() + step.slice(1);
+      item.append(dot,label);
       tracker.appendChild(item);
     });
-
     return tracker;
   }
 
   function getFirstImage(imageUrls) {
     if (Array.isArray(imageUrls)) {
-      return imageUrls.find(url =>
-        typeof url === "string" && url.trim()
-      ) || "";
+      return imageUrls.find(url => typeof url === "string" && url.trim()) || "";
     }
-
     if (typeof imageUrls === "string") {
       const value = imageUrls.trim();
-
       if (!value) return "";
-
       try {
         const parsed = JSON.parse(value);
         if (Array.isArray(parsed)) {
-          return parsed.find(url =>
-            typeof url === "string" && url.trim()
-          ) || "";
+          return parsed.find(url => typeof url === "string" && url.trim()) || "";
         }
-      } catch (_) {
-        return value;
-      }
+      } catch (_) { return value; }
     }
-
     return "";
   }
 
@@ -949,123 +543,218 @@ footer {
       image.loading = "lazy";
       image.referrerPolicy = "no-referrer";
       image.src = url;
-
       image.onerror = function() {
         const placeholder = document.createElement("div");
         placeholder.className = "image-missing";
         placeholder.textContent = "Image unavailable";
         image.replaceWith(placeholder);
       };
-
       return image;
     }
-
     const placeholder = document.createElement("div");
     placeholder.className = "image-missing";
     placeholder.textContent = "Image unavailable";
     return placeholder;
   }
 
-  // CUSTOMER LOYALTY WALLET
+  // LOYALTY WALLET AND REDEMPTION
+
+  function updateRedemptionEstimate() {
+    const points = Number(redemptionPointsInput.value || 0);
+    if (!Number.isInteger(points) || points < 100 || points % 100 !== 0) {
+      redemptionEstimate.textContent = "₦0";
+      return;
+    }
+    redemptionEstimate.textContent = formatMoney(points);
+  }
+
+  redemptionPointsInput.addEventListener("input",updateRedemptionEstimate);
 
   async function loadLoyaltyWallet() {
     loyaltyHistory.textContent = "Loading rewards history...";
+    redemptionHistory.textContent = "Loading redemption requests...";
     refreshLoyalty.disabled = true;
+    refreshRedemptions.disabled = true;
 
     try {
-      const {data, error} = await db
-        .from("loyalty_transactions")
-        .select("points,description,order_id,created_at")
-        .eq("user_id", user.id)
-        .order("created_at", {ascending:false});
+      const [transactionResult,redemptionResult] = await Promise.all([
+        db.from("loyalty_transactions")
+          .select("points,description,order_id,created_at")
+          .eq("user_id",user.id)
+          .order("created_at",{ascending:false}),
+        db.from("loyalty_redemptions")
+          .select("id,points_requested,discount_amount,redemption_status,created_at,processed_at")
+          .eq("user_id",user.id)
+          .order("created_at",{ascending:false})
+      ]);
 
-      if (error) throw error;
+      if (transactionResult.error) throw transactionResult.error;
+      if (redemptionResult.error) throw redemptionResult.error;
 
-      const transactions = data || [];
+      const transactions = transactionResult.data || [];
+      const redemptions = redemptionResult.data || [];
 
       const balance = transactions.reduce(
-        (sum, item) => sum + Number(item.points || 0), 0
+        (sum,item) => sum + Number(item.points || 0),0
       );
+      const earned = transactions.filter(item => Number(item.points) > 0)
+        .reduce((sum,item) => sum + Number(item.points),0);
+      const redeemed = transactions.filter(item => Number(item.points) < 0)
+        .reduce((sum,item) => sum + Math.abs(Number(item.points)),0);
 
-      const earned = transactions
-        .filter(item => Number(item.points) > 0)
-        .reduce(
-          (sum, item) => sum + Number(item.points), 0
-        );
+      const reserved = redemptions
+        .filter(item => ["pending","approved"].includes(
+          String(item.redemption_status || "").toLowerCase()
+        ))
+        .reduce((sum,item) => sum + Number(item.points_requested || 0),0);
 
-      const redeemed = transactions
-        .filter(item => Number(item.points) < 0)
-        .reduce(
-          (sum, item) => sum + Math.abs(Number(item.points)), 0
-        );
-
-      loyaltyBalance.textContent =
-        balance.toLocaleString("en-NG");
-
-      loyaltyEarned.textContent =
-        earned.toLocaleString("en-NG");
-
-      loyaltyRedeemed.textContent =
-        redeemed.toLocaleString("en-NG");
+      currentAvailablePoints = Math.max(0,balance - reserved);
+      loyaltyBalance.textContent = currentAvailablePoints.toLocaleString("en-NG");
+      loyaltyEarned.textContent = earned.toLocaleString("en-NG");
+      loyaltyRedeemed.textContent = redeemed.toLocaleString("en-NG");
 
       loyaltyHistory.replaceChildren();
 
-      if (transactions.length === 0) {
+      if (!transactions.length) {
         loyaltyHistory.textContent =
           "No rewards activity yet. Your points will appear here when you qualify.";
-        return;
+      } else {
+        transactions.slice(0,10).forEach(item => {
+          const entry = document.createElement("div");
+          entry.className = "loyalty-entry";
+          const description = document.createElement("div");
+          description.className = "loyalty-entry-title";
+          description.textContent = item.description || "Loyalty transaction";
+          const points = document.createElement("p");
+          points.className = "loyalty-points";
+          const pointValue = Number(item.points || 0);
+
+          if (pointValue > 0) {
+            points.classList.add("points-earned");
+            points.textContent = "+" + pointValue.toLocaleString("en-NG") + " points";
+          } else if (pointValue < 0) {
+            points.classList.add("points-redeemed");
+            points.textContent = pointValue.toLocaleString("en-NG") + " points";
+          } else {
+            points.textContent = "0 points";
+          }
+
+          const date = document.createElement("p");
+          date.className = "small";
+          date.textContent = item.created_at
+            ? new Date(item.created_at).toLocaleString("en-NG") : "";
+          entry.append(description,points,date);
+          loyaltyHistory.appendChild(entry);
+        });
       }
 
-      transactions.slice(0, 10).forEach(item => {
-        const entry = document.createElement("div");
-        entry.className = "loyalty-entry";
+      redemptionHistory.replaceChildren();
 
-        const description = document.createElement("div");
-        description.className = "loyalty-entry-title";
-        description.textContent =
-          item.description || "Loyalty transaction";
+      if (!redemptions.length) {
+        redemptionHistory.textContent = "You have not made any redemption requests yet.";
+      } else {
+        redemptions.slice(0,10).forEach(item => {
+          const entry = document.createElement("div");
+          entry.className = "redemption-entry";
+          const heading = document.createElement("strong");
+          heading.textContent = "Redemption Request #" + item.id;
+          const statusText = String(item.redemption_status || "pending").toLowerCase();
+          const status = document.createElement("span");
+          status.className = "redemption-status " +
+            statusText.replace(/[^a-z0-9_-]/g,"");
+          status.textContent = statusText.replace(/_/g," ");
+          const points = document.createElement("div");
+          points.textContent = "Points requested: " +
+            Number(item.points_requested).toLocaleString("en-NG");
+          const discount = document.createElement("div");
+          discount.textContent = "Discount value: " + formatMoney(item.discount_amount);
+          const date = document.createElement("div");
+          date.className = "small";
+          date.textContent = item.created_at
+            ? "Requested: " + new Date(item.created_at).toLocaleString("en-NG") : "";
+          entry.append(heading,status,points,discount,date);
 
-        const points = document.createElement("p");
-        points.className = "loyalty-points";
+          if (item.processed_at) {
+            const processed = document.createElement("div");
+            processed.className = "small";
+            processed.textContent = "Last processed: " +
+              new Date(item.processed_at).toLocaleString("en-NG");
+            entry.appendChild(processed);
+          }
+          redemptionHistory.appendChild(entry);
+        });
+      }
 
-        const pointValue = Number(item.points || 0);
-
-        if (pointValue > 0) {
-          points.classList.add("points-earned");
-          points.textContent =
-            "+" + pointValue.toLocaleString("en-NG") + " points";
-        } else if (pointValue < 0) {
-          points.classList.add("points-redeemed");
-          points.textContent =
-            pointValue.toLocaleString("en-NG") + " points";
-        } else {
-          points.textContent = "0 points";
-        }
-
-        const date = document.createElement("p");
-        date.className = "small";
-        date.textContent = item.created_at
-          ? new Date(item.created_at).toLocaleString("en-NG")
-          : "";
-
-        entry.append(description, points, date);
-        loyaltyHistory.appendChild(entry);
-      });
+      updateRedemptionEstimate();
 
     } catch (error) {
-      loyaltyHistory.textContent =
-        "Could not load rewards: " + error.message;
-
-      console.error("Loyalty wallet error:", error);
-
+      loyaltyHistory.textContent = "Could not load rewards: " + error.message;
+      redemptionHistory.textContent =
+        "Could not load redemption requests: " + error.message;
+      console.error("Loyalty wallet error:",error);
     } finally {
       refreshLoyalty.disabled = false;
+      refreshRedemptions.disabled = false;
     }
   }
 
   refreshLoyalty.onclick = loadLoyaltyWallet;
+  refreshRedemptions.onclick = loadLoyaltyWallet;
 
-  // CUSTOMER REFERRAL PROGRAMME
+  redemptionButton.onclick = async function() {
+    const points = Number(redemptionPointsInput.value);
+
+    if (!Number.isInteger(points) || points < 100 || points % 100 !== 0) {
+      redemptionMessage.textContent =
+        "Enter at least 100 points in multiples of 100.";
+      return;
+    }
+
+    if (points > currentAvailablePoints) {
+      redemptionMessage.textContent =
+        "Insufficient available points. Your available balance is " +
+        currentAvailablePoints.toLocaleString("en-NG") + ".";
+      return;
+    }
+
+    if (!confirm(
+      "Request redemption of " + points + " points for a ₦" +
+      points.toLocaleString("en-NG") + " discount?"
+    )) return;
+
+    redemptionButton.disabled = true;
+    redemptionButton.textContent = "Submitting...";
+    redemptionMessage.textContent = "";
+
+    try {
+      const {data,error} = await db.rpc(
+        "request_loyalty_redemption",
+        {p_points:points}
+      );
+      if (error) throw error;
+      if (!data || data.success !== true) {
+        throw new Error(data?.message || "The request was not confirmed.");
+      }
+
+      redemptionMessage.textContent =
+        "Your redemption request #" + data.redemption_id +
+        " has been submitted successfully. It is awaiting administrator review.";
+
+      redemptionPointsInput.value = "";
+      updateRedemptionEstimate();
+      await loadLoyaltyWallet();
+
+    } catch (error) {
+      redemptionMessage.textContent =
+        "Could not submit redemption request: " + error.message;
+      console.error("Redemption request error:",error);
+    } finally {
+      redemptionButton.disabled = false;
+      redemptionButton.textContent = "Request Redemption";
+    }
+  };
+
+  // REFERRAL PROGRAMME
 
   async function loadReferralCode() {
     referralMessage.textContent = "Preparing your referral code...";
@@ -1074,32 +763,23 @@ footer {
     shareReferralLink.disabled = true;
 
     try {
-      const {data, error} = await db.rpc("get_my_referral_code");
-
+      const {data,error} = await db.rpc("get_my_referral_code");
       if (error) throw error;
-
       if (!data || typeof data !== "string") {
         throw new Error("The referral code could not be generated.");
       }
 
       myReferralCode = data.trim().toUpperCase();
+      if (!myReferralCode) throw new Error("Your referral code is empty.");
 
-      if (!myReferralCode) {
-        throw new Error("Your referral code is empty.");
-      }
-
-      myReferralLink =
-        window.location.origin +
-        "/?ref=" +
+      myReferralLink = window.location.origin + "/?ref=" +
         encodeURIComponent(myReferralCode);
 
       referralCodeBox.textContent = myReferralCode;
       referralLinkBox.value = myReferralLink;
-
       copyReferralCode.disabled = false;
       copyReferralLink.disabled = false;
       shareReferralLink.disabled = false;
-
       referralMessage.textContent =
         "Your personal referral code is ready. Share your link with friends.";
 
@@ -1108,12 +788,11 @@ footer {
       referralLinkBox.value = "";
       referralMessage.textContent =
         "Could not load your referral code: " + error.message;
-
-      console.error("Referral code error:", error);
+      console.error("Referral code error:",error);
     }
   }
 
-  async function copyReferralText(value, successMessage) {
+  async function copyReferralText(value,successMessage) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(value);
@@ -1124,57 +803,41 @@ footer {
         temporary.style.opacity = "0";
         document.body.appendChild(temporary);
         temporary.select();
-
         const copied = document.execCommand("copy");
         temporary.remove();
-
-        if (!copied) {
-          throw new Error("Copy was not successful.");
-        }
+        if (!copied) throw new Error("Copy was not successful.");
       }
-
       referralMessage.textContent = successMessage;
-
     } catch (error) {
       referralMessage.textContent =
         "Copy failed. Please select and copy the text manually.";
-
-      console.error("Copy error:", error);
+      console.error("Copy error:",error);
     }
   }
 
   copyReferralCode.onclick = async function() {
-    if (!myReferralCode) return;
-
-    await copyReferralText(
-      myReferralCode,
-      "Your referral code has been copied."
+    if (myReferralCode) await copyReferralText(
+      myReferralCode,"Your referral code has been copied."
     );
   };
 
   copyReferralLink.onclick = async function() {
-    if (!myReferralLink) return;
-
-    await copyReferralText(
-      myReferralLink,
-      "Your referral link has been copied. Share it with your friends."
+    if (myReferralLink) await copyReferralText(
+      myReferralLink,"Your referral link has been copied. Share it with your friends."
     );
   };
 
   shareReferralLink.onclick = async function() {
     if (!myReferralLink) return;
-
     const shareData = {
-      title: "Join AL-AMIN LUXE GROUP",
-      text: "Discover cars, phones, real estate and luxury products with AL-AMIN LUXE GROUP. Use my referral link to create your account:",
-      url: myReferralLink
+      title:"Join AL-AMIN LUXE GROUP",
+      text:"Discover cars, phones, real estate and luxury products with AL-AMIN LUXE GROUP. Use my referral link to create your account:",
+      url:myReferralLink
     };
-
     try {
       if (navigator.share) {
         await navigator.share(shareData);
-        referralMessage.textContent =
-          "Referral link shared successfully.";
+        referralMessage.textContent = "Referral link shared successfully.";
       } else {
         await copyReferralText(
           myReferralLink,
@@ -1194,127 +857,87 @@ footer {
     refreshReferrals.disabled = true;
 
     try {
-      const {data, error} = await db
-        .from("referral_rewards")
+      const {data,error} = await db.from("referral_rewards")
         .select("referral_code,reward_points,reward_status,created_at,qualified_at")
-        .eq("referrer_id", user.id)
-        .order("created_at", {ascending:false});
-
+        .eq("referrer_id",user.id)
+        .order("created_at",{ascending:false});
       if (error) throw error;
 
       const referrals = data || [];
+      const qualified = referrals.filter(item =>
+        ["qualified","approved","completed","paid"].includes(
+          String(item.reward_status || "").toLowerCase()
+        )
+      ).length;
 
-      const qualified = referrals.filter(item => {
-        const status = String(item.reward_status || "")
-          .toLowerCase();
-
-        return [
-          "qualified",
-          "approved",
-          "completed",
-          "paid"
-        ].includes(status);
-      }).length;
-
-      referralTotal.textContent =
-        referrals.length.toLocaleString("en-NG");
-
-      referralQualified.textContent =
-        qualified.toLocaleString("en-NG");
-
+      referralTotal.textContent = referrals.length.toLocaleString("en-NG");
+      referralQualified.textContent = qualified.toLocaleString("en-NG");
       referralHistory.replaceChildren();
 
-      if (referrals.length === 0) {
+      if (!referrals.length) {
         referralHistory.textContent =
           "No referrals yet. Share your personal link to invite your first customer.";
         return;
       }
 
-      referrals.forEach((item, index) => {
+      referrals.forEach((item,index) => {
         const entry = document.createElement("div");
         entry.className = "referral-entry";
-
         const heading = document.createElement("strong");
         heading.textContent = "Referral #" + (index + 1);
-
         const statusText = String(item.reward_status || "pending")
-          .toLowerCase()
-          .replace(/_/g, " ");
-
+          .toLowerCase().replace(/_/g," ");
         const status = document.createElement("span");
-        status.className =
-          "referral-status " +
-          statusText.replace(/[^a-z0-9_-]/g, "");
+        status.className = "referral-status " +
+          statusText.replace(/[^a-z0-9_-]/g,"");
         status.textContent = statusText;
-
         const points = document.createElement("div");
-        points.textContent =
-          "Reward points: " + Number(item.reward_points || 0);
-
+        points.textContent = "Reward points: " + Number(item.reward_points || 0);
         const date = document.createElement("div");
         date.className = "small";
         date.textContent = item.created_at
-          ? "Joined: " +
-            new Date(item.created_at).toLocaleDateString("en-NG")
-          : "";
-
-        entry.append(heading, status, points, date);
+          ? "Joined: " + new Date(item.created_at).toLocaleDateString("en-NG") : "";
+        entry.append(heading,status,points,date);
 
         if (item.qualified_at) {
           const qualifiedDate = document.createElement("div");
           qualifiedDate.className = "small";
-          qualifiedDate.textContent =
-            "Qualified: " +
+          qualifiedDate.textContent = "Qualified: " +
             new Date(item.qualified_at).toLocaleDateString("en-NG");
           entry.appendChild(qualifiedDate);
         }
-
         referralHistory.appendChild(entry);
       });
-
     } catch (error) {
       referralHistory.textContent =
         "Could not load referral activity: " + error.message;
-
-      console.error("Referral history error:", error);
-
+      console.error("Referral history error:",error);
     } finally {
       refreshReferrals.disabled = false;
     }
   }
 
   refreshReferrals.onclick = async function() {
-    await Promise.all([
-      loadReferralCode(),
-      loadReferrals()
-    ]);
+    await Promise.all([loadReferralCode(),loadReferrals()]);
   };
 
-  // CUSTOMER NOTIFICATIONS
+  // NOTIFICATIONS
 
   async function loadNotifications() {
     notificationsBox.textContent = "Loading notifications...";
     refreshNotifications.disabled = true;
-
     try {
-      const {data:notifications, error} = await db
-        .from("customer_notifications")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", {ascending:false});
-
+      const {data:notifications,error} = await db.from("customer_notifications")
+        .select("*").eq("user_id",user.id)
+        .order("created_at",{ascending:false});
       if (error) throw error;
 
       notificationsBox.replaceChildren();
-
-      const unread = (notifications || []).filter(
-        item => !item.is_read
-      ).length;
-
+      const unread = (notifications || []).filter(item => !item.is_read).length;
       unreadCount.textContent = unread + " unread";
       markAllReadButton.disabled = unread === 0;
 
-      if (!notifications || notifications.length === 0) {
+      if (!notifications || !notifications.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
         empty.textContent =
@@ -1326,52 +949,35 @@ footer {
       notifications.forEach(notification => {
         const card = document.createElement("article");
         card.className = "notification";
-
-        if (!notification.is_read) {
-          card.classList.add("unread");
-        }
-
+        if (!notification.is_read) card.classList.add("unread");
         const title = document.createElement("h3");
         title.textContent = notification.title || "Notification";
-
         const content = document.createElement("p");
         content.textContent = notification.message || "";
-
         const date = document.createElement("p");
         date.className = "small";
         date.textContent = notification.created_at
-          ? new Date(notification.created_at).toLocaleString("en-NG")
-          : "";
-
-        card.append(title, content, date);
+          ? new Date(notification.created_at).toLocaleString("en-NG") : "";
+        card.append(title,content,date);
 
         if (!notification.is_read) {
           const actions = document.createElement("div");
           actions.className = "notification-actions";
-
           const readButton = document.createElement("button");
           readButton.className = "secondary";
           readButton.textContent = "Mark as Read";
-
           readButton.onclick = async function() {
             readButton.disabled = true;
-
-            const {error:updateError} = await db
-              .from("customer_notifications")
-              .update({is_read:true})
-              .eq("id", notification.id)
-              .eq("user_id", user.id);
-
+            const {error:updateError} = await db.from("customer_notifications")
+              .update({is_read:true}).eq("id",notification.id)
+              .eq("user_id",user.id);
             if (updateError) {
               readButton.disabled = false;
-              alert("Could not update notification: " +
-                updateError.message);
+              alert("Could not update notification: " + updateError.message);
               return;
             }
-
             await loadNotifications();
           };
-
           actions.appendChild(readButton);
           card.appendChild(actions);
         } else {
@@ -1380,14 +986,12 @@ footer {
           readLabel.textContent = "Read";
           card.appendChild(readLabel);
         }
-
         notificationsBox.appendChild(card);
       });
-
     } catch (error) {
       notificationsBox.textContent =
         "Could not load notifications: " + error.message;
-      console.error("Notification error:", error);
+      console.error("Notification error:",error);
     } finally {
       refreshNotifications.disabled = false;
     }
@@ -1396,25 +1000,16 @@ footer {
   markAllReadButton.onclick = async function() {
     markAllReadButton.disabled = true;
     markAllReadButton.textContent = "Updating...";
-
-    const {error} = await db
-      .from("customer_notifications")
-      .update({is_read:true})
-      .eq("user_id", user.id)
-      .eq("is_read", false);
-
+    const {error} = await db.from("customer_notifications")
+      .update({is_read:true}).eq("user_id",user.id).eq("is_read",false);
     markAllReadButton.textContent = "Mark All as Read";
-
     if (error) {
-      alert("Could not mark notifications as read: " +
-        error.message);
+      alert("Could not mark notifications as read: " + error.message);
       await loadNotifications();
       return;
     }
-
     await loadNotifications();
   };
-
   refreshNotifications.onclick = loadNotifications;
 
   // CUSTOMER ORDERS
@@ -1423,19 +1018,14 @@ footer {
     ordersBox.textContent = "Loading your orders...";
     refreshButton.disabled = true;
     refreshButton.textContent = "Refreshing...";
-
     try {
-      const {data:orders, error} = await db
-        .from("customer_orders")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", {ascending:false});
-
+      const {data:orders,error} = await db.from("customer_orders")
+        .select("*").eq("user_id",user.id)
+        .order("created_at",{ascending:false});
       if (error) throw error;
 
       ordersBox.replaceChildren();
-
-      if (!orders || orders.length === 0) {
+      if (!orders || !orders.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
         empty.textContent =
@@ -1445,187 +1035,118 @@ footer {
       }
 
       const listingIds = [...new Set(
-        orders
-          .map(order => order.listing_id)
-          .filter(Boolean)
+        orders.map(order => order.listing_id).filter(Boolean)
       )];
-
       let listingsById = {};
 
       if (listingIds.length) {
-        const {data:listings, error:listingError} = await db
-          .from("listings")
-          .select("id,image_urls")
-          .in("id", listingIds);
-
+        const {data:listings,error:listingError} = await db.from("listings")
+          .select("id,image_urls").in("id",listingIds);
         if (!listingError && listings) {
           listings.forEach(listing => {
             listingsById[String(listing.id)] = listing;
           });
         } else {
-          console.warn("Product pictures could not be loaded:",
-            listingError?.message);
+          console.warn("Product pictures could not be loaded:",listingError?.message);
         }
       }
 
       orders.forEach(order => {
         const card = document.createElement("article");
         card.className = "order";
-
         const listing = order.listing_id
-          ? listingsById[String(order.listing_id)]
-          : null;
-
+          ? listingsById[String(order.listing_id)] : null;
         const imageUrl = getFirstImage(listing?.image_urls);
-
         const productRow = document.createElement("div");
         productRow.className = "product-row";
-
         productRow.appendChild(makeProductImage(imageUrl));
-
         const productInfo = document.createElement("div");
-
         const title = document.createElement("h3");
-        title.textContent =
-          order.product_name || "Product Order";
-
+        title.textContent = order.product_name || "Product Order";
         const category = document.createElement("p");
         category.className = "small";
         category.textContent = listing
-          ? "Product image loaded from your store"
-          : "Product order";
-
-        productInfo.append(title, category);
+          ? "Product image loaded from your store" : "Product order";
+        productInfo.append(title,category);
         productRow.appendChild(productInfo);
 
         const details = document.createElement("div");
         details.className = "order-details";
-
         const number = document.createElement("div");
-        number.textContent =
-          "Order Number: " + (order.order_number || "Pending");
-
+        number.textContent = "Order Number: " + (order.order_number || "Pending");
         const quantity = document.createElement("div");
-        quantity.textContent =
-          "Quantity: " + (order.quantity || 1);
-
+        quantity.textContent = "Quantity: " + (order.quantity || 1);
         const total = document.createElement("div");
-        total.textContent =
-          "Total: " + formatMoney(order.total_amount);
-
+        total.textContent = "Total: " + formatMoney(order.total_amount);
         const date = document.createElement("div");
         date.textContent = order.created_at
-          ? "Date: " + new Date(order.created_at)
-              .toLocaleDateString("en-NG")
+          ? "Date: " + new Date(order.created_at).toLocaleDateString("en-NG")
           : "Date: Not available";
-
-        details.append(number, quantity, total, date);
+        details.append(number,quantity,total,date);
 
         const paymentLabel = document.createElement("p");
         paymentLabel.textContent = "Payment: ";
-        paymentLabel.appendChild(
-          makeStatus(order.payment_status)
-        );
-
+        paymentLabel.appendChild(makeStatus(order.payment_status));
         const orderLabel = document.createElement("p");
         orderLabel.textContent = "Order status: ";
-        orderLabel.appendChild(
-          makeStatus(order.order_status)
-        );
-
-        card.append(
-          productRow,
-          details,
-          paymentLabel,
-          orderLabel,
-          makeTracker(order.order_status)
-        );
-
+        orderLabel.appendChild(makeStatus(order.order_status));
+        card.append(productRow,details,paymentLabel,orderLabel,makeTracker(order.order_status));
         ordersBox.appendChild(card);
       });
-
     } catch (error) {
-      ordersBox.textContent =
-        "Could not load orders: " + error.message;
+      ordersBox.textContent = "Could not load orders: " + error.message;
     } finally {
       refreshButton.disabled = false;
       refreshButton.textContent = "Refresh Orders";
     }
   }
-
   refreshButton.onclick = loadOrders;
 
-  // CUSTOMER SUPPORT CENTRE
+  // CUSTOMER SUPPORT
 
   let currentTicketId = null;
 
   function displaySupportMessage(item) {
     const bubble = document.createElement("div");
-
-    bubble.className =
-      "support-message " +
+    bubble.className = "support-message " +
       (item.sender === "admin" ? "admin" : "customer");
-
     const heading = document.createElement("strong");
-    heading.textContent =
-      item.sender === "admin"
-        ? "AL-AMIN Support"
-        : "You";
-
+    heading.textContent = item.sender === "admin" ? "AL-AMIN Support" : "You";
     const content = document.createElement("div");
     content.textContent = item.message || "";
-
     const date = document.createElement("small");
     date.textContent = item.created_at
-      ? new Date(item.created_at).toLocaleString("en-NG")
-      : "";
-
-    bubble.append(heading, content, date);
+      ? new Date(item.created_at).toLocaleString("en-NG") : "";
+    bubble.append(heading,content,date);
     supportBox.appendChild(bubble);
   }
 
   async function loadSupportMessages() {
     supportBox.textContent = "Loading conversation...";
-
-    const {data, error} = await db
-      .from("customer_support_messages")
-      .select("*")
-      .eq("user_id", user.id)
-      .order("created_at", {ascending:false});
-
+    const {data,error} = await db.from("customer_support_messages")
+      .select("*").eq("user_id",user.id)
+      .order("created_at",{ascending:false});
     if (error) {
-      supportBox.textContent =
-        "Could not load support messages: " + error.message;
+      supportBox.textContent = "Could not load support messages: " + error.message;
       return;
     }
-
     supportBox.replaceChildren();
-
-    if (!data || data.length === 0) {
+    if (!data || !data.length) {
       currentTicketId = null;
-
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent =
-        "No support conversation yet. Send us a message to get started.";
-
+      empty.textContent = "No support conversation yet. Send us a message to get started.";
       supportBox.appendChild(empty);
       return;
     }
-
     currentTicketId = data[0].ticket_id;
-
-    const conversation = data
-      .filter(item => item.ticket_id === currentTicketId)
-      .reverse();
-
+    const conversation = data.filter(item =>
+      item.ticket_id === currentTicketId
+    ).reverse();
     conversation.forEach(displaySupportMessage);
-
     const note = document.createElement("p");
     note.className = "small";
-    note.textContent =
-      "You are viewing your latest support conversation.";
-
+    note.textContent = "You are viewing your latest support conversation.";
     supportBox.appendChild(note);
     supportBox.scrollTop = supportBox.scrollHeight;
   }
@@ -1633,64 +1154,46 @@ footer {
   sendSupport.onclick = async function() {
     const text = supportText.value.trim();
     const subject = supportSubject.value.trim();
-
     if (!text) {
       supportStatus.textContent = "Please enter your message.";
       return;
     }
-
     if (!currentTicketId && !subject) {
-      supportStatus.textContent =
-        "Please enter a subject for your first message.";
+      supportStatus.textContent = "Please enter a subject for your first message.";
       return;
     }
-
     sendSupport.disabled = true;
     sendSupport.textContent = "Sending...";
     supportStatus.textContent = "";
-
     try {
       if (!currentTicketId) {
         if (!crypto.randomUUID) {
-          throw new Error(
-            "Your browser does not support secure ticket creation. Please update your browser."
-          );
+          throw new Error("Your browser does not support secure ticket creation. Please update your browser.");
         }
         currentTicketId = crypto.randomUUID();
       }
-
-      const {error} = await db
-        .from("customer_support_messages")
-        .insert({
-          ticket_id: currentTicketId,
-          user_id: user.id,
-          subject: subject || "Customer Support",
-          message: text,
-          sender: "customer"
-        });
-
+      const {error} = await db.from("customer_support_messages").insert({
+        ticket_id:currentTicketId,
+        user_id:user.id,
+        subject:subject || "Customer Support",
+        message:text,
+        sender:"customer"
+      });
       if (error) throw error;
-
       supportText.value = "";
       supportSubject.value = "";
-
-      supportStatus.textContent =
-        "Your message has been sent successfully!";
-
+      supportStatus.textContent = "Your message has been sent successfully!";
       await loadSupportMessages();
-
     } catch (error) {
-      supportStatus.textContent =
-        "Could not send message: " + error.message;
+      supportStatus.textContent = "Could not send message: " + error.message;
     } finally {
       sendSupport.disabled = false;
       sendSupport.textContent = "Send Message";
     }
   };
-
   refreshSupport.onclick = loadSupportMessages;
 
-  // LOAD CUSTOMER DASHBOARD DATA
+  // INITIAL DASHBOARD LOAD
 
   await Promise.all([
     loadOrders(),
@@ -1701,145 +1204,88 @@ footer {
     loadReferrals()
   ]);
 
-  // LIVE CUSTOMER ORDER UPDATES
+  // LIVE CUSTOMER UPDATES
 
-  const orderChannel = db
-    .channel("customer-orders-" + user.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "customer_orders",
-        filter: "user_id=eq." + user.id
-      },
-      async function(payload) {
-        console.log("Order update received:", payload);
-        await loadOrders();
-        await loadNotifications();
-      }
-    )
-    .subscribe(function(status) {
-      console.log("Order updates:", status);
-    });
+  const orderChannel = db.channel("customer-orders-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"customer_orders",
+      filter:"user_id=eq." + user.id
+    },async function(payload) {
+      console.log("Order update received:",payload);
+      await loadOrders();
+      await loadNotifications();
+    }).subscribe(status => console.log("Order updates:",status));
 
-  // LIVE CUSTOMER NOTIFICATION UPDATES
+  const notificationChannel = db.channel("customer-notifications-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"customer_notifications",
+      filter:"user_id=eq." + user.id
+    },async function(payload) {
+      console.log("Notification update received:",payload);
+      await loadNotifications();
+    }).subscribe(status => console.log("Notification updates:",status));
 
-  const notificationChannel = db
-    .channel("customer-notifications-" + user.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "customer_notifications",
-        filter: "user_id=eq." + user.id
-      },
-      async function(payload) {
-        console.log("Notification update received:", payload);
-        await loadNotifications();
-      }
-    )
-    .subscribe(function(status) {
-      console.log("Notification updates:", status);
-    });
+  const supportChannel = db.channel("customer-support-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"customer_support_messages",
+      filter:"user_id=eq." + user.id
+    },async function(payload) {
+      console.log("Support update received:",payload);
+      await loadSupportMessages();
+    }).subscribe(status => console.log("Support updates:",status));
 
-  // LIVE CUSTOMER SUPPORT REPLIES
+  const loyaltyChannel = db.channel("customer-loyalty-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"loyalty_transactions",
+      filter:"user_id=eq." + user.id
+    },async function(payload) {
+      console.log("Loyalty update received:",payload);
+      await loadLoyaltyWallet();
+    }).subscribe(status => console.log("Loyalty updates:",status));
 
-  const supportChannel = db
-    .channel("customer-support-" + user.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "customer_support_messages",
-        filter: "user_id=eq." + user.id
-      },
-      async function(payload) {
-        console.log("Support update received:", payload);
-        await loadSupportMessages();
-      }
-    )
-    .subscribe(function(status) {
-      console.log("Support updates:", status);
-    });
+  const referralChannel = db.channel("customer-referrals-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"referral_rewards",
+      filter:"referrer_id=eq." + user.id
+    },async function(payload) {
+      console.log("Referral update received:",payload);
+      await loadReferrals();
+    }).subscribe(status => console.log("Referral updates:",status));
 
-  // LIVE CUSTOMER LOYALTY UPDATES
-
-  const loyaltyChannel = db
-    .channel("customer-loyalty-" + user.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "loyalty_transactions",
-        filter: "user_id=eq." + user.id
-      },
-      async function(payload) {
-        console.log("Loyalty update received:", payload);
-        await loadLoyaltyWallet();
-      }
-    )
-    .subscribe(function(status) {
-      console.log("Loyalty updates:", status);
-    });
-
-  // LIVE REFERRAL UPDATES
-
-  const referralChannel = db
-    .channel("customer-referrals-" + user.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "referral_rewards",
-        filter: "referrer_id=eq." + user.id
-      },
-      async function(payload) {
-        console.log("Referral update received:", payload);
-        await loadReferrals();
-      }
-    )
-    .subscribe(function(status) {
-      console.log("Referral updates:", status);
-    });
+  const redemptionChannel = db.channel("customer-redemptions-" + user.id)
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"loyalty_redemptions",
+      filter:"user_id=eq." + user.id
+    },async function(payload) {
+      console.log("Redemption update received:",payload);
+      await loadLoyaltyWallet();
+    }).subscribe(status => console.log("Redemption updates:",status));
 
   // SAVE PROFILE
 
   saveButton.onclick = async function() {
     const full_name = $("full-name").value.trim();
     const phone = $("phone").value.trim();
-
     if (!full_name) {
       message.textContent = "Please enter your full name.";
       return;
     }
-
     if (!phone) {
       message.textContent = "Please enter your phone number.";
       return;
     }
-
     saveButton.disabled = true;
     saveButton.textContent = "Saving...";
     message.textContent = "";
-
-    const {error} = await db
-      .from("customer_profiles")
-      .upsert({
-        id:user.id,
-        email:user.email || "",
-        full_name,
-        phone,
-        updated_at:new Date().toISOString()
-      }, {onConflict:"id"});
-
+    const {error} = await db.from("customer_profiles").upsert({
+      id:user.id,
+      email:user.email || "",
+      full_name,
+      phone,
+      updated_at:new Date().toISOString()
+    },{onConflict:"id"});
     saveButton.disabled = false;
     saveButton.textContent = "Save Profile";
-
     message.textContent = error
       ? "Could not save: " + error.message
       : "Your profile has been saved successfully!";
@@ -1853,22 +1299,17 @@ footer {
       db.removeChannel(notificationChannel),
       db.removeChannel(supportChannel),
       db.removeChannel(loyaltyChannel),
-      db.removeChannel(referralChannel)
+      db.removeChannel(referralChannel),
+      db.removeChannel(redemptionChannel)
     ]);
-
     const {error} = await db.auth.signOut();
-
     if (error) {
-      message.textContent =
-        "Logout error: " + error.message;
+      message.textContent = "Logout error: " + error.message;
       return;
     }
-
     location.href = "index.html";
   };
-
 })();
 </script>
-
 </body>
 </html>
