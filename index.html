@@ -1,651 +1,131 @@
+File: "index.html"
+
+Replace your existing "index.html" with the complete code below.
 
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>AL-AMIN LUXE GROUP | Cars, Phones & Real Estate</title>
-
   <meta name="theme-color" content="#172b38">
   <meta name="description" content="AL-AMIN LUXE GROUP — Where Excellence Meets Elegance. Explore cars, smartphones, houses and land for sale or rent. Enquire directly on WhatsApp.">
-
   <meta property="og:title" content="AL-AMIN LUXE GROUP | Cars, Phones & Real Estate">
   <meta property="og:description" content="Where Excellence Meets Elegance. Explore cars, phones and real estate.">
   <meta property="og:type" content="website">
-
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/logo.png">
   <link rel="icon" href="/logo.png">
-
   <meta name="google-site-verification" content="Bd5DQWM-cDEwe1T4kDGacJzf7RC4wnPS9URywVLemPs">
 
   <style>
     :root {
-      --navy: #203b4c;
-      --navy-dark: #172b38;
-      --navy-light: #31566b;
-      --green: #176b50;
-      --background: #f5f7f8;
-      --white: #ffffff;
-      --text: #25343e;
-      --muted: #687781;
-      --border: #e1e7eb;
-      --gold: #c5a45b;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 110px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Inter, Arial, Helvetica, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    .top {
-      padding: 9px 6%;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--navy-dark);
-      color: #e5ebef;
-      font-size: 12px;
-    }
-
-    .top strong {
-      color: #fff;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.97);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 6%;
-      gap: 18px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 3px 14px rgba(23,43,56,.05);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 18px;
-      line-height: 1.15;
-      letter-spacing: .4px;
-      flex-shrink: 0;
-    }
-
-    .brand img {
-      width: 49px;
-      height: 49px;
-      object-fit: contain;
-      border-radius: 7px;
-    }
-
-    .brand-name {
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      gap: 19px;
-      align-items: center;
-      flex-wrap: wrap;
-      font-weight: 700;
-      font-size: 13px;
-      color: #40515d;
-    }
-
-    nav a {
-      transition: color .2s ease;
-    }
-
-    nav a:hover {
-      color: var(--green);
-    }
-
-    .nav-cta {
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 5px;
-    }
-
-    .nav-cta:hover {
-      background: var(--navy-light);
-      color: #fff;
-    }
-
-    .hero {
-      min-height: 510px;
-      padding: 80px 7%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(13,29,40,.93),
-          rgba(13,29,40,.72) 50%,
-          rgba(13,29,40,.35)
-        ),
-        url('assets/hero-concept.png') center/cover no-repeat;
-    }
-
-    .hero-copy {
-      max-width: 690px;
-    }
-
-    .eyebrow {
-      color: #d5e0e5;
-      letter-spacing: 2.5px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 66px);
-      line-height: 1.08;
-      letter-spacing: -1.5px;
-      margin: 14px 0;
-      color: #fff;
-    }
-
-    .hero h1 span {
-      color: #d5e2e8;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: #edf1f3;
-      max-width: 560px;
-      line-height: 1.8;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--navy);
-      color: #fff;
-      padding: 12px 19px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: 800;
-      border: 1px solid var(--navy);
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .btn:hover {
-      background: var(--green);
-      border-color: var(--green);
-      transform: translateY(-1px);
-    }
-
-    .btn.outline {
-      background: transparent;
-      color: #fff;
-      border: 1px solid #d7e0e5;
-    }
-
-    .btn.outline:hover {
-      background: #fff;
-      color: var(--navy);
-    }
-
-    section {
-      padding: 68px 6%;
-    }
-
-    .section-title {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 34px;
-    }
-
-    .section-title h2 {
-      font-size: clamp(27px, 3.6vw, 39px);
-      line-height: 1.2;
-      margin: 0;
-      color: var(--navy);
-      font-weight: 800;
-      letter-spacing: -.6px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      margin: 10px 0 0;
-      font-size: 15px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 19px;
-    }
-
-    .card {
-      min-width: 0;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 25px;
-      box-shadow: 0 7px 24px rgba(24,45,58,.045);
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(24,45,58,.09);
-    }
-
-    .symbol {
-      font-size: 32px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      font-size: 22px;
-      margin: 9px 0;
-    }
-
-    .card p {
-      color: #65727b;
-      font-size: 14px;
-      line-height: 1.75;
-      margin: 0 0 18px;
-      flex: 1;
-    }
-
-    .card .btn {
-      align-self: flex-start;
-      margin-top: 8px;
-    }
-
-    .note {
-      max-width: 850px;
-      margin: 25px auto 0;
-      text-align: center;
-      color: #78848c;
-      font-size: 13px;
-    }
-
-    .intro-showcase {
-      background: #fff;
-      padding: 58px 6%;
-    }
-
-    .intro-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .intro-photo {
-      position: relative;
-      overflow: hidden;
-      margin: 0;
-      border-radius: 9px;
-      background: #eaf0f3;
-      border: 1px solid var(--border);
-    }
-
-    .intro-photo img {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .intro-photo:hover img {
-      transform: scale(1.035);
-    }
-
-    .intro-photo figcaption {
-      padding: 12px 14px;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 14px;
-      background: #fff;
-    }
-
-    .intro-note {
-      max-width: 780px;
-      margin: 18px auto 0;
-      text-align: center;
-      color: #78848c;
-      font-size: 12px;
-    }
-
-    .how {
-      background: #eaf0f3;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .feature {
-      padding: 22px 15px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #e0e7eb;
-      text-align: center;
-      color: #63717b;
-      font-size: 14px;
-    }
-
-    .feature b {
-      display: block;
-      color: var(--navy);
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
-
-    .contact {
-      text-align: center;
-      background: var(--navy-dark);
-    }
-
-    .contact h2 {
-      font-size: clamp(28px, 4vw, 41px);
-      line-height: 1.2;
-      color: #fff;
-      margin: 0;
-    }
-
-    .contact p {
-      color: #dce5e9;
-      max-width: 600px;
-      margin: 14px auto 22px;
-    }
-
-    .contact .btn {
-      background: #fff;
-      color: var(--navy);
-      border-color: #fff;
-      margin: 5px;
-    }
-
-    .contact .btn:hover {
-      background: #dce9ee;
-    }
-
-    .contact .small {
-      font-size: 13px;
-      color: #d0dce2;
-      margin-top: 14px;
-    }
-
-    footer {
-      padding: 25px 6%;
-      background: var(--navy-dark);
-      border-top: 1px solid #405463;
-      color: #d5dfe4;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-
-    .wa-float {
-      position: fixed;
-      right: 17px;
-      bottom: 17px;
-      background: var(--green);
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 5px;
-      font-weight: 800;
-      font-size: 13px;
-      box-shadow: 0 5px 18px #102b2440;
-      z-index: 200;
-    }
-
-    .wa-float:hover {
-      filter: brightness(1.1);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid #4b8b9f;
-      outline-offset: 3px;
-    }
-
-    /* Listing photo gallery */
-
-    .listing-gallery {
-      margin: 0 0 14px;
-    }
-
-    .gallery-main {
-      position: relative;
-    }
-
-    .gallery-main img {
-      display: block;
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 7px;
-      background: #edf1f4;
-    }
-
-    .gallery-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .gallery-controls button,
-    .gallery-thumbs button {
-      border: 1px solid #d5dee4;
-      background: #f7f9fa;
-      color: var(--navy);
-      border-radius: 5px;
-      padding: 8px 12px;
-      font: 600 13px Arial, sans-serif;
-      cursor: pointer;
-    }
-
-    .gallery-controls button:hover,
-    .gallery-thumbs button:hover {
-      background: #eaf0f3;
-      border-color: #9aabb6;
-    }
-
-    .gallery-count {
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .gallery-thumbs {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 8px 1px 2px;
-      scrollbar-width: thin;
-    }
-
-    .gallery-thumbs button {
-      padding: 2px;
-      flex: 0 0 54px;
-      width: 54px;
-      height: 46px;
-      overflow: hidden;
-    }
-
-    .gallery-thumbs button[aria-current="true"] {
-      outline: 2px solid var(--navy);
-      outline-offset: 1px;
-    }
-
-    .gallery-thumbs img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-    }
-
-    .gallery-empty {
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #edf1f4;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 13px;
-    }
-
-    #catalogue-listings .card .eyebrow {
-      color: #567080;
-      letter-spacing: 1.5px;
-    }
-
-    @media(max-width: 800px) {
-      header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      .hero {
-        min-height: 450px;
-        padding: 62px 6%;
-        background-position: 58% center;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 600px) {
-      .intro-photo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .intro-photo img {
-        height: 160px;
-      }
-
-      .gallery-main img,
-      .gallery-empty {
-        height: 200px;
-      }
-    }
-
-    @media(max-width: 430px) {
-      .top {
-        font-size: 11px;
-      }
-
-      .brand {
-        font-size: 16px;
-      }
-
-      .brand img {
-        width: 43px;
-        height: 43px;
-      }
-
-      nav {
-        font-size: 12px;
-        gap: 10px;
-      }
-
-      .hero h1 {
-        letter-spacing: -.8px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      .actions .btn {
-        width: 100%;
-      }
-
-      section {
-        padding: 55px 5%;
-      }
-
-      .intro-photo-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .intro-photo img {
-        height: 190px;
-      }
-
-      .wa-float {
-        right: 12px;
-        bottom: 12px;
-        padding: 11px 14px;
-      }
+      --navy:#203b4c;--navy-dark:#172b38;--navy-light:#31566b;
+      --green:#176b50;--background:#f5f7f8;--white:#fff;
+      --text:#25343e;--muted:#687781;--border:#e1e7eb;--gold:#c5a45b;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:110px}
+    body{margin:0;background:var(--background);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+    .top{padding:9px 6%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy-dark);color:#e5ebef;font-size:12px}
+    .top strong{color:#fff}
+    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:13px 6%;gap:18px;border-bottom:1px solid var(--border);box-shadow:0 3px 14px rgba(23,43,56,.05)}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;font-size:18px;line-height:1.15;letter-spacing:.4px;flex-shrink:0}
+    .brand img{width:49px;height:49px;object-fit:contain;border-radius:7px}
+    .brand-name{display:block}
+    nav{display:flex;gap:19px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:13px;color:#40515d}
+    nav a{transition:color .2s ease}
+    nav a:hover{color:var(--green)}
+    .nav-cta{background:var(--navy);color:#fff;padding:10px 16px;border-radius:5px}
+    .nav-cta:hover{background:var(--navy-light);color:#fff}
+    .hero{min-height:510px;padding:80px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(13,29,40,.93),rgba(13,29,40,.72) 50%,rgba(13,29,40,.35)),url('assets/hero-concept.png') center/cover no-repeat}
+    .hero-copy{max-width:690px}
+    .eyebrow{color:#d5e0e5;letter-spacing:2.5px;font-size:11px;font-weight:800}
+    .hero h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-1.5px;margin:14px 0;color:#fff}
+    .hero h1 span{color:#d5e2e8}
+    .hero p{font-size:17px;color:#edf1f3;max-width:560px;line-height:1.8}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;padding:12px 19px;border-radius:5px;font-size:14px;font-weight:800;border:1px solid var(--navy);transition:background .2s ease,transform .2s ease}
+    .btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-1px)}
+    .btn.outline{background:transparent;color:#fff;border:1px solid #d7e0e5}
+    .btn.outline:hover{background:#fff;color:var(--navy)}
+    section{padding:68px 6%}
+    .section-title{text-align:center;max-width:760px;margin:0 auto 34px}
+    .section-title h2{font-size:clamp(27px,3.6vw,39px);line-height:1.2;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.6px}
+    .section-title p{color:var(--muted);margin:10px 0 0;font-size:15px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+    .card{min-width:0;background:var(--white);border:1px solid var(--border);border-radius:9px;padding:25px;box-shadow:0 7px 24px rgba(24,45,58,.045);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(24,45,58,.09)}
+    .symbol{font-size:32px}
+    .card h3{color:var(--navy);font-size:22px;margin:9px 0}
+    .card p{color:#65727b;font-size:14px;line-height:1.75;margin:0 0 18px;flex:1}
+    .card .btn{align-self:flex-start;margin-top:8px}
+    .note{max-width:850px;margin:25px auto 0;text-align:center;color:#78848c;font-size:13px}
+    .intro-showcase{background:#fff;padding:58px 6%}
+    .intro-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1180px;margin:0 auto}
+    .intro-photo{position:relative;overflow:hidden;margin:0;border-radius:9px;background:#eaf0f3;border:1px solid var(--border)}
+    .intro-photo img{display:block;width:100%;height:220px;object-fit:cover;transition:transform .35s ease}
+    .intro-photo:hover img{transform:scale(1.035)}
+    .intro-photo figcaption{padding:12px 14px;color:var(--navy);font-weight:800;font-size:14px;background:#fff}
+    .intro-note{max-width:780px;margin:18px auto 0;text-align:center;color:#78848c;font-size:12px}
+    .how{background:#eaf0f3}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .feature{padding:22px 15px;border-radius:8px;background:#fff;border:1px solid #e0e7eb;text-align:center;color:#63717b;font-size:14px}
+    .feature b{display:block;color:var(--navy);font-size:15px;margin-bottom:5px}
+    .contact{text-align:center;background:var(--navy-dark)}
+    .contact h2{font-size:clamp(28px,4vw,41px);line-height:1.2;color:#fff;margin:0}
+    .contact p{color:#dce5e9;max-width:600px;margin:14px auto 22px}
+    .contact .btn{background:#fff;color:var(--navy);border-color:#fff;margin:5px}
+    .contact .btn:hover{background:#dce9ee}
+    .contact .small{font-size:13px;color:#d0dce2;margin-top:14px}
+    footer{padding:25px 6%;background:var(--navy-dark);border-top:1px solid #405463;color:#d5dfe4;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+    .wa-float{position:fixed;right:17px;bottom:17px;background:var(--green);color:#fff;padding:12px 16px;border-radius:5px;font-weight:800;font-size:13px;box-shadow:0 5px 18px #102b2440;z-index:200}
+    .wa-float:hover{filter:brightness(1.1)}
+    a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3px}
+    .listing-gallery{margin:0 0 14px}
+    .gallery-main{position:relative}
+    .gallery-main img{display:block;width:100%;height:210px;object-fit:cover;border-radius:7px;background:#edf1f4}
+    .gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+    .gallery-controls button,.gallery-thumbs button{border:1px solid #d5dee4;background:#f7f9fa;color:var(--navy);border-radius:5px;padding:8px 12px;font:600 13px Arial,sans-serif;cursor:pointer}
+    .gallery-controls button:hover,.gallery-thumbs button:hover{background:#eaf0f3;border-color:#9aabb6}
+    .gallery-count{color:var(--muted);font-size:12px;white-space:nowrap}
+    .gallery-thumbs{display:flex;gap:7px;overflow-x:auto;padding:8px 1px 2px;scrollbar-width:thin}
+    .gallery-thumbs button{padding:2px;flex:0 0 54px;width:54px;height:46px;overflow:hidden}
+    .gallery-thumbs button[aria-current="true"]{outline:2px solid var(--navy);outline-offset:1px}
+    .gallery-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+    .gallery-empty{height:210px;display:flex;align-items:center;justify-content:center;background:#edf1f4;color:var(--muted);border:1px solid var(--border);border-radius:7px;font-size:13px}
+    #catalogue-listings .card .eyebrow{color:#567080;letter-spacing:1.5px}
+    @media(max-width:800px){
+      header{align-items:flex-start;flex-direction:column;gap:12px}
+      nav{gap:12px}
+      .hero{min-height:450px;padding:62px 6%;background-position:58% center}
+      .cards{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      .intro-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .intro-photo img{height:160px}
+      .gallery-main img,.gallery-empty{height:200px}
+    }
+    @media(max-width:430px){
+      .top{font-size:11px}
+      .brand{font-size:16px}
+      .brand img{width:43px;height:43px}
+      nav{font-size:12px;gap:10px}
+      .hero h1{letter-spacing:-.8px}
+      .hero p{font-size:16px}
+      .actions .btn{width:100%}
+      section{padding:55px 5%}
+      .intro-photo-grid{grid-template-columns:1fr}
+      .intro-photo img{height:190px}
+      .wa-float{right:12px;bottom:12px;padding:11px 14px}
     }
   </style>
 </head>
 
 <body>
-
   <div class="top">
     <span>WELCOME TO <strong>AL-AMIN LUXE GROUP</strong></span>
     <span>WhatsApp: <strong>+234 916 660 6745</strong></span>
@@ -653,11 +133,9 @@
 
   <header>
     <a class="brand" href="#home" aria-label="AL-AMIN LUXE GROUP home">
-      <img src="logo.png" alt="AL-AMIN LUXE GROUP logo"
-           onerror="this.style.display='none'">
+      <img src="logo.png" alt="AL-AMIN LUXE GROUP logo" onerror="this.style.display='none'">
       <span class="brand-name">AL-AMIN<br>LUXE GROUP</span>
     </a>
-
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="cars.html">Cars</a>
@@ -669,286 +147,150 @@
   </header>
 
   <main>
-
     <section class="hero" id="home">
       <div class="hero-copy">
         <div class="eyebrow">WHERE EXCELLENCE MEETS ELEGANCE</div>
-
         <h1>AL-AMIN <span>LUXE GROUP</span></h1>
-
-        <p>
-          Explore cars, new and fairly used smartphones, houses and land
-          for sale or rent. Browse our listings, ask questions and speak
-          with us directly.
-        </p>
-
+        <p>Explore cars, new and fairly used smartphones, houses and land for sale or rent. Browse our listings, ask questions and speak with us directly.</p>
         <div class="actions">
           <a class="btn" href="#services">Explore Our Services</a>
-
-          <a class="btn outline"
-             href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
-            Chat on WhatsApp
-          </a>
+          <a class="btn outline" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat on WhatsApp</a>
         </div>
-
-        <p style="margin-top:22px;font-size:14px;font-weight:700;letter-spacing:1px">
-          WHERE EXCELLENCE MEETS ELEGANCE.
-        </p>
+        <p style="margin-top:22px;font-size:14px;font-weight:700;letter-spacing:1px">WHERE EXCELLENCE MEETS ELEGANCE.</p>
       </div>
     </section>
 
     <section id="services">
-
       <div class="section-title">
         <h2>What We Offer</h2>
         <p>One business. Three ways to help you move forward.</p>
       </div>
-
       <div class="cards">
-
         <article class="card" id="cars">
           <div class="symbol" aria-hidden="true">🚘</div>
           <h3>Cars</h3>
-          <p>
-            Looking to buy, sell or trade a vehicle? Send us your
-            preferred car model, budget and requirements.
-          </p>
+          <p>Looking to buy, sell or trade a vehicle? Send us your preferred car model, budget and requirements.</p>
           <a class="btn" href="cars.html">View Cars →</a>
         </article>
-
         <article class="card" id="phones">
           <div class="symbol" aria-hidden="true">📱</div>
           <h3>Phones</h3>
-          <p>
-            Ask us about new and fairly used smartphones. Tell us
-            the brand, model and budget you have in mind.
-          </p>
+          <p>Ask us about new and fairly used smartphones. Tell us the brand, model and budget you have in mind.</p>
           <a class="btn" href="phones.html">View Phones →</a>
         </article>
-
         <article class="card" id="property">
           <div class="symbol" aria-hidden="true">🏡</div>
           <h3>Real Estate</h3>
-          <p>
-            Searching for a house or land to buy, sell or rent?
-            Tell us your preferred location and property needs.
-          </p>
+          <p>Searching for a house or land to buy, sell or rent? Tell us your preferred location and property needs.</p>
           <a class="btn" href="real-estate.html">View Properties →</a>
         </article>
-
       </div>
-
       <div class="actions" style="justify-content:center;margin:25px 0 8px">
-        <a class="btn" href="luxury.html">
-          Explore Luxury &amp; Accessories →
-        </a>
+        <a class="btn" href="luxury.html">Explore Luxury &amp; Accessories →</a>
       </div>
-
-      <p class="note">
-        Availability, prices and property details are confirmed directly
-        with us. Contact us on WhatsApp for current information.
-      </p>
-
+      <p class="note">Availability, prices and property details are confirmed directly with us. Contact us on WhatsApp for current information.</p>
     </section>
 
     <section class="intro-showcase" id="luxury">
-
       <div class="section-title">
         <h2>More Ways We Can Help</h2>
-        <p>
-          A glimpse of the wider services and products
-          AL-AMIN LUXE GROUP is building towards.
-        </p>
+        <p>A glimpse of the wider services and products AL-AMIN LUXE GROUP is building towards.</p>
       </div>
-
       <div class="intro-photo-grid">
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
-               alt="Elegant wristwatch" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Elegant wristwatch" loading="lazy">
           <figcaption>Luxury Accessories</figcaption>
         </figure>
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80"
-               alt="Modern electronic devices" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80" alt="Modern electronic devices" loading="lazy">
           <figcaption>Electronics &amp; Appliances</figcaption>
         </figure>
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80"
-               alt="Car detailing and care" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="Car detailing and care" loading="lazy">
           <figcaption>Car Care</figcaption>
         </figure>
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80"
-               alt="Delivery and logistics vehicle" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Delivery and logistics vehicle" loading="lazy">
           <figcaption>Logistics &amp; Delivery</figcaption>
         </figure>
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
-               alt="Modern residential property" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Modern residential property" loading="lazy">
           <figcaption>Property Services</figcaption>
         </figure>
-
         <figure class="intro-photo">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80"
-               alt="Luxury vehicle" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Luxury vehicle" loading="lazy">
           <figcaption>Car Rental</figcaption>
         </figure>
-
       </div>
-
-      <p class="intro-note">
-        Images are for introduction and inspiration. Service availability
-        and details should be confirmed directly with AL-AMIN LUXE GROUP.
-      </p>
-
+      <p class="intro-note">Images are for introduction and inspiration. Service availability and details should be confirmed directly with AL-AMIN LUXE GROUP.</p>
       <div class="actions" style="justify-content:center;margin-top:20px">
-        <a class="btn" href="luxury.html">
-          Explore Luxury &amp; Accessories
-        </a>
+        <a class="btn" href="luxury.html">Explore Luxury &amp; Accessories</a>
       </div>
-
     </section>
 
     <section id="catalogue">
-
       <div class="section-title">
         <h2>Available Products</h2>
-        <p>
-          Browse our current cars, phones and properties.
-          Contact us directly to confirm availability and price.
-        </p>
+        <p>Browse our current cars, phones and properties. Contact us directly to confirm availability and price.</p>
       </div>
-
       <div id="catalogue-listings" class="cards">
         <p class="note">Our latest listings will appear here.</p>
       </div>
-
     </section>
 
     <section class="how">
-
       <div class="section-title">
         <h2>A Clearer Way to Find What You Need</h2>
-        <p>
-          Browse our categories and contact AL-AMIN LUXE GROUP
-          for the latest details.
-        </p>
+        <p>Browse our categories and contact AL-AMIN LUXE GROUP for the latest details.</p>
       </div>
-
       <div class="features">
-
-        <div class="feature">
-          <b>01 · Choose</b>
-          Explore cars, phones or real estate.
-        </div>
-
-        <div class="feature">
-          <b>02 · Browse</b>
-          View available listings and photos.
-        </div>
-
-        <div class="feature">
-          <b>03 · Enquire</b>
-          Ask about price, condition and location.
-        </div>
-
-        <div class="feature">
-          <b>04 · Connect</b>
-          Continue the conversation on WhatsApp.
-        </div>
-
+        <div class="feature"><b>01 · Choose</b>Explore cars, phones or real estate.</div>
+        <div class="feature"><b>02 · Browse</b>View available listings and photos.</div>
+        <div class="feature"><b>03 · Enquire</b>Ask about price, condition and location.</div>
+        <div class="feature"><b>04 · Connect</b>Continue the conversation on WhatsApp.</div>
       </div>
-
-      <p class="note">
-        We encourage customers to confirm availability, full details
-        and payment arrangements directly with us before making a purchase.
-      </p>
-
+      <p class="note">We encourage customers to confirm availability, full details and payment arrangements directly with us before making a purchase.</p>
     </section>
 
     <section class="contact" id="contact">
-
       <h2>Ready to Make an Enquiry?</h2>
-
-      <p>
-        Tell us what you are looking for.
-        We will be happy to hear from you.
-      </p>
-
-      <a class="btn"
-         href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
-        Message Us on WhatsApp
-      </a>
-
-      <div class="small">
-        WhatsApp Business: +234 916 660 6745
-      </div>
-
+      <p>Tell us what you are looking for. We will be happy to hear from you.</p>
+      <a class="btn" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Message Us on WhatsApp</a>
+      <div class="small">WhatsApp Business: +234 916 660 6745</div>
     </section>
-
   </main>
 
   <footer>
-    <span>
-      © <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.
-    </span>
-
+    <span>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</span>
     <span>Where Excellence Meets Elegance.</span>
   </footer>
 
-  <a class="wa-float"
-     href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">
-    WhatsApp Us
-  </a>
+  <a class="wa-float" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">WhatsApp Us</a>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 
   <script>
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
 
     function safe(value = '') {
       return String(value ?? '').replace(/[&<>"']/g, character => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
       }[character]));
     }
 
     function getListingImages(listing) {
       let value = listing?.image_urls;
-
       if (typeof value === 'string') {
-        try {
-          value = JSON.parse(value);
-        } catch (_) {
-          value = [value];
-        }
+        try { value = JSON.parse(value); }
+        catch (_) { value = [value]; }
       }
-
-      if (!Array.isArray(value)) {
-        value = value ? [value] : [];
-      }
-
+      if (!Array.isArray(value)) value = value ? [value] : [];
       return value.map(item => {
-        if (typeof item === 'string') {
-          return item.trim();
-        }
-
+        if (typeof item === 'string') return item.trim();
         if (item && typeof item === 'object') {
-          return String(
-            item.url || item.publicUrl || item.public_url || ''
-          ).trim();
+          return String(item.url || item.publicUrl || item.public_url || '').trim();
         }
-
         return '';
       }).filter(Boolean);
     }
@@ -956,392 +298,252 @@
     function galleryHtml(listing) {
       const images = getListingImages(listing);
       const title = safe(listing.title || 'Listing photo');
-
-      if (!images.length) {
-        return '<div class="gallery-empty">No photos available</div>';
-      }
-
+      if (!images.length) return '<div class="gallery-empty">No photos available</div>';
       const encoded = encodeURIComponent(JSON.stringify(images));
-
       return `
-        <div class="listing-gallery"
-             data-gallery-id="${safe(listing.id || 'listing')} "
-             data-images="${encoded}"
-             data-index="0">
-
+        <div class="listing-gallery" data-gallery-id="${safe(listing.id || 'listing')}" data-images="${encoded}" data-index="0">
           <div class="gallery-main">
-            <img src="${safe(images[0])}"
-                 alt="${title} photo 1"
-                 loading="lazy"
-                 decoding="async">
+            <img src="${safe(images[0])}" alt="${title} photo 1" loading="lazy" decoding="async">
           </div>
-
           ${images.length > 1 ? `
             <div class="gallery-controls">
-              <button type="button" data-gallery-prev
-                      aria-label="Previous photo">
-                ← Previous
-              </button>
-
-              <span class="gallery-count">
-                1 / ${images.length}
-              </span>
-
-              <button type="button" data-gallery-next
-                      aria-label="Next photo">
-                Next →
-              </button>
+              <button type="button" data-gallery-prev aria-label="Previous photo">← Previous</button>
+              <span class="gallery-count">1 / ${images.length}</span>
+              <button type="button" data-gallery-next aria-label="Next photo">Next →</button>
             </div>
-
             <div class="gallery-thumbs" aria-label="All listing photos">
-              ${images.map((url, index) => `
-                <button type="button"
-                        data-gallery-go="${index}"
-                        aria-label="Show photo ${index + 1}"
-                        aria-current="${index === 0 ? 'true' : 'false'}">
+              ${images.map((url,index) => `
+                <button type="button" data-gallery-go="${index}" aria-label="Show photo ${index+1}" aria-current="${index===0?'true':'false'}">
                   <img src="${safe(url)}" alt="" loading="lazy">
                 </button>
               `).join('')}
             </div>
           ` : ''}
-
-        </div>
-      `;
+        </div>`;
     }
 
     function moveGallery(gallery, nextIndex) {
       let images = [];
-
       try {
-        images = JSON.parse(
-          decodeURIComponent(gallery.dataset.images || '%5B%5D')
-        );
+        images = JSON.parse(decodeURIComponent(gallery.dataset.images || '%5B%5D'));
       } catch (_) {}
-
       if (!images.length) return;
-
       const index = (nextIndex + images.length) % images.length;
-
       gallery.dataset.index = String(index);
-
-      const main = gallery.querySelector('.gallery-main');
-
-      main.innerHTML = `
-        <img src="${safe(images[index])}"
-             alt="Listing photo ${index + 1}"
-             loading="lazy"
-             decoding="async">
-      `;
-
+      gallery.querySelector('.gallery-main').innerHTML =
+        `<img src="${safe(images[index])}" alt="Listing photo ${index+1}" loading="lazy" decoding="async">`;
       const count = gallery.querySelector('.gallery-count');
-
-      if (count) {
-        count.textContent = `${index + 1} / ${images.length}`;
-      }
-
+      if (count) count.textContent = `${index+1} / ${images.length}`;
       gallery.querySelectorAll('[data-gallery-go]').forEach(button => {
-        button.setAttribute(
-          'aria-current',
-          Number(button.dataset.galleryGo) === index ? 'true' : 'false'
-        );
+        button.setAttribute('aria-current', Number(button.dataset.galleryGo) === index ? 'true' : 'false');
       });
     }
 
     function attachGalleryControls(root) {
       root.addEventListener('click', event => {
         const gallery = event.target.closest('[data-gallery-id]');
-
         if (!gallery) return;
-
         const next = event.target.closest('[data-gallery-next]');
         const previous = event.target.closest('[data-gallery-prev]');
         const thumbnail = event.target.closest('[data-gallery-go]');
         const current = Number(gallery.dataset.index || 0);
-
-        if (next) {
-          moveGallery(gallery, current + 1);
-        } else if (previous) {
-          moveGallery(gallery, current - 1);
-        } else if (thumbnail) {
-          moveGallery(
-            gallery,
-            Number(thumbnail.dataset.galleryGo)
-          );
-        }
+        if (next) moveGallery(gallery,current+1);
+        else if (previous) moveGallery(gallery,current-1);
+        else if (thumbnail) moveGallery(gallery,Number(thumbnail.dataset.galleryGo));
       });
     }
 
     async function loadHomepageListings() {
       const root = document.getElementById('catalogue-listings');
-
       attachGalleryControls(root);
-
       try {
         const url = window.ALAMIN_SUPABASE_URL;
         const key = window.ALAMIN_SUPABASE_ANON_KEY;
-
-        if (!url || !key) {
-          throw new Error('Database configuration is missing.');
-        }
-
-        if (!window.supabase) {
-          throw new Error('Supabase library could not load.');
-        }
-
-        const client = window.supabase.createClient(url, key);
-
-        const { data, error } = await client
-          .from('listings')
-          .select('*')
-          .eq('status', 'available')
-          .order('created_at', { ascending: false });
-
+        if (!url || !key) throw new Error('Database configuration is missing.');
+        if (!window.supabase) throw new Error('Supabase library could not load.');
+        const client = window.supabase.createClient(url,key);
+        const {data,error} = await client.from('listings').select('*')
+          .eq('status','available').order('created_at',{ascending:false});
         if (error) throw error;
-
         if (!data || !data.length) {
-          root.innerHTML = `
-            <p class="note">
-              No products are listed right now.
-              Please contact us on WhatsApp for current availability.
-            </p>
-          `;
+          root.innerHTML = '<p class="note">No products are listed right now. Please contact us on WhatsApp for current availability.</p>';
           return;
         }
-
         root.innerHTML = data.map(listing => {
-          const category =
-            listing.category === 'property'
-              ? 'REAL ESTATE'
-              : String(listing.category || '').toUpperCase();
-
-          const details = [
-            listing.location,
-            listing.condition
-          ].filter(Boolean).join(' · ');
-
-          const enquiry =
-            'https://wa.me/2349166606745?text=' +
-            encodeURIComponent(
-              'Hello AL-AMIN LUXE GROUP, I am interested in ' +
-              (listing.title || 'this listing') +
-              '. Please share more details.'
-            );
-
+          const category = listing.category === 'property' ? 'REAL ESTATE' : String(listing.category || '').toUpperCase();
+          const details = [listing.location,listing.condition].filter(Boolean).join(' · ');
+          const enquiry = 'https://wa.me/2349166606745?text=' + encodeURIComponent('Hello AL-AMIN LUXE GROUP, I am interested in ' + (listing.title || 'this listing') + '. Please share more details.');
           return `
             <article class="card" style="padding:16px">
-
               ${galleryHtml(listing)}
-
-              <div class="eyebrow" style="margin-top:14px">
-                ${safe(category)}
-              </div>
-
+              <div class="eyebrow" style="margin-top:14px">${safe(category)}</div>
               <h3>${safe(listing.title || 'Available listing')}</h3>
-
-              <p style="color:var(--navy);font-weight:900;font-size:19px">
-                ₦${safe(listing.price)}
-              </p>
-
+              <p style="color:var(--navy);font-weight:900;font-size:19px">₦${safe(listing.price)}</p>
               <p>${safe(listing.description || '')}</p>
-
               <p class="note">${safe(details)}</p>
-
-              <a class="btn" href="${enquiry}">
-                Enquire on WhatsApp →
-              </a>
-
-            </article>
-          `;
+              <a class="btn" href="${enquiry}">Enquire on WhatsApp →</a>
+            </article>`;
         }).join('');
-
       } catch (error) {
-        root.innerHTML = `
-          <p class="note">
-            Our listings could not load just now.
-            Please contact us on WhatsApp.
-          </p>
-        `;
-
-        console.error('Homepage catalogue error:', error);
+        root.innerHTML = '<p class="note">Our listings could not load just now. Please contact us on WhatsApp.</p>';
+        console.error('Homepage catalogue error:',error);
       }
     }
-
     loadHomepageListings();
   </script>
 
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
+      window.addEventListener('load',() => {
         navigator.serviceWorker.register('/service-worker.js')
-          .catch(error => {
-            console.error(
-              'Service worker registration failed:',
-              error
-            );
-          });
+          .catch(error => console.error('Service worker registration failed:',error));
       });
     }
   </script>
 
-<style>
-#alamin-account-btn {
-  position:fixed;right:18px;bottom:20px;z-index:9998;
-  background:#c5a45b;color:#172b38;border:0;border-radius:30px;
-  padding:14px 22px;font-weight:bold;cursor:pointer;
-}
-#alamin-auth {
-  display:none;position:fixed;inset:0;z-index:9999;
-  background:#000b;align-items:center;justify-content:center;padding:18px;
-}
-#alamin-auth-box {
-  background:#fff;color:#172b38;padding:25px;border-radius:15px;
-  width:100%;max-width:390px;position:relative;
-}
-#alamin-auth-box input {
-  width:100%;box-sizing:border-box;padding:13px;margin:7px 0;
-  border:1px solid #ccc;border-radius:7px;
-}
-#alamin-auth-box button {
-  width:100%;padding:13px;margin-top:10px;border:0;
-  border-radius:7px;background:#172b38;color:white;font-weight:bold;
-}
-#alamin-auth-box .google {background:#c5a45b;color:#172b38;}
-#alamin-auth-box .close {background:#eee;color:#172b38;}
-#alamin-auth-message {font-size:13px;margin-top:12px;}
-</style>
+  <style>
+    #alamin-account-btn{position:fixed;right:18px;bottom:20px;z-index:9998;background:#c5a45b;color:#172b38;border:0;border-radius:30px;padding:14px 22px;font-weight:bold;cursor:pointer}
+    #alamin-auth{display:none;position:fixed;inset:0;z-index:9999;background:#000b;align-items:center;justify-content:center;padding:18px}
+    #alamin-auth-box{background:#fff;color:#172b38;padding:25px;border-radius:15px;width:100%;max-width:390px;position:relative}
+    #alamin-auth-box input{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
+    #alamin-auth-box button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:7px;background:#172b38;color:white;font-weight:bold}
+    #alamin-auth-box .google{background:#c5a45b;color:#172b38}
+    #alamin-auth-box .close{background:#eee;color:#172b38}
+    #alamin-auth-message{font-size:13px;margin-top:12px}
+  </style>
 
-<button id="alamin-account-btn">My Account / Login</button>
+  <button id="alamin-account-btn">My Account / Login</button>
 
-<div id="alamin-auth">
-  <div id="alamin-auth-box">
-    <h2>AL-AMIN LUXE GROUP</h2>
-    <p>Welcome! Create your customer account or log in.</p>
-
-    <input id="alamin-email" type="email" placeholder="Email address">
-    <input id="alamin-password" type="password" placeholder="Password">
-
-    <button id="alamin-signup">Create Account</button>
-    <button id="alamin-login">Login</button>
-    <button id="alamin-google" class="google">Continue with Google</button>
-    <button id="alamin-close" class="close">Close</button>
-    <p id="alamin-auth-message"></p>
+  <div id="alamin-auth">
+    <div id="alamin-auth-box">
+      <h2>AL-AMIN LUXE GROUP</h2>
+      <p>Welcome! Create your customer account or log in.</p>
+      <input id="alamin-email" type="email" placeholder="Email address">
+      <input id="alamin-password" type="password" placeholder="Password">
+      <input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off">
+      <button id="alamin-signup">Create Account</button>
+      <button id="alamin-login">Login</button>
+      <button id="alamin-google" class="google">Continue with Google</button>
+      <button id="alamin-close" class="close">Close</button>
+      <p id="alamin-auth-message"></p>
+    </div>
   </div>
-</div>
 
-<script>
-(function () {
-  const box = document.getElementById("alamin-auth");
-  const message = document.getElementById("alamin-auth-message");
+  <script>
+  (function () {
+    const box = document.getElementById("alamin-auth");
+    const message = document.getElementById("alamin-auth-message");
 
-  if (!window.supabase || !window.ALAMIN_SUPABASE_URL ||
-      !window.ALAMIN_SUPABASE_ANON_KEY) {
-    message.textContent = "Supabase configuration is missing.";
-    return;
-  }
-
-  const authClient = window.supabase.createClient(
-    window.ALAMIN_SUPABASE_URL,
-    window.ALAMIN_SUPABASE_ANON_KEY
-  );
-
-  const params = new URLSearchParams(window.location.search);
-  const requestedReturn = params.get("returnTo");
-
-  function getReturnTo() {
-    if (
-      requestedReturn &&
-      requestedReturn.startsWith("/") &&
-      !requestedReturn.startsWith("//")
-    ) {
-      return requestedReturn;
-    }
-
-    return "/account.html";
-  }
-
-  // Automatically open login when a customer is sent here to sign in.
-  if (requestedReturn) {
-    box.style.display = "flex";
-  }
-
-  document.getElementById("alamin-account-btn").onclick = () => {
-    box.style.display = "flex";
-  };
-
-  document.getElementById("alamin-close").onclick = () => {
-    box.style.display = "none";
-  };
-
-  // CREATE ACCOUNT
-  document.getElementById("alamin-signup").onclick = async () => {
-    const email = document.getElementById("alamin-email").value.trim();
-    const password = document.getElementById("alamin-password").value;
-
-    message.textContent = "Creating your account...";
-
-    if (!email || password.length < 6) {
-      message.textContent =
-        "Enter your email and a password of at least 6 characters.";
+    if (!window.supabase || !window.ALAMIN_SUPABASE_URL || !window.ALAMIN_SUPABASE_ANON_KEY) {
+      message.textContent = "Supabase configuration is missing.";
       return;
     }
 
-    const { data, error } = await authClient.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: window.location.origin + getReturnTo()
+    const authClient = window.supabase.createClient(
+      window.ALAMIN_SUPABASE_URL,
+      window.ALAMIN_SUPABASE_ANON_KEY
+    );
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedReturn = params.get("returnTo");
+    const referralInput = document.getElementById("alamin-referral-code");
+
+    // Read a referral code from the incoming link and keep it during this visit.
+    const incomingReferral =
+      params.get("ref") ||
+      sessionStorage.getItem("alamin_referral_code") ||
+      "";
+
+    if (incomingReferral) {
+      const code = incomingReferral.trim().toUpperCase();
+      referralInput.value = code;
+      sessionStorage.setItem("alamin_referral_code",code);
+    }
+
+    referralInput.addEventListener("input",() => {
+      const code = referralInput.value.trim().toUpperCase();
+      referralInput.value = code;
+      if (code) sessionStorage.setItem("alamin_referral_code",code);
+      else sessionStorage.removeItem("alamin_referral_code");
+    });
+
+    function getReturnTo() {
+      if (requestedReturn && requestedReturn.startsWith("/") && !requestedReturn.startsWith("//")) {
+        return requestedReturn;
       }
-    });
-
-    if (error) {
-      message.textContent = error.message;
-      return;
+      return "/account.html";
     }
 
-    if (data.session) {
-      window.location.href = getReturnTo();
-    } else {
-      message.textContent =
-        "Account created! Check your email to confirm your account.";
-    }
-  };
+    if (requestedReturn) box.style.display = "flex";
 
-  // EMAIL LOGIN
-  document.getElementById("alamin-login").onclick = async () => {
-    const email = document.getElementById("alamin-email").value.trim();
-    const password = document.getElementById("alamin-password").value;
+    document.getElementById("alamin-account-btn").onclick = () => {
+      box.style.display = "flex";
+    };
 
-    message.textContent = "Signing you in...";
+    document.getElementById("alamin-close").onclick = () => {
+      box.style.display = "none";
+    };
 
-    const { error } = await authClient.auth.signInWithPassword({
-      email,
-      password
-    });
+    // CREATE ACCOUNT WITH OPTIONAL REFERRAL CODE
+    document.getElementById("alamin-signup").onclick = async () => {
+      const email = document.getElementById("alamin-email").value.trim();
+      const password = document.getElementById("alamin-password").value;
+      const referralCode = referralInput.value.trim().toUpperCase();
 
-    if (error) {
-      message.textContent = error.message;
-    } else {
-      window.location.href = getReturnTo();
-    }
-  };
+      message.textContent = "Creating your account...";
 
-  // GOOGLE LOGIN
-  document.getElementById("alamin-google").onclick = async () => {
-    message.textContent = "Connecting to Google...";
-
-    const { error } = await authClient.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + getReturnTo()
+      if (!email || password.length < 6) {
+        message.textContent = "Enter your email and a password of at least 6 characters.";
+        return;
       }
-    });
 
-    if (error) {
-      message.textContent = error.message;
-    }
-  };
-})();
-</script>
+      const {data,error} = await authClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin + getReturnTo(),
+          data: {
+            referral_code: referralCode || null
+          }
+        }
+      });
 
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      sessionStorage.removeItem("alamin_referral_code");
+
+      if (data.session) {
+        window.location.href = getReturnTo();
+      } else {
+        message.textContent = "Account created! Check your email to confirm your account.";
+      }
+    };
+
+    // EMAIL LOGIN
+    document.getElementById("alamin-login").onclick = async () => {
+      const email = document.getElementById("alamin-email").value.trim();
+      const password = document.getElementById("alamin-password").value;
+      message.textContent = "Signing you in...";
+      const {error} = await authClient.auth.signInWithPassword({email,password});
+      if (error) message.textContent = error.message;
+      else window.location.href = getReturnTo();
+    };
+
+    // GOOGLE LOGIN
+    document.getElementById("alamin-google").onclick = async () => {
+      message.textContent = "Connecting to Google...";
+      const {error} = await authClient.auth.signInWithOAuth({
+        provider:"google",
+        options:{
+          redirectTo:window.location.origin + getReturnTo()
+        }
+      });
+      if (error) message.textContent = error.message;
+    };
+  })();
+  </script>
 </body>
 </html>
