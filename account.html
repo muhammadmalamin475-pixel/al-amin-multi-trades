@@ -293,6 +293,81 @@ button:disabled {
   margin-top:15px;
 }
 
+/* CUSTOMER LOYALTY WALLET */
+
+.loyalty-card {
+  background:linear-gradient(135deg,#172b38,#29495e);
+  color:white;
+  padding:23px;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+.loyalty-label {
+  color:#d6e0e6;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.loyalty-balance {
+  font-size:38px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.loyalty-subtitle {
+  color:#d6e0e6;
+  font-size:12px;
+}
+
+.loyalty-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:18px 0;
+}
+
+.loyalty-stat {
+  background:#f3f6f8;
+  border:1px solid #e3e8ec;
+  border-radius:9px;
+  padding:15px;
+}
+
+.loyalty-stat strong {
+  display:block;
+  font-size:20px;
+  margin-top:7px;
+}
+
+.loyalty-entry {
+  padding:13px 0;
+  border-bottom:1px solid #e3e8ec;
+}
+
+.loyalty-entry:last-child {
+  border-bottom:0;
+}
+
+.loyalty-entry-title {
+  font-weight:bold;
+  font-size:14px;
+}
+
+.loyalty-points {
+  font-weight:bold;
+  margin:6px 0;
+  font-size:14px;
+}
+
+.points-earned {
+  color:var(--green);
+}
+
+.points-redeemed {
+  color:var(--red);
+}
+
 /* CUSTOMER SUPPORT */
 
 .support-message {
@@ -348,6 +423,7 @@ footer {
     width:85px;
     height:85px;
   }
+  .loyalty-balance {font-size:32px}
 }
 </style>
 </head>
@@ -375,6 +451,50 @@ footer {
   <button id="save-profile" class="gold">Save Profile</button>
 
   <p id="message" aria-live="polite"></p>
+</section>
+
+<!-- CUSTOMER LOYALTY WALLET -->
+
+<section class="card" id="loyalty-wallet">
+  <h2>My Loyalty Wallet</h2>
+
+  <p class="small">
+    Earn rewards when you shop with AL-AMIN LUXE GROUP.
+  </p>
+
+  <div class="loyalty-card">
+    <div class="loyalty-label">AVAILABLE POINTS</div>
+
+    <div id="loyalty-balance" class="loyalty-balance">
+      0
+    </div>
+
+    <div class="loyalty-subtitle">
+      AL-AMIN REWARDS
+    </div>
+  </div>
+
+  <div class="loyalty-stats">
+    <div class="loyalty-stat">
+      <span class="small">Total Points Earned</span>
+      <strong id="loyalty-earned">0</strong>
+    </div>
+
+    <div class="loyalty-stat">
+      <span class="small">Total Points Redeemed</span>
+      <strong id="loyalty-redeemed">0</strong>
+    </div>
+  </div>
+
+  <h3>Recent Points Activity</h3>
+
+  <div id="loyalty-history" aria-live="polite" class="small">
+    Loading rewards history...
+  </div>
+
+  <button id="refresh-loyalty" class="secondary">
+    Refresh Rewards
+  </button>
 </section>
 
 <section class="card">
@@ -500,6 +620,14 @@ footer {
   const sendSupport = $("send-support");
   const refreshSupport = $("refresh-support");
   const supportStatus = $("support-status");
+
+  // LOYALTY WALLET ELEMENTS
+
+  const loyaltyBalance = $("loyalty-balance");
+  const loyaltyEarned = $("loyalty-earned");
+  const loyaltyRedeemed = $("loyalty-redeemed");
+  const loyaltyHistory = $("loyalty-history");
+  const refreshLoyalty = $("refresh-loyalty");
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
@@ -668,6 +796,105 @@ footer {
     placeholder.textContent = "Image unavailable";
     return placeholder;
   }
+
+  // CUSTOMER LOYALTY WALLET
+
+  async function loadLoyaltyWallet() {
+    loyaltyHistory.textContent = "Loading rewards history...";
+    refreshLoyalty.disabled = true;
+
+    try {
+      const {data, error} = await db
+        .from("loyalty_transactions")
+        .select("points,description,order_id,created_at")
+        .eq("user_id", user.id)
+        .order("created_at", {ascending:false});
+
+      if (error) throw error;
+
+      const transactions = data || [];
+
+      const balance = transactions.reduce(
+        (sum, item) => sum + Number(item.points || 0), 0
+      );
+
+      const earned = transactions
+        .filter(item => Number(item.points) > 0)
+        .reduce(
+          (sum, item) => sum + Number(item.points), 0
+        );
+
+      const redeemed = transactions
+        .filter(item => Number(item.points) < 0)
+        .reduce(
+          (sum, item) => sum + Math.abs(Number(item.points)), 0
+        );
+
+      loyaltyBalance.textContent =
+        balance.toLocaleString("en-NG");
+
+      loyaltyEarned.textContent =
+        earned.toLocaleString("en-NG");
+
+      loyaltyRedeemed.textContent =
+        redeemed.toLocaleString("en-NG");
+
+      loyaltyHistory.replaceChildren();
+
+      if (transactions.length === 0) {
+        loyaltyHistory.textContent =
+          "No rewards activity yet. Your points will appear here when you qualify.";
+        return;
+      }
+
+      transactions.slice(0, 10).forEach(item => {
+        const entry = document.createElement("div");
+        entry.className = "loyalty-entry";
+
+        const description = document.createElement("div");
+        description.className = "loyalty-entry-title";
+        description.textContent =
+          item.description || "Loyalty transaction";
+
+        const points = document.createElement("p");
+        points.className = "loyalty-points";
+
+        const pointValue = Number(item.points || 0);
+
+        if (pointValue > 0) {
+          points.classList.add("points-earned");
+          points.textContent =
+            "+" + pointValue.toLocaleString("en-NG") + " points";
+        } else if (pointValue < 0) {
+          points.classList.add("points-redeemed");
+          points.textContent =
+            pointValue.toLocaleString("en-NG") + " points";
+        } else {
+          points.textContent = "0 points";
+        }
+
+        const date = document.createElement("p");
+        date.className = "small";
+        date.textContent = item.created_at
+          ? new Date(item.created_at).toLocaleString("en-NG")
+          : "";
+
+        entry.append(description, points, date);
+        loyaltyHistory.appendChild(entry);
+      });
+
+    } catch (error) {
+      loyaltyHistory.textContent =
+        "Could not load rewards: " + error.message;
+
+      console.error("Loyalty wallet error:", error);
+
+    } finally {
+      refreshLoyalty.disabled = false;
+    }
+  }
+
+  refreshLoyalty.onclick = loadLoyaltyWallet;
 
   // CUSTOMER NOTIFICATIONS
 
@@ -1071,10 +1298,13 @@ footer {
 
   refreshSupport.onclick = loadSupportMessages;
 
+  // LOAD CUSTOMER DASHBOARD DATA
+
   await Promise.all([
     loadOrders(),
     loadNotifications(),
-    loadSupportMessages()
+    loadSupportMessages(),
+    loadLoyaltyWallet()
   ]);
 
   // LIVE CUSTOMER ORDER UPDATES
@@ -1141,6 +1371,27 @@ footer {
       console.log("Support updates:", status);
     });
 
+  // LIVE CUSTOMER LOYALTY UPDATES
+
+  const loyaltyChannel = db
+    .channel("customer-loyalty-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "loyalty_transactions",
+        filter: "user_id=eq." + user.id
+      },
+      async function(payload) {
+        console.log("Loyalty update received:", payload);
+        await loadLoyaltyWallet();
+      }
+    )
+    .subscribe(function(status) {
+      console.log("Loyalty updates:", status);
+    });
+
   // SAVE PROFILE
 
   saveButton.onclick = async function() {
@@ -1182,9 +1433,12 @@ footer {
   // LOGOUT
 
   $("logout").onclick = async function() {
-    await db.removeChannel(orderChannel);
-    await db.removeChannel(notificationChannel);
-    await db.removeChannel(supportChannel);
+    await Promise.all([
+      db.removeChannel(orderChannel),
+      db.removeChannel(notificationChannel),
+      db.removeChannel(supportChannel),
+      db.removeChannel(loyaltyChannel)
+    ]);
 
     const {error} = await db.auth.signOut();
 
