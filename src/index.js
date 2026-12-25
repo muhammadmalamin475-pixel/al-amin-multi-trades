@@ -1,7 +1,7 @@
 
-// AL-AMIN LUXE GROUP
-// Secure backend: Paystack, Resend, Referrals,
-// Loyalty Points, Price Alerts and Customer Support.
+ // AL-AMIN LUXE GROUP
+ // Secure backend: Paystack, Resend, Referrals,
+ // Loyalty Points, Price Alerts and Customer Support.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -111,8 +111,7 @@ async function getAccountEmail(env, userId) {
   );
 
   if (!response.ok) {
-    const details = await response.text();
-    console.error("Customer email lookup error:", details);
+    console.error("Customer email lookup error:", await response.text());
     throw new Error("Could not retrieve customer email.");
   }
 
@@ -301,39 +300,78 @@ async function initializePayment(request, env) {
 // LOYALTY AND REFERRAL REWARDS
 // --------------------------------------------------
 
-async function awardLoyalty(env, userId, orderId, description) {
+async function awardLoyalty(
+  env,
+  userId,
+  transactionId,
+  points,
+  description
+) {
+  const safePoints = Math.floor(Number(points));
+
+  if (!Number.isSafeInteger(safePoints) || safePoints <= 0) {
+    return;
+  }
+
+  const orderKey = String(transactionId);
+
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions`,
     {
       method: "POST",
       headers: dbHeaders(env, {
-        Prefer: "resolution=ignore-duplicates,return=minimal"
+        Prefer: "return=minimal"
       }),
       body: JSON.stringify({
         user_id: userId,
-        points: 100,
+        points: safePoints,
         description,
-        order_id: String(orderId)
+        order_id: orderKey
       })
     }
   );
 
-  if (!response.ok) {
-    console.error("Loyalty award error:", await response.text());
-    throw new Error("Could not record loyalty points.");
+  if (response.ok) return;
+
+  // Check whether a previous attempt already recorded this reward.
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(userId)}&order_id=eq.${encodeURIComponent(orderKey)}&select=id`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (existingResponse.ok) {
+    const existing = await existingResponse.json();
+    if (existing.length) return;
   }
+
+  console.error("Loyalty award error:", await response.text());
+  throw new Error("Could not record loyalty points.");
 }
 
 async function processVerifiedOrder(env, order) {
-  await awardLoyalty(
-    env,
-    order.user_id,
-    `PURCHASE-${order.id}`,
-    "Points for a verified purchase"
-  );
+  const amount = Number(order.total_amount);
 
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new Error("Invalid order amount for loyalty calculation.");
+  }
+
+  // 10 points for every complete ₦1,000 paid.
+  const purchasePoints = Math.floor(amount / 1000) * 10;
+
+  if (purchasePoints > 0) {
+    await awardLoyalty(
+      env,
+      order.user_id,
+      `PURCHASE-${order.id}`,
+      purchasePoints,
+      "Loyalty points for a verified purchase"
+    );
+  }
+
+  // Check pending and already-qualified referrals.
+  // Qualified referrals are included to allow safe retries.
   const referralResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(order.user_id)}&reward_status=eq.pending&select=id,referrer_id,referred_user_id,referral_code`,
+    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(order.user_id)}&reward_status=in.(pending,qualified)&select=id,referrer_id,referred_user_id,referral_code,reward_status`,
     { headers: dbHeaders(env) }
   );
 
@@ -344,33 +382,37 @@ async function processVerifiedOrder(env, order) {
   const referrals = await referralResponse.json();
 
   for (const referral of referrals) {
-    const qualifyResponse = await fetch(
-      `${SUPABASE_URL}/rest/v1/referral_rewards?id=eq.${encodeURIComponent(referral.id)}&reward_status=eq.pending`,
-      {
-        method: "PATCH",
-        headers: dbHeaders(env, {
-          Prefer: "return=representation"
-        }),
-        body: JSON.stringify({
-          reward_status: "qualified",
-          reward_points: 100,
-          qualified_at: new Date().toISOString()
-        })
-      }
-    );
+    if (referral.reward_status === "pending") {
+      const qualifyResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/referral_rewards?id=eq.${encodeURIComponent(referral.id)}&reward_status=eq.pending`,
+        {
+          method: "PATCH",
+          headers: dbHeaders(env, {
+            Prefer: "return=representation"
+          }),
+          body: JSON.stringify({
+            reward_status: "qualified",
+            reward_points: 100,
+            qualified_at: new Date().toISOString()
+          })
+        }
+      );
 
-    if (!qualifyResponse.ok) {
-      throw new Error("Could not qualify the referral.");
+      if (!qualifyResponse.ok) {
+        throw new Error("Could not qualify the referral.");
+      }
+
+      const qualified = await qualifyResponse.json();
+
+      if (!qualified.length) continue;
     }
 
-    const qualified = await qualifyResponse.json();
-
-    if (!qualified.length) continue;
-
+    // Stable transaction IDs prevent duplicate rewards.
     await awardLoyalty(
       env,
       referral.referrer_id,
       `REFERRAL-${referral.id}`,
+      100,
       "Successful referral reward"
     );
 
@@ -378,6 +420,7 @@ async function processVerifiedOrder(env, order) {
       env,
       referral.referred_user_id,
       `REFERRAL-${referral.id}`,
+      100,
       "Welcome referral reward"
     );
   }
@@ -454,8 +497,7 @@ async function verifyPayment(reference, env) {
     }
   }
 
-  // Rewards are processed separately so a rewards problem
-  // cannot turn a successfully verified payment into a failure.
+  // A reward-processing error must not undo verified payment.
   try {
     await processVerifiedOrder(env, order);
   } catch (error) {
@@ -610,8 +652,7 @@ async function claimReferral(request, env) {
   );
 
   if (!insertResponse.ok) {
-    const details = await insertResponse.text();
-    console.error("Referral claim error:", details);
+    console.error("Referral claim error:", await insertResponse.text());
 
     return reply({
       success: false,
@@ -783,7 +824,6 @@ async function sendSupportReplyEmail(request, env) {
 
   const { token } = await getCustomer(request, env);
 
-  // Verify administrator using the logged-in admin session.
   const adminCheck = await fetch(
     `${SUPABASE_URL}/rest/v1/rpc/is_alamin_admin`,
     {
@@ -798,9 +838,7 @@ async function sendSupportReplyEmail(request, env) {
   );
 
   if (!adminCheck.ok) {
-    const details = await adminCheck.text();
-    console.error("Admin verification error:", details);
-
+    console.error("Admin verification error:", await adminCheck.text());
     throw new Error("Could not verify administrator permissions.");
   }
 
@@ -821,7 +859,6 @@ async function sendSupportReplyEmail(request, env) {
     }, 400);
   }
 
-  // Retrieve the exact saved administrator reply.
   const messageResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${encodeURIComponent(messageId)}&select=id,user_id,sender,subject,message`,
     { headers: dbHeaders(env) }
@@ -830,10 +867,7 @@ async function sendSupportReplyEmail(request, env) {
   if (!messageResponse.ok) {
     const databaseError = await messageResponse.text();
 
-    console.error("Support retrieval error:", {
-      status: messageResponse.status,
-      details: databaseError
-    });
+    console.error("Support retrieval error:", databaseError);
 
     return reply({
       success: false,
