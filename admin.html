@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -62,8 +63,6 @@ button.whatsapp:hover{background:#106b3c}
 .photo-item img{width:100%;height:110px;object-fit:cover;border-radius:5px}
 .photo-item button{width:100%;margin:7px 0 0;padding:8px}
 a.muted{color:#526a7d;text-decoration:none}
-
-/* CUSTOMER SUPPORT */
 .support-ticket{border:1px solid var(--line);border-radius:10px;padding:15px;margin:14px 0;background:#fff}
 .support-ticket h3{overflow-wrap:anywhere}
 .support-meta{font-size:13px;color:var(--muted);margin:5px 0}
@@ -78,8 +77,6 @@ a.muted{color:#526a7d;text-decoration:none}
 .support-unread{background:#fff3dc;color:#805400}
 .support-actions{display:flex;gap:8px;flex-wrap:wrap}
 .support-actions button{margin-right:0}
-
-/* LOYALTY REDEMPTIONS */
 .redemption-card{border:1px solid var(--line);border-radius:10px;padding:15px;margin:13px 0;background:#fff}
 .redemption-details{font-size:14px;line-height:1.8;color:#526270}
 .redemption-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -146,7 +143,6 @@ a.muted{color:#526a7d;text-decoration:none}
 
 <div class="panel">
 <h2 id="formTitle">Add a product</h2>
-
 <form id="listingForm">
 <input type="hidden" id="listingId">
 
@@ -238,45 +234,39 @@ a.muted{color:#526a7d;text-decoration:none}
 <div id="listingItems" class="items">Loading listings…</div>
 </div>
 
-<!-- LOYALTY REDEMPTIONS PANEL -->
 <div class="panel" id="redemptionsPanel">
-  <h2>Customer Loyalty Redemptions</h2>
-  <p class="muted small">
-    Review customers' requests to exchange loyalty points for discounts.
-    Approve, reject, or mark an approved redemption as completed.
-  </p>
-
-  <div class="grid">
-    <div>
-      <label for="redemptionFilter">Filter requests</label>
-      <select id="redemptionFilter">
-        <option value="">All requests</option>
-        <option value="pending">Pending</option>
-        <option value="approved">Approved</option>
-        <option value="rejected">Rejected</option>
-        <option value="completed">Completed</option>
-      </select>
-    </div>
-    <div>
-      <label>Redemption management</label>
-      <button id="refreshRedemptions" class="secondary" type="button">Refresh redemptions</button>
-    </div>
-  </div>
-
-  <div id="redemptionsMsg" class="msg hidden"></div>
-  <div id="redemptionItems">
-    Loading loyalty redemption requests…
-  </div>
-
-  <div class="redemption-note">
-    <b>Reward rate:</b> 100 points = ₦100 discount.
-    Mark a request as completed only after the customer has received the agreed discount.
-  </div>
+<h2>Customer Loyalty Redemptions</h2>
+<p class="muted small">
+Review customers' requests to exchange loyalty points for discounts.
+Approve, reject, or mark an approved redemption as completed.
+</p>
+<div class="grid">
+<div>
+<label for="redemptionFilter">Filter requests</label>
+<select id="redemptionFilter">
+<option value="">All requests</option>
+<option value="pending">Pending</option>
+<option value="approved">Approved</option>
+<option value="rejected">Rejected</option>
+<option value="completed">Completed</option>
+</select>
+</div>
+<div>
+<label>Redemption management</label>
+<button id="refreshRedemptions" class="secondary" type="button">Refresh redemptions</button>
+</div>
+</div>
+<div id="redemptionsMsg" class="msg hidden"></div>
+<div id="redemptionItems">Loading loyalty redemption requests…</div>
+<div class="redemption-note">
+<b>Reward rate:</b> 100 points = ₦100 discount.
+Mark a request as completed only after the customer has received the agreed discount.
+</div>
 </div>
 
-<div class="panel" id="ordersPanel"><h2>Customer orders management</h2>
+<div class="panel" id="ordersPanel">
+<h2>Customer orders management</h2>
 <p class="muted small">View customer details and manage order and payment progress. Customers receive an account notification when their order status changes.</p>
-
 <div class="grid">
 <div>
 <label for="orderSearch">Search orders</label>
@@ -294,19 +284,17 @@ a.muted{color:#526a7d;text-decoration:none}
 </select>
 </div>
 </div>
-
 <button id="refreshOrders" class="secondary" type="button">Refresh orders</button>
 <div id="ordersMsg" class="msg hidden"></div>
 <div id="orderItems">Loading customer orders…</div>
 </div>
 
 <div class="panel" id="supportPanel">
-  <h2>Customer Support Inbox</h2>
-  <p class="muted small">Reply to customers here. You can also open WhatsApp with your prepared reply. WhatsApp messages must be sent manually.</p>
-
-  <button id="refreshSupport" class="secondary" type="button">Refresh support messages</button>
-  <div id="supportMsg" class="msg hidden"></div>
-  <div id="supportItems">Loading customer support messages…</div>
+<h2>Customer Support Inbox</h2>
+<p class="muted small">Reply to customers here. You can also open WhatsApp with your prepared reply. WhatsApp messages must be sent manually.</p>
+<button id="refreshSupport" class="secondary" type="button">Refresh support messages</button>
+<div id="supportMsg" class="msg hidden"></div>
+<div id="supportItems">Loading customer support messages…</div>
 </div>
 
 </section>
@@ -449,7 +437,7 @@ async function loadListings() {
   renderListings();
 }
 
-/* ADMIN LOYALTY REDEMPTIONS */
+/* LOYALTY REDEMPTIONS */
 
 function renderRedemptions() {
   const root=$('redemptionItems');
@@ -474,7 +462,6 @@ function renderRedemptions() {
     return `
       <article class="redemption-card">
         <h3>Redemption request #${esc(item.id)}</h3>
-
         <div class="redemption-details">
           <p><b>Customer:</b> ${esc(profile?.full_name||'Customer')}</p>
           <p><b>Phone:</b> ${esc(profile?.phone||'Not provided')}</p>
@@ -485,7 +472,6 @@ function renderRedemptions() {
           <p><b>Request date:</b> ${item.created_at?esc(new Date(item.created_at).toLocaleString('en-NG')):'—'}</p>
           <p><b>Processed date:</b> ${item.processed_at?esc(new Date(item.processed_at).toLocaleString('en-NG')):'Not processed'}</p>
         </div>
-
         <div class="redemption-actions">
           ${canApprove?`<button type="button" data-redemption-id="${esc(item.id)}" data-redemption-decision="approved">Approve</button>`:''}
           ${canReject?`<button type="button" class="danger" data-redemption-id="${esc(item.id)}" data-redemption-decision="rejected">Reject</button>`:''}
@@ -500,10 +486,8 @@ async function loadRedemptions() {
   $('redemptionItems').textContent='Loading loyalty redemption requests…';
   $('redemptionsMsg').classList.add('hidden');
 
-  const {data,error}=await sb
-    .from('loyalty_redemptions')
-    .select('*')
-    .order('created_at',{ascending:false});
+  const {data,error}=await sb.from('loyalty_redemptions')
+    .select('*').order('created_at',{ascending:false});
 
   if(error) {
     $('redemptionItems').textContent='Could not load redemption requests: '+error.message;
@@ -514,22 +498,16 @@ async function loadRedemptions() {
   allRedemptions=data||[];
   redemptionProfiles=new Map();
 
-  const userIds=[...new Set(
-    allRedemptions.map(item=>item.user_id).filter(Boolean)
-  )];
+  const userIds=[...new Set(allRedemptions.map(item=>item.user_id).filter(Boolean))];
 
   if(userIds.length) {
-    const {data:profiles,error:profileError}=await sb
-      .from('customer_profiles')
-      .select('id,phone,full_name')
-      .in('id',userIds);
+    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
+      .select('id,phone,full_name').in('id',userIds);
 
     if(profileError) {
       console.warn('Could not retrieve redemption customer profiles:',profileError.message);
     } else {
-      (profiles||[]).forEach(profile=>{
-        redemptionProfiles.set(profile.id,profile);
-      });
+      (profiles||[]).forEach(profile=>redemptionProfiles.set(profile.id,profile));
     }
   }
 
@@ -537,15 +515,10 @@ async function loadRedemptions() {
 }
 
 async function processRedemption(id,decision,button) {
-  const labels={
-    approved:'approved',
-    rejected:'rejected',
-    completed:'marked as completed'
-  };
-
+  const labels={approved:'approved',rejected:'rejected',completed:'marked as completed'};
   const confirmation={
-    approved:'Approve this customer's loyalty redemption request?',
-    rejected:'Reject this customer's loyalty redemption request?',
+    approved:'Approve this customer loyalty redemption request?',
+    rejected:'Reject this customer loyalty redemption request?',
     completed:'Confirm that the customer has received the agreed discount and mark this redemption as completed?'
   };
 
@@ -561,34 +534,20 @@ async function processRedemption(id,decision,button) {
     });
 
     if(error) throw error;
-
-    if(data&&data.success===false) {
-      throw new Error(data.message||'The redemption could not be processed.');
-    }
+    if(data&&data.success===false) throw new Error(data.message||'The redemption could not be processed.');
 
     await loadRedemptions();
-
-    showMessage(
-      'redemptionsMsg',
-      `Redemption #${id} was successfully ${labels[decision]}.`
-    );
+    showMessage('redemptionsMsg',`Redemption #${id} was successfully ${labels[decision]}.`);
 
   } catch(error) {
-    showMessage(
-      'redemptionsMsg',
-      'Could not process redemption: '+error.message,
-      true
-    );
+    showMessage('redemptionsMsg','Could not process redemption: '+error.message,true);
   } finally {
     button.disabled=false;
-    button.textContent=
-      decision==='approved'?'Approve':
-      decision==='rejected'?'Reject':
-      'Mark completed';
+    button.textContent=decision==='approved'?'Approve':decision==='rejected'?'Reject':'Mark completed';
   }
 }
 
-/* ADMIN ORDER DISPLAY */
+/* ORDERS */
 
 function renderOrders() {
   const query=$('orderSearch').value.trim().toLowerCase();
@@ -596,15 +555,11 @@ function renderOrders() {
 
   const filtered=allOrders.filter(order=>{
     const searchText=[
-      order.order_number,
-      order.product_name,
-      order.customer_name,
-      order.customer_phone,
-      order.delivery_address,
-      order.email
+      order.order_number,order.product_name,order.customer_name,
+      order.customer_phone,order.delivery_address,order.email
     ].join(' ').toLowerCase();
 
-    return (!query||searchText.includes(query)) &&
+    return (!query||searchText.includes(query))&&
       (!filter||(order.order_status||'pending')===filter);
   });
 
@@ -618,7 +573,6 @@ function renderOrders() {
   root.innerHTML=filtered.map(order=>`
     <article class="order-card">
       <h3>${esc(order.product_name||'Customer order')}</h3>
-
       <div class="order-info">
         <p><b>Order number:</b> ${esc(order.order_number||'Not assigned')}</p>
         <p><b>Customer:</b> ${esc(order.customer_name||'Not provided')}</p>
@@ -631,15 +585,12 @@ function renderOrders() {
         <p><b>Current order status:</b> <span class="tag">${esc(order.order_status||'pending')}</span></p>
         <p><b>Current payment status:</b> <span class="tag">${esc(order.payment_status||'pending')}</span></p>
       </div>
-
       <div class="order-controls">
         <div>
           <label for="order-status-${esc(order.id)}">Delivery status</label>
           <select id="order-status-${esc(order.id)}">
             ${['pending','processing','shipped','delivered','cancelled'].map(s=>`
-              <option value="${s}" ${(order.order_status||'pending')===s?'selected':''}>
-                ${s.charAt(0).toUpperCase()+s.slice(1)}
-              </option>
+              <option value="${s}" ${(order.order_status||'pending')===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>
             `).join('')}
           </select>
         </div>
@@ -647,14 +598,11 @@ function renderOrders() {
           <label for="payment-status-${esc(order.id)}">Payment status</label>
           <select id="payment-status-${esc(order.id)}">
             ${['pending','paid','failed','refunded'].map(s=>`
-              <option value="${s}" ${(order.payment_status||'pending')===s?'selected':''}>
-                ${s.charAt(0).toUpperCase()+s.slice(1)}
-              </option>
+              <option value="${s}" ${(order.payment_status||'pending')===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>
             `).join('')}
           </select>
         </div>
       </div>
-
       <button type="button" data-save-order="${esc(order.id)}">Save order updates</button>
     </article>
   `).join('');
@@ -676,11 +624,10 @@ async function loadOrders() {
   renderOrders();
 }
 
-/* CUSTOMER SUPPORT INBOX */
+/* CUSTOMER SUPPORT */
 
 function formatWhatsAppNumber(value) {
   let phone=String(value||'').replace(/\D/g,'');
-
   if(phone.startsWith('00')) phone=phone.slice(2);
 
   if(phone.startsWith('0')&&phone.length===11) {
@@ -694,36 +641,7 @@ function formatWhatsAppNumber(value) {
 }
 
 function getCustomerPhone(userId) {
-  const profile=customerProfiles.get(userId);
-  return profile?.phone||'';
-}
-
-function openCustomerWhatsApp(index) {
-  const ticket=groupSupportTickets(allSupportMessages)[index];
-  const textarea=$('reply-'+index);
-
-  if(!ticket||!textarea) return;
-
-  const message=textarea.value.trim();
-
-  if(!message) {
-    showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);
-    return;
-  }
-
-  const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
-
-  if(!phone) {
-    showMessage(
-      'reply-msg-'+index,
-      'This customer has no valid phone number in their customer profile. Ask them to update their phone number.',
-      true
-    );
-    return;
-  }
-
-  const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-  window.open(url,'_blank','noopener,noreferrer');
+  return customerProfiles.get(userId)?.phone||'';
 }
 
 function groupSupportTickets(messages) {
@@ -749,7 +667,32 @@ function groupSupportTickets(messages) {
     const latestB=new Date(b.messages[b.messages.length-1]?.created_at||0).getTime();
     return latestB-latestA;
   });
-}function renderSupport() {
+}
+
+function openCustomerWhatsApp(index) {
+  const ticket=groupSupportTickets(allSupportMessages)[index];
+  const textarea=$('reply-'+index);
+
+  if(!ticket||!textarea) return;
+
+  const message=textarea.value.trim();
+
+  if(!message) {
+    showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);
+    return;
+  }
+
+  const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
+
+  if(!phone) {
+    showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);
+    return;
+  }
+
+  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+}
+
+function renderSupport() {
   const root=$('supportItems');
   const tickets=groupSupportTickets(allSupportMessages);
 
@@ -769,9 +712,7 @@ function groupSupportTickets(messages) {
         <div class="support-meta">Ticket: ${esc(ticket.ticket_id||'—')}</div>
         <div class="support-meta">Customer account: ${esc(ticket.user_id||'—')}</div>
         <div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div>
-        <div class="support-meta">
-          Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}
-        </div>
+        <div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div>
         ${unread?'<span class="tag support-unread">New customer message</span>':''}
         <p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
         <button type="button" data-open-ticket="${index}">Open conversation</button>
@@ -786,7 +727,6 @@ function groupSupportTickets(messages) {
               </div>
             `).join('')}
           </div>
-
           <form class="support-reply" data-reply-ticket="${index}">
             <label for="reply-${index}">Your reply</label>
             <textarea id="reply-${index}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea>
@@ -808,8 +748,7 @@ async function loadSupportMessages() {
   $('supportMsg').classList.add('hidden');
 
   const {data,error}=await sb.from('customer_support_messages')
-    .select('*')
-    .order('created_at',{ascending:true});
+    .select('*').order('created_at',{ascending:true});
 
   if(error) {
     $('supportItems').textContent='Could not load support messages: '+error.message;
@@ -820,29 +759,21 @@ async function loadSupportMessages() {
   allSupportMessages=data||[];
   customerProfiles=new Map();
 
-  const userIds=[...new Set(
-    allSupportMessages.map(m=>m.user_id).filter(Boolean)
-  )];
+  const userIds=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
 
   if(userIds.length) {
-    const {data:profiles,error:profileError}=await sb
-      .from('customer_profiles')
-      .select('id,phone,full_name')
-      .in('id',userIds);
+    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
+      .select('id,phone,full_name').in('id',userIds);
 
     if(profileError) {
       console.warn('Could not retrieve customer phone numbers:',profileError.message);
     } else {
-      (profiles||[]).forEach(profile=>{
-        customerProfiles.set(profile.id,profile);
-      });
+      (profiles||[]).forEach(profile=>customerProfiles.set(profile.id,profile));
     }
   }
 
   renderSupport();
 }
-
-/* SEND ADMIN REPLY */
 
 async function sendSupportReply(ticket,reply,button,index) {
   const message=reply.trim();
@@ -852,8 +783,7 @@ async function sendSupportReply(ticket,reply,button,index) {
   button.textContent='Sending…';
 
   try {
-    const {data:inserted,error}=await sb
-      .from('customer_support_messages')
+    const {data:inserted,error}=await sb.from('customer_support_messages')
       .insert({
         ticket_id:ticket.ticket_id,
         user_id:ticket.user_id,
@@ -862,8 +792,7 @@ async function sendSupportReply(ticket,reply,button,index) {
         sender:'admin',
         is_read:false
       })
-      .select('id')
-      .single();
+      .select('id').single();
 
     if(error) throw error;
 
@@ -871,11 +800,7 @@ async function sendSupportReply(ticket,reply,button,index) {
 
     if(sessionError||!session?.access_token) {
       await loadSupportMessages();
-      showMessage(
-        'supportMsg',
-        'Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',
-        true
-      );
+      showMessage('supportMsg','Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',true);
       return;
     }
 
@@ -892,12 +817,7 @@ async function sendSupportReply(ticket,reply,button,index) {
     await loadSupportMessages();
 
     if(!response.ok) {
-      showMessage(
-        'supportMsg',
-        'Your reply was saved, but the email notification failed: '+
-        (result.error||result.message||'Check your email configuration. You can use WhatsApp as an alternative.'),
-        true
-      );
+      showMessage('supportMsg','Your reply was saved, but the email notification failed: '+(result.error||result.message||'Check your email configuration. You can use WhatsApp as an alternative.'),true);
       return;
     }
 
@@ -911,14 +831,12 @@ async function sendSupportReply(ticket,reply,button,index) {
   }
 }
 
-/* VERIFY ADMIN ACCOUNT */
+/* ADMIN VERIFICATION */
 
 async function verifyAdmin() {
   const {data,error}=await sb.rpc('is_alamin_admin');
 
-  if(error) {
-    throw new Error('Administrator verification failed: '+error.message);
-  }
+  if(error) throw new Error('Administrator verification failed: '+error.message);
 
   if(data!==true) {
     await sb.auth.signOut();
@@ -961,33 +879,28 @@ async function showApp() {
   }
 }
 
+/* CORRECTED STARTUP AND CONNECTION */
+
 async function start() {
+  const loading=$('loading');
+
   try {
     const url=window.ALAMIN_SUPABASE_URL;
     const key=window.ALAMIN_SUPABASE_ANON_KEY;
 
     if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_')) {
-      $('loading').classList.add('hidden');
+      loading.classList.add('hidden');
       $('setup').classList.remove('hidden');
       return;
     }
 
-    if(!window.supabase) throw new Error('Supabase library did not load.');
+    if(!window.supabase||!window.supabase.createClient) {
+      throw new Error('Supabase library did not load. Refresh the page and try again.');
+    }
 
     sb=window.supabase.createClient(url,key);
 
-    const {data,error}=await sb.auth.getSession();
-    if(error) throw error;
-
-    $('loading').classList.add('hidden');
-
-    if(data.session) {
-      user=data.session.user;
-      await showApp();
-    } else {
-      $('login').classList.remove('hidden');
-    }
-
+    // Register the authentication listener before checking the session.
     sb.auth.onAuthStateChange((event,session)=>{
       if(event==='SIGNED_IN'&&session) {
         user=session.user;
@@ -1002,8 +915,32 @@ async function start() {
       }
     });
 
+    // Stop the connection screen from hanging indefinitely.
+    const sessionResult=await Promise.race([
+      sb.auth.getSession(),
+      new Promise((_,reject)=>{
+        setTimeout(()=>{
+          reject(new Error('Connection timed out. Please refresh the page and try again.'));
+        },15000);
+      })
+    ]);
+
+    if(sessionResult.error) throw sessionResult.error;
+
+    loading.classList.add('hidden');
+
+    if(sessionResult.data.session) {
+      user=sessionResult.data.session.user;
+      await showApp();
+    } else {
+      $('login').classList.remove('hidden');
+    }
+
   } catch(error) {
-    $('loading').textContent='Dashboard error: '+error.message;
+    loading.textContent='Dashboard connection error: '+(error.message||'Unknown error')+' Please refresh the page and try again.';
+    loading.classList.remove('hidden');
+    $('login').classList.add('hidden');
+    console.error('Admin dashboard startup error:',error);
   }
 }
 
@@ -1045,7 +982,6 @@ $('orderSearch').addEventListener('input',renderOrders);
 $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
 $('refreshSupport').addEventListener('click',loadSupportMessages);
-
 $('redemptionFilter').addEventListener('change',renderRedemptions);
 $('refreshRedemptions').addEventListener('click',loadRedemptions);
 
@@ -1126,8 +1062,8 @@ $('listingForm').addEventListener('submit',async event=>{
     if(row.category==='luxury') row.subcategory=$('subcategory').value;
 
     const result=id
-      ? await sb.from('listings').update(row).eq('id',id)
-      : await sb.from('listings').insert(row);
+      ?await sb.from('listings').update(row).eq('id',id)
+      :await sb.from('listings').insert(row);
 
     if(result.error) throw result.error;
 
@@ -1192,7 +1128,7 @@ $('listingItems').addEventListener('click',async event=>{
   }
 });
 
-/* UPDATE CUSTOMER ORDERS + SEND CUSTOMER NOTIFICATIONS */
+/* UPDATE ORDERS AND NOTIFY CUSTOMERS */
 
 $('orderItems').addEventListener('click',async event=>{
   const button=event.target.closest('[data-save-order]');
@@ -1204,9 +1140,7 @@ $('orderItems').addEventListener('click',async event=>{
 
   if(!orderStatus||!paymentStatus) return;
 
-  const previousOrder=allOrders.find(
-    order=>String(order.id)===String(id)
-  );
+  const previousOrder=allOrders.find(order=>String(order.id)===String(id));
 
   if(!previousOrder) {
     showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);
@@ -1222,10 +1156,7 @@ $('orderItems').addEventListener('click',async event=>{
 
   try {
     const {error:updateError}=await sb.from('customer_orders')
-      .update({
-        order_status:newStatus,
-        payment_status:newPaymentStatus
-      })
+      .update({order_status:newStatus,payment_status:newPaymentStatus})
       .eq('id',id);
 
     if(updateError) throw updateError;
@@ -1233,25 +1164,15 @@ $('orderItems').addEventListener('click',async event=>{
     if(oldStatus!==newStatus) {
       if(!previousOrder.user_id) {
         await loadOrders();
-        showMessage(
-          'ordersMsg',
-          'Order updated, but no linked customer account was found for the notification.',
-          true
-        );
+        showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);
         return;
       }
 
-      const orderReference=previousOrder.order_number
-        ? 'Order '+previousOrder.order_number
-        : 'Your order';
-
+      const orderReference=previousOrder.order_number?'Order '+previousOrder.order_number:'Your order';
       const productName=previousOrder.product_name||'your purchase';
+      const notificationMessage=`${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
 
-      const notificationMessage=
-        `${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
-
-      const {error:notificationError}=await sb
-        .from('customer_notifications')
+      const {error:notificationError}=await sb.from('customer_notifications')
         .insert({
           user_id:previousOrder.user_id,
           title:'Your order status has been updated',
@@ -1280,7 +1201,7 @@ $('orderItems').addEventListener('click',async event=>{
   }
 });
 
-/* OPEN AND CLOSE SUPPORT CONVERSATIONS */
+/* SUPPORT CONVERSATIONS */
 
 $('supportItems').addEventListener('click',async event=>{
   const whatsappButton=event.target.closest('[data-whatsapp-ticket]');
@@ -1299,9 +1220,7 @@ $('supportItems').addEventListener('click',async event=>{
 
     if(thread) {
       thread.classList.toggle('hidden');
-      openButton.textContent=thread.classList.contains('hidden')
-        ?'Open conversation'
-        :'Hide conversation';
+      openButton.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';
     }
 
     const ticket=groupSupportTickets(allSupportMessages)[index];
@@ -1313,8 +1232,7 @@ $('supportItems').addEventListener('click',async event=>{
 
       if(unreadIds.length) {
         const {error}=await sb.from('customer_support_messages')
-          .update({is_read:true})
-          .in('id',unreadIds);
+          .update({is_read:true}).in('id',unreadIds);
 
         if(!error) {
           allSupportMessages=allSupportMessages.map(m=>
@@ -1338,7 +1256,7 @@ $('supportItems').addEventListener('click',async event=>{
   }
 });
 
-/* SEND ADMIN REPLIES */
+/* SEND SUPPORT REPLIES */
 
 $('supportItems').addEventListener('submit',async event=>{
   const form=event.target.closest('[data-reply-ticket]');
