@@ -643,7 +643,27 @@ footer {
   }
 
   refreshButton.onclick = loadOrders;
-  await loadOrders();
+await loadOrders();
+
+// LIVE CUSTOMER ORDER UPDATES
+const orderChannel = db
+  .channel("customer-orders-" + user.id)
+  .on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "customer_orders",
+      filter: "user_id=eq." + user.id
+    },
+    async function(payload) {
+      console.log("Order update received:", payload);
+      await loadOrders();
+    }
+  )
+  .subscribe(function(status) {
+    console.log("Order updates:", status);
+  });
 
   saveButton.onclick = async function() {
     const full_name = $("full-name").value.trim();
