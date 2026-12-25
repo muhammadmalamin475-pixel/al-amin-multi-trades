@@ -111,6 +111,8 @@ async function getAccountEmail(env, userId) {
   );
 
   if (!response.ok) {
+    const details = await response.text();
+    console.error("Customer email lookup error:", details);
     throw new Error("Could not retrieve customer email.");
   }
 
@@ -323,7 +325,6 @@ async function awardLoyalty(env, userId, orderId, description) {
 }
 
 async function processVerifiedOrder(env, order) {
-  // Award ordinary purchase points once per order.
   await awardLoyalty(
     env,
     order.user_id,
@@ -331,8 +332,6 @@ async function processVerifiedOrder(env, order) {
     "Points for a verified purchase"
   );
 
-  // Qualify a referral only on the referred customer's first
-  // verified paid purchase.
   const referralResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(order.user_id)}&reward_status=eq.pending&select=id,referrer_id,referred_user_id,referral_code`,
     { headers: dbHeaders(env) }
@@ -345,7 +344,6 @@ async function processVerifiedOrder(env, order) {
   const referrals = await referralResponse.json();
 
   for (const referral of referrals) {
-    // Claim the pending reward exactly once.
     const qualifyResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/referral_rewards?id=eq.${encodeURIComponent(referral.id)}&reward_status=eq.pending`,
       {
@@ -456,8 +454,13 @@ async function verifyPayment(reference, env) {
     }
   }
 
-  // Idempotent: repeated callbacks cannot duplicate order points.
-  await processVerifiedOrder(env, order);
+  // Rewards are processed separately so a rewards problem
+  // cannot turn a successfully verified payment into a failure.
+  try {
+    await processVerifiedOrder(env, order);
+  } catch (error) {
+    console.error("Post-payment rewards error:", error);
+  }
 
   return true;
 }
@@ -505,7 +508,6 @@ async function getOrCreateReferral(request, env) {
   );
 
   if (!insertResponse.ok) {
-    // A simultaneous request may have created the code first.
     const retry = await fetch(
       `${SUPABASE_URL}/rest/v1/customer_referrals?user_id=eq.${encodeURIComponent(customer.id)}&select=referral_code`,
       { headers: dbHeaders(env) }
@@ -655,8 +657,6 @@ async function getLoyaltyBalance(request, env) {
 
 // --------------------------------------------------
 // PROCESS PRICE ALERTS
-// Protected by PRICE_ALERT_CRON_SECRET.
-// Call from a trusted scheduled service.
 // --------------------------------------------------
 
 async function processPriceAlerts(request, env) {
@@ -783,6 +783,7 @@ async function sendSupportReplyEmail(request, env) {
 
   const { token } = await getCustomer(request, env);
 
+  // Verify administrator using the logged-in admin session.
   const adminCheck = await fetch(
     `${SUPABASE_URL}/rest/v1/rpc/is_alamin_admin`,
     {
@@ -797,6 +798,9 @@ async function sendSupportReplyEmail(request, env) {
   );
 
   if (!adminCheck.ok) {
+    const details = await adminCheck.text();
+    console.error("Admin verification error:", details);
+
     throw new Error("Could not verify administrator permissions.");
   }
 
@@ -817,22 +821,50 @@ async function sendSupportReplyEmail(request, env) {
     }, 400);
   }
 
+  // Retrieve the exact saved administrator reply.
   const messageResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${encodeURIComponent(messageId)}&select=id,user_id,sender,subject,message`,
     { headers: dbHeaders(env) }
   );
 
   if (!messageResponse.ok) {
-    throw new Error("Could not retrieve the support reply.");
+    const databaseError = await messageResponse.text();
+
+    console.error("Support retrieval error:", {
+      status: messageResponse.status,
+      details: databaseError
+    });
+
+    return reply({
+      success: false,
+      message:
+        "Supabase could not retrieve the saved support reply. " +
+        "HTTP " + messageResponse.status + ".",
+      details: databaseError.slice(0, 700)
+    }, 500);
   }
 
   const messages = await messageResponse.json();
   const supportMessage = messages[0];
 
-  if (!supportMessage || supportMessage.sender !== "admin") {
+  if (!supportMessage) {
     return reply({
       success: false,
-      message: "This is not an administrator reply."
+      message: "The saved administrator reply was not found."
+    }, 404);
+  }
+
+  if (supportMessage.sender !== "admin") {
+    return reply({
+      success: false,
+      message: "This message is not an administrator reply."
+    }, 400);
+  }
+
+  if (!supportMessage.user_id || !supportMessage.message) {
+    return reply({
+      success: false,
+      message: "The support reply is missing required information."
     }, 400);
   }
 
@@ -857,7 +889,11 @@ async function sendSupportReplyEmail(request, env) {
           ${safeMessage}
         </div>
         <p>You can continue your conversation in your customer dashboard.</p>
-        <p><a href="${new URL("/account.html", request.url).toString()}">Open Customer Dashboard</a></p>
+        <p>
+          <a href="${new URL("/account.html", request.url).toString()}">
+            Open Customer Dashboard
+          </a>
+        </p>
         <p>Where Excellence Meets Elegance.</p>
       </div>
     `
