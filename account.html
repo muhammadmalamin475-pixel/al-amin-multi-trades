@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -228,6 +227,51 @@ button:disabled {
   background:var(--green);
 }
 
+.notification {
+  border:1px solid #e3e8ec;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:15px;
+  margin:12px 0;
+  background:white;
+}
+
+.notification.unread {
+  background:#f1f6fa;
+  border-left-color:var(--navy);
+}
+
+.notification h3 {
+  margin:0 0 7px;
+  font-size:16px;
+}
+
+.notification p {
+  margin:5px 0;
+  font-size:14px;
+  line-height:1.5;
+  color:#526270;
+}
+
+.notification .small {
+  font-size:12px;
+}
+
+.notification-actions {
+  margin-top:10px;
+}
+
+.unread-count {
+  display:inline-block;
+  background:#e2f5e9;
+  color:#167442;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  margin-left:7px;
+}
+
 .empty {
   padding:20px 5px;
   text-align:center;
@@ -288,6 +332,29 @@ footer {
 </section>
 
 <section class="card">
+  <h2>
+    Notifications
+    <span id="unread-count" class="unread-count">0 unread</span>
+  </h2>
+
+  <p class="small">
+    Get updates when your payment is confirmed or your order status changes.
+  </p>
+
+  <button id="refresh-notifications" class="secondary">
+    Refresh Notifications
+  </button>
+
+  <button id="mark-all-read" class="gold">
+    Mark All as Read
+  </button>
+
+  <div id="my-notifications" aria-live="polite">
+    Loading notifications...
+  </div>
+</section>
+
+<section class="card">
   <h2>My Orders</h2>
 
   <p class="small">
@@ -338,6 +405,11 @@ footer {
   const saveButton = $("save-profile");
   const ordersBox = $("my-orders");
   const refreshButton = $("refresh-orders");
+
+  const notificationsBox = $("my-notifications");
+  const refreshNotifications = $("refresh-notifications");
+  const markAllReadButton = $("mark-all-read");
+  const unreadCount = $("unread-count");
 
   if (!window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
@@ -507,6 +579,136 @@ footer {
     return placeholder;
   }
 
+  // CUSTOMER NOTIFICATIONS
+
+  async function loadNotifications() {
+    notificationsBox.textContent = "Loading notifications...";
+    refreshNotifications.disabled = true;
+
+    try {
+      const {data:notifications, error} = await db
+        .from("customer_notifications")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", {ascending:false});
+
+      if (error) throw error;
+
+      notificationsBox.replaceChildren();
+
+      const unread = (notifications || []).filter(
+        item => !item.is_read
+      ).length;
+
+      unreadCount.textContent = unread + " unread";
+
+      markAllReadButton.disabled = unread === 0;
+
+      if (!notifications || notifications.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+          "You don't have any notifications yet. We'll notify you when your payment or order changes.";
+        notificationsBox.appendChild(empty);
+        return;
+      }
+
+      notifications.forEach(notification => {
+        const card = document.createElement("article");
+        card.className = "notification";
+
+        if (!notification.is_read) {
+          card.classList.add("unread");
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = notification.title || "Notification";
+
+        const content = document.createElement("p");
+        content.textContent = notification.message || "";
+
+        const date = document.createElement("p");
+        date.className = "small";
+        date.textContent = notification.created_at
+          ? new Date(notification.created_at).toLocaleString("en-NG")
+          : "";
+
+        card.append(title, content, date);
+
+        if (!notification.is_read) {
+          const actions = document.createElement("div");
+          actions.className = "notification-actions";
+
+          const readButton = document.createElement("button");
+          readButton.className = "secondary";
+          readButton.textContent = "Mark as Read";
+
+          readButton.onclick = async function() {
+            readButton.disabled = true;
+
+            const {error:updateError} = await db
+              .from("customer_notifications")
+              .update({is_read:true})
+              .eq("id", notification.id)
+              .eq("user_id", user.id);
+
+            if (updateError) {
+              readButton.disabled = false;
+              alert("Could not update notification: " +
+                updateError.message);
+              return;
+            }
+
+            await loadNotifications();
+          };
+
+          actions.appendChild(readButton);
+          card.appendChild(actions);
+        } else {
+          const readLabel = document.createElement("p");
+          readLabel.className = "small";
+          readLabel.textContent = "Read";
+          card.appendChild(readLabel);
+        }
+
+        notificationsBox.appendChild(card);
+      });
+
+    } catch (error) {
+      notificationsBox.textContent =
+        "Could not load notifications: " + error.message;
+      console.error("Notification error:", error);
+    } finally {
+      refreshNotifications.disabled = false;
+    }
+  }
+
+  markAllReadButton.onclick = async function() {
+    markAllReadButton.disabled = true;
+    markAllReadButton.textContent = "Updating...";
+
+    const {error} = await db
+      .from("customer_notifications")
+      .update({is_read:true})
+      .eq("user_id", user.id)
+      .eq("is_read", false);
+
+    markAllReadButton.textContent = "Mark All as Read";
+
+    if (error) {
+      alert("Could not mark notifications as read: " +
+        error.message);
+      await loadNotifications();
+      return;
+    }
+
+    await loadNotifications();
+  };
+
+  refreshNotifications.onclick = loadNotifications;
+
+  // CUSTOMER ORDERS
+
   async function loadOrders() {
     ordersBox.textContent = "Loading your orders...";
     refreshButton.disabled = true;
@@ -532,7 +734,6 @@ footer {
         return;
       }
 
-      // Retrieve product pictures using each order's listing_id.
       const listingIds = [...new Set(
         orders
           .map(order => order.listing_id)
@@ -643,27 +844,56 @@ footer {
   }
 
   refreshButton.onclick = loadOrders;
-await loadOrders();
 
-// LIVE CUSTOMER ORDER UPDATES
-const orderChannel = db
-  .channel("customer-orders-" + user.id)
-  .on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "customer_orders",
-      filter: "user_id=eq." + user.id
-    },
-    async function(payload) {
-      console.log("Order update received:", payload);
-      await loadOrders();
-    }
-  )
-  .subscribe(function(status) {
-    console.log("Order updates:", status);
-  });
+  await Promise.all([
+    loadOrders(),
+    loadNotifications()
+  ]);
+
+  // LIVE CUSTOMER ORDER UPDATES
+
+  const orderChannel = db
+    .channel("customer-orders-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "customer_orders",
+        filter: "user_id=eq." + user.id
+      },
+      async function(payload) {
+        console.log("Order update received:", payload);
+        await loadOrders();
+        await loadNotifications();
+      }
+    )
+    .subscribe(function(status) {
+      console.log("Order updates:", status);
+    });
+
+  // LIVE CUSTOMER NOTIFICATION UPDATES
+
+  const notificationChannel = db
+    .channel("customer-notifications-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "customer_notifications",
+        filter: "user_id=eq." + user.id
+      },
+      async function(payload) {
+        console.log("Notification update received:", payload);
+        await loadNotifications();
+      }
+    )
+    .subscribe(function(status) {
+      console.log("Notification updates:", status);
+    });
+
+  // SAVE PROFILE
 
   saveButton.onclick = async function() {
     const full_name = $("full-name").value.trim();
@@ -701,7 +931,12 @@ const orderChannel = db
       : "Your profile has been saved successfully!";
   };
 
+  // LOGOUT
+
   $("logout").onclick = async function() {
+    await db.removeChannel(orderChannel);
+    await db.removeChannel(notificationChannel);
+
     const {error} = await db.auth.signOut();
 
     if (error) {
