@@ -84,8 +84,13 @@ async function initializePayment(request, env) {
   );
 
   if (!listingResponse.ok) {
-    throw new Error("Could not check product availability.");
-  }
+  const details = await listingResponse.text();
+  console.error("Product availability error:", listingResponse.status, details);
+
+  throw new Error(
+    `Product availability failed. HTTP ${listingResponse.status}: ${details}`
+  );
+}
 
   const listings = await listingResponse.json();
   const listing = listings[0];
