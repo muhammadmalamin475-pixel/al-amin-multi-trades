@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -233,7 +234,7 @@ a.muted{color:#526a7d;text-decoration:none}
 
 <div class="panel" id="ordersPanel">
 <h2>Customer orders management</h2>
-<p class="muted small">View customer details and manage order and payment progress.</p>
+<p class="muted small">View customer details and manage order and payment progress. Customers receive an account notification when their order status changes.</p>
 
 <div class="grid">
 <div>
@@ -495,7 +496,6 @@ async function loadOrders() {
 
 /* CUSTOMER SUPPORT INBOX */
 
-/* Convert Nigerian local phone numbers to international format. */
 function formatWhatsAppNumber(value) {
   let phone=String(value||'').replace(/\D/g,'');
 
@@ -541,7 +541,6 @@ function openCustomerWhatsApp(index) {
   }
 
   const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-
   window.open(url,'_blank','noopener,noreferrer');
 }
 
@@ -645,8 +644,6 @@ async function loadSupportMessages() {
   }
 
   allSupportMessages=data||[];
-
-  // Retrieve customer phone numbers using the customer's account IDs.
   customerProfiles=new Map();
 
   const userIds=[...new Set(
@@ -681,7 +678,6 @@ async function sendSupportReply(ticket,reply,button,index) {
   button.textContent='Sending…';
 
   try {
-    // Save the reply and retrieve its new database ID.
     const {data:inserted,error}=await sb
       .from('customer_support_messages')
       .insert({
@@ -697,7 +693,6 @@ async function sendSupportReply(ticket,reply,button,index) {
 
     if(error) throw error;
 
-    // Retrieve the authenticated admin session.
     const {data:{session},error:sessionError}=await sb.auth.getSession();
 
     if(sessionError) {
@@ -720,7 +715,6 @@ async function sendSupportReply(ticket,reply,button,index) {
       return;
     }
 
-    // Call the Cloudflare Worker email endpoint.
     const response=await fetch('/api/support/reply-email',{
       method:'POST',
       headers:{
@@ -1028,7 +1022,7 @@ $('listingItems').addEventListener('click',async event=>{
   }
 });
 
-/* UPDATE CUSTOMER ORDERS */
+/* UPDATE CUSTOMER ORDERS + SEND CUSTOMER NOTIFICATIONS */
 
 $('orderItems').addEventListener('click',async event=>{
   const button=event.target.closest('[data-save-order]');
@@ -1040,24 +1034,95 @@ $('orderItems').addEventListener('click',async event=>{
 
   if(!orderStatus||!paymentStatus) return;
 
+  const previousOrder=allOrders.find(
+    order=>String(order.id)===String(id)
+  );
+
+  if(!previousOrder) {
+    showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);
+    return;
+  }
+
+  const oldStatus=previousOrder.order_status||'pending';
+  const newStatus=orderStatus.value;
+  const newPaymentStatus=paymentStatus.value;
+
   button.disabled=true;
   button.textContent='Saving…';
 
   try {
-    const {error}=await sb.from('customer_orders')
+    // Update the order first.
+    const {error:updateError}=await sb.from('customer_orders')
       .update({
-        order_status:orderStatus.value,
-        payment_status:paymentStatus.value
+        order_status:newStatus,
+        payment_status:newPaymentStatus
       })
       .eq('id',id);
 
-    if(error) throw error;
+    if(updateError) throw updateError;
 
-    showMessage('ordersMsg','Order and payment statuses updated successfully.');
-    await loadOrders();
+    // Create a customer notification only when the order status changes.
+    if(oldStatus!==newStatus) {
+      if(!previousOrder.user_id) {
+        await loadOrders();
+
+        showMessage(
+          'ordersMsg',
+          'Order updated, but this order has no linked customer account. No account notification could be created.',
+          true
+        );
+        return;
+      }
+
+      const orderReference=previousOrder.order_number
+        ? 'Order '+previousOrder.order_number
+        : 'Your order';
+
+      const productName=previousOrder.product_name||'your purchase';
+
+      const notificationMessage=
+        `${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
+
+      const {error:notificationError}=await sb
+        .from('customer_notifications')
+        .insert({
+          user_id:previousOrder.user_id,
+          title:'Your order status has been updated',
+          message:notificationMessage,
+          is_read:false
+        });
+
+      await loadOrders();
+
+      if(notificationError) {
+        showMessage(
+          'ordersMsg',
+          'Order status was updated, but the customer notification failed: '+notificationError.message,
+          true
+        );
+        return;
+      }
+
+      showMessage(
+        'ordersMsg',
+        'Order updated successfully! Customer notification has been saved to their account.'
+      );
+
+    } else {
+      await loadOrders();
+
+      showMessage(
+        'ordersMsg',
+        'Order and payment information updated successfully. No notification was needed because the order status did not change.'
+      );
+    }
 
   } catch(error) {
-    showMessage('ordersMsg','Could not update order: '+error.message,true);
+    showMessage(
+      'ordersMsg',
+      'Could not update order: '+error.message,
+      true
+    );
   } finally {
     button.disabled=false;
     button.textContent='Save order updates';
