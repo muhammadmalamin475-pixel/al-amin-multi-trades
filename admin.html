@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -254,10 +255,9 @@ a.muted{color:#526a7d;text-decoration:none}
 <div id="orderItems">Loading customer orders…</div>
 </div>
 
-<!-- CUSTOMER SUPPORT INBOX -->
 <div class="panel" id="supportPanel">
   <h2>Customer Support Inbox</h2>
-  <p class="muted small">Read customer complaints and questions, then reply directly from here.</p>
+  <p class="muted small">Read customer complaints and questions, then reply directly from here. Customer email notifications are sent automatically through Resend.</p>
 
   <button id="refreshSupport" class="secondary" type="button">Refresh support messages</button>
   <div id="supportMsg" class="msg hidden"></div>
@@ -587,6 +587,8 @@ async function loadSupportMessages() {
   renderSupport();
 }
 
+/* SEND ADMIN REPLY AND EMAIL NOTIFICATION */
+
 async function sendSupportReply(ticket,reply,button,index) {
   const message=reply.trim();
   if(!message) return;
@@ -595,22 +597,83 @@ async function sendSupportReply(ticket,reply,button,index) {
   button.textContent='Sending…';
 
   try {
-    const {error}=await sb.from('customer_support_messages').insert({
-      ticket_id:ticket.ticket_id,
-      user_id:ticket.user_id,
-      subject:ticket.subject,
-      message:message,
-      sender:'admin',
-      is_read:false
-    });
+    // Save the reply and retrieve its new database ID.
+    const {data:inserted,error}=await sb
+      .from('customer_support_messages')
+      .insert({
+        ticket_id:ticket.ticket_id,
+        user_id:ticket.user_id,
+        subject:ticket.subject,
+        message:message,
+        sender:'admin',
+        is_read:false
+      })
+      .select('id')
+      .single();
 
     if(error) throw error;
 
+    // Retrieve the authenticated admin session.
+    const {data:{session},error:sessionError}=await sb.auth.getSession();
+
+    if(sessionError) {
+      await loadSupportMessages();
+      showMessage(
+        'supportMsg',
+        'Your reply was saved, but the email could not be requested because the admin session could not be retrieved: '+sessionError.message,
+        true
+      );
+      return;
+    }
+
+    if(!session?.access_token) {
+      await loadSupportMessages();
+      showMessage(
+        'supportMsg',
+        'Your reply was saved, but the email could not be requested because your admin session is unavailable.',
+        true
+      );
+      return;
+    }
+
+    // Call the Cloudflare Worker email endpoint.
+    const response=await fetch('/api/support/reply-email',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+session.access_token
+      },
+      body:JSON.stringify({
+        messageId:inserted.id
+      })
+    });
+
+    const result=await response.json().catch(()=>({}));
+
+    // Refresh the support conversation.
     await loadSupportMessages();
-    showMessage('supportMsg','Your reply was sent successfully.');
+
+    if(!response.ok) {
+      showMessage(
+        'supportMsg',
+        'Your reply was saved, but the email notification failed: '+
+        (result.error||result.message||'Please check your Resend configuration.'),
+        true
+      );
+      return;
+    }
+
+    showMessage(
+      'supportMsg',
+      'Reply sent successfully! Customer email notification was sent.'
+    );
 
   } catch(error) {
-    showMessage('reply-msg-'+index,'Could not send reply: '+error.message,true);
+    showMessage(
+      'supportMsg',
+      'Could not complete the reply: '+error.message,
+      true
+    );
   } finally {
     button.disabled=false;
     button.textContent='Send reply';
@@ -987,6 +1050,7 @@ $('supportItems').addEventListener('submit',async event=>{
   const reply=textarea.value;
   await sendSupportReply(ticket,reply,button,index);
 
+  // Clear the reply box after the message has been saved.
   if(!button.disabled) textarea.value='';
 });
 
