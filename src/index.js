@@ -1,7 +1,7 @@
 
- // AL-AMIN LUXE GROUP
- // Secure backend: Paystack, Resend, Referrals,
- // Loyalty Points, Price Alerts and Customer Support.
+// AL-AMIN LUXE GROUP
+// Secure backend: Paystack, Resend, Referrals,
+// Loyalty Points, Price Alerts and Customer Support.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -297,7 +297,9 @@ async function initializePayment(request, env) {
 }
 
 // --------------------------------------------------
-// LOYALTY AND REFERRAL REWARDS
+// LOYALTY POINTS
+// Referral bonuses are handled ONLY by the database
+// trigger award_referral_rewards_after_payment().
 // --------------------------------------------------
 
 async function awardLoyalty(
@@ -333,7 +335,6 @@ async function awardLoyalty(
 
   if (response.ok) return;
 
-  // Check whether a previous attempt already recorded this reward.
   const existingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(userId)}&order_id=eq.${encodeURIComponent(orderKey)}&select=id`,
     { headers: dbHeaders(env) }
@@ -368,62 +369,8 @@ async function processVerifiedOrder(env, order) {
     );
   }
 
-  // Check pending and already-qualified referrals.
-  // Qualified referrals are included to allow safe retries.
-  const referralResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(order.user_id)}&reward_status=in.(pending,qualified)&select=id,referrer_id,referred_user_id,referral_code,reward_status`,
-    { headers: dbHeaders(env) }
-  );
-
-  if (!referralResponse.ok) {
-    throw new Error("Could not check referral rewards.");
-  }
-
-  const referrals = await referralResponse.json();
-
-  for (const referral of referrals) {
-    if (referral.reward_status === "pending") {
-      const qualifyResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/referral_rewards?id=eq.${encodeURIComponent(referral.id)}&reward_status=eq.pending`,
-        {
-          method: "PATCH",
-          headers: dbHeaders(env, {
-            Prefer: "return=representation"
-          }),
-          body: JSON.stringify({
-            reward_status: "qualified",
-            reward_points: 100,
-            qualified_at: new Date().toISOString()
-          })
-        }
-      );
-
-      if (!qualifyResponse.ok) {
-        throw new Error("Could not qualify the referral.");
-      }
-
-      const qualified = await qualifyResponse.json();
-
-      if (!qualified.length) continue;
-    }
-
-    // Stable transaction IDs prevent duplicate rewards.
-    await awardLoyalty(
-      env,
-      referral.referrer_id,
-      `REFERRAL-${referral.id}`,
-      100,
-      "Successful referral reward"
-    );
-
-    await awardLoyalty(
-      env,
-      referral.referred_user_id,
-      `REFERRAL-${referral.id}`,
-      100,
-      "Welcome referral reward"
-    );
-  }
+  // Referral rewards are deliberately NOT processed here.
+  // The database trigger handles both referral bonuses.
 }
 
 // --------------------------------------------------
@@ -453,7 +400,7 @@ async function verifyPayment(reference, env) {
   const payment = result.data;
 
   const orderResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,user_id,total_amount,payment_status`,
+    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,user_id,total_amount,payment_status,payment_currency`,
     { headers: dbHeaders(env) }
   );
 
@@ -478,6 +425,26 @@ async function verifyPayment(reference, env) {
     return false;
   }
 
+  // Verify Paystack metadata when it is returned.
+  if (
+    payment.metadata &&
+    typeof payment.metadata === "object"
+  ) {
+    if (
+      payment.metadata.order_id &&
+      payment.metadata.order_id !== order.id
+    ) {
+      throw new Error("Payment order verification mismatch.");
+    }
+
+    if (
+      payment.metadata.customer_id &&
+      payment.metadata.customer_id !== order.user_id
+    ) {
+      throw new Error("Payment customer verification mismatch.");
+    }
+  }
+
   if (order.payment_status !== "paid") {
     const updateResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}&payment_status=neq.paid`,
@@ -493,15 +460,20 @@ async function verifyPayment(reference, env) {
     );
 
     if (!updateResponse.ok) {
+      console.error(
+        "Payment status update error:",
+        await updateResponse.text()
+      );
       throw new Error("Could not update the verified payment.");
     }
   }
 
-  // A reward-processing error must not undo verified payment.
+  // The database trigger awards referral points when payment
+  // status changes to paid. Purchase loyalty points are handled here.
   try {
     await processVerifiedOrder(env, order);
   } catch (error) {
-    console.error("Post-payment rewards error:", error);
+    console.error("Post-payment loyalty error:", error);
   }
 
   return true;
@@ -645,7 +617,7 @@ async function claimReferral(request, env) {
         referrer_id: owner.user_id,
         referred_user_id: customer.id,
         referral_code: owner.referral_code,
-        reward_points: 100,
+        reward_points: 0,
         reward_status: "pending"
       })
     }
