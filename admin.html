@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -79,6 +78,13 @@ a.muted{color:#526a7d;text-decoration:none}
 .support-unread{background:#fff3dc;color:#805400}
 .support-actions{display:flex;gap:8px;flex-wrap:wrap}
 .support-actions button{margin-right:0}
+
+/* LOYALTY REDEMPTIONS */
+.redemption-card{border:1px solid var(--line);border-radius:10px;padding:15px;margin:13px 0;background:#fff}
+.redemption-details{font-size:14px;line-height:1.8;color:#526270}
+.redemption-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.redemption-actions button{margin:0}
+.redemption-note{background:#f4f7f9;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:10px;font-size:13px}
 @media(max-width:650px){
 .grid,.order-controls{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -126,7 +132,7 @@ a.muted{color:#526a7d;text-decoration:none}
   <div>
     <h1>Admin dashboard</h1>
     <div id="who" class="muted small"></div>
-    <p class="muted small">Manage products, customer orders and support messages.</p>
+    <p class="muted small">Manage products, customer orders, loyalty rewards and support messages.</p>
   </div>
   <button id="logout" class="secondary" type="button">Sign out</button>
 </div>
@@ -232,8 +238,43 @@ a.muted{color:#526a7d;text-decoration:none}
 <div id="listingItems" class="items">Loading listings…</div>
 </div>
 
-<div class="panel" id="ordersPanel">
-<h2>Customer orders management</h2>
+<!-- LOYALTY REDEMPTIONS PANEL -->
+<div class="panel" id="redemptionsPanel">
+  <h2>Customer Loyalty Redemptions</h2>
+  <p class="muted small">
+    Review customers' requests to exchange loyalty points for discounts.
+    Approve, reject, or mark an approved redemption as completed.
+  </p>
+
+  <div class="grid">
+    <div>
+      <label for="redemptionFilter">Filter requests</label>
+      <select id="redemptionFilter">
+        <option value="">All requests</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+    <div>
+      <label>Redemption management</label>
+      <button id="refreshRedemptions" class="secondary" type="button">Refresh redemptions</button>
+    </div>
+  </div>
+
+  <div id="redemptionsMsg" class="msg hidden"></div>
+  <div id="redemptionItems">
+    Loading loyalty redemption requests…
+  </div>
+
+  <div class="redemption-note">
+    <b>Reward rate:</b> 100 points = ₦100 discount.
+    Mark a request as completed only after the customer has received the agreed discount.
+  </div>
+</div>
+
+<div class="panel" id="ordersPanel"><h2>Customer orders management</h2>
 <p class="muted small">View customer details and manage order and payment progress. Customers receive an account notification when their order status changes.</p>
 
 <div class="grid">
@@ -286,6 +327,8 @@ let allListings = [];
 let allOrders = [];
 let allSupportMessages = [];
 let customerProfiles = new Map();
+let redemptionProfiles = new Map();
+let allRedemptions = [];
 let dashboardReady = false;
 const MAX_PHOTOS = 12;
 
@@ -404,6 +447,145 @@ async function loadListings() {
   $('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
   $('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
   renderListings();
+}
+
+/* ADMIN LOYALTY REDEMPTIONS */
+
+function renderRedemptions() {
+  const root=$('redemptionItems');
+  const filter=$('redemptionFilter').value;
+
+  const filtered=allRedemptions.filter(item=>
+    !filter||item.redemption_status===filter
+  );
+
+  if(!filtered.length) {
+    root.innerHTML='<p class="muted">No matching loyalty redemption requests.</p>';
+    return;
+  }
+
+  root.innerHTML=filtered.map(item=>{
+    const profile=redemptionProfiles.get(item.user_id);
+    const status=item.redemption_status||'pending';
+    const canApprove=status==='pending';
+    const canReject=status==='pending'||status==='approved';
+    const canComplete=status==='approved';
+
+    return `
+      <article class="redemption-card">
+        <h3>Redemption request #${esc(item.id)}</h3>
+
+        <div class="redemption-details">
+          <p><b>Customer:</b> ${esc(profile?.full_name||'Customer')}</p>
+          <p><b>Phone:</b> ${esc(profile?.phone||'Not provided')}</p>
+          <p><b>Customer account:</b> ${esc(item.user_id)}</p>
+          <p><b>Points requested:</b> ${Number(item.points_requested||0).toLocaleString('en-NG')}</p>
+          <p><b>Discount value:</b> ${money(item.discount_amount)}</p>
+          <p><b>Status:</b> <span class="tag">${esc(status)}</span></p>
+          <p><b>Request date:</b> ${item.created_at?esc(new Date(item.created_at).toLocaleString('en-NG')):'—'}</p>
+          <p><b>Processed date:</b> ${item.processed_at?esc(new Date(item.processed_at).toLocaleString('en-NG')):'Not processed'}</p>
+        </div>
+
+        <div class="redemption-actions">
+          ${canApprove?`<button type="button" data-redemption-id="${esc(item.id)}" data-redemption-decision="approved">Approve</button>`:''}
+          ${canReject?`<button type="button" class="danger" data-redemption-id="${esc(item.id)}" data-redemption-decision="rejected">Reject</button>`:''}
+          ${canComplete?`<button type="button" class="whatsapp" data-redemption-id="${esc(item.id)}" data-redemption-decision="completed">Mark completed</button>`:''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function loadRedemptions() {
+  $('redemptionItems').textContent='Loading loyalty redemption requests…';
+  $('redemptionsMsg').classList.add('hidden');
+
+  const {data,error}=await sb
+    .from('loyalty_redemptions')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error) {
+    $('redemptionItems').textContent='Could not load redemption requests: '+error.message;
+    showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);
+    return;
+  }
+
+  allRedemptions=data||[];
+  redemptionProfiles=new Map();
+
+  const userIds=[...new Set(
+    allRedemptions.map(item=>item.user_id).filter(Boolean)
+  )];
+
+  if(userIds.length) {
+    const {data:profiles,error:profileError}=await sb
+      .from('customer_profiles')
+      .select('id,phone,full_name')
+      .in('id',userIds);
+
+    if(profileError) {
+      console.warn('Could not retrieve redemption customer profiles:',profileError.message);
+    } else {
+      (profiles||[]).forEach(profile=>{
+        redemptionProfiles.set(profile.id,profile);
+      });
+    }
+  }
+
+  renderRedemptions();
+}
+
+async function processRedemption(id,decision,button) {
+  const labels={
+    approved:'approved',
+    rejected:'rejected',
+    completed:'marked as completed'
+  };
+
+  const confirmation={
+    approved:'Approve this customer's loyalty redemption request?',
+    rejected:'Reject this customer's loyalty redemption request?',
+    completed:'Confirm that the customer has received the agreed discount and mark this redemption as completed?'
+  };
+
+  if(!confirmation[decision]||!confirm(confirmation[decision])) return;
+
+  button.disabled=true;
+  button.textContent='Processing…';
+
+  try {
+    const {data,error}=await sb.rpc('admin_process_loyalty_redemption',{
+      p_redemption_id:Number(id),
+      p_decision:decision
+    });
+
+    if(error) throw error;
+
+    if(data&&data.success===false) {
+      throw new Error(data.message||'The redemption could not be processed.');
+    }
+
+    await loadRedemptions();
+
+    showMessage(
+      'redemptionsMsg',
+      `Redemption #${id} was successfully ${labels[decision]}.`
+    );
+
+  } catch(error) {
+    showMessage(
+      'redemptionsMsg',
+      'Could not process redemption: '+error.message,
+      true
+    );
+  } finally {
+    button.disabled=false;
+    button.textContent=
+      decision==='approved'?'Approve':
+      decision==='rejected'?'Reject':
+      'Mark completed';
+  }
 }
 
 /* ADMIN ORDER DISPLAY */
@@ -567,9 +749,7 @@ function groupSupportTickets(messages) {
     const latestB=new Date(b.messages[b.messages.length-1]?.created_at||0).getTime();
     return latestB-latestA;
   });
-}
-
-function renderSupport() {
+}function renderSupport() {
   const root=$('supportItems');
   const tickets=groupSupportTickets(allSupportMessages);
 
@@ -586,15 +766,9 @@ function renderSupport() {
     return `
       <article class="support-ticket">
         <h3>${esc(ticket.subject)}</h3>
-        <div class="support-meta">
-          Ticket: ${esc(ticket.ticket_id||'—')}
-        </div>
-        <div class="support-meta">
-          Customer account: ${esc(ticket.user_id||'—')}
-        </div>
-        <div class="support-meta">
-          Customer phone: <b>${esc(phone||'Not provided')}</b>
-        </div>
+        <div class="support-meta">Ticket: ${esc(ticket.ticket_id||'—')}</div>
+        <div class="support-meta">Customer account: ${esc(ticket.user_id||'—')}</div>
+        <div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div>
         <div class="support-meta">
           Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}
         </div>
@@ -668,7 +842,7 @@ async function loadSupportMessages() {
   renderSupport();
 }
 
-/* SEND ADMIN REPLY AND EMAIL NOTIFICATION */
+/* SEND ADMIN REPLY */
 
 async function sendSupportReply(ticket,reply,button,index) {
   const message=reply.trim();
@@ -695,21 +869,11 @@ async function sendSupportReply(ticket,reply,button,index) {
 
     const {data:{session},error:sessionError}=await sb.auth.getSession();
 
-    if(sessionError) {
+    if(sessionError||!session?.access_token) {
       await loadSupportMessages();
       showMessage(
         'supportMsg',
-        'Your reply was saved, but the email could not be requested because the admin session could not be retrieved: '+sessionError.message,
-        true
-      );
-      return;
-    }
-
-    if(!session?.access_token) {
-      await loadSupportMessages();
-      showMessage(
-        'supportMsg',
-        'Your reply was saved, but the email could not be requested because your admin session is unavailable.',
+        'Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',
         true
       );
       return;
@@ -721,36 +885,26 @@ async function sendSupportReply(ticket,reply,button,index) {
         'Content-Type':'application/json',
         'Authorization':'Bearer '+session.access_token
       },
-      body:JSON.stringify({
-        messageId:inserted.id
-      })
+      body:JSON.stringify({messageId:inserted.id})
     });
 
     const result=await response.json().catch(()=>({}));
-
     await loadSupportMessages();
 
     if(!response.ok) {
       showMessage(
         'supportMsg',
-        'Your reply was saved in the customer dashboard, but the email notification failed: '+
-        (result.error||result.message||'Please check your Resend configuration. You can use WhatsApp as an alternative.'),
+        'Your reply was saved, but the email notification failed: '+
+        (result.error||result.message||'Check your email configuration. You can use WhatsApp as an alternative.'),
         true
       );
       return;
     }
 
-    showMessage(
-      'supportMsg',
-      'Reply saved successfully! Customer email notification was sent.'
-    );
+    showMessage('supportMsg','Reply saved successfully! Customer email notification was sent.');
 
   } catch(error) {
-    showMessage(
-      'supportMsg',
-      'Could not complete the reply: '+error.message,
-      true
-    );
+    showMessage('supportMsg','Could not complete the reply: '+error.message,true);
   } finally {
     button.disabled=false;
     button.textContent='Send reply';
@@ -795,6 +949,7 @@ async function showApp() {
 
     await Promise.all([
       loadListings(),
+      loadRedemptions(),
       loadOrders(),
       loadSupportMessages()
     ]);
@@ -891,9 +1046,24 @@ $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
 $('refreshSupport').addEventListener('click',loadSupportMessages);
 
+$('redemptionFilter').addEventListener('change',renderRedemptions);
+$('refreshRedemptions').addEventListener('click',loadRedemptions);
+
+$('redemptionItems').addEventListener('click',async event=>{
+  const button=event.target.closest('[data-redemption-id]');
+  if(!button) return;
+
+  await processRedemption(
+    button.dataset.redemptionId,
+    button.dataset.redemptionDecision,
+    button
+  );
+});
+
 $('images').addEventListener('change',()=>{
   updatePhotoCount();
   const total=existingImageUrls.length+($('images').files?.length||0);
+
   if(total>MAX_PHOTOS) {
     showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
   } else {
@@ -1051,7 +1221,6 @@ $('orderItems').addEventListener('click',async event=>{
   button.textContent='Saving…';
 
   try {
-    // Update the order first.
     const {error:updateError}=await sb.from('customer_orders')
       .update({
         order_status:newStatus,
@@ -1061,14 +1230,12 @@ $('orderItems').addEventListener('click',async event=>{
 
     if(updateError) throw updateError;
 
-    // Create a customer notification only when the order status changes.
     if(oldStatus!==newStatus) {
       if(!previousOrder.user_id) {
         await loadOrders();
-
         showMessage(
           'ordersMsg',
-          'Order updated, but this order has no linked customer account. No account notification could be created.',
+          'Order updated, but no linked customer account was found for the notification.',
           true
         );
         return;
@@ -1095,34 +1262,18 @@ $('orderItems').addEventListener('click',async event=>{
       await loadOrders();
 
       if(notificationError) {
-        showMessage(
-          'ordersMsg',
-          'Order status was updated, but the customer notification failed: '+notificationError.message,
-          true
-        );
+        showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);
         return;
       }
 
-      showMessage(
-        'ordersMsg',
-        'Order updated successfully! Customer notification has been saved to their account.'
-      );
-
+      showMessage('ordersMsg','Order updated successfully! Customer notification saved.');
     } else {
       await loadOrders();
-
-      showMessage(
-        'ordersMsg',
-        'Order and payment information updated successfully. No notification was needed because the order status did not change.'
-      );
+      showMessage('ordersMsg','Order and payment information updated successfully.');
     }
 
   } catch(error) {
-    showMessage(
-      'ordersMsg',
-      'Could not update order: '+error.message,
-      true
-    );
+    showMessage('ordersMsg','Could not update order: '+error.message,true);
   } finally {
     button.disabled=false;
     button.textContent='Save order updates';
