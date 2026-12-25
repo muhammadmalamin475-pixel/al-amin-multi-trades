@@ -1,5 +1,7 @@
 
-// AL-AMIN LUXE GROUP - Secure backend with customer support email
+// AL-AMIN LUXE GROUP
+// Secure backend: Paystack, Resend, Referrals,
+// Loyalty Points, Price Alerts and Customer Support.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -7,11 +9,12 @@ function reply(data, status = 200) {
   return Response.json(data, { status });
 }
 
-function dbHeaders(env) {
+function dbHeaders(env, extra = {}) {
   return {
     apikey: env.SUPABASE_SERVICE_ROLE_KEY,
     Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    ...extra
   };
 }
 
@@ -19,9 +22,9 @@ async function getCustomer(request, env) {
   const authorization = request.headers.get("Authorization") || "";
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
-  if (!token) throw new Error("No customer login token was received.");
+  if (!token) throw new Error("Please log in first.");
   if (!env.SUPABASE_ANON_KEY) {
-    throw new Error("SUPABASE_ANON_KEY is missing in Cloudflare.");
+    throw new Error("SUPABASE_ANON_KEY is missing.");
   }
 
   const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
@@ -51,21 +54,84 @@ function readPrice(price) {
     .trim();
 
   if (!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) {
-    throw new Error("This product has no valid fixed price. Please contact us.");
+    throw new Error("This product has no valid fixed price.");
   }
 
   const amount = Number(cleaned);
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    throw new Error("This product does not have a valid payment price.");
+    throw new Error("This product does not have a valid price.");
   }
 
   return amount;
 }
 
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+async function sendEmail(env, to, subject, html) {
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
+    throw new Error("Email service configuration is incomplete.");
+  }
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from: env.RESEND_FROM_EMAIL,
+      to: [to],
+      subject,
+      html
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    console.error("Resend error:", result);
+    throw new Error(result.message || "Email could not be sent.");
+  }
+
+  return result;
+}
+
+async function getAccountEmail(env, userId) {
+  const response = await fetch(
+    `${SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(userId)}`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not retrieve customer email.");
+  }
+
+  const account = await response.json();
+
+  if (!account.email) {
+    throw new Error("Customer email is unavailable.");
+  }
+
+  return account.email;
+}
+
+// --------------------------------------------------
 // PAYSTACK INITIALIZATION
+// --------------------------------------------------
 
 async function initializePayment(request, env) {
+  if (!env.PAYSTACK_SECRET_KEY) {
+    throw new Error("PAYSTACK_SECRET_KEY is missing.");
+  }
+
   const { customer } = await getCustomer(request, env);
   const body = await request.json();
 
@@ -95,8 +161,7 @@ async function initializePayment(request, env) {
   );
 
   if (!listingResponse.ok) {
-    const details = await listingResponse.text();
-    console.error("Product availability error:", details);
+    console.error("Availability error:", await listingResponse.text());
     throw new Error("Could not check product availability.");
   }
 
@@ -113,7 +178,7 @@ async function initializePayment(request, env) {
   if (!["phone", "luxury", "car"].includes(listing.category)) {
     return reply({
       success: false,
-      message: "Online payment is not available for this category. Please contact us."
+      message: "Online payment is not available for this category."
     }, 400);
   }
 
@@ -133,10 +198,9 @@ async function initializePayment(request, env) {
     `${SUPABASE_URL}/rest/v1/customer_orders`,
     {
       method: "POST",
-      headers: {
-        ...dbHeaders(env),
+      headers: dbHeaders(env, {
         Prefer: "return=representation"
-      },
+      }),
       body: JSON.stringify({
         user_id: customer.id,
         order_number: orderNumber,
@@ -156,7 +220,7 @@ async function initializePayment(request, env) {
 
   if (!orderResponse.ok) {
     console.error("Order creation failed:", await orderResponse.text());
-    throw new Error("Could not create your order. Please try again.");
+    throw new Error("Could not create your order.");
   }
 
   const orders = await orderResponse.json();
@@ -164,8 +228,8 @@ async function initializePayment(request, env) {
 
   if (!order) throw new Error("The order could not be saved.");
 
-  const reference =
-    "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
+  const reference = "ALAMIN_" +
+    crypto.randomUUID().replace(/-/g, "");
 
   const paystackResponse = await fetch(
     "https://api.paystack.co/transaction/initialize",
@@ -207,7 +271,7 @@ async function initializePayment(request, env) {
     );
 
     throw new Error(
-      payment.message || "Paystack could not start the payment."
+      payment.message || "Paystack could not start payment."
     );
   }
 
@@ -221,9 +285,7 @@ async function initializePayment(request, env) {
   );
 
   if (!updateResponse.ok) {
-    throw new Error(
-      "Payment was initialized, but the order reference could not be saved. Contact support before trying again."
-    );
+    throw new Error("Could not save the payment reference. Contact support.");
   }
 
   return reply({
@@ -233,9 +295,105 @@ async function initializePayment(request, env) {
   });
 }
 
+// --------------------------------------------------
+// LOYALTY AND REFERRAL REWARDS
+// --------------------------------------------------
+
+async function awardLoyalty(env, userId, orderId, description) {
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/loyalty_transactions`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "resolution=ignore-duplicates,return=minimal"
+      }),
+      body: JSON.stringify({
+        user_id: userId,
+        points: 100,
+        description,
+        order_id: String(orderId)
+      })
+    }
+  );
+
+  if (!response.ok) {
+    console.error("Loyalty award error:", await response.text());
+    throw new Error("Could not record loyalty points.");
+  }
+}
+
+async function processVerifiedOrder(env, order) {
+  // Award ordinary purchase points once per order.
+  await awardLoyalty(
+    env,
+    order.user_id,
+    `PURCHASE-${order.id}`,
+    "Points for a verified purchase"
+  );
+
+  // Qualify a referral only on the referred customer's first
+  // verified paid purchase.
+  const referralResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(order.user_id)}&reward_status=eq.pending&select=id,referrer_id,referred_user_id,referral_code`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!referralResponse.ok) {
+    throw new Error("Could not check referral rewards.");
+  }
+
+  const referrals = await referralResponse.json();
+
+  for (const referral of referrals) {
+    // Claim the pending reward exactly once.
+    const qualifyResponse = await fetch(
+      `${SUPABASE_URL}/rest/v1/referral_rewards?id=eq.${encodeURIComponent(referral.id)}&reward_status=eq.pending`,
+      {
+        method: "PATCH",
+        headers: dbHeaders(env, {
+          Prefer: "return=representation"
+        }),
+        body: JSON.stringify({
+          reward_status: "qualified",
+          reward_points: 100,
+          qualified_at: new Date().toISOString()
+        })
+      }
+    );
+
+    if (!qualifyResponse.ok) {
+      throw new Error("Could not qualify the referral.");
+    }
+
+    const qualified = await qualifyResponse.json();
+
+    if (!qualified.length) continue;
+
+    await awardLoyalty(
+      env,
+      referral.referrer_id,
+      `REFERRAL-${referral.id}`,
+      "Successful referral reward"
+    );
+
+    await awardLoyalty(
+      env,
+      referral.referred_user_id,
+      `REFERRAL-${referral.id}`,
+      "Welcome referral reward"
+    );
+  }
+}
+
+// --------------------------------------------------
 // PAYSTACK VERIFICATION
+// --------------------------------------------------
 
 async function verifyPayment(reference, env) {
+  if (!env.PAYSTACK_SECRET_KEY) {
+    throw new Error("PAYSTACK_SECRET_KEY is missing.");
+  }
+
   const response = await fetch(
     `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
     {
@@ -254,7 +412,7 @@ async function verifyPayment(reference, env) {
   const payment = result.data;
 
   const orderResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,total_amount,payment_status`,
+    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,user_id,total_amount,payment_status`,
     { headers: dbHeaders(env) }
   );
 
@@ -281,7 +439,7 @@ async function verifyPayment(reference, env) {
 
   if (order.payment_status !== "paid") {
     const updateResponse = await fetch(
-      `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
+      `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}&payment_status=neq.paid`,
       {
         method: "PATCH",
         headers: dbHeaders(env),
@@ -298,23 +456,333 @@ async function verifyPayment(reference, env) {
     }
   }
 
+  // Idempotent: repeated callbacks cannot duplicate order points.
+  await processVerifiedOrder(env, order);
+
   return true;
 }
 
+// --------------------------------------------------
+// CUSTOMER REFERRAL CODE
+// --------------------------------------------------
+
+async function getOrCreateReferral(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_referrals?user_id=eq.${encodeURIComponent(customer.id)}&select=referral_code`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!existingResponse.ok) {
+    throw new Error("Could not load your referral account.");
+  }
+
+  const existing = await existingResponse.json();
+
+  if (existing.length) {
+    return reply({
+      success: true,
+      referral_code: existing[0].referral_code
+    });
+  }
+
+  const code = "AL" +
+    crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+
+  const insertResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_referrals`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "return=representation"
+      }),
+      body: JSON.stringify({
+        user_id: customer.id,
+        referral_code: code
+      })
+    }
+  );
+
+  if (!insertResponse.ok) {
+    // A simultaneous request may have created the code first.
+    const retry = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_referrals?user_id=eq.${encodeURIComponent(customer.id)}&select=referral_code`,
+      { headers: dbHeaders(env) }
+    );
+
+    const rows = retry.ok ? await retry.json() : [];
+
+    if (rows.length) {
+      return reply({
+        success: true,
+        referral_code: rows[0].referral_code
+      });
+    }
+
+    throw new Error("Could not create your referral code.");
+  }
+
+  return reply({
+    success: true,
+    referral_code: code
+  });
+}
+
+// --------------------------------------------------
+// CLAIM A REFERRAL CODE
+// --------------------------------------------------
+
+async function claimReferral(request, env) {
+  const { customer } = await getCustomer(request, env);
+  const body = await request.json();
+
+  const code = String(body.referralCode || "")
+    .trim()
+    .toUpperCase();
+
+  if (!code || code.length > 30) {
+    return reply({
+      success: false,
+      message: "Enter a valid referral code."
+    }, 400);
+  }
+
+  const ownerResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_referrals?referral_code=eq.${encodeURIComponent(code)}&select=user_id,referral_code`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!ownerResponse.ok) {
+    throw new Error("Could not verify this referral code.");
+  }
+
+  const owners = await ownerResponse.json();
+  const owner = owners[0];
+
+  if (!owner) {
+    return reply({
+      success: false,
+      message: "This referral code does not exist."
+    }, 404);
+  }
+
+  if (owner.user_id === customer.id) {
+    return reply({
+      success: false,
+      message: "You cannot use your own referral code."
+    }, 400);
+  }
+
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!existingResponse.ok) {
+    throw new Error("Could not check your referral history.");
+  }
+
+  if ((await existingResponse.json()).length) {
+    return reply({
+      success: false,
+      message: "You have already claimed a referral code."
+    }, 409);
+  }
+
+  const insertResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/referral_rewards`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "return=representation"
+      }),
+      body: JSON.stringify({
+        referrer_id: owner.user_id,
+        referred_user_id: customer.id,
+        referral_code: owner.referral_code,
+        reward_points: 100,
+        reward_status: "pending"
+      })
+    }
+  );
+
+  if (!insertResponse.ok) {
+    const details = await insertResponse.text();
+    console.error("Referral claim error:", details);
+
+    return reply({
+      success: false,
+      message: "This referral may already have been claimed."
+    }, 409);
+  }
+
+  return reply({
+    success: true,
+    message: "Referral code accepted. Rewards become eligible after your first qualifying verified purchase."
+  });
+}
+
+// --------------------------------------------------
+// CUSTOMER LOYALTY BALANCE
+// --------------------------------------------------
+
+async function getLoyaltyBalance(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(customer.id)}&select=points,description,created_at&order=created_at.desc`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not load loyalty points.");
+  }
+
+  const transactions = await response.json();
+
+  const total = transactions.reduce(
+    (sum, item) => sum + Number(item.points || 0),
+    0
+  );
+
+  return reply({
+    success: true,
+    points: total,
+    transactions
+  });
+}
+
+// --------------------------------------------------
+// PROCESS PRICE ALERTS
+// Protected by PRICE_ALERT_CRON_SECRET.
+// Call from a trusted scheduled service.
+// --------------------------------------------------
+
+async function processPriceAlerts(request, env) {
+  const secret = env.PRICE_ALERT_CRON_SECRET;
+
+  if (!secret) {
+    throw new Error("PRICE_ALERT_CRON_SECRET is not configured.");
+  }
+
+  const supplied = request.headers.get("Authorization") || "";
+
+  if (supplied !== `Bearer ${secret}`) {
+    return reply({
+      success: false,
+      message: "Not authorized."
+    }, 401);
+  }
+
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
+    throw new Error("Email service configuration is incomplete.");
+  }
+
+  const alertsResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?is_active=eq.true&select=id,user_id,listing_id,target_price,last_notified_at`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!alertsResponse.ok) {
+    throw new Error("Could not load price alerts.");
+  }
+
+  const alerts = await alertsResponse.json();
+
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (const alert of alerts) {
+    try {
+      const listingResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(alert.listing_id)}&select=id,title,price,status`,
+        { headers: dbHeaders(env) }
+      );
+
+      if (!listingResponse.ok) {
+        failed++;
+        continue;
+      }
+
+      const listings = await listingResponse.json();
+      const listing = listings[0];
+
+      if (!listing || listing.status !== "available") {
+        skipped++;
+        continue;
+      }
+
+      const currentPrice = readPrice(listing.price);
+
+      if (currentPrice > Number(alert.target_price)) {
+        skipped++;
+        continue;
+      }
+
+      const email = await getAccountEmail(env, alert.user_id);
+
+      await sendEmail(
+        env,
+        email,
+        `Price alert: ${listing.title}`,
+        `
+          <div style="font-family:Arial,sans-serif;color:#172b38">
+            <h2>AL-AMIN LUXE GROUP</h2>
+            <p>Your saved product has reached your target price.</p>
+            <h3>${escapeHtml(listing.title)}</h3>
+            <p>Current price: <strong>₦${currentPrice.toLocaleString("en-NG")}</strong></p>
+            <p>Your target price: ₦${Number(alert.target_price).toLocaleString("en-NG")}</p>
+            <p>Visit our website to view the product.</p>
+            <p>Where Excellence Meets Elegance.</p>
+          </div>
+        `
+      );
+
+      const updateResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/customer_price_alerts?id=eq.${encodeURIComponent(alert.id)}`,
+        {
+          method: "PATCH",
+          headers: dbHeaders(env),
+          body: JSON.stringify({
+            is_active: false,
+            last_notified_at: new Date().toISOString()
+          })
+        }
+      );
+
+      if (!updateResponse.ok) {
+        throw new Error("Could not mark the price alert as sent.");
+      }
+
+      sent++;
+    } catch (error) {
+      console.error("Price alert error:", error);
+      failed++;
+    }
+  }
+
+  return reply({
+    success: true,
+    checked: alerts.length,
+    emails_sent: sent,
+    skipped,
+    failed
+  });
+}
+
+// --------------------------------------------------
 // SECURE ADMIN SUPPORT EMAIL
+// --------------------------------------------------
 
 async function sendSupportReplyEmail(request, env) {
-  if (!env.RESEND_API_KEY) {
-    throw new Error("RESEND_API_KEY is missing in Cloudflare.");
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
+    throw new Error("Email service configuration is incomplete.");
   }
 
-  if (!env.RESEND_FROM_EMAIL) {
-    throw new Error("RESEND_FROM_EMAIL is missing in Cloudflare.");
-  }
+  const { token } = await getCustomer(request, env);
 
-  const { customer, token } = await getCustomer(request, env);
-
-  // Confirm that the logged-in user is an administrator.
   const adminCheck = await fetch(
     `${SUPABASE_URL}/rest/v1/rpc/is_alamin_admin`,
     {
@@ -332,9 +800,7 @@ async function sendSupportReplyEmail(request, env) {
     throw new Error("Could not verify administrator permissions.");
   }
 
-  const isAdmin = await adminCheck.json();
-
-  if (isAdmin !== true) {
+  if (await adminCheck.json() !== true) {
     return reply({
       success: false,
       message: "Administrator access required."
@@ -344,16 +810,15 @@ async function sendSupportReplyEmail(request, env) {
   const body = await request.json();
   const messageId = String(body.messageId || "").trim();
 
-  if (!messageId || !/^\d+$/.test(messageId)) {
+  if (!/^\d+$/.test(messageId)) {
     return reply({
       success: false,
       message: "A valid support message ID is required."
     }, 400);
   }
 
-  // Retrieve the saved admin reply from Supabase.
   const messageResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${encodeURIComponent(messageId)}&select=id,user_id,sender,subject,message,ticket_id`,
+    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${encodeURIComponent(messageId)}&select=id,user_id,sender,subject,message`,
     { headers: dbHeaders(env) }
   );
 
@@ -367,78 +832,36 @@ async function sendSupportReplyEmail(request, env) {
   if (!supportMessage || supportMessage.sender !== "admin") {
     return reply({
       success: false,
-      message: "The specified message is not an administrator reply."
+      message: "This is not an administrator reply."
     }, 400);
   }
 
-  // Retrieve the customer's email using the Supabase Admin API.
-  const customerResponse = await fetch(
-    `${SUPABASE_URL}/auth/v1/admin/users/${encodeURIComponent(supportMessage.user_id)}`,
-    {
-      headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`
-      }
-    }
+  const customerEmail = await getAccountEmail(
+    env,
+    supportMessage.user_id
   );
 
-  if (!customerResponse.ok) {
-    throw new Error("Could not retrieve the customer's email address.");
-  }
-
-  const customerAccount = await customerResponse.json();
-  const customerEmail = customerAccount.email;
-
-  if (!customerEmail) {
-    throw new Error("This customer has no email address.");
-  }
-
-  const subject = supportMessage.subject || "Customer Support Reply";
-  const safeMessage = String(supportMessage.message || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;")
+  const safeMessage = escapeHtml(supportMessage.message)
     .replace(/\n/g, "<br>");
 
-  const emailResponse = await fetch(
-    "https://api.resend.com/emails",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from: env.RESEND_FROM_EMAIL,
-        to: [customerEmail],
-        subject: `AL-AMIN LUXE GROUP Support: ${subject}`,
-        html: `
-          <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
-            <h2>AL-AMIN LUXE GROUP</h2>
-            <p>Dear Customer,</p>
-            <p>Our support team has replied to your message.</p>
-            <div style="background:#f3f6f8;padding:18px;border-radius:8px;line-height:1.7">
-              ${safeMessage}
-            </div>
-            <p>You can continue your conversation in your customer dashboard.</p>
-            <p><a href="${new URL("/account.html", request.url).toString()}">Open Customer Dashboard</a></p>
-            <p>Where Excellence Meets Elegance.</p>
-          </div>
-        `
-      })
-    }
+  await sendEmail(
+    env,
+    customerEmail,
+    `AL-AMIN LUXE GROUP Support: ${supportMessage.subject || "Reply"}`,
+    `
+      <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
+        <h2>AL-AMIN LUXE GROUP</h2>
+        <p>Dear Customer,</p>
+        <p>Our support team has replied to your message.</p>
+        <div style="background:#f3f6f8;padding:18px;border-radius:8px;line-height:1.7">
+          ${safeMessage}
+        </div>
+        <p>You can continue your conversation in your customer dashboard.</p>
+        <p><a href="${new URL("/account.html", request.url).toString()}">Open Customer Dashboard</a></p>
+        <p>Where Excellence Meets Elegance.</p>
+      </div>
+    `
   );
-
-  const emailResult = await emailResponse.json();
-
-  if (!emailResponse.ok) {
-    console.error("Resend email error:", emailResult);
-    throw new Error(
-      emailResult.message || "Resend could not send the email."
-    );
-  }
 
   return reply({
     success: true,
@@ -446,13 +869,17 @@ async function sendSupportReplyEmail(request, env) {
   });
 }
 
+// --------------------------------------------------
 // MAIN WORKER
+// --------------------------------------------------
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const path = url.pathname;
+    const method = request.method;
 
-    if (url.pathname === "/api/health" && request.method === "GET") {
+    if (path === "/api/health" && method === "GET") {
       return reply({
         success: true,
         message: "AL-AMIN LUXE GROUP server check",
@@ -462,41 +889,27 @@ export default {
           serviceRoleKey: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
           paystackKey: Boolean(env.PAYSTACK_SECRET_KEY),
           resendKey: Boolean(env.RESEND_API_KEY),
-          resendFromEmail: Boolean(env.RESEND_FROM_EMAIL)
+          resendFromEmail: Boolean(env.RESEND_FROM_EMAIL),
+          priceAlertSecret: Boolean(env.PRICE_ALERT_CRON_SECRET)
         }
       });
     }
 
-    if (
-      url.pathname === "/api/paystack/initialize" &&
-      request.method === "POST"
-    ) {
-      try {
+    try {
+      if (path === "/api/paystack/initialize" && method === "POST") {
         return await initializePayment(request, env);
-      } catch (error) {
-        console.error("Payment initialization error:", error);
-
-        return reply({
-          success: false,
-          message: error.message || "Payment initialization failed."
-        }, 400);
-      }
-    }
-
-    if (
-      url.pathname === "/api/paystack/callback" &&
-      request.method === "GET"
-    ) {
-      const reference = url.searchParams.get("reference");
-
-      if (!reference) {
-        return Response.redirect(
-          new URL("/account.html?payment=failed", request.url),
-          303
-        );
       }
 
-      try {
+      if (path === "/api/paystack/callback" && method === "GET") {
+        const reference = url.searchParams.get("reference");
+
+        if (!reference) {
+          return Response.redirect(
+            new URL("/account.html?payment=failed", request.url),
+            303
+          );
+        }
+
         const verified = await verifyPayment(reference, env);
 
         return Response.redirect(
@@ -508,33 +921,38 @@ export default {
           ),
           303
         );
-      } catch (error) {
-        console.error("Payment verification error:", error);
-
-        return Response.redirect(
-          new URL("/account.html?payment=failed", request.url),
-          303
-        );
       }
-    }
 
-    if (
-      url.pathname === "/api/support/reply-email" &&
-      request.method === "POST"
-    ) {
-      try {
+      if (path === "/api/support/reply-email" && method === "POST") {
         return await sendSupportReplyEmail(request, env);
-      } catch (error) {
-        console.error("Support email error:", error);
-
-        return reply({
-          success: false,
-          message: error.message || "Could not send support email."
-        }, 400);
       }
+
+      if (path === "/api/referrals/me" && method === "GET") {
+        return await getOrCreateReferral(request, env);
+      }
+
+      if (path === "/api/referrals/claim" && method === "POST") {
+        return await claimReferral(request, env);
+      }
+
+      if (path === "/api/loyalty/balance" && method === "GET") {
+        return await getLoyaltyBalance(request, env);
+      }
+
+      if (path === "/api/price-alerts/process" && method === "POST") {
+        return await processPriceAlerts(request, env);
+      }
+
+    } catch (error) {
+      console.error("Worker error:", error);
+
+      return reply({
+        success: false,
+        message: error.message || "The request could not be completed."
+      }, 400);
     }
 
-    if (url.pathname.startsWith("/api/")) {
+    if (path.startsWith("/api/")) {
       return reply({
         success: false,
         message: "API endpoint not found."
