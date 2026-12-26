@@ -445,7 +445,7 @@
     const requestedReturn = params.get("returnTo");
     const referralInput = document.getElementById("alamin-referral-code");
 
-    // Capture a referral code from the link and retain it during this visit.
+    // Capture referral code from the incoming link.
     const incomingReferral =
       params.get("ref") ||
       sessionStorage.getItem("alamin_referral_code") ||
@@ -454,13 +454,13 @@
     if (incomingReferral) {
       const code = incomingReferral.trim().toUpperCase();
       referralInput.value = code;
-      sessionStorage.setItem("alamin_referral_code",code);
+      sessionStorage.setItem("alamin_referral_code", code);
     }
 
-    referralInput.addEventListener("input",() => {
+    referralInput.addEventListener("input", () => {
       const code = referralInput.value.trim().toUpperCase();
       referralInput.value = code;
-      if (code) sessionStorage.setItem("alamin_referral_code",code);
+      if (code) sessionStorage.setItem("alamin_referral_code", code);
       else sessionStorage.removeItem("alamin_referral_code");
     });
 
@@ -523,22 +523,48 @@
     document.getElementById("alamin-login").onclick = async () => {
       const email = document.getElementById("alamin-email").value.trim();
       const password = document.getElementById("alamin-password").value;
+
       message.textContent = "Signing you in...";
+
       const {error} = await authClient.auth.signInWithPassword({email,password});
-      if (error) message.textContent = error.message;
-      else window.location.href = getReturnTo();
+
+      if (error) {
+        message.textContent = error.message;
+      } else {
+        window.location.href = getReturnTo();
+      }
     };
 
-    // GOOGLE LOGIN
+    // GOOGLE LOGIN — PRESERVE REFERRAL CODE THROUGH AUTHENTICATION
     document.getElementById("alamin-google").onclick = async () => {
       message.textContent = "Connecting to Google...";
+
+      const referralCode = (
+        referralInput.value ||
+        sessionStorage.getItem("alamin_referral_code") ||
+        ""
+      ).trim().toUpperCase();
+
+      const redirectUrl = new URL(
+        getReturnTo(),
+        window.location.origin
+      );
+
+      if (referralCode) {
+        redirectUrl.searchParams.set("ref", referralCode);
+        sessionStorage.setItem("alamin_referral_code", referralCode);
+      }
+
       const {error} = await authClient.auth.signInWithOAuth({
-        provider:"google",
-        options:{
-          redirectTo:window.location.origin + getReturnTo()
+        provider: "google",
+        options: {
+          redirectTo: redirectUrl.toString()
         }
       });
-      if (error) message.textContent = error.message;
+
+      if (error) {
+        message.textContent = error.message;
+      }
     };
   })();
   </script>
