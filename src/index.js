@@ -425,7 +425,6 @@ async function verifyPayment(reference, env) {
     return false;
   }
 
-  // Verify Paystack metadata when it is returned.
   if (
     payment.metadata &&
     typeof payment.metadata === "object"
@@ -468,8 +467,6 @@ async function verifyPayment(reference, env) {
     }
   }
 
-  // The database trigger awards referral points when payment
-  // status changes to paid. Purchase loyalty points are handled here.
   try {
     await processVerifiedOrder(env, order);
   } catch (error) {
@@ -539,9 +536,15 @@ async function getOrCreateReferral(request, env) {
     throw new Error("Could not create your referral code.");
   }
 
+  const savedRows = await insertResponse.json();
+
+  if (!savedRows.length) {
+    throw new Error("Your referral code could not be confirmed.");
+  }
+
   return reply({
     success: true,
-    referral_code: code
+    referral_code: savedRows[0].referral_code
   });
 }
 
@@ -590,6 +593,7 @@ async function claimReferral(request, env) {
     }, 400);
   }
 
+  // Check whether this customer has already claimed a referral.
   const existingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
     { headers: dbHeaders(env) }
@@ -599,13 +603,16 @@ async function claimReferral(request, env) {
     throw new Error("Could not check your referral history.");
   }
 
-  if ((await existingResponse.json()).length) {
+  const existingRows = await existingResponse.json();
+
+  if (existingRows.length) {
     return reply({
       success: false,
       message: "You have already claimed a referral code."
     }, 409);
   }
 
+  // Save the referral claim.
   const insertResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/referral_rewards`,
     {
@@ -624,12 +631,78 @@ async function claimReferral(request, env) {
   );
 
   if (!insertResponse.ok) {
-    console.error("Referral claim error:", await insertResponse.text());
+    const errorText = await insertResponse.text();
+
+    let databaseError = {};
+
+    try {
+      databaseError = JSON.parse(errorText);
+    } catch {
+      databaseError = { message: errorText };
+    }
+
+    // Check again in case another request saved the referral
+    // between our first check and this insert.
+    const retryResponse = await fetch(
+      `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
+      { headers: dbHeaders(env) }
+    );
+
+    if (retryResponse.ok) {
+      const retryRows = await retryResponse.json();
+
+      if (retryRows.length) {
+        return reply({
+          success: false,
+          message: "You have already claimed a referral code."
+        }, 409);
+      }
+    }
+
+    // Only report a duplicate when Supabase confirms a
+    // duplicate-key conflict or HTTP 409.
+    if (
+      databaseError.code === "23505" ||
+      insertResponse.status === 409
+    ) {
+      return reply({
+        success: false,
+        message: "You have already claimed a referral code."
+      }, 409);
+    }
+
+    // Other database errors are genuine failures.
+    console.error("Referral claim database error:", {
+      status: insertResponse.status,
+      code: databaseError.code || null,
+      message: databaseError.message || errorText
+    });
 
     return reply({
       success: false,
-      message: "This referral may already have been claimed."
-    }, 409);
+      message: "We could not save your referral claim. Please try again later."
+    }, 500);
+  }
+
+  const savedRows = await insertResponse.json();
+
+  if (!Array.isArray(savedRows) || savedRows.length === 0) {
+    // Confirm that the row exists before reporting success.
+    const confirmResponse = await fetch(
+      `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
+      { headers: dbHeaders(env) }
+    );
+
+    const confirmedRows = confirmResponse.ok
+      ? await confirmResponse.json()
+      : [];
+
+    if (!confirmedRows.length) {
+      return reply({
+        success: false,
+        message: "The referral claim could not be confirmed. Please try again."
+      }, 500);
+    }
   }
 
   return reply({
