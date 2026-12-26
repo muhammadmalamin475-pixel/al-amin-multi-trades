@@ -278,7 +278,6 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button id="refresh-loyalty" class="secondary">Refresh Rewards</button>
 </section>
 
-<!-- LOYALTY REDEMPTION -->
 <section class="card" id="loyalty-redemption">
   <h2>Redeem Your Points</h2>
   <p class="small">
@@ -450,6 +449,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
   const user = sessionData.session.user;
   const metadata = user.user_metadata || {};
+  const accessToken = sessionData.session.access_token;
 
   $("customer-email").textContent = "Email: " + (user.email || "Not available");
   $("full-name").value = metadata.full_name || metadata.name || "";
@@ -917,6 +917,90 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
     }
   }
 
+  // NEW: AUTOMATICALLY CLAIM A REFERRAL AFTER LOGIN
+  // Supports Google OAuth and email/password accounts.
+
+  function clearReferralFromAddress() {
+    try {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("ref");
+      window.history.replaceState({},document.title,cleanUrl.toString());
+    } catch (error) {
+      console.warn("Could not clean referral URL:",error);
+    }
+  }
+
+  async function claimReferralAfterLogin() {
+    let referralCode = "";
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+
+      referralCode = (
+        params.get("ref") ||
+        sessionStorage.getItem("alamin_referral_code") ||
+        metadata.referral_code ||
+        ""
+      ).trim().toUpperCase();
+
+      if (!referralCode) return;
+
+      sessionStorage.setItem("alamin_referral_code",referralCode);
+      referralMessage.textContent = "Checking your referral code...";
+
+      const response = await fetch("/api/referrals/claim",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":"Bearer " + accessToken
+        },
+        body:JSON.stringify({
+          referralCode:referralCode
+        })
+      });
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (_) {}
+
+      if (response.ok && result.success === true) {
+        sessionStorage.removeItem("alamin_referral_code");
+        clearReferralFromAddress();
+
+        referralMessage.textContent =
+          "Your referral code has been successfully recorded. " +
+          "Your referral rewards will become eligible after your first qualifying verified purchase.";
+
+        await loadReferrals();
+        return;
+      }
+
+      if (response.status === 409) {
+        sessionStorage.removeItem("alamin_referral_code");
+        clearReferralFromAddress();
+
+        referralMessage.textContent =
+          "A referral has already been recorded for this account. " +
+          "No duplicate referral reward was created.";
+
+        await loadReferrals();
+        return;
+      }
+
+      throw new Error(
+        result.message || "The referral code could not be recorded. Please try again."
+      );
+
+    } catch (error) {
+      referralMessage.textContent =
+        "Referral claim could not be completed: " + error.message +
+        " Your referral code has been kept so you can try again.";
+
+      console.error("Referral claim error:",error);
+    }
+  }
+
   refreshReferrals.onclick = async function() {
     await Promise.all([loadReferralCode(),loadReferrals()]);
   };
@@ -1194,6 +1278,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   refreshSupport.onclick = loadSupportMessages;
 
   // INITIAL DASHBOARD LOAD
+  // Claim the referral first, then refresh the referral activity.
 
   await Promise.all([
     loadOrders(),
@@ -1201,7 +1286,10 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
     loadSupportMessages(),
     loadLoyaltyWallet(),
     loadReferralCode(),
-    loadReferrals()
+    (async function() {
+      await claimReferralAfterLogin();
+      await loadReferrals();
+    })()
   ]);
 
   // LIVE CUSTOMER UPDATES
