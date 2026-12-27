@@ -1,97 +1,366 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172b38">
+<meta name="theme-color" content="#142b3a">
+<meta name="description" content="Manage your AL-AMIN LUXE GROUP account, orders, rewards and referrals.">
 <title>My Account | AL-AMIN LUXE GROUP</title>
 
 <style>
 :root {
-  --navy:#172b38;
+  --navy:#142b3a;
+  --navy-light:#203e50;
   --gold:#c5a45b;
+  --gold-light:#f8f1df;
   --bg:#f3f6f8;
-  --muted:#71808c;
+  --white:#fff;
+  --muted:#73818c;
+  --text:#263b49;
+  --line:#e5eaee;
   --green:#16834a;
   --red:#c0392b;
+  --shadow:0 5px 24px rgba(20,43,58,.055);
 }
 * {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   background:var(--bg);
-  color:var(--navy);
+  color:var(--text);
 }
+button,input,textarea {font:inherit}
+button {transition:background .2s,transform .2s,opacity .2s}
+button:active {transform:scale(.98)}
+button:disabled {opacity:.55;cursor:not-allowed}
+
 header {
-  background:var(--navy);
+  background:linear-gradient(120deg,#102634,#203e50);
   color:white;
-  padding:25px 15px;
-  text-align:center;
+  padding:22px 18px 30px;
 }
-header h1 {
-  margin:0;
-  font-size:23px;
-  letter-spacing:1px;
+.header-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
-header p {margin:8px 0 0;color:#d6e0e6}
-main {max-width:850px;margin:25px auto;padding:15px}
+.brand {font-size:17px;font-weight:800;letter-spacing:1.5px}
+.brand span {color:var(--gold)}
+.header-links {display:flex;gap:10px;flex-wrap:wrap}
+.header-links a {
+  color:white;text-decoration:none;font-size:12px;
+  padding:9px 13px;border:1px solid #ffffff35;
+  border-radius:30px;
+}
+.header-links a:hover {background:#ffffff18}
+.hero {
+  max-width:1100px;
+  margin:25px auto 0;
+}
+.hero-label {
+  color:#d9c58f;font-size:11px;
+  letter-spacing:2px;font-weight:bold;
+}
+.hero h1 {font-size:30px;margin:9px 0 8px}
+.hero p {color:#d4dfe5;margin:0;font-size:14px;line-height:1.6}
+.hero-note {margin-top:17px;color:#fff;font-size:12px;opacity:.8}
+
+.quick-nav {
+  max-width:1100px;
+  margin:-1px auto 22px;
+  padding:12px 15px;
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  background:white;
+  border-radius:0 0 13px 13px;
+  box-shadow:var(--shadow);
+  scrollbar-width:none;
+}
+.quick-nav::-webkit-scrollbar {display:none}
+.quick-nav a {
+  flex-shrink:0;
+  text-decoration:none;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:bold;
+  background:#f3f6f8;
+  padding:10px 14px;
+  border-radius:25px;
+}
+.quick-nav a:hover {background:var(--gold-light)}
+
+main {max-width:1100px;margin:0 auto;padding:0 16px 30px}
 .card {
   background:white;
-  padding:22px;
-  border-radius:13px;
-  margin-bottom:20px;
-  box-shadow:0 3px 15px #0000000c;
+  padding:25px;
+  border:1px solid #edf0f2;
+  border-radius:15px;
+  margin-bottom:19px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:15px;
 }
-h2 {margin:0 0 17px;font-size:20px}
+.card-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
+}
+h2 {margin:0;font-size:19px;color:var(--navy)}
+h3 {color:var(--navy);font-size:15px;margin:20px 0 12px}
+.small {font-size:13px;color:var(--muted);line-height:1.6}
+label {
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
 input,textarea {
   width:100%;
-  padding:13px;
-  margin:8px 0 15px;
-  border:1px solid #d9e0e5;
-  border-radius:7px;
-  font-size:16px;
-  font-family:Arial,sans-serif;
+  padding:13px 14px;
+  margin:5px 0 12px;
+  border:1px solid #dce3e8;
+  border-radius:9px;
+  background:#fff;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
 }
+input:focus,textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #c5a45b20;
+}
+input[readonly] {background:#f5f7f8}
 textarea {min-height:110px;resize:vertical}
 button {
   background:var(--navy);
   color:white;
   border:0;
-  border-radius:7px;
-  padding:12px 18px;
+  border-radius:8px;
+  padding:12px 17px;
   cursor:pointer;
-  font-size:14px;
+  font-size:13px;
   font-weight:bold;
 }
-button:disabled {opacity:.6;cursor:not-allowed}
-.gold {background:var(--gold);color:var(--navy)}
-.secondary {background:#e9eef2;color:var(--navy)}
-#message {font-size:14px;line-height:1.5}
-.small {font-size:13px;color:var(--muted)}
-.order {
-  border:1px solid #e3e8ec;
+button:hover {background:var(--navy-light)}
+.gold {background:var(--gold);color:#172b38}
+.gold:hover {background:#b4934b}
+.secondary {background:#edf1f4;color:var(--navy)}
+.secondary:hover {background:#dfe7ec}
+#message,#redemption-message,#referral-message,#support-status {
+  font-size:13px;
+  line-height:1.6;
+}
+.actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.empty {padding:22px 8px;text-align:center;color:var(--muted);line-height:1.7;font-size:14px}
+
+/* Profile */
+.profile-email {
+  background:#f3f6f8;
+  border-radius:9px;
+  padding:12px 14px;
+  margin:0 0 15px;
+}
+
+/* Loyalty wallet */
+.loyalty-card {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(125deg,#142b3a,#294b60);
+  color:white;
+  padding:26px;
+  border-radius:14px;
+  margin:17px 0;
+}
+.loyalty-card:after {
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  border:1px solid #ffffff18;
+  border-radius:50%;
+  right:-60px;top:-75px;
+  box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;
+}
+.loyalty-label {
+  color:#e4d3a6;font-size:11px;
+  letter-spacing:2px;font-weight:bold;
+}
+.loyalty-balance {font-size:43px;font-weight:bold;margin:12px 0}
+.loyalty-subtitle {color:#d6e0e6;font-size:12px;letter-spacing:1px}
+.loyalty-stats,.referral-stats {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+.loyalty-stat,.referral-stat {
+  background:#f5f7f8;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:16px;
+  min-width:0;
+}
+.loyalty-stat strong,.referral-stat strong {
+  display:block;font-size:23px;color:var(--navy);
+  margin-top:8px;overflow-wrap:anywhere;
+}
+.loyalty-entry {padding:14px 0;border-bottom:1px solid var(--line)}
+.loyalty-entry:last-child {border-bottom:0}
+.loyalty-entry-title {font-weight:bold;font-size:14px;color:var(--navy)}
+.loyalty-points {font-weight:bold;margin:6px 0;font-size:14px}
+.points-earned {color:var(--green)}
+.points-redeemed {color:var(--red)}
+
+/* Redemptions */
+.redemption-box {
+  background:#f7f8f9;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  margin:17px 0;
+}
+.redemption-box label {margin-top:0}
+.redemption-estimate {font-size:14px;color:#526270;margin:7px 0 15px}
+.redemption-estimate strong {color:var(--green);font-size:17px}
+.redemption-entry {
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+  font-size:13px;line-height:1.8;
+}
+.redemption-entry:last-child {border-bottom:0}
+.redemption-entry strong {display:block;color:var(--navy)}
+.redemption-status,.referral-status {
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  background:#edf1f4;
+  font-size:11px;
+  font-weight:bold;
+  text-transform:capitalize;
+  margin:4px 0;
+}
+.redemption-status.approved,.redemption-status.completed,
+.referral-status.qualified,.referral-status.approved,
+.referral-status.completed {
+  background:#e2f5e9;color:#167442;
+}
+.redemption-status.rejected {background:#fde9e7;color:#a52b22}
+.redemption-status.pending,.referral-status.pending {
+  background:#fff4d9;color:#805b12;
+}
+
+/* Referrals */
+.referral-intro {
+  background:#f5f7f8;
+  border-radius:11px;
+  padding:17px;
+  line-height:1.7;
+  font-size:13px;
+  color:#526270;
+  margin-bottom:18px;
+}
+.referral-code-box {
+  background:linear-gradient(120deg,#fbf8ef,#fff);
+  border:1px dashed var(--gold);
+  border-radius:12px;
+  padding:19px;
+  margin:15px 0;
+}
+.referral-code {
+  font-size:27px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:var(--navy);
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.referral-link {font-size:13px;color:#526270;overflow-wrap:anywhere;line-height:1.5}
+.referral-entry {
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+  font-size:13px;line-height:1.8;
+}
+.referral-entry:last-child {border-bottom:0}
+.referral-entry strong {display:block;color:var(--navy)}
+
+/* Notifications */
+.unread-count {
+  display:inline-block;
+  background:var(--gold-light);
+  color:#765c22;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+.notification {
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
   border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+  background:white;
+}
+.notification.unread {background:#f5f8fa;border-left-color:var(--navy)}
+.notification h3 {margin:0 0 7px;font-size:15px}
+.notification p {margin:5px 0;font-size:13px;line-height:1.6;color:#526270}
+.notification .small {font-size:11px}
+.notification-actions {margin-top:10px}
+
+/* Support */
+.support-message {
+  padding:13px 15px;
+  border-radius:12px;
+  margin:12px 0;
+  max-width:90%;
+  line-height:1.6;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.support-message.customer {background:#edf3f7;margin-left:auto}
+.support-message.admin {background:#e7f5eb;margin-right:auto}
+.support-message small {display:block;margin-top:7px;color:#71808c;font-size:10px}
+.support-conversation {
+  max-height:450px;
+  overflow-y:auto;
+  padding:10px;
+  margin:12px 0 18px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fafbfc;
+}
+
+/* Orders */
+.order {
+  border:1px solid var(--line);
+  border-radius:12px;
   padding:17px;
   margin:14px 0;
 }
 .product-row {display:flex;gap:15px;align-items:center;margin-bottom:15px}
 .product-image {
   width:105px;height:105px;object-fit:cover;
-  border-radius:9px;background:#edf1f4;
-  border:1px solid #e3e8ec;flex-shrink:0;
+  border-radius:10px;background:#edf1f4;
+  border:1px solid var(--line);flex-shrink:0;
 }
 .image-missing {
-  width:105px;height:105px;border-radius:9px;
+  width:105px;height:105px;border-radius:10px;
   background:#edf1f4;display:flex;align-items:center;
   justify-content:center;text-align:center;
   color:var(--muted);font-size:12px;flex-shrink:0;
 }
-.order h3 {margin:0 0 8px;font-size:17px}
-.order-details {font-size:14px;line-height:1.8;color:#526270}
+.order h3 {margin:0 0 8px;font-size:16px}
+.order-details {font-size:13px;line-height:1.9;color:#526270}
 .status {
   display:inline-block;padding:6px 10px;border-radius:20px;
-  background:#edf1f4;color:#435363;font-size:12px;
+  background:#edf1f4;color:#435363;font-size:11px;
   font-weight:bold;text-transform:capitalize;margin:4px 4px 4px 0;
 }
 .status.delivered,.status.paid,.status.completed,
@@ -114,156 +383,73 @@ button:disabled {opacity:.6;cursor:not-allowed}
   position:absolute;top:8px;left:60%;width:80%;
 }
 .step.done:not(:last-child)::after {background:var(--green)}
-.notification {
-  border:1px solid #e3e8ec;border-left:4px solid var(--gold);
-  border-radius:9px;padding:15px;margin:12px 0;background:white;
-}
-.notification.unread {background:#f1f6fa;border-left-color:var(--navy)}
-.notification h3 {margin:0 0 7px;font-size:16px}
-.notification p {margin:5px 0;font-size:14px;line-height:1.5;color:#526270}
-.notification .small {font-size:12px}
-.notification-actions {margin-top:10px}
-.unread-count {
-  display:inline-block;background:#e2f5e9;color:#167442;
-  padding:5px 10px;border-radius:20px;font-size:12px;
-  font-weight:bold;margin-left:7px;
-}
-.empty {padding:20px 5px;text-align:center;color:var(--muted);line-height:1.6}
-.actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
 
-/* LOYALTY WALLET */
-.loyalty-card {
-  background:linear-gradient(135deg,#172b38,#29495e);
-  color:white;padding:23px;border-radius:12px;margin:15px 0;
+footer {
+  text-align:center;
+  padding:27px 15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
-.loyalty-label {color:#d6e0e6;font-size:12px;letter-spacing:1px}
-.loyalty-balance {font-size:38px;font-weight:bold;margin:10px 0}
-.loyalty-subtitle {color:#d6e0e6;font-size:12px}
-.loyalty-stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:12px;
-  margin:18px 0;
-}
-.loyalty-stat {
-  background:#f3f6f8;border:1px solid #e3e8ec;
-  border-radius:9px;padding:15px;
-}
-.loyalty-stat strong {display:block;font-size:20px;margin-top:7px}
-.loyalty-entry {padding:13px 0;border-bottom:1px solid #e3e8ec}
-.loyalty-entry:last-child {border-bottom:0}
-.loyalty-entry-title {font-weight:bold;font-size:14px}
-.loyalty-points {font-weight:bold;margin:6px 0;font-size:14px}
-.points-earned {color:var(--green)}
-.points-redeemed {color:var(--red)}
+footer strong {color:var(--navy);letter-spacing:1px}
 
-/* LOYALTY REDEMPTION */
-.redemption-box {
-  background:#f3f6f8;border:1px solid #e3e8ec;
-  border-radius:10px;padding:17px;margin:18px 0;
+@media(min-width:760px) {
+  .loyalty-stats,.referral-stats {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.redemption-box label {
-  display:block;font-weight:bold;font-size:14px;margin-bottom:5px;
-}
-.redemption-estimate {font-size:14px;color:#526270;margin:8px 0 15px}
-.redemption-entry {
-  border-bottom:1px solid #e3e8ec;padding:14px 0;
-  font-size:14px;line-height:1.7;
-}
-.redemption-entry:last-child {border-bottom:0}
-.redemption-entry strong {display:block}
-.redemption-status {
-  display:inline-block;padding:5px 9px;border-radius:20px;
-  background:#edf1f4;font-size:12px;font-weight:bold;
-  text-transform:capitalize;
-}
-.redemption-status.approved,.redemption-status.completed {
-  background:#e2f5e9;color:#167442;
-}
-.redemption-status.rejected {background:#fde9e7;color:#a52b22}
-.redemption-status.pending {background:#fff4d9;color:#805b12}
-
-/* REFERRAL PROGRAMME */
-.referral-intro {
-  background:#f3f6f8;border-radius:10px;padding:16px;
-  line-height:1.6;font-size:14px;color:#526270;margin-bottom:18px;
-}
-.referral-code-box {
-  background:#f3f6f8;border:1px dashed #c5a45b;
-  border-radius:10px;padding:17px;margin:15px 0;
-}
-.referral-code {
-  font-size:25px;font-weight:bold;letter-spacing:2px;
-  margin:10px 0;overflow-wrap:anywhere;
-}
-.referral-link {font-size:13px;color:#526270;overflow-wrap:anywhere;line-height:1.5}
-
-/* RESPONSIVE REFERRAL STATISTICS */
-.referral-stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:12px;
-  margin:18px 0;
-}
-.referral-stat {
-  background:#f3f6f8;border:1px solid #e3e8ec;
-  border-radius:9px;padding:15px;
-  min-width:0;
-}
-.referral-stat strong {
-  display:block;
-  font-size:22px;
-  margin-top:7px;
-  overflow-wrap:anywhere;
-}
-.referral-entry {border-bottom:1px solid #e3e8ec;padding:14px 0;font-size:14px;line-height:1.7}
-.referral-entry:last-child {border-bottom:0}
-.referral-entry strong {display:block}
-.referral-status {
-  display:inline-block;border-radius:20px;padding:5px 9px;
-  background:#edf1f4;font-size:12px;font-weight:bold;text-transform:capitalize;
-}
-.referral-status.pending {background:#fff4d9;color:#805b12}
-.referral-status.qualified,.referral-status.approved,.referral-status.completed {
-  background:#e2f5e9;color:#167442;
-}
-
-/* CUSTOMER SUPPORT */
-.support-message {
-  padding:12px 14px;border-radius:10px;margin:12px 0;
-  max-width:90%;line-height:1.5;font-size:14px;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-.support-message.customer {background:#eaf1f6;margin-left:auto}
-.support-message.admin {background:#e2f5e9;margin-right:auto}
-.support-message small {display:block;margin-top:7px;color:#71808c;font-size:11px}
-.support-conversation {
-  max-height:450px;overflow-y:auto;padding:5px;
-  margin:12px 0;border:1px solid #e3e8ec;border-radius:9px;
-}
-footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:450px) {
-  .card {padding:17px}
+@media(max-width:600px) {
+  header {padding:18px 16px 27px}
+  .header-inner {align-items:flex-start}
+  .brand {font-size:14px;line-height:1.5}
+  .header-links a {font-size:11px;padding:8px 10px}
+  .hero {margin-top:24px}
+  .hero h1 {font-size:25px}
+  main {padding:0 12px 25px}
+  .card {padding:18px;margin-bottom:14px;border-radius:13px}
+  h2 {font-size:18px}
+  .loyalty-card {padding:22px}
+  .loyalty-balance {font-size:36px}
+  .referral-code {font-size:22px}
+  .product-image,.image-missing {width:82px;height:82px}
   .tracker {gap:2px}
   .step {font-size:9px}
-  .product-image,.image-missing {width:85px;height:85px}
-  .loyalty-balance {font-size:32px}
-  .referral-code {font-size:21px}
+  .quick-nav {margin-bottom:15px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <h1>AL-AMIN LUXE GROUP</h1>
-  <p>My Customer Dashboard</p>
+  <div class="header-inner">
+    <div class="brand">AL-AMIN <span>LUXE GROUP</span></div>
+    <div class="header-links">
+      <a href="index.html">Visit Store</a>
+      <a href="luxury.html">Explore Luxury</a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-label">YOUR PERSONAL ACCOUNT</div>
+    <h1>Welcome to your dashboard.</h1>
+    <p>Manage your purchases, rewards and account details in one place.</p>
+    <div class="hero-note">Where Excellence Meets Elegance.</div>
+  </div>
 </header>
+
+<nav class="quick-nav">
+  <a href="#profile">My Profile</a>
+  <a href="#loyalty-wallet">Rewards Wallet</a>
+  <a href="#loyalty-redemption">Redeem Points</a>
+  <a href="#referral-programme">Referrals</a>
+  <a href="#my-notifications-section">Notifications</a>
+  <a href="#support-section">Support</a>
+  <a href="#orders-section">My Orders</a>
+</nav>
 
 <main>
 
-<section class="card">
-  <h2>My Profile</h2>
-  <p id="customer-email" class="small">Loading account...</p>
+<section class="card" id="profile">
+  <div class="card-heading"><h2>My Profile</h2></div>
+  <p id="customer-email" class="small profile-email">Loading account...</p>
   <label for="full-name">Full Name</label>
   <input id="full-name" placeholder="Enter your full name">
   <label for="phone">Phone Number</label>
@@ -273,8 +459,8 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </section>
 
 <section class="card" id="loyalty-wallet">
-  <h2>My Loyalty Wallet</h2>
-  <p class="small">Earn rewards when you shop with AL-AMIN LUXE GROUP.</p>
+  <div class="card-heading"><h2>My Loyalty Wallet</h2></div>
+  <p class="small">Your shopping rewards, all in one place.</p>
   <div class="loyalty-card">
     <div class="loyalty-label">AVAILABLE POINTS</div>
     <div id="loyalty-balance" class="loyalty-balance">0</div>
@@ -297,10 +483,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
 <section class="card" id="loyalty-redemption">
   <h2>Redeem Your Points</h2>
-  <p class="small">
-    Convert your loyalty points into a discount request.
-    Every 100 points is worth ₦100.
-  </p>
+  <p class="small">Every 100 points is worth ₦100 in requested discount value.</p>
   <div class="redemption-box">
     <label for="redemption-points">Points you want to redeem</label>
     <input id="redemption-points" type="number" min="100" step="100" placeholder="Example: 100">
@@ -318,12 +501,9 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <section class="card" id="referral-programme">
   <h2>Invite Friends & Earn Rewards</h2>
   <div class="referral-intro">
-    Share AL-AMIN LUXE GROUP with your friends and family.
-    When someone creates an account using your referral link,
-    their referral will appear in your dashboard.
+    Share AL-AMIN LUXE GROUP with friends and family. When someone creates an account using your referral link, their referral will appear here.
     <br><br>
-    Referral rewards are only credited after the required
-    qualifying activity is securely verified.
+    Referral rewards are credited after the required qualifying activity is securely verified.
   </div>
   <h3>Your Referral Code</h3>
   <div class="referral-code-box">
@@ -359,15 +539,20 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <button id="refresh-referrals" class="secondary">Refresh Referrals</button>
 </section>
 
-<section class="card">
-  <h2>Notifications <span id="unread-count" class="unread-count">0 unread</span></h2>
-  <p class="small">Get updates when your payment is confirmed or your order status changes.</p>
-  <button id="refresh-notifications" class="secondary">Refresh Notifications</button>
-  <button id="mark-all-read" class="gold">Mark All as Read</button>
+<section class="card" id="my-notifications-section">
+  <div class="card-heading">
+    <h2>Notifications</h2>
+    <span id="unread-count" class="unread-count">0 unread</span>
+  </div>
+  <p class="small">Updates about payments, purchases and order progress.</p>
+  <div class="actions">
+    <button id="refresh-notifications" class="secondary">Refresh Notifications</button>
+    <button id="mark-all-read" class="gold">Mark All as Read</button>
+  </div>
   <div id="my-notifications" aria-live="polite">Loading notifications...</div>
 </section>
 
-<section class="card">
+<section class="card" id="support-section">
   <h2>Customer Support Centre</h2>
   <p class="small">Need assistance? Send us a message or complaint. Our support team will reply here.</p>
   <div id="support-messages" class="support-conversation" aria-live="polite">Loading your support conversation...</div>
@@ -375,12 +560,14 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <input id="support-subject" placeholder="e.g. Payment issue, delivery, product enquiry">
   <label for="support-text">Your Message</label>
   <textarea id="support-text" placeholder="Write your message here..."></textarea>
-  <button id="send-support" class="gold">Send Message</button>
-  <button id="refresh-support" class="secondary">Refresh Conversation</button>
+  <div class="actions">
+    <button id="send-support" class="gold">Send Message</button>
+    <button id="refresh-support" class="secondary">Refresh Conversation</button>
+  </div>
   <p id="support-status" class="small" aria-live="polite"></p>
 </section>
 
-<section class="card">
+<section class="card" id="orders-section">
   <h2>My Orders</h2>
   <p class="small">View your purchases, product pictures and delivery progress.</p>
   <button id="refresh-orders" class="secondary">Refresh Orders</button>
@@ -392,14 +579,14 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <p class="small">Your favourite products will appear here when the saved-products feature is available.</p>
 </section>
 
-<div class="actions">
+<div class="actions" style="padding:5px 0 20px">
   <button id="logout">Logout</button>
-  <button class="secondary" onclick="location.href='/'">Back to Home</button>
+  <button class="secondary" onclick="location.href='index.html'">Back to Home</button>
 </div>
 </main>
 
 <footer>
-  AL-AMIN LUXE GROUP<br>
+  <strong>AL-AMIN LUXE GROUP</strong><br>
   Where Excellence Meets Elegance.
 </footer>
 
@@ -894,7 +1081,6 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
         )
       ).length;
 
-      // Calculate the referral points earned by this referrer.
       const totalReferralPoints = referrals.reduce(
         (sum,item) => sum + Math.max(0,Number(item.reward_points) || 0),
         0
@@ -902,10 +1088,8 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
       referralTotal.textContent =
         referrals.length.toLocaleString("en-NG");
-
       referralQualified.textContent =
         qualified.toLocaleString("en-NG");
-
       referralPoints.textContent =
         totalReferralPoints.toLocaleString("en-NG");
 
@@ -955,7 +1139,6 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   }
 
   // AUTOMATICALLY CLAIM A REFERRAL AFTER LOGIN
-  // Supports Google OAuth and email/password accounts.
 
   function clearReferralFromAddress() {
     try {
