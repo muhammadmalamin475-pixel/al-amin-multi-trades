@@ -9,80 +9,520 @@
 <title>Phones & Technology | AL-AMIN LUXE GROUP</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{--navy:#102638;--gold:#b99a62;--cream:#f7f5f0;--ink:#202b32;--muted:#74808a;--line:#e8e5de}
+:root{
+  --navy:#102638;
+  --navy2:#19384d;
+  --gold:#b99a62;
+  --cream:#f7f5f0;
+  --white:#fff;
+  --ink:#202b32;
+  --muted:#74808a;
+  --line:#e8e5de;
+  --green:#168b56;
+  --shadow:0 12px 35px rgba(16,38,56,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
 a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:48px;height:48px;object-fit:contain}
-.brand strong{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px}
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-nav a{color:#eee}
-nav a:hover{color:var(--gold)}
-.hero{min-height:410px;padding:75px 7%;color:white;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,25,37,.94),rgba(10,25,37,.45)),url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:650px}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
-h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:18px 0}
-.hero p{color:#e0e4e6;line-height:1.8;max-width:520px}
-.gold-button{display:inline-block;background:var(--gold);color:#172532;padding:14px 23px;margin-top:15px;font-weight:700;font-size:13px;border:0;cursor:pointer}
-.section{padding:65px 6%}
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{font-family:'Playfair Display',serif;font-size:35px;color:var(--navy);margin:10px 0}
-.section-heading p{color:var(--muted);font-size:14px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:55px}
-.category{background:white;padding:22px 10px;text-align:center;border:1px solid var(--line);transition:.2s}
-.category:hover{border-color:var(--gold);transform:translateY(-3px)}
-.category span{display:block;font-size:27px;margin-bottom:10px}
-.category strong{font-size:13px}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.product{background:white;border:1px solid var(--line);overflow:hidden}
-.product-image{position:relative;height:270px;background:#eeece7}
-.product-image img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:7px}
-.gallery-controls button{border:0;width:32px;height:32px;border-radius:50%;background:white;cursor:pointer;font-size:18px}
-.product-info{padding:20px}
-.product-info h3{font-family:'Playfair Display',serif;font-size:21px;margin:0 0 9px;color:var(--navy)}
-.product-info p{color:var(--muted);font-size:13px;line-height:1.7}
-.price{color:var(--navy);font-weight:700;margin:14px 0}
-.enquire,.buy-button{display:block;text-align:center;padding:13px;font-size:12px;font-weight:700;border:0;width:100%;cursor:pointer}
-.enquire{background:var(--navy);color:white;margin-top:9px}
-.enquire:hover{background:var(--gold);color:var(--navy)}
-.buy-button{background:var(--gold);color:var(--navy);margin-top:10px}
-.buy-button:hover{background:var(--navy);color:white}
-.status{text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1;line-height:1.8}
-.collections{background:#eeeae1}
-.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.collection{min-height:220px;display:flex;align-items:end;padding:24px;color:white;background-size:cover;background-position:center;position:relative}
-.collection:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.collection div{position:relative}
-.collection h3{font-family:'Playfair Display',serif;font-size:24px;margin:0 0 5px}
-.contact{background:var(--navy);color:white;text-align:center;padding:65px 20px}
-.contact h2{font-family:'Playfair Display',serif;font-size:34px}
-.contact p{color:#d2d9dd;line-height:1.8}
-footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font-size:12px}
-.whatsapp{position:fixed;right:18px;bottom:20px;background:#168b56;color:white;padding:14px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:5;box-shadow:0 5px 20px #0003}
+button,input,select{font:inherit}
+button{cursor:pointer}
 
-/* Secure checkout modal */
-.modal{display:none;position:fixed;inset:0;background:#071521cc;z-index:20;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 4px 20px #07152122;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand strong{
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  letter-spacing:.7px;
+  white-space:nowrap;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+nav a{color:#eee;transition:.2s}
+nav a:hover,nav a.active{color:var(--gold)}
+
+.hero{
+  min-height:440px;
+  padding:75px 7%;
+  color:white;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(10,25,37,.95),rgba(10,25,37,.48)),
+    url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:650px}
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:800;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(39px,6vw,67px);
+  line-height:1.1;
+  margin:18px 0;
+}
+.hero p{
+  color:#e0e4e6;
+  line-height:1.9;
+  max-width:520px;
+  font-size:15px;
+}
+.gold-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--gold);
+  color:#172532;
+  padding:15px 24px;
+  margin-top:17px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.5px;
+  border:0;
+  transition:.2s;
+}
+.gold-button:hover{background:#d0b47d;transform:translateY(-2px)}
+
+.section{padding:68px 6%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,38px);
+  color:var(--navy);
+  margin:10px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.category{
+  background:var(--cream);
+  padding:25px 12px;
+  text-align:center;
+  border:1px solid var(--line);
+  transition:.2s;
+}
+.category:hover{
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+}
+.category span{display:block;font-size:29px;margin-bottom:11px}
+.category strong{font-size:13px;color:var(--navy)}
+
+.products-section{background:#fbfaf7}
+.catalogue-tools{
+  max-width:1100px;
+  margin:0 auto 25px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.search-box{
+  flex:1;
+  min-width:220px;
+  position:relative;
+}
+.search-box input{
+  width:100%;
+  border:1px solid var(--line);
+  background:white;
+  padding:15px 16px 15px 43px;
+  border-radius:5px;
+  outline:none;
+  color:var(--ink);
+}
+.search-box input:focus,.sort-select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #b99a621c;
+}
+.search-icon{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+}
+.sort-select{
+  min-width:190px;
+  padding:15px;
+  border:1px solid var(--line);
+  background:white;
+  border-radius:5px;
+  color:var(--navy);
+  outline:none;
+}
+.catalogue-meta{
+  max-width:1100px;
+  margin:0 auto 17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:12px;
+}
+.products{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:23px;
+}
+.product{
+  background:white;
+  border:1px solid var(--line);
+  overflow:hidden;
+  border-radius:7px;
+  transition:transform .25s,box-shadow .25s;
+}
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+}
+.product-image{
+  position:relative;
+  height:270px;
+  background:#eeece7;
+  overflow:hidden;
+}
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .35s;
+  cursor:zoom-in;
+}
+.product:hover .product-image img{transform:scale(1.035)}
+.image-count{
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  background:#102638d9;
+  color:white;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+}
+.gallery-controls{
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  display:flex;
+  gap:7px;
+}
+.gallery-controls button{
+  border:0;
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:white;
+  color:var(--navy);
+  box-shadow:0 2px 10px #0002;
+  font-size:20px;
+}
+.gallery-controls button:hover{background:var(--gold)}
+.product-info{padding:20px}
+.product-label{
+  color:#987b49;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:9px;
+  font-weight:800;
+}
+.product-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin:9px 0;
+  color:var(--navy);
+}
+.product-info p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+  min-height:45px;
+  margin:8px 0;
+}
+.price{
+  color:var(--navy);
+  font-size:18px;
+  font-weight:800;
+  margin:16px 0;
+}
+.buy-button,.enquire{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:14px 10px;
+  font-size:11px;
+  font-weight:800;
+  border:0;
+  width:100%;
+  border-radius:3px;
+  transition:.2s;
+}
+.buy-button{background:var(--navy);color:white}
+.buy-button:hover{background:var(--gold);color:var(--navy)}
+.enquire{
+  background:#edf5f0;
+  color:#176b47;
+  margin-top:9px;
+}
+.enquire:hover{background:#dcefe4}
+.status{
+  text-align:center;
+  color:var(--muted);
+  padding:45px 15px;
+  grid-column:1/-1;
+  line-height:1.9;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+.status strong{color:var(--navy)}
+.collections{background:#eeeae1}
+.collection-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1100px;
+  margin:auto;
+}
+.collection{
+  min-height:230px;
+  display:flex;
+  align-items:end;
+  padding:24px;
+  color:white;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  border-radius:5px;
+  overflow:hidden;
+}
+.collection:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.78));
+}
+.collection div{position:relative}
+.collection h3{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin:0 0 6px;
+}
+.collection small{color:#e2e5e7}
+
+.contact{
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:70px 20px;
+}
+.contact h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,38px);
+}
+.contact p{color:#d2d9dd;line-height:1.8;font-size:14px}
+
+footer{
+  background:#0b1c29;
+  color:#b9c1c7;
+  text-align:center;
+  padding:27px 15px;
+  font-size:12px;
+  line-height:1.8;
+}
+.whatsapp{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  background:var(--green);
+  color:white;
+  padding:14px 18px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  z-index:12;
+  box-shadow:0 5px 20px #0003;
+}
+.whatsapp:hover{background:#106d43}
+
+/* Checkout modal */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#071521d9;
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  overflow-y:auto;
+}
 .modal.show{display:flex}
-.modal-box{background:white;width:100%;max-width:470px;padding:27px;border-radius:8px;position:relative;margin:auto}
-.modal-box h2{font-family:'Playfair Display',serif;color:var(--navy);margin:0 0 8px}
+.modal-box{
+  background:white;
+  width:100%;
+  max-width:470px;
+  padding:28px;
+  border-radius:8px;
+  position:relative;
+  margin:auto;
+  box-shadow:0 20px 70px #0004;
+}
+.modal-box h2{
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  margin:0 0 8px;
+}
 .modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
-.close-modal{position:absolute;right:17px;top:13px;border:0;background:none;font-size:27px;cursor:pointer;color:var(--navy)}
+.close-modal{
+  position:absolute;
+  right:17px;
+  top:13px;
+  border:0;
+  background:none;
+  font-size:27px;
+  cursor:pointer;
+  color:var(--navy);
+}
 .checkout-field{margin:15px 0}
-.checkout-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:var(--navy)}
-.checkout-field input,.checkout-field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;font:14px 'DM Sans',sans-serif}
+.checkout-field label{
+  display:block;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:7px;
+  color:var(--navy);
+}
+.checkout-field input,.checkout-field textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  font:14px 'DM Sans',sans-serif;
+}
+.checkout-field input:focus,.checkout-field textarea:focus{
+  outline:1px solid var(--gold);
+  border-color:var(--gold);
+}
 .checkout-field textarea{min-height:75px;resize:vertical}
-.checkout-submit{width:100%;border:0;background:var(--navy);color:white;padding:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.checkout-submit{
+  width:100%;
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:10px;
+}
 .checkout-submit:disabled{opacity:.6;cursor:wait}
 .checkout-note{font-size:11px!important;text-align:center;margin-top:12px}
 #checkout-message{font-size:13px;color:#a33327;margin-top:12px;line-height:1.5}
-@media(max-width:850px){.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header{padding:14px 5%}nav{gap:12px}.hero{min-height:350px;padding:55px 6%}.section{padding:48px 5%}.products{grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}.product-image{height:300px}.modal-box{padding:23px 18px}}
+
+/* Full-screen product photo */
+.photo-viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#06121ded;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.photo-viewer.show{display:flex}
+.photo-viewer img{
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+}
+.photo-close{
+  position:absolute;
+  top:15px;
+  right:20px;
+  color:white;
+  background:transparent;
+  border:0;
+  font-size:35px;
+}
+
+@media(max-width:850px){
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{
+    padding:12px 5%;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:11px;
+  }
+  .brand img{width:39px;height:39px}
+  .brand strong{font-size:17px}
+  nav{
+    width:100%;
+    gap:0;
+    justify-content:space-between;
+    font-size:11px;
+  }
+  .hero{min-height:365px;padding:55px 6%}
+  .hero p{font-size:14px}
+  .section{padding:49px 5%}
+  .products{grid-template-columns:1fr;gap:17px}
+  .product-image{height:300px}
+  .collection-grid{grid-template-columns:1fr}
+  .collection{min-height:205px}
+  .catalogue-tools{align-items:stretch}
+  .search-box{min-width:100%}
+  .sort-select{width:100%}
+  .catalogue-meta{font-size:11px}
+  .modal-box{padding:25px 18px}
+  .whatsapp{right:13px;bottom:14px;padding:12px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
 
@@ -90,13 +530,13 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 
 <header>
 <a class="brand" href="index.html">
-<img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+<img src="logo.png" alt="AL-AMIN LUXE GROUP logo" onerror="this.style.display='none'">
 <strong>AL-AMIN LUXE GROUP</strong>
 </a>
-<nav>
+<nav aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a href="cars.html">Cars</a>
-<a href="phones.html">Phones</a>
+<a class="active" href="phones.html">Phones</a>
 <a href="real-estate.html">Real Estate</a>
 <a href="luxury.html">Luxury</a>
 </nav>
@@ -106,8 +546,8 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <div class="hero-content">
 <span class="eyebrow">Technology Collection</span>
 <h1>Technology Meets Elegance.</h1>
-<p>Discover premium smartphones and modern technology selected for performance, reliability and exceptional design.</p>
-<a href="#products" class="gold-button">EXPLORE PHONES</a>
+<p>Discover smartphones and modern technology selected for performance, reliability and exceptional design. Find your next device with AL-AMIN LUXE GROUP.</p>
+<a href="#products" class="gold-button">EXPLORE OUR COLLECTION</a>
 </div>
 </section>
 
@@ -117,6 +557,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <h2>Technology Categories</h2>
 <p>Find the technology that fits your lifestyle.</p>
 </div>
+
 <div class="categories">
 <a class="category" href="#products"><span>📱</span><strong>Smartphones</strong></a>
 <a class="category" href="#products"><span>💻</span><strong>Laptops</strong></a>
@@ -125,14 +566,33 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 </div>
 </section>
 
-<section class="section" id="products">
+<section class="section products-section" id="products">
 <div class="section-heading">
-<span class="eyebrow">Our Products</span>
+<span class="eyebrow">The AL-AMIN Selection</span>
 <h2>Available Technology</h2>
-<p>Explore our latest available devices.</p>
+<p>Browse our current collection and contact us for availability.</p>
 </div>
+
+<div class="catalogue-tools">
+<div class="search-box">
+<span class="search-icon">⌕</span>
+<input id="product-search" type="search" placeholder="Search phones and technology..." aria-label="Search products">
+</div>
+<select class="sort-select" id="product-sort" aria-label="Sort products">
+<option value="newest">Sort: Latest first</option>
+<option value="name">Name: A to Z</option>
+<option value="price-low">Price: Low to high</option>
+<option value="price-high">Price: High to low</option>
+</select>
+</div>
+
+<div class="catalogue-meta">
+<span id="product-count">Loading collection...</span>
+<span>Quality. Choice. Confidence.</span>
+</div>
+
 <div class="products" id="product-list">
-<div class="status">Loading products...</div>
+<div class="status">Loading our technology collection...</div>
 </div>
 </section>
 
@@ -142,10 +602,17 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <h2>Innovation in Every Detail</h2>
 <p>Modern technology. Exceptional experience.</p>
 </div>
+
 <div class="collection-grid">
-<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=85')"><div><h3>Smartphones</h3><small>Designed to connect</small></div></div>
-<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85')"><div><h3>Computing</h3><small>Power your productivity</small></div></div>
-<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85')"><div><h3>Audio</h3><small>Experience every sound</small></div></div>
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Smartphones</h3><small>Designed to connect</small></div>
+</div>
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Computing</h3><small>Power your productivity</small></div>
+</div>
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Audio</h3><small>Experience every sound</small></div>
+</div>
 </div>
 </section>
 
@@ -156,7 +623,11 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20phones%20and%20technology.">CONTACT US ON WHATSAPP</a>
 </section>
 
-<footer>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.<br><br>Where Excellence Meets Elegance.</footer>
+<footer>
+© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.
+<br>Where Excellence Meets Elegance.
+</footer>
+
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
 <!-- Checkout modal -->
@@ -164,7 +635,7 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <div class="modal-box">
 <button class="close-modal" type="button" onclick="closeCheckout()" aria-label="Close">&times;</button>
 <h2 id="checkout-title">Complete Your Order</h2>
-<p id="checkout-product-name">Product</p>
+<p id="checkout-product-name">Selected product</p>
 
 <form id="checkout-form">
 <div class="checkout-field">
@@ -188,10 +659,16 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 </div>
 
 <button class="checkout-submit" id="checkout-submit" type="submit">CONTINUE TO PAYSTACK</button>
-<div id="checkout-message" role="status"></div>
-<p class="checkout-note">Your payment will be processed securely by Paystack.</p>
+<div id="checkout-message" role="status" aria-live="polite"></div>
+<p class="checkout-note">Payment is handled through Paystack when your account is approved for the relevant payment mode.</p>
 </form>
 </div>
+</div>
+
+<!-- Product photo viewer -->
+<div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Product photo">
+<button class="photo-close" type="button" onclick="closePhotoViewer()" aria-label="Close photo">&times;</button>
+<img id="photo-viewer-image" src="" alt="Product photo enlarged">
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -202,9 +679,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const WHATSAPP = '2349166606745';
 const productList = document.getElementById('product-list');
+const productSearch = document.getElementById('product-search');
+const productSort = document.getElementById('product-sort');
+const productCount = document.getElementById('product-count');
 
 let supabaseClient = null;
 let selectedProduct = null;
+let allPhoneListings = [];
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -214,6 +695,17 @@ function escapeHTML(value) {
     '"':'&quot;',
     "'":'&#39;'
   }[c]));
+}
+
+function safeImageUrl(value) {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value, window.location.href);
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      return url.href;
+    }
+  } catch {}
+  return '';
 }
 
 function getImages(item) {
@@ -240,13 +732,37 @@ function getImages(item) {
   });
 
   return [...new Set(
-    images.map(x => typeof x === 'string' ? x : x?.url).filter(Boolean)
+    images
+      .map(x => typeof x === 'string' ? x : x?.url)
+      .map(safeImageUrl)
+      .filter(Boolean)
   )];
+}
+
+function numericPrice(item) {
+  const raw = item.price ?? item.display_price ?? '';
+  if (typeof raw === 'number') return raw;
+
+  const cleaned = String(raw).replace(/,/g,'').replace(/[^\d.]/g,'');
+  const value = Number(cleaned);
+  return Number.isFinite(value) ? value : null;
+}
+
+function getProductName(item) {
+  return item.name || item.title || item.product_name || 'Technology Product';
+}
+
+function getProductDescription(item) {
+  return item.description || 'Contact us for more information about this device.';
 }
 
 function renderProducts(items) {
   if (!items.length) {
-    productList.innerHTML = '<div class="status">No technology products are currently available.<br>Please check back soon or contact us on WhatsApp.</div>';
+    productList.innerHTML = `
+      <div class="status">
+        <strong>No matching products found.</strong><br>
+        Try another search, or contact us on WhatsApp for assistance.
+      </div>`;
     return;
   }
 
@@ -255,35 +771,89 @@ function renderProducts(items) {
   window.photoIndexes = items.map(() => 0);
 
   productList.innerHTML = items.map((item,index) => {
-    const name = item.name || item.title || item.product_name || 'Technology Product';
-    const description = item.description || 'Contact us for more information about this device.';
-    const price = item.price || item.display_price || '';
+    const name = getProductName(item);
+    const description = getProductDescription(item);
+    const price = item.price ?? item.display_price ?? '';
     const images = window.productImages[index];
 
-    const first = images[0] || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
+    const first = images[0] ||
+      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
 
     const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
 
     return `
       <article class="product">
         <div class="product-image">
-          <img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">
+          <img
+            id="product-image-${index}"
+            src="${escapeHTML(first)}"
+            alt="${escapeHTML(name)}"
+            loading="lazy"
+            onclick="openProductPhoto(${index})"
+          >
           ${images.length > 1 ? `
+            <span class="image-count" id="image-count-${index}">1 / ${images.length} photos</span>
             <div class="gallery-controls">
               <button type="button" aria-label="Previous photo" onclick="changePhoto(${index},-1)">‹</button>
               <button type="button" aria-label="Next photo" onclick="changePhoto(${index},1)">›</button>
             </div>` : ''}
         </div>
+
         <div class="product-info">
+          <span class="product-label">AL-AMIN TECHNOLOGY</span>
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
-          ${price ? `<div class="price">${escapeHTML(price)}</div>` : ''}
+          ${price !== '' ? `<div class="price">${escapeHTML(price)}</div>` : ''}
           <button class="buy-button" type="button" onclick="buyPhone(${index})">BUY NOW / PAY SECURELY</button>
           <a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
         </div>
       </article>`;
   }).join('');
 }
+
+function filterAndSortProducts() {
+  const searchTerm = productSearch.value.trim().toLowerCase();
+  const sortMode = productSort.value;
+
+  let filtered = allPhoneListings.filter(item => {
+    const searchable = [
+      getProductName(item),
+      getProductDescription(item),
+      item.brand || '',
+      item.condition || '',
+      item.location || ''
+    ].join(' ').toLowerCase();
+
+    return searchable.includes(searchTerm);
+  });
+
+  if (sortMode === 'name') {
+    filtered.sort((a,b) =>
+      getProductName(a).localeCompare(getProductName(b))
+    );
+  } else if (sortMode === 'price-low') {
+    filtered.sort((a,b) =>
+      (numericPrice(a) ?? Number.MAX_SAFE_INTEGER) -
+      (numericPrice(b) ?? Number.MAX_SAFE_INTEGER)
+    );
+  } else if (sortMode === 'price-high') {
+    filtered.sort((a,b) =>
+      (numericPrice(b) ?? -1) - (numericPrice(a) ?? -1)
+    );
+  } else {
+    filtered.sort((a,b) =>
+      new Date(b.created_at || 0) - new Date(a.created_at || 0)
+    );
+  }
+
+  productCount.textContent =
+    `${filtered.length} product${filtered.length === 1 ? '' : 's'} found`;
+
+  renderProducts(filtered);
+}
+
+productSearch.addEventListener('input', filterAndSortProducts);
+productSort.addEventListener('change', filterAndSortProducts);
 
 window.changePhoto = function(index,direction) {
   const images = window.productImages?.[index] || [];
@@ -294,7 +864,29 @@ window.changePhoto = function(index,direction) {
 
   const img = document.getElementById(`product-image-${index}`);
   if (img) img.src = images[window.photoIndexes[index]];
+
+  const count = document.getElementById(`image-count-${index}`);
+  if (count) {
+    count.textContent = `${window.photoIndexes[index] + 1} / ${images.length} photos`;
+  }
 };
+
+window.openProductPhoto = function(index) {
+  const images = window.productImages?.[index] || [];
+  if (!images.length) return;
+
+  const current = window.photoIndexes?.[index] || 0;
+  document.getElementById('photo-viewer-image').src = images[current];
+  document.getElementById('photo-viewer').classList.add('show');
+};
+
+window.closePhotoViewer = function() {
+  document.getElementById('photo-viewer').classList.remove('show');
+};
+
+document.getElementById('photo-viewer').addEventListener('click',function(event) {
+  if (event.target === this) closePhotoViewer();
+});
 
 function getClient() {
   if (supabaseClient) return supabaseClient;
@@ -334,7 +926,7 @@ window.buyPhone = async function(index) {
     selectedProduct = product;
 
     document.getElementById('checkout-product-name').textContent =
-      product.title || product.name || 'Selected product';
+      getProductName(product);
 
     document.getElementById('checkout-message').textContent = '';
     document.getElementById('checkout-submit').disabled = false;
@@ -344,7 +936,6 @@ window.buyPhone = async function(index) {
 
     document.getElementById('checkout-modal').classList.add('show');
 
-    // Prefill available customer profile details.
     const { data: profile } = await client
       .from('customer_profiles')
       .select('full_name,phone')
@@ -365,11 +956,18 @@ window.closeCheckout = function() {
   document.getElementById('checkout-modal').classList.remove('show');
 };
 
-document.getElementById('checkout-modal').addEventListener('click', function(event) {
+document.getElementById('checkout-modal').addEventListener('click',function(event) {
   if (event.target === this) closeCheckout();
 });
 
-document.getElementById('checkout-form').addEventListener('submit', async function(event) {
+document.addEventListener('keydown',function(event) {
+  if (event.key === 'Escape') {
+    closeCheckout();
+    closePhotoViewer();
+  }
+});
+
+document.getElementById('checkout-form').addEventListener('submit',async function(event) {
   event.preventDefault();
 
   if (!selectedProduct) return;
@@ -407,13 +1005,13 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
     }
 
     const response = await fetch('/api/paystack/initialize', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session.access_token}`
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        Authorization:`Bearer ${session.access_token}`
       },
-      body: JSON.stringify({
-        listingId: selectedProduct.id,
+      body:JSON.stringify({
+        listingId:selectedProduct.id,
         quantity,
         customerName,
         customerPhone,
@@ -427,11 +1025,11 @@ document.getElementById('checkout-form').addEventListener('submit', async functi
       throw new Error(result.message || 'Could not start payment. Please try again.');
     }
 
-    // Send customer to Paystack's hosted payment page.
     window.location.assign(result.authorization_url);
 
   } catch (error) {
-    message.textContent = error.message || 'Payment could not be started. Please try again.';
+    message.textContent =
+      error.message || 'Payment could not be started. Please try again.';
     submitButton.disabled = false;
     submitButton.textContent = 'TRY AGAIN';
   }
@@ -441,7 +1039,7 @@ async function loadPhones() {
   try {
     const client = getClient();
 
-    const { data, error } = await client
+    const { data,error } = await client
       .from('listings')
       .select('*')
       .eq('status','available')
@@ -450,11 +1048,18 @@ async function loadPhones() {
 
     if (error) throw error;
 
-    renderProducts(data || []);
+    allPhoneListings = data || [];
+    filterAndSortProducts();
 
   } catch (error) {
     console.error('Phone loading error:',error);
-    productList.innerHTML = '<div class="status">We could not load products right now.<br>Please refresh the page or contact us on WhatsApp.</div>';
+    productCount.textContent = 'Collection temporarily unavailable';
+
+    productList.innerHTML = `
+      <div class="status">
+        <strong>We could not load products right now.</strong><br>
+        Please refresh the page or contact us on WhatsApp.
+      </div>`;
   }
 }
 
