@@ -66,13 +66,30 @@ nav{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:700;colo
 nav a{transition:.2s}
 nav a:hover{color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:9px}
-.header-account,.install-button{
+
+.header-account,
+.header-account-link,
+.install-button{
   border:1px solid var(--border);background:#fff;color:var(--navy);
   padding:10px 13px;border-radius:7px;font-size:12px;
-  font-weight:800;cursor:pointer;
+  font-weight:800;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:.2s;
 }
-.header-account:hover,.install-button:hover{
+.header-account:hover,
+.header-account-link:hover,
+.install-button:hover{
   border-color:var(--gold);color:var(--gold)
+}
+.header-account-link{
+  background:var(--gold-light);
+  border-color:var(--gold-light);
+  color:var(--navy);
+}
+.header-account-link:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy);
 }
 .install-button{
   background:var(--navy);color:#fff;border-color:var(--navy);
@@ -287,7 +304,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .topbar{font-size:10px}
   .brand img{width:41px;height:41px}
   .brand-text{font-size:14px}
-  .header-account,.install-button{padding:9px 10px;font-size:10px}
+  .header-account,.header-account-link,.install-button{padding:9px 10px;font-size:10px}
   .header-actions{gap:5px}
   .hero{min-height:480px}
   .hero h1{font-size:43px;letter-spacing:-1.5px}
@@ -307,7 +324,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 @media(max-width:350px){
   .steps{grid-template-columns:1fr}
   .brand-text{font-size:12px}
-  .header-account,.install-button{padding:8px;font-size:9px}
+  .header-account,.header-account-link,.install-button{padding:8px;font-size:9px}
 }
 </style>
 </head>
@@ -343,11 +360,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
     </nav>
 
     <div class="header-actions">
+      <!-- NEW: Separate direct link to the customer account dashboard -->
+      <a class="header-account-link" href="account.html">
+        My Account
+      </a>
+
       <button class="install-button" id="install-app-btn" type="button">
         Install App
       </button>
+
+      <!-- Existing login popup remains separate -->
       <button class="header-account" id="alamin-account-btn" type="button">
-        My Account / Login
+        Login
       </button>
     </div>
   </div>
@@ -430,7 +454,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <article class="category-card">
         <a href="real-estate.html">
           <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56c0a?auto=format&fit=crop&w=900&q=85"
               alt="Modern property" loading="lazy">
           </div>
           <div class="category-info">
@@ -550,6 +574,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <a href="phones.html">Phones</a>
       <a href="real-estate.html">Real Estate</a>
       <a href="luxury.html">Luxury</a>
+      <a href="account.html">My Account</a>
       <a href="#categories">Collections</a>
       <a href="#contact">Contact</a>
     </div>
