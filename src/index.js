@@ -194,9 +194,7 @@ async function sendPaymentConfirmationEmail(env, order) {
 async function sendOrderStatusEmailWebhook(request, env) {
   const secret = env.ORDER_STATUS_WEBHOOK_SECRET;
 
-  if (!secret) {
-    throw new Error("ORDER_STATUS_WEBHOOK_SECRET is missing.");
-  }
+  if (!secret) throw new Error("ORDER_STATUS_WEBHOOK_SECRET is missing.");
 
   const authorization = request.headers.get("Authorization") || "";
 
@@ -245,10 +243,7 @@ async function sendOrderStatusEmailWebhook(request, env) {
   const update = messages[newStatus];
 
   if (!update) {
-    return reply({
-      success: true,
-      message: "No email configured for this status."
-    });
+    return reply({ success: true, message: "No email configured for this status." });
   }
 
   const email = await getAccountEmail(env, order.user_id);
@@ -299,10 +294,7 @@ async function getWishlist(request, env) {
     }, 500);
   }
 
-  return reply({
-    success: true,
-    wishlist: await response.json()
-  });
+  return reply({ success: true, wishlist: await response.json() });
 }
 
 async function updateWishlist(request, env, remove = false) {
@@ -326,7 +318,6 @@ async function updateWishlist(request, env, remove = false) {
     if (!response.ok) {
       const errorText = await response.text();
       console.error("Wishlist removal error:", errorText);
-
       return reply({
         success: false,
         message: `Wishlist removal failed (HTTP ${response.status}).`,
@@ -345,7 +336,6 @@ async function updateWishlist(request, env, remove = false) {
   if (!listingResponse.ok) {
     const errorText = await listingResponse.text();
     console.error("Wishlist product check error:", errorText);
-
     return reply({
       success: false,
       message: "Could not verify this product.",
@@ -366,10 +356,7 @@ async function updateWishlist(request, env, remove = false) {
       headers: dbHeaders(env, {
         Prefer: "resolution=ignore-duplicates,return=minimal"
       }),
-      body: JSON.stringify({
-        user_id: customer.id,
-        listing_id: listingId
-      })
+      body: JSON.stringify({ user_id: customer.id, listing_id: listingId })
     }
   );
 
@@ -384,7 +371,6 @@ async function updateWishlist(request, env, remove = false) {
     }
 
     console.error("Wishlist save database error:", databaseError);
-
     return reply({
       success: false,
       message: `Wishlist save failed (HTTP ${response.status}).`,
@@ -449,11 +435,7 @@ async function createCustomerPriceAlert(request, env) {
     return reply({ success: false, message: "A valid product ID is required." }, 400);
   }
 
-  if (
-    !Number.isFinite(targetPrice) ||
-    targetPrice <= 0 ||
-    targetPrice > 1000000000000
-  ) {
+  if (!Number.isFinite(targetPrice) || targetPrice <= 0 || targetPrice > 1000000000000) {
     return reply({ success: false, message: "Enter a valid target price." }, 400);
   }
 
@@ -535,7 +517,6 @@ async function createCustomerPriceAlert(request, env) {
   if (!insertResponse.ok) {
     const errorText = await insertResponse.text();
     console.error("Price alert creation error:", errorText);
-
     return reply({
       success: false,
       message: "Could not save your price alert.",
@@ -577,15 +558,12 @@ async function removeCustomerPriceAlert(request, env) {
 
 // --------------------------------------------------
 // P3.6: PROCESS PRICE ALERTS
-// Uses PRICE_ALERT_SECRET from Cloudflare.
 // --------------------------------------------------
 
 async function processPriceAlerts(request, env) {
   const secret = env.PRICE_ALERT_SECRET;
 
-  if (!secret) {
-    throw new Error("PRICE_ALERT_SECRET is not configured.");
-  }
+  if (!secret) throw new Error("PRICE_ALERT_SECRET is not configured.");
 
   const supplied = request.headers.get("Authorization") || "";
 
@@ -1054,7 +1032,6 @@ async function getOrCreateReferral(request, env) {
 
     if (retryResponse.ok) {
       const retry = await retryResponse.json();
-
       if (retry.length > 0) {
         return reply({ success: true, referral_code: retry[0].referral_code });
       }
@@ -1077,9 +1054,7 @@ async function claimReferral(request, env) {
 
   const referralCode = String(body.referral_code || "").trim().toUpperCase();
 
-  if (!referralCode) {
-    return reply({ error: "Enter a referral code." }, 400);
-  }
+  if (!referralCode) return reply({ error: "Enter a referral code." }, 400);
 
   const referralResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_referrals?referral_code=eq.${encodeURIComponent(referralCode)}&select=user_id,referral_code`,
@@ -1225,7 +1200,6 @@ async function sendSupportReplyEmail(request, env) {
     return reply({ error: "Invalid administrator message." }, 404);
   }
 
-  // Correct argument order: getAccountEmail(env, userId).
   const customerEmail = await getAccountEmail(env, supportMessage.user_id);
 
   await sendEmail(
@@ -1250,28 +1224,15 @@ async function sendSupportReplyEmail(request, env) {
 
 // --------------------------------------------------
 // P3.7: SMART SHOPPING ASSISTANT
-// Searches real available Supabase listings.
-// No paid AI API required.
 // --------------------------------------------------
 
 function detectAssistantCategory(value) {
   const text = String(value || "").toLowerCase();
 
-  if (/\b(phone|phones|smartphone|smartphones|iphone|samsung)\b/.test(text)) {
-    return "phone";
-  }
-
-  if (/\b(car|cars|vehicle|vehicles|automobile|suv)\b/.test(text)) {
-    return "car";
-  }
-
-  if (/\b(property|properties|house|houses|land|real estate|apartment|rent)\b/.test(text)) {
-    return "property";
-  }
-
-  if (/\b(luxury|perfume|perfumes|watch|watches|accessory|accessories)\b/.test(text)) {
-    return "luxury";
-  }
+  if (/\b(phone|phones|smartphone|smartphones|iphone|samsung)\b/.test(text)) return "phone";
+  if (/\b(car|cars|vehicle|vehicles|automobile|suv)\b/.test(text)) return "car";
+  if (/\b(property|properties|house|houses|land|real estate|apartment|rent)\b/.test(text)) return "property";
+  if (/\b(luxury|perfume|perfumes|watch|watches|accessory|accessories)\b/.test(text)) return "luxury";
 
   return "";
 }
@@ -1292,23 +1253,23 @@ function detectAssistantBudget(value) {
 
   const multiplier =
     unit === "m" || unit.startsWith("million") ? 1000000 :
-    unit === "k" || unit.startsWith("thousand") ? 1000 :
-    1;
+    unit === "k" || unit.startsWith("thousand") ? 1000 : 1;
 
   const budget = number * multiplier;
 
-  return Number.isFinite(budget) && budget <= 1000000000000
-    ? budget
-    : null;
+  return Number.isFinite(budget) && budget <= 1000000000000 ? budget : null;
 }
 
 async function smartShoppingSearch(request, env) {
-  const body = await request.json();
+  let body;
 
-  const query = String(body.query || body.message || "")
-    .trim()
-    .slice(0, 160);
+  try {
+    body = await request.json();
+  } catch {
+    return reply({ success: false, message: "Please send valid JSON." }, 400);
+  }
 
+  const query = String(body.query || body.message || "").trim().slice(0, 160);
   const requestedCategory = String(body.category || "").toLowerCase().trim();
   const allowedCategories = ["car", "phone", "property", "luxury"];
 
@@ -1326,39 +1287,24 @@ async function smartShoppingSearch(request, env) {
   if (body.maxBudget !== undefined && body.maxBudget !== null && body.maxBudget !== "") {
     maxBudget = Number(body.maxBudget);
 
-    if (
-      !Number.isFinite(maxBudget) ||
-      maxBudget <= 0 ||
-      maxBudget > 1000000000000
-    ) {
-      return reply({
-        success: false,
-        message: "Please enter a valid maximum budget."
-      }, 400);
+    if (!Number.isFinite(maxBudget) || maxBudget <= 0 || maxBudget > 1000000000000) {
+      return reply({ success: false, message: "Please enter a valid maximum budget." }, 400);
     }
   } else {
     maxBudget = detectAssistantBudget(query);
   }
 
   if (!query && !category) {
-    return reply({
-      success: false,
-      message: "Tell me what product you are looking for."
-    }, 400);
+    return reply({ success: false, message: "Tell me what product you are looking for." }, 400);
   }
 
   const params = new URLSearchParams();
 
   params.set("status", "eq.available");
-  params.set(
-    "select",
-    "id,title,price,price_amount,category,description,location,condition,image_urls"
-  );
+  params.set("select", "id,title,price,price_amount,category,description,location,condition,image_urls");
   params.set("limit", "100");
 
-  if (category) {
-    params.set("category", `eq.${category}`);
-  }
+  if (category) params.set("category", `eq.${category}`);
 
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/listings?${params.toString()}`,
@@ -1380,8 +1326,7 @@ async function smartShoppingSearch(request, env) {
     "million", "millions", "thousand", "thousands"
   ]);
 
-  const words = query
-    .toLowerCase()
+  const words = query.toLowerCase()
     .replace(/[₦,]/g, " ")
     .split(/[^a-z0-9]+/)
     .filter(word =>
@@ -1453,10 +1398,7 @@ async function smartShoppingSearch(request, env) {
     message: results.length
       ? `I found ${results.length} matching available product(s).`
       : "I couldn't find an available product matching those details. Try another category or budget.",
-    filters: {
-      category: category || null,
-      maxBudget
-    },
+    filters: { category: category || null, maxBudget },
     count: results.length,
     results
   });
@@ -1498,10 +1440,7 @@ export default {
         const reference = url.searchParams.get("reference");
 
         if (!reference) {
-          return Response.redirect(
-            `${url.origin}/account.html?payment=failed`,
-            302
-          );
+          return Response.redirect(`${url.origin}/account.html?payment=failed`, 302);
         }
 
         const verified = await verifyPayment(reference, env);
@@ -1564,7 +1503,16 @@ export default {
         return await getLoyaltyBalance(request, env);
       }
 
-      // P3.7 Smart Shopping Assistant
+      // P3.7 Smart Shopping Assistant: GET health test.
+      if (path === "/api/assistant/search" && method === "GET") {
+        return reply({
+          success: true,
+          assistant: "AL-AMIN LUXE Shopping Assistant",
+          message: "Assistant route is active. Send a POST request with a product query to search available listings."
+        });
+      }
+
+      // P3.7 Smart Shopping Assistant: actual catalogue search.
       if (path === "/api/assistant/search" && method === "POST") {
         return await smartShoppingSearch(request, env);
       }
