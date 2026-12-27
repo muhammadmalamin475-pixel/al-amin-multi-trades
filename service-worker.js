@@ -1,6 +1,7 @@
-const CACHE_NAME = "al-amin-luxe-v1";
 
-const FILES_TO_CACHE = [
+const CACHE_NAME = "al-amin-luxe-v2";
+
+const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
@@ -9,8 +10,11 @@ const FILES_TO_CACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(APP_SHELL);
+    })
   );
+
   self.skipWaiting();
 });
 
@@ -24,15 +28,67 @@ self.addEventListener("activate", (event) => {
       )
     )
   );
+
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
+  const url = new URL(request.url);
 
+  if (request.method !== "GET") return;
+
+  // Never cache API, authentication or external requests.
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith("/api/") ||
+    url.pathname.includes("supabase")
+  ) {
+    return;
+  }
+
+  // Navigation: network first, cached homepage as fallback.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, copy);
+            });
+          }
+
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(request) ||
+            await caches.match("/index.html")
+          );
+        })
+    );
+
+    return;
+  }
+
+  // Other same-origin files: cache first.
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request);
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(request).then((response) => {
+        if (response.ok && response.type === "basic") {
+          const copy = response.clone();
+
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(request, copy);
+          });
+        }
+
+        return response;
+      });
     })
   );
 });
