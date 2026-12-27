@@ -10,26 +10,81 @@
 
 <style>
 :root{
---navy:#18324b;--dark:#102638;--ink:#263746;
---muted:#687887;--line:#e0e7ed;--soft:#f4f7f9;
---green:#16834a;--red:#b93838;--white:#fff;
+--navy:#18324b;
+--dark:#102638;
+--ink:#263746;
+--muted:#687887;
+--line:#e0e7ed;
+--soft:#f4f7f9;
+--green:#16834a;
+--red:#b93838;
+--white:#fff;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.6 Arial,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:24px 16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+body{
+margin:0;
+background:#f4f6f8;
+color:var(--ink);
+font:15px/1.6 Arial,sans-serif
+}
+.wrap{max-width:1150px;margin:auto;padding:24px 16px}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+border-bottom:1px solid var(--line);
+padding-bottom:16px;
+margin-bottom:22px
+}
 .brand{font-weight:800;color:var(--navy);font-size:21px}
-.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:21px;margin:18px 0;box-shadow:0 4px 16px #18324b0b}
+.panel{
+background:white;
+border:1px solid var(--line);
+border-radius:12px;
+padding:21px;
+margin:18px 0;
+box-shadow:0 4px 16px #18324b0b
+}
 .hidden{display:none!important}
 h1,h2{color:var(--navy);line-height:1.25}
 h1{font-size:26px;margin:0 0 8px}
 h2{font-size:21px;margin:0 0 15px}
 h3{color:var(--navy);margin:0 0 10px}
-label{display:block;margin:12px 0 6px;color:#435667;font-weight:700;font-size:14px}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:7px;border:1px solid #ccd6df;background:white;color:var(--ink);font:inherit}
+label{
+display:block;
+margin:12px 0 6px;
+color:#435667;
+font-weight:700;
+font-size:14px
+}
+input,select,textarea{
+width:100%;
+padding:12px 13px;
+border-radius:7px;
+border:1px solid #ccd6df;
+background:white;
+color:var(--ink);
+font:inherit
+}
+input:focus,select:focus,textarea:focus{
+outline:2px solid #b8cbd9;
+border-color:var(--navy)
+}
 textarea{min-height:100px;resize:vertical}
 input[type=file]{padding:9px;background:var(--soft)}
-button{border:0;border-radius:7px;padding:11px 15px;background:var(--navy);font-weight:700;color:white;cursor:pointer;margin:8px 6px 0 0;font:700 14px Arial}
+button{
+border:0;
+border-radius:7px;
+padding:11px 15px;
+background:var(--navy);
+font-weight:700;
+color:white;
+cursor:pointer;
+margin:8px 6px 0 0;
+font:700 14px Arial
+}
 button:hover{background:var(--dark)}
 button:disabled{opacity:.55;cursor:not-allowed}
 button.danger{background:var(--red)}
@@ -40,54 +95,163 @@ button.whatsapp:hover{background:#106b3c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.item,.order-card{background:white;border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
-.item img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.item,.order-card{
+background:white;
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+min-width:0
+}
+.item img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:6px;
+background:var(--soft)
+}
 .item b{display:block;color:var(--navy);margin-top:9px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px}
 .stat strong{display:block;font-size:25px;color:var(--navy)}
 .muted{color:var(--muted)}
 .small{font-size:13px}
-.msg{padding:11px 13px;border-radius:7px;background:#f0f3f6;border:1px solid var(--line);margin:12px 0;overflow-wrap:anywhere}
+.msg{
+padding:11px 13px;
+border-radius:7px;
+background:#f0f3f6;
+border:1px solid var(--line);
+margin:12px 0;
+overflow-wrap:anywhere
+}
 .ok{color:#176b3c}
 .err{color:#a52f2f}
 .order-card{margin:12px 0}
 .order-card p{margin:7px 0}
 .order-info{font-size:14px;line-height:1.8;color:#526270}
-.order-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.order-controls{
+display:grid;
+grid-template-columns:1fr;
+gap:12px;
+margin-top:12px
+}
 .order-controls button{width:100%}
-.tag{display:inline-block;background:#edf1f4;color:#435363;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold;text-transform:capitalize}
+.tag{
+display:inline-block;
+background:#edf1f4;
+color:#435363;
+padding:4px 9px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+text-transform:capitalize
+}
 .tag.paid,.tag.delivered{background:#e2f5e9;color:#167442}
 .tag.cancelled,.tag.failed,.tag.refunded{background:#fde9e7;color:#a52b22}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
-.photo-item{background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:7px}
-.photo-item img{width:100%;height:110px;object-fit:cover;border-radius:5px}
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(110px,1fr));
+gap:10px;
+margin:10px 0
+}
+.photo-item{
+background:#f8fafb;
+border:1px solid var(--line);
+border-radius:8px;
+padding:7px
+}
+.photo-item img{
+width:100%;
+height:110px;
+object-fit:cover;
+border-radius:5px
+}
 .photo-item button{width:100%;margin:7px 0 0;padding:8px}
 a.muted{color:#526a7d;text-decoration:none}
-.support-ticket{border:1px solid var(--line);border-radius:10px;padding:15px;margin:14px 0;background:#fff}
+.support-ticket{
+border:1px solid var(--line);
+border-radius:10px;
+padding:15px;
+margin:14px 0;
+background:#fff
+}
 .support-ticket h3{overflow-wrap:anywhere}
 .support-meta{font-size:13px;color:var(--muted);margin:5px 0}
-.support-conversation{background:#f5f7f9;border-radius:8px;padding:12px;margin:12px 0;max-height:420px;overflow-y:auto}
-.support-message{padding:11px 13px;border-radius:9px;margin:9px 0;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap}
-.support-message.customer{background:#fff;border:1px solid var(--line);margin-right:auto}
-.support-message.admin{background:#e5eff8;border:1px solid #cbddeb;margin-left:auto}
-.support-message strong{display:block;font-size:12px;margin-bottom:5px;color:var(--navy)}
-.support-message time{display:block;font-size:11px;color:var(--muted);margin-top:7px}
+.support-conversation{
+background:#f5f7f9;
+border-radius:8px;
+padding:12px;
+margin:12px 0;
+max-height:420px;
+overflow-y:auto
+}
+.support-message{
+padding:11px 13px;
+border-radius:9px;
+margin:9px 0;
+max-width:90%;
+overflow-wrap:anywhere;
+white-space:pre-wrap
+}
+.support-message.customer{
+background:#fff;
+border:1px solid var(--line);
+margin-right:auto
+}
+.support-message.admin{
+background:#e5eff8;
+border:1px solid #cbddeb;
+margin-left:auto
+}
+.support-message strong{
+display:block;
+font-size:12px;
+margin-bottom:5px;
+color:var(--navy)
+}
+.support-message time{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:7px
+}
 .support-reply{margin-top:12px}
 .support-reply textarea{min-height:75px}
 .support-unread{background:#fff3dc;color:#805400}
 .support-actions{display:flex;gap:8px;flex-wrap:wrap}
 .support-actions button{margin-right:0}
-.redemption-card{border:1px solid var(--line);border-radius:10px;padding:15px;margin:13px 0;background:#fff}
+.redemption-card{
+border:1px solid var(--line);
+border-radius:10px;
+padding:15px;
+margin:13px 0;
+background:#fff
+}
 .redemption-details{font-size:14px;line-height:1.8;color:#526270}
 .redemption-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .redemption-actions button{margin:0}
-.redemption-note{background:#f4f7f9;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:10px;font-size:13px}
+.redemption-note{
+background:#f4f7f9;
+border:1px solid var(--line);
+border-radius:7px;
+padding:10px;
+margin-top:10px;
+font-size:13px
+}
+.payment-note{
+background:#f0f6fa;
+border:1px solid #d9e6ee;
+border-radius:8px;
+padding:12px;
+margin-top:12px;
+font-size:13px;
+color:#435667
+}
 @media(max-width:650px){
-.grid,.order-controls{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wrap{padding:15px 11px}
 .panel{padding:15px}
 .support-message{max-width:100%}
+.brand{font-size:18px}
 }
 </style>
 </head>
@@ -266,7 +430,7 @@ Mark a request as completed only after the customer has received the agreed disc
 
 <div class="panel" id="ordersPanel">
 <h2>Customer orders management</h2>
-<p class="muted small">View customer details and manage order and payment progress. Customers receive an account notification when their order status changes.</p>
+<p class="muted small">View customer details and manage order delivery progress. Customers receive an account notification when their order status changes.</p>
 <div class="grid">
 <div>
 <label for="orderSearch">Search orders</label>
@@ -283,6 +447,9 @@ Mark a request as completed only after the customer has received the agreed disc
 <option value="cancelled">Cancelled</option>
 </select>
 </div>
+</div>
+<div class="payment-note">
+<strong>Payment security:</strong> Payment status is verified through Paystack. This dashboard cannot manually mark an order as paid or change its payment status.
 </div>
 <button id="refreshOrders" class="secondary" type="button">Refresh orders</button>
 <div id="ordersMsg" class="msg hidden"></div>
@@ -318,6 +485,7 @@ let customerProfiles = new Map();
 let redemptionProfiles = new Map();
 let allRedemptions = [];
 let dashboardReady = false;
+
 const MAX_PHOTOS = 12;
 
 const categoryNames = {
@@ -329,7 +497,11 @@ const categoryNames = {
 
 function esc(value='') {
   return String(value).replace(/[&<>"']/g, c => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[c]));
 }
 
@@ -346,7 +518,9 @@ function showMessage(id,text,error=false) {
 
 function money(value) {
   const n=Number(value);
-  return Number.isFinite(n) ? '₦'+n.toLocaleString('en-NG') : 'To be confirmed';
+  return Number.isFinite(n)
+    ? '₦'+n.toLocaleString('en-NG')
+    : 'To be confirmed';
 }
 
 function updateSubcategoryVisibility() {
@@ -374,6 +548,7 @@ function renderExistingPhotos() {
       </div>
     `).join('');
   }
+
   updatePhotoCount();
 }
 
@@ -394,22 +569,36 @@ function renderListings() {
   const category=$('listingFilter').value;
 
   const filtered=allListings.filter(item=>{
-    const words=[item.title,item.category,item.location,item.condition,item.status].join(' ').toLowerCase();
-    return (!query||words.includes(query))&&(!category||item.category===category);
+    const words=[
+      item.title,
+      item.category,
+      item.location,
+      item.condition,
+      item.status
+    ].join(' ').toLowerCase();
+
+    return (!query||words.includes(query)) &&
+      (!category||item.category===category);
   });
 
   if(!filtered.length) {
-    $('listingItems').textContent=allListings.length?'No matching listings.':'No listings yet.';
+    $('listingItems').textContent=
+      allListings.length?'No matching listings.':'No listings yet.';
     return;
   }
 
   $('listingItems').innerHTML=filtered.map(item=>{
     const image=safeImage(item.image_urls?.[0]);
+
     return `
       <article class="item">
         ${image?`<img src="${esc(image)}" alt="${esc(item.title)}">`:''}
         <b>${esc(item.title)}</b>
-        <div class="muted small">${esc(categoryNames[item.category]||item.category)} · ${money(item.price)} · ${esc(item.status)}</div>
+        <div class="muted small">
+          ${esc(categoryNames[item.category]||item.category)}
+          · ${money(item.price)}
+          · ${esc(item.status)}
+        </div>
         <p class="small">${esc(item.location||'')}</p>
         <button type="button" data-edit="${esc(item.id)}">Edit</button>
         <button type="button" class="danger" data-delete="${esc(item.id)}">Delete</button>
@@ -422,7 +611,8 @@ async function loadListings() {
   $('listingItems').textContent='Loading listings…';
 
   const {data,error}=await sb.from('listings')
-    .select('*').order('created_at',{ascending:false});
+    .select('*')
+    .order('created_at',{ascending:false});
 
   if(error) {
     $('listingItems').textContent='Listings error: '+error.message;
@@ -430,10 +620,15 @@ async function loadListings() {
   }
 
   allListings=data||[];
+
   $('totalCount').textContent=allListings.length;
-  $('availableCount').textContent=allListings.filter(x=>x.status==='available').length;
-  $('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
-  $('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
+  $('availableCount').textContent=
+    allListings.filter(x=>x.status==='available').length;
+  $('soldCount').textContent=
+    allListings.filter(x=>x.status==='sold').length;
+  $('rentedCount').textContent=
+    allListings.filter(x=>x.status==='rented').length;
+
   renderListings();
 }
 
@@ -487,27 +682,42 @@ async function loadRedemptions() {
   $('redemptionsMsg').classList.add('hidden');
 
   const {data,error}=await sb.from('loyalty_redemptions')
-    .select('*').order('created_at',{ascending:false});
+    .select('*')
+    .order('created_at',{ascending:false});
 
   if(error) {
-    $('redemptionItems').textContent='Could not load redemption requests: '+error.message;
-    showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);
+    $('redemptionItems').textContent=
+      'Could not load redemption requests: '+error.message;
+    showMessage(
+      'redemptionsMsg',
+      'Check loyalty_redemptions table permissions: '+error.message,
+      true
+    );
     return;
   }
 
   allRedemptions=data||[];
   redemptionProfiles=new Map();
 
-  const userIds=[...new Set(allRedemptions.map(item=>item.user_id).filter(Boolean))];
+  const userIds=[
+    ...new Set(allRedemptions.map(item=>item.user_id).filter(Boolean))
+  ];
 
   if(userIds.length) {
-    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
-      .select('id,phone,full_name').in('id',userIds);
+    const {data:profiles,error:profileError}=await sb
+      .from('customer_profiles')
+      .select('id,phone,full_name')
+      .in('id',userIds);
 
     if(profileError) {
-      console.warn('Could not retrieve redemption customer profiles:',profileError.message);
+      console.warn(
+        'Could not retrieve redemption customer profiles:',
+        profileError.message
+      );
     } else {
-      (profiles||[]).forEach(profile=>redemptionProfiles.set(profile.id,profile));
+      (profiles||[]).forEach(profile=>
+        redemptionProfiles.set(profile.id,profile)
+      );
     }
   }
 
@@ -515,7 +725,12 @@ async function loadRedemptions() {
 }
 
 async function processRedemption(id,decision,button) {
-  const labels={approved:'approved',rejected:'rejected',completed:'marked as completed'};
+  const labels={
+    approved:'approved',
+    rejected:'rejected',
+    completed:'marked as completed'
+  };
+
   const confirmation={
     approved:'Approve this customer loyalty redemption request?',
     rejected:'Reject this customer loyalty redemption request?',
@@ -534,16 +749,29 @@ async function processRedemption(id,decision,button) {
     });
 
     if(error) throw error;
-    if(data&&data.success===false) throw new Error(data.message||'The redemption could not be processed.');
+
+    if(data&&data.success===false) {
+      throw new Error(data.message||'The redemption could not be processed.');
+    }
 
     await loadRedemptions();
-    showMessage('redemptionsMsg',`Redemption #${id} was successfully ${labels[decision]}.`);
+
+    showMessage(
+      'redemptionsMsg',
+      `Redemption #${id} was successfully ${labels[decision]}.`
+    );
 
   } catch(error) {
-    showMessage('redemptionsMsg','Could not process redemption: '+error.message,true);
+    showMessage(
+      'redemptionsMsg',
+      'Could not process redemption: '+error.message,
+      true
+    );
   } finally {
     button.disabled=false;
-    button.textContent=decision==='approved'?'Approve':decision==='rejected'?'Reject':'Mark completed';
+    button.textContent=
+      decision==='approved'?'Approve':
+      decision==='rejected'?'Reject':'Mark completed';
   }
 }
 
@@ -555,11 +783,15 @@ function renderOrders() {
 
   const filtered=allOrders.filter(order=>{
     const searchText=[
-      order.order_number,order.product_name,order.customer_name,
-      order.customer_phone,order.delivery_address,order.email
+      order.order_number,
+      order.product_name,
+      order.customer_name,
+      order.customer_phone,
+      order.delivery_address,
+      order.email
     ].join(' ').toLowerCase();
 
-    return (!query||searchText.includes(query))&&
+    return (!query||searchText.includes(query)) &&
       (!filter||(order.order_status||'pending')===filter);
   });
 
@@ -573,6 +805,7 @@ function renderOrders() {
   root.innerHTML=filtered.map(order=>`
     <article class="order-card">
       <h3>${esc(order.product_name||'Customer order')}</h3>
+
       <div class="order-info">
         <p><b>Order number:</b> ${esc(order.order_number||'Not assigned')}</p>
         <p><b>Customer:</b> ${esc(order.customer_name||'Not provided')}</p>
@@ -582,28 +815,30 @@ function renderOrders() {
         <p><b>Quantity:</b> ${esc(order.quantity??1)}</p>
         <p><b>Total:</b> ${money(order.total_amount)}</p>
         <p><b>Date:</b> ${order.created_at?esc(new Date(order.created_at).toLocaleString('en-NG')):'—'}</p>
-        <p><b>Current order status:</b> <span class="tag">${esc(order.order_status||'pending')}</span></p>
-        <p><b>Current payment status:</b> <span class="tag">${esc(order.payment_status||'pending')}</span></p>
+        <p><b>Current order status:</b>
+          <span class="tag">${esc(order.order_status||'pending')}</span>
+        </p>
+        <p><b>Payment status:</b>
+          <span class="tag ${esc(order.payment_status||'pending')}">${esc(order.payment_status||'pending')}</span>
+        </p>
       </div>
+
       <div class="order-controls">
         <div>
           <label for="order-status-${esc(order.id)}">Delivery status</label>
           <select id="order-status-${esc(order.id)}">
             ${['pending','processing','shipped','delivered','cancelled'].map(s=>`
-              <option value="${s}" ${(order.order_status||'pending')===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>
-            `).join('')}
-          </select>
-        </div>
-        <div>
-          <label for="payment-status-${esc(order.id)}">Payment status</label>
-          <select id="payment-status-${esc(order.id)}">
-            ${['pending','paid','failed','refunded'].map(s=>`
-              <option value="${s}" ${(order.payment_status||'pending')===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>
+              <option value="${s}" ${(order.order_status||'pending')===s?'selected':''}>
+                ${s.charAt(0).toUpperCase()+s.slice(1)}
+              </option>
             `).join('')}
           </select>
         </div>
       </div>
-      <button type="button" data-save-order="${esc(order.id)}">Save order updates</button>
+
+      <button type="button" data-save-order="${esc(order.id)}">
+        Save order updates
+      </button>
     </article>
   `).join('');
 }
@@ -613,7 +848,8 @@ async function loadOrders() {
   $('ordersMsg').classList.add('hidden');
 
   const {data,error}=await sb.from('customer_orders')
-    .select('*').order('created_at',{ascending:false});
+    .select('*')
+    .order('created_at',{ascending:false});
 
   if(error) {
     $('orderItems').textContent='Could not load orders: '+error.message;
@@ -628,6 +864,7 @@ async function loadOrders() {
 
 function formatWhatsAppNumber(value) {
   let phone=String(value||'').replace(/\D/g,'');
+
   if(phone.startsWith('00')) phone=phone.slice(2);
 
   if(phone.startsWith('0')&&phone.length===11) {
@@ -637,6 +874,7 @@ function formatWhatsAppNumber(value) {
   }
 
   if(phone.length<10||phone.length>15) return '';
+
   return phone;
 }
 
@@ -663,8 +901,14 @@ function groupSupportTickets(messages) {
   });
 
   return [...groups.values()].sort((a,b)=>{
-    const latestA=new Date(a.messages[a.messages.length-1]?.created_at||0).getTime();
-    const latestB=new Date(b.messages[b.messages.length-1]?.created_at||0).getTime();
+    const latestA=new Date(
+      a.messages[a.messages.length-1]?.created_at||0
+    ).getTime();
+
+    const latestB=new Date(
+      b.messages[b.messages.length-1]?.created_at||0
+    ).getTime();
+
     return latestB-latestA;
   });
 }
@@ -678,18 +922,30 @@ function openCustomerWhatsApp(index) {
   const message=textarea.value.trim();
 
   if(!message) {
-    showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);
+    showMessage(
+      'reply-msg-'+index,
+      'Write your reply before opening WhatsApp.',
+      true
+    );
     return;
   }
 
   const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
 
   if(!phone) {
-    showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);
+    showMessage(
+      'reply-msg-'+index,
+      'This customer has no valid phone number in their customer profile.',
+      true
+    );
     return;
   }
 
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+  window.open(
+    'https://wa.me/'+phone+'?text='+encodeURIComponent(message),
+    '_blank',
+    'noopener,noreferrer'
+  );
 }
 
 function renderSupport() {
@@ -703,7 +959,11 @@ function renderSupport() {
 
   root.innerHTML=tickets.map((ticket,index)=>{
     const latest=ticket.messages[ticket.messages.length-1];
-    const unread=ticket.messages.some(m=>m.sender==='customer'&&!m.is_read);
+
+    const unread=ticket.messages.some(
+      m=>m.sender==='customer'&&!m.is_read
+    );
+
     const phone=getCustomerPhone(ticket.user_id);
 
     return `
@@ -712,10 +972,18 @@ function renderSupport() {
         <div class="support-meta">Ticket: ${esc(ticket.ticket_id||'—')}</div>
         <div class="support-meta">Customer account: ${esc(ticket.user_id||'—')}</div>
         <div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div>
-        <div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div>
+        <div class="support-meta">
+          Last message:
+          ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}
+        </div>
+
         ${unread?'<span class="tag support-unread">New customer message</span>':''}
+
         <p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
-        <button type="button" data-open-ticket="${index}">Open conversation</button>
+
+        <button type="button" data-open-ticket="${index}">
+          Open conversation
+        </button>
 
         <div id="support-thread-${index}" class="hidden">
           <div class="support-conversation">
@@ -723,19 +991,33 @@ function renderSupport() {
               <div class="support-message ${message.sender==='admin'?'admin':'customer'}">
                 <strong>${message.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>
                 ${esc(message.message||'')}
-                <time>${message.created_at?esc(new Date(message.created_at).toLocaleString('en-NG')):''}</time>
+                <time>
+                  ${message.created_at?esc(new Date(message.created_at).toLocaleString('en-NG')):''}
+                </time>
               </div>
             `).join('')}
           </div>
+
           <form class="support-reply" data-reply-ticket="${index}">
             <label for="reply-${index}">Your reply</label>
-            <textarea id="reply-${index}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea>
+            <textarea
+              id="reply-${index}"
+              required
+              maxlength="5000"
+              placeholder="Write your reply to this customer…"
+            ></textarea>
+
             <div class="support-actions">
               <button type="submit">Send reply</button>
-              <button type="button" class="whatsapp" data-whatsapp-ticket="${index}">Open WhatsApp</button>
-              <button type="button" class="secondary" data-close-ticket="${index}">Close conversation</button>
+              <button type="button" class="whatsapp" data-whatsapp-ticket="${index}">
+                Open WhatsApp
+              </button>
+              <button type="button" class="secondary" data-close-ticket="${index}">
+                Close conversation
+              </button>
             </div>
           </form>
+
           <div id="reply-msg-${index}" class="msg hidden"></div>
         </div>
       </article>
@@ -748,27 +1030,44 @@ async function loadSupportMessages() {
   $('supportMsg').classList.add('hidden');
 
   const {data,error}=await sb.from('customer_support_messages')
-    .select('*').order('created_at',{ascending:true});
+    .select('*')
+    .order('created_at',{ascending:true});
 
   if(error) {
-    $('supportItems').textContent='Could not load support messages: '+error.message;
-    showMessage('supportMsg','Check the customer_support_messages table permissions: '+error.message,true);
+    $('supportItems').textContent=
+      'Could not load support messages: '+error.message;
+
+    showMessage(
+      'supportMsg',
+      'Check the customer_support_messages table permissions: '+error.message,
+      true
+    );
+
     return;
   }
 
   allSupportMessages=data||[];
   customerProfiles=new Map();
 
-  const userIds=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
+  const userIds=[
+    ...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))
+  ];
 
   if(userIds.length) {
-    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
-      .select('id,phone,full_name').in('id',userIds);
+    const {data:profiles,error:profileError}=await sb
+      .from('customer_profiles')
+      .select('id,phone,full_name')
+      .in('id',userIds);
 
     if(profileError) {
-      console.warn('Could not retrieve customer phone numbers:',profileError.message);
+      console.warn(
+        'Could not retrieve customer phone numbers:',
+        profileError.message
+      );
     } else {
-      (profiles||[]).forEach(profile=>customerProfiles.set(profile.id,profile));
+      (profiles||[]).forEach(profile=>
+        customerProfiles.set(profile.id,profile)
+      );
     }
   }
 
@@ -777,13 +1076,17 @@ async function loadSupportMessages() {
 
 async function sendSupportReply(ticket,reply,button,index) {
   const message=reply.trim();
+
   if(!message) return;
 
   button.disabled=true;
   button.textContent='Sending…';
 
   try {
-    const {data:inserted,error}=await sb.from('customer_support_messages')
+    const {
+      data:inserted,
+      error
+    }=await sb.from('customer_support_messages')
       .insert({
         ticket_id:ticket.ticket_id,
         user_id:ticket.user_id,
@@ -792,15 +1095,25 @@ async function sendSupportReply(ticket,reply,button,index) {
         sender:'admin',
         is_read:false
       })
-      .select('id').single();
+      .select('id')
+      .single();
 
     if(error) throw error;
 
-    const {data:{session},error:sessionError}=await sb.auth.getSession();
+    const {
+      data:{session},
+      error:sessionError
+    }=await sb.auth.getSession();
 
     if(sessionError||!session?.access_token) {
       await loadSupportMessages();
-      showMessage('supportMsg','Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',true);
+
+      showMessage(
+        'supportMsg',
+        'Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',
+        true
+      );
+
       return;
     }
 
@@ -814,17 +1127,32 @@ async function sendSupportReply(ticket,reply,button,index) {
     });
 
     const result=await response.json().catch(()=>({}));
+
     await loadSupportMessages();
 
     if(!response.ok) {
-      showMessage('supportMsg','Your reply was saved, but the email notification failed: '+(result.error||result.message||'Check your email configuration. You can use WhatsApp as an alternative.'),true);
+      showMessage(
+        'supportMsg',
+        'Your reply was saved, but the email notification failed: '+
+        (result.error||result.message||
+        'Check your email configuration. You can use WhatsApp as an alternative.'),
+        true
+      );
+
       return;
     }
 
-    showMessage('supportMsg','Reply saved successfully! Customer email notification was sent.');
+    showMessage(
+      'supportMsg',
+      'Reply saved successfully. The email notification request was accepted by the server. This does not confirm that the email reached the customer.'
+    );
 
   } catch(error) {
-    showMessage('supportMsg','Could not complete the reply: '+error.message,true);
+    showMessage(
+      'supportMsg',
+      'Could not complete the reply: '+error.message,
+      true
+    );
   } finally {
     button.disabled=false;
     button.textContent='Send reply';
@@ -836,14 +1164,23 @@ async function sendSupportReply(ticket,reply,button,index) {
 async function verifyAdmin() {
   const {data,error}=await sb.rpc('is_alamin_admin');
 
-  if(error) throw new Error('Administrator verification failed: '+error.message);
+  if(error) {
+    throw new Error('Administrator verification failed: '+error.message);
+  }
 
   if(data!==true) {
     await sb.auth.signOut();
     user=null;
+
     $('app').classList.add('hidden');
     $('login').classList.remove('hidden');
-    showMessage('loginMsg','This account is not authorised to access the admin dashboard.',true);
+
+    showMessage(
+      'loginMsg',
+      'This account is not authorised to access the admin dashboard.',
+      true
+    );
+
     return false;
   }
 
@@ -859,10 +1196,12 @@ async function showApp() {
 
   try {
     const allowed=await verifyAdmin();
+
     if(!allowed) return;
 
     $('who').textContent=user.email||'Administrator';
     $('app').classList.remove('hidden');
+
     dashboardReady=true;
 
     await Promise.all([
@@ -875,11 +1214,12 @@ async function showApp() {
   } catch(error) {
     $('app').classList.add('hidden');
     $('login').classList.remove('hidden');
+
     showMessage('loginMsg',error.message,true);
   }
 }
 
-/* CORRECTED STARTUP AND CONNECTION */
+/* STARTUP AND CONNECTION */
 
 async function start() {
   const loading=$('loading');
@@ -888,19 +1228,25 @@ async function start() {
     const url=window.ALAMIN_SUPABASE_URL;
     const key=window.ALAMIN_SUPABASE_ANON_KEY;
 
-    if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_')) {
+    if(
+      !url||
+      !key||
+      url.includes('PASTE_')||
+      key.includes('PASTE_')
+    ) {
       loading.classList.add('hidden');
       $('setup').classList.remove('hidden');
       return;
     }
 
     if(!window.supabase||!window.supabase.createClient) {
-      throw new Error('Supabase library did not load. Refresh the page and try again.');
+      throw new Error(
+        'Supabase library did not load. Refresh the page and try again.'
+      );
     }
 
     sb=window.supabase.createClient(url,key);
 
-    // Register the authentication listener before checking the session.
     sb.auth.onAuthStateChange((event,session)=>{
       if(event==='SIGNED_IN'&&session) {
         user=session.user;
@@ -910,17 +1256,19 @@ async function start() {
       if(event==='SIGNED_OUT') {
         user=null;
         dashboardReady=false;
+
         $('app').classList.add('hidden');
         $('login').classList.remove('hidden');
       }
     });
 
-    // Stop the connection screen from hanging indefinitely.
     const sessionResult=await Promise.race([
       sb.auth.getSession(),
       new Promise((_,reject)=>{
         setTimeout(()=>{
-          reject(new Error('Connection timed out. Please refresh the page and try again.'));
+          reject(new Error(
+            'Connection timed out. Please refresh the page and try again.'
+          ));
         },15000);
       })
     ]);
@@ -937,9 +1285,14 @@ async function start() {
     }
 
   } catch(error) {
-    loading.textContent='Dashboard connection error: '+(error.message||'Unknown error')+' Please refresh the page and try again.';
+    loading.textContent=
+      'Dashboard connection error: '+
+      (error.message||'Unknown error')+
+      ' Please refresh the page and try again.';
+
     loading.classList.remove('hidden');
     $('login').classList.add('hidden');
+
     console.error('Admin dashboard startup error:',error);
   }
 }
@@ -950,6 +1303,7 @@ $('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();
 
   const button=$('loginBtn');
+
   button.disabled=true;
   button.textContent='Signing in…';
 
@@ -958,7 +1312,9 @@ $('loginForm').addEventListener('submit',async event=>{
       email:$('email').value.trim(),
       password:$('password').value
     });
+
     if(error) throw error;
+
   } catch(error) {
     showMessage('loginMsg',error.message,true);
   } finally {
@@ -969,6 +1325,7 @@ $('loginForm').addEventListener('submit',async event=>{
 
 $('logout').addEventListener('click',async()=>{
   const {error}=await sb.auth.signOut();
+
   if(error) alert(error.message);
 });
 
@@ -987,6 +1344,7 @@ $('refreshRedemptions').addEventListener('click',loadRedemptions);
 
 $('redemptionItems').addEventListener('click',async event=>{
   const button=event.target.closest('[data-redemption-id]');
+
   if(!button) return;
 
   await processRedemption(
@@ -998,10 +1356,16 @@ $('redemptionItems').addEventListener('click',async event=>{
 
 $('images').addEventListener('change',()=>{
   updatePhotoCount();
-  const total=existingImageUrls.length+($('images').files?.length||0);
+
+  const total=
+    existingImageUrls.length+($('images').files?.length||0);
 
   if(total>MAX_PHOTOS) {
-    showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
+    showMessage(
+      'formMsg',
+      `Maximum ${MAX_PHOTOS} pictures per listing.`,
+      true
+    );
   } else {
     $('formMsg').classList.add('hidden');
   }
@@ -1009,8 +1373,14 @@ $('images').addEventListener('change',()=>{
 
 $('existingPhotos').addEventListener('click',event=>{
   const button=event.target.closest('[data-remove-photo]');
+
   if(!button) return;
-  existingImageUrls.splice(Number(button.dataset.removePhoto),1);
+
+  existingImageUrls.splice(
+    Number(button.dataset.removePhoto),
+    1
+  );
+
   renderExistingPhotos();
 });
 
@@ -1022,7 +1392,11 @@ $('listingForm').addEventListener('submit',async event=>{
   const files=[...$('images').files];
 
   if(existingImageUrls.length+files.length>MAX_PHOTOS) {
-    showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
+    showMessage(
+      'formMsg',
+      `Maximum ${MAX_PHOTOS} pictures per listing.`,
+      true
+    );
     return;
   }
 
@@ -1033,18 +1407,29 @@ $('listingForm').addEventListener('submit',async event=>{
     const urls=[...existingImageUrls];
 
     for(const file of files) {
-      if(!file.type.startsWith('image/')) throw new Error('Select image files only.');
+      if(!file.type.startsWith('image/')) {
+        throw new Error('Select image files only.');
+      }
 
-      const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';
+      const extension=
+        (file.name.split('.').pop()||'jpg')
+        .replace(/[^a-z0-9]/gi,'')||'jpg';
+
       const path=crypto.randomUUID()+'.'+extension;
 
-      const {error}=await sb.storage.from('listing-images').upload(path,file,{
-        upsert:false,contentType:file.type
-      });
+      const {error}=await sb.storage
+        .from('listing-images')
+        .upload(path,file,{
+          upsert:false,
+          contentType:file.type
+        });
 
       if(error) throw error;
 
-      const {data}=sb.storage.from('listing-images').getPublicUrl(path);
+      const {data}=sb.storage
+        .from('listing-images')
+        .getPublicUrl(path);
+
       urls.push(data.publicUrl);
     }
 
@@ -1059,7 +1444,9 @@ $('listingForm').addEventListener('submit',async event=>{
       image_urls:urls
     };
 
-    if(row.category==='luxury') row.subcategory=$('subcategory').value;
+    if(row.category==='luxury') {
+      row.subcategory=$('subcategory').value;
+    }
 
     const result=id
       ?await sb.from('listings').update(row).eq('id',id)
@@ -1069,13 +1456,16 @@ $('listingForm').addEventListener('submit',async event=>{
 
     clearForm();
     await loadListings();
+
     showMessage('formMsg','Product saved successfully.');
 
   } catch(error) {
     showMessage('formMsg',error.message,true);
   } finally {
     button.disabled=false;
-    button.textContent=$('listingId').value?'Update product':'Save product';
+
+    button.textContent=
+      $('listingId').value?'Update product':'Save product';
   }
 });
 
@@ -1083,18 +1473,23 @@ $('listingForm').addEventListener('submit',async event=>{
 
 $('listingItems').addEventListener('click',async event=>{
   const button=event.target.closest('button');
+
   if(!button) return;
 
   if(button.dataset.edit) {
     try {
       const {data,error}=await sb.from('listings')
-        .select('*').eq('id',button.dataset.edit).single();
+        .select('*')
+        .eq('id',button.dataset.edit)
+        .single();
 
       if(error) throw error;
 
       $('listingId').value=data.id;
       $('category').value=data.category||'car';
+
       updateSubcategoryVisibility();
+
       $('subcategory').value=data.subcategory||'';
       $('status').value=data.status||'available';
       $('title').value=data.title||'';
@@ -1103,13 +1498,17 @@ $('listingItems').addEventListener('click',async event=>{
       $('condition').value=data.condition||'';
       $('description').value=data.description||'';
 
-      existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];
+      existingImageUrls=Array.isArray(data.image_urls)
+        ?[...data.image_urls]:[];
+
       $('images').value='';
+
       renderExistingPhotos();
 
       $('formTitle').textContent='Edit listing';
       $('saveBtn').textContent='Update product';
       $('cancelEdit').classList.remove('hidden');
+
       window.scrollTo({top:0,behavior:'smooth'});
 
     } catch(error) {
@@ -1119,9 +1518,14 @@ $('listingItems').addEventListener('click',async event=>{
 
   if(button.dataset.delete&&confirm('Delete this listing?')) {
     try {
-      const {error}=await sb.from('listings').delete().eq('id',button.dataset.delete);
+      const {error}=await sb.from('listings')
+        .delete()
+        .eq('id',button.dataset.delete);
+
       if(error) throw error;
+
       await loadListings();
+
     } catch(error) {
       alert('Could not delete listing: '+error.message);
     }
@@ -1132,31 +1536,36 @@ $('listingItems').addEventListener('click',async event=>{
 
 $('orderItems').addEventListener('click',async event=>{
   const button=event.target.closest('[data-save-order]');
+
   if(!button) return;
 
   const id=button.dataset.saveOrder;
   const orderStatus=$('order-status-'+id);
-  const paymentStatus=$('payment-status-'+id);
 
-  if(!orderStatus||!paymentStatus) return;
+  if(!orderStatus) return;
 
-  const previousOrder=allOrders.find(order=>String(order.id)===String(id));
+  const previousOrder=allOrders.find(
+    order=>String(order.id)===String(id)
+  );
 
   if(!previousOrder) {
-    showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);
+    showMessage(
+      'ordersMsg',
+      'Could not find this order. Refresh and try again.',
+      true
+    );
     return;
   }
 
   const oldStatus=previousOrder.order_status||'pending';
   const newStatus=orderStatus.value;
-  const newPaymentStatus=paymentStatus.value;
 
   button.disabled=true;
   button.textContent='Saving…';
 
   try {
     const {error:updateError}=await sb.from('customer_orders')
-      .update({order_status:newStatus,payment_status:newPaymentStatus})
+      .update({order_status:newStatus})
       .eq('id',id);
 
     if(updateError) throw updateError;
@@ -1164,15 +1573,27 @@ $('orderItems').addEventListener('click',async event=>{
     if(oldStatus!==newStatus) {
       if(!previousOrder.user_id) {
         await loadOrders();
-        showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);
+
+        showMessage(
+          'ordersMsg',
+          'Order updated, but no linked customer account was found for the notification.',
+          true
+        );
+
         return;
       }
 
-      const orderReference=previousOrder.order_number?'Order '+previousOrder.order_number:'Your order';
-      const productName=previousOrder.product_name||'your purchase';
-      const notificationMessage=`${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
+      const orderReference=previousOrder.order_number
+        ?'Order '+previousOrder.order_number
+        :'Your order';
 
-      const {error:notificationError}=await sb.from('customer_notifications')
+      const productName=previousOrder.product_name||'your purchase';
+
+      const notificationMessage=
+        `${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
+
+      const {error:notificationError}=await sb
+        .from('customer_notifications')
         .insert({
           user_id:previousOrder.user_id,
           title:'Your order status has been updated',
@@ -1183,18 +1604,34 @@ $('orderItems').addEventListener('click',async event=>{
       await loadOrders();
 
       if(notificationError) {
-        showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);
+        showMessage(
+          'ordersMsg',
+          'Order updated, but notification failed: '+notificationError.message,
+          true
+        );
         return;
       }
 
-      showMessage('ordersMsg','Order updated successfully! Customer notification saved.');
+      showMessage(
+        'ordersMsg',
+        'Order updated successfully! Customer notification saved.'
+      );
+
     } else {
       await loadOrders();
-      showMessage('ordersMsg','Order and payment information updated successfully.');
+
+      showMessage(
+        'ordersMsg',
+        'Order delivery information updated successfully.'
+      );
     }
 
   } catch(error) {
-    showMessage('ordersMsg','Could not update order: '+error.message,true);
+    showMessage(
+      'ordersMsg',
+      'Could not update order: '+error.message,
+      true
+    );
   } finally {
     button.disabled=false;
     button.textContent='Save order updates';
@@ -1207,7 +1644,9 @@ $('supportItems').addEventListener('click',async event=>{
   const whatsappButton=event.target.closest('[data-whatsapp-ticket]');
 
   if(whatsappButton) {
-    openCustomerWhatsApp(Number(whatsappButton.dataset.whatsappTicket));
+    openCustomerWhatsApp(
+      Number(whatsappButton.dataset.whatsappTicket)
+    );
     return;
   }
 
@@ -1220,7 +1659,11 @@ $('supportItems').addEventListener('click',async event=>{
 
     if(thread) {
       thread.classList.toggle('hidden');
-      openButton.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';
+
+      openButton.textContent=
+        thread.classList.contains('hidden')
+        ?'Open conversation'
+        :'Hide conversation';
     }
 
     const ticket=groupSupportTickets(allSupportMessages)[index];
@@ -1231,15 +1674,22 @@ $('supportItems').addEventListener('click',async event=>{
         .map(m=>m.id);
 
       if(unreadIds.length) {
-        const {error}=await sb.from('customer_support_messages')
-          .update({is_read:true}).in('id',unreadIds);
+        const {error}=await sb
+          .from('customer_support_messages')
+          .update({is_read:true})
+          .in('id',unreadIds);
 
         if(!error) {
           allSupportMessages=allSupportMessages.map(m=>
-            unreadIds.includes(m.id)?{...m,is_read:true}:m
+            unreadIds.includes(m.id)
+              ?{...m,is_read:true}
+              :m
           );
+
           renderSupport();
+
           const refreshed=$('support-thread-'+index);
+
           if(refreshed) refreshed.classList.remove('hidden');
         }
       }
@@ -1249,9 +1699,13 @@ $('supportItems').addEventListener('click',async event=>{
   if(closeButton) {
     const index=Number(closeButton.dataset.closeTicket);
     const thread=$('support-thread-'+index);
+
     if(thread) thread.classList.add('hidden');
 
-    const open=$('supportItems').querySelector(`[data-open-ticket="${index}"]`);
+    const open=$('supportItems').querySelector(
+      `[data-open-ticket="${index}"]`
+    );
+
     if(open) open.textContent='Open conversation';
   }
 });
@@ -1260,6 +1714,7 @@ $('supportItems').addEventListener('click',async event=>{
 
 $('supportItems').addEventListener('submit',async event=>{
   const form=event.target.closest('[data-reply-ticket]');
+
   if(!form) return;
 
   event.preventDefault();
@@ -1272,9 +1727,12 @@ $('supportItems').addEventListener('submit',async event=>{
   if(!ticket||!textarea||!textarea.value.trim()) return;
 
   const reply=textarea.value;
+
   await sendSupportReply(ticket,reply,button,index);
 
-  if(!button.disabled) textarea.value='';
+  if(!button.disabled) {
+    textarea.value='';
+  }
 });
 
 renderExistingPhotos();
