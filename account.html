@@ -139,8 +139,11 @@ button:disabled {opacity:.6;cursor:not-allowed}
 .loyalty-label {color:#d6e0e6;font-size:12px;letter-spacing:1px}
 .loyalty-balance {font-size:38px;font-weight:bold;margin:10px 0}
 .loyalty-subtitle {color:#d6e0e6;font-size:12px}
-.loyalty-stats,.referral-stats {
-  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;
+.loyalty-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+  margin:18px 0;
 }
 .loyalty-stat {
   background:#f3f6f8;border:1px solid #e3e8ec;
@@ -194,11 +197,25 @@ button:disabled {opacity:.6;cursor:not-allowed}
   margin:10px 0;overflow-wrap:anywhere;
 }
 .referral-link {font-size:13px;color:#526270;overflow-wrap:anywhere;line-height:1.5}
+
+/* RESPONSIVE REFERRAL STATISTICS */
+.referral-stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+  margin:18px 0;
+}
 .referral-stat {
   background:#f3f6f8;border:1px solid #e3e8ec;
   border-radius:9px;padding:15px;
+  min-width:0;
 }
-.referral-stat strong {display:block;font-size:22px;margin-top:7px}
+.referral-stat strong {
+  display:block;
+  font-size:22px;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+}
 .referral-entry {border-bottom:1px solid #e3e8ec;padding:14px 0;font-size:14px;line-height:1.7}
 .referral-entry:last-child {border-bottom:0}
 .referral-entry strong {display:block}
@@ -321,6 +338,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <button id="share-referral-link" class="secondary" disabled>Share Referral Link</button>
   </div>
   <p id="referral-message" class="small" aria-live="polite">Preparing your referral account...</p>
+
   <div class="referral-stats">
     <div class="referral-stat">
       <span class="small">People Referred</span>
@@ -330,7 +348,12 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
       <span class="small">Qualified Referrals</span>
       <strong id="referral-qualified">0</strong>
     </div>
+    <div class="referral-stat">
+      <span class="small">Referral Points Earned</span>
+      <strong id="referral-points">0</strong>
+    </div>
   </div>
+
   <h3>Referral Activity</h3>
   <div id="referral-history" aria-live="polite" class="small">Loading referral activity...</div>
   <button id="refresh-referrals" class="secondary">Refresh Referrals</button>
@@ -421,6 +444,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   const referralMessage = $("referral-message");
   const referralTotal = $("referral-total");
   const referralQualified = $("referral-qualified");
+  const referralPoints = $("referral-points");
   const referralHistory = $("referral-history");
   const copyReferralCode = $("copy-referral-code");
   const copyReferralLink = $("copy-referral-link");
@@ -870,8 +894,21 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
         )
       ).length;
 
-      referralTotal.textContent = referrals.length.toLocaleString("en-NG");
-      referralQualified.textContent = qualified.toLocaleString("en-NG");
+      // Calculate the referral points earned by this referrer.
+      const totalReferralPoints = referrals.reduce(
+        (sum,item) => sum + Math.max(0,Number(item.reward_points) || 0),
+        0
+      );
+
+      referralTotal.textContent =
+        referrals.length.toLocaleString("en-NG");
+
+      referralQualified.textContent =
+        qualified.toLocaleString("en-NG");
+
+      referralPoints.textContent =
+        totalReferralPoints.toLocaleString("en-NG");
+
       referralHistory.replaceChildren();
 
       if (!referrals.length) {
@@ -917,7 +954,7 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
     }
   }
 
-  // NEW: AUTOMATICALLY CLAIM A REFERRAL AFTER LOGIN
+  // AUTOMATICALLY CLAIM A REFERRAL AFTER LOGIN
   // Supports Google OAuth and email/password accounts.
 
   function clearReferralFromAddress() {
@@ -1278,7 +1315,6 @@ footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
   refreshSupport.onclick = loadSupportMessages;
 
   // INITIAL DASHBOARD LOAD
-  // Claim the referral first, then refresh the referral activity.
 
   await Promise.all([
     loadOrders(),
