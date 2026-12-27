@@ -303,6 +303,43 @@ h1{
   margin-top:9px;
 }
 .enquire:hover{background:#dcefe4}
+
+/* Customer wishlist */
+.wishlist-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:13px 10px;
+  margin:0 0 9px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#fff;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:800;
+  transition:.2s;
+}
+.wishlist-button:hover{
+  border-color:var(--gold);
+  background:#fbf8f1;
+}
+.wishlist-button.saved{
+  color:#176b47;
+  border-color:#c9dfd1;
+  background:#edf5f0;
+}
+.wishlist-button:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+.wishlist-message{
+  min-height:17px;
+  margin:0 0 8px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
 .status{
   text-align:center;
   color:var(--muted);
@@ -687,6 +724,10 @@ let supabaseClient = null;
 let selectedProduct = null;
 let allPhoneListings = [];
 
+let wishlistIds = new Set();
+let wishlistBusyIds = new Set();
+let wishlistAuthListenerAttached = false;
+
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;',
@@ -756,6 +797,87 @@ function getProductDescription(item) {
   return item.description || 'Contact us for more information about this device.';
 }
 
+function getClient() {
+  if (supabaseClient) return supabaseClient;
+
+  if (
+    !window.supabase ||
+    !window.ALAMIN_SUPABASE_URL ||
+    !window.ALAMIN_SUPABASE_ANON_KEY
+  ) {
+    throw new Error('Database configuration is missing.');
+  }
+
+  supabaseClient = window.supabase.createClient(
+    window.ALAMIN_SUPABASE_URL,
+    window.ALAMIN_SUPABASE_ANON_KEY
+  );
+
+  if (!wishlistAuthListenerAttached) {
+    wishlistAuthListenerAttached = true;
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'SIGNED_OUT') {
+        setTimeout(() => {
+          loadWishlistState(session);
+        }, 0);
+      }
+    });
+  }
+
+  return supabaseClient;
+}
+
+async function loadWishlistState(existingSession = null) {
+  try {
+    const client = getClient();
+    let session = existingSession;
+
+    if (session === null) {
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      session = data.session;
+    }
+
+    if (!session) {
+      wishlistIds = new Set();
+      renderProductsFromCurrentView();
+      return;
+    }
+
+    const response = await fetch('/api/wishlist', {
+      method:'GET',
+      headers:{
+        Authorization:`Bearer ${session.access_token}`
+      }
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.success === false) {
+      throw new Error(result.message || `Wishlist could not be loaded (HTTP ${response.status}).`);
+    }
+
+    const records = Array.isArray(result.wishlist) ? result.wishlist : [];
+
+    wishlistIds = new Set(
+      records
+        .map(record => record.listing_id || record.listing?.id)
+        .filter(Boolean)
+        .map(String)
+    );
+
+    renderProductsFromCurrentView();
+
+  } catch (error) {
+    console.error('Wishlist loading error:', error);
+  }
+}
+
+function renderProductsFromCurrentView() {
+  filterAndSortProducts();
+}
+
 function renderProducts(items) {
   if (!items.length) {
     productList.innerHTML = `
@@ -775,6 +897,9 @@ function renderProducts(items) {
     const description = getProductDescription(item);
     const price = item.price ?? item.display_price ?? '';
     const images = window.productImages[index];
+    const listingId = item.id ? String(item.id) : '';
+    const isSaved = listingId && wishlistIds.has(listingId);
+    const isBusy = listingId && wishlistBusyIds.has(listingId);
 
     const first = images[0] ||
       'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
@@ -804,6 +929,17 @@ function renderProducts(items) {
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
           ${price !== '' ? `<div class="price">${escapeHTML(price)}</div>` : ''}
+
+          <button
+            class="wishlist-button ${isSaved ? 'saved' : ''}"
+            type="button"
+            onclick="togglePhoneWishlist(${index})"
+            ${!listingId || isBusy ? 'disabled' : ''}
+            aria-pressed="${Boolean(isSaved)}"
+          >${isBusy ? 'PLEASE WAIT...' : isSaved ? '♥ REMOVE FROM WISHLIST' : '♡ ADD TO WISHLIST'}</button>
+
+          <div class="wishlist-message" id="wishlist-message-${index}" aria-live="polite"></div>
+
           <button class="buy-button" type="button" onclick="buyPhone(${index})">BUY NOW / PAY SECURELY</button>
           <a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
         </div>
@@ -855,6 +991,88 @@ function filterAndSortProducts() {
 productSearch.addEventListener('input', filterAndSortProducts);
 productSort.addEventListener('change', filterAndSortProducts);
 
+window.togglePhoneWishlist = async function(index) {
+  const product = window.phoneListings?.[index];
+  if (!product || !product.id) {
+    alert('This product cannot be saved right now.');
+    return;
+  }
+
+  const listingId = String(product.id);
+
+  if (wishlistBusyIds.has(listingId)) return;
+
+  const button = productList.querySelectorAll('.wishlist-button')[index];
+  const message = document.getElementById(`wishlist-message-${index}`);
+
+  try {
+    const client = getClient();
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session) {
+      alert('Please sign in to your customer account to use your wishlist.');
+      window.location.href = 'account.html?returnTo=' + encodeURIComponent('phones.html');
+      return;
+    }
+
+    wishlistBusyIds.add(listingId);
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'PLEASE WAIT...';
+    }
+    if (message) message.textContent = '';
+
+    const currentlySaved = wishlistIds.has(listingId);
+
+    const response = await fetch(
+      currentlySaved ? '/api/wishlist/remove' : '/api/wishlist',
+      {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          Authorization:`Bearer ${session.access_token}`
+        },
+        body:JSON.stringify({ listingId })
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || result.success === false) {
+      const detail = result.details ? ` ${result.details}` : '';
+      const code = result.code ? ` (${result.code})` : '';
+      throw new Error(
+        (result.message || `Wishlist save failed (HTTP ${response.status}).`) +
+        code + detail
+      );
+    }
+
+    if (currentlySaved) {
+      wishlistIds.delete(listingId);
+      if (message) message.textContent = 'Removed from your wishlist.';
+    } else {
+      wishlistIds.add(listingId);
+      if (message) message.textContent = 'Saved to your wishlist.';
+    }
+
+  } catch (error) {
+    console.error('Wishlist update error:', error);
+    if (message) {
+      message.textContent = error.message || 'Could not update your wishlist.';
+    } else {
+      alert(error.message || 'Could not update your wishlist.');
+    }
+  } finally {
+    wishlistBusyIds.delete(listingId);
+    filterAndSortProducts();
+  }
+};
+
 window.changePhoto = function(index,direction) {
   const images = window.productImages?.[index] || [];
   if (images.length < 2) return;
@@ -887,25 +1105,6 @@ window.closePhotoViewer = function() {
 document.getElementById('photo-viewer').addEventListener('click',function(event) {
   if (event.target === this) closePhotoViewer();
 });
-
-function getClient() {
-  if (supabaseClient) return supabaseClient;
-
-  if (
-    !window.supabase ||
-    !window.ALAMIN_SUPABASE_URL ||
-    !window.ALAMIN_SUPABASE_ANON_KEY
-  ) {
-    throw new Error('Database configuration is missing.');
-  }
-
-  supabaseClient = window.supabase.createClient(
-    window.ALAMIN_SUPABASE_URL,
-    window.ALAMIN_SUPABASE_ANON_KEY
-  );
-
-  return supabaseClient;
-}
 
 window.buyPhone = async function(index) {
   const product = window.phoneListings?.[index];
@@ -1050,6 +1249,8 @@ async function loadPhones() {
 
     allPhoneListings = data || [];
     filterAndSortProducts();
+
+    await loadWishlistState();
 
   } catch (error) {
     console.error('Phone loading error:',error);
