@@ -1,9 +1,11 @@
+
 // AL-AMIN LUXE GROUP
 // Secure backend: Paystack, Resend, Referrals,
 // Loyalty Points, Price Alerts and Customer Support.
 // P3: Automatic payment and order status emails.
 // P3.5: Customer Wishlist.
 // P3.6: Customer Price-Drop Alerts.
+// P3.7: Smart Shopping Assistant.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -73,8 +75,6 @@ function readPrice(price) {
   return amount;
 }
 
-// Use the numeric database price whenever available.
-// Fall back to the displayed text price for older listings.
 function getListingPrice(listing) {
   const numericPrice = Number(listing?.price_amount);
 
@@ -155,7 +155,7 @@ async function getAccountEmail(env, userId) {
 }
 
 // --------------------------------------------------
-// EMAIL TEMPLATE: PAYMENT CONFIRMATION
+// P3: PAYMENT CONFIRMATION EMAIL
 // --------------------------------------------------
 
 async function sendPaymentConfirmationEmail(env, order) {
@@ -188,7 +188,7 @@ async function sendPaymentConfirmationEmail(env, order) {
 }
 
 // --------------------------------------------------
-// EMAIL TEMPLATE: AUTOMATIC ORDER STATUS UPDATES
+// P3: AUTOMATIC ORDER STATUS EMAILS
 // --------------------------------------------------
 
 async function sendOrderStatusEmailWebhook(request, env) {
@@ -201,10 +201,7 @@ async function sendOrderStatusEmailWebhook(request, env) {
   const authorization = request.headers.get("Authorization") || "";
 
   if (authorization !== `Bearer ${secret}`) {
-    return reply({
-      success: false,
-      message: "Not authorized."
-    }, 401);
+    return reply({ success: false, message: "Not authorized." }, 401);
   }
 
   const payload = await request.json();
@@ -212,20 +209,14 @@ async function sendOrderStatusEmailWebhook(request, env) {
   const previous = payload.old_record;
 
   if (!order || !order.id || !order.user_id) {
-    return reply({
-      success: false,
-      message: "Invalid order information."
-    }, 400);
+    return reply({ success: false, message: "Invalid order information." }, 400);
   }
 
   const newStatus = String(order.order_status || "").toLowerCase();
   const oldStatus = String(previous?.order_status || "").toLowerCase();
 
   if (newStatus === oldStatus) {
-    return reply({
-      success: true,
-      message: "No order status change."
-    });
+    return reply({ success: true, message: "No order status change." });
   }
 
   const messages = {
@@ -282,11 +273,10 @@ async function sendOrderStatusEmailWebhook(request, env) {
     `
   );
 
-  return reply({
-    success: true,
-    message: "Order status email sent."
-  });
-}// --------------------------------------------------
+  return reply({ success: true, message: "Order status email sent." });
+}
+
+// --------------------------------------------------
 // P3.5: CUSTOMER WISHLIST
 // --------------------------------------------------
 
@@ -300,11 +290,7 @@ async function getWishlist(request, env) {
 
   if (!response.ok) {
     const errorText = await response.text();
-
-    console.error("Wishlist load error:", {
-      status: response.status,
-      error: errorText
-    });
+    console.error("Wishlist load error:", errorText);
 
     return reply({
       success: false,
@@ -313,25 +299,19 @@ async function getWishlist(request, env) {
     }, 500);
   }
 
-  const items = await response.json();
-
   return reply({
     success: true,
-    wishlist: items
+    wishlist: await response.json()
   });
 }
 
 async function updateWishlist(request, env, remove = false) {
   const { customer } = await getCustomer(request, env);
-
   const body = await request.json();
   const listingId = String(body.listingId || "").trim();
 
   if (!isValidUUID(listingId)) {
-    return reply({
-      success: false,
-      message: "A valid product ID is required."
-    }, 400);
+    return reply({ success: false, message: "A valid product ID is required." }, 400);
   }
 
   const userId = encodeURIComponent(customer.id);
@@ -340,19 +320,12 @@ async function updateWishlist(request, env, remove = false) {
   if (remove) {
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${userId}&listing_id=eq.${productId}`,
-      {
-        method: "DELETE",
-        headers: dbHeaders(env)
-      }
+      { method: "DELETE", headers: dbHeaders(env) }
     );
 
     if (!response.ok) {
       const errorText = await response.text();
-
-      console.error("Wishlist removal error:", {
-        status: response.status,
-        error: errorText
-      });
+      console.error("Wishlist removal error:", errorText);
 
       return reply({
         success: false,
@@ -361,10 +334,7 @@ async function updateWishlist(request, env, remove = false) {
       }, 500);
     }
 
-    return reply({
-      success: true,
-      message: "Product removed from your wishlist."
-    });
+    return reply({ success: true, message: "Product removed from your wishlist." });
   }
 
   const listingResponse = await fetch(
@@ -374,11 +344,7 @@ async function updateWishlist(request, env, remove = false) {
 
   if (!listingResponse.ok) {
     const errorText = await listingResponse.text();
-
-    console.error("Wishlist product check error:", {
-      status: listingResponse.status,
-      error: errorText
-    });
+    console.error("Wishlist product check error:", errorText);
 
     return reply({
       success: false,
@@ -390,10 +356,7 @@ async function updateWishlist(request, env, remove = false) {
   const listings = await listingResponse.json();
 
   if (!listings.length) {
-    return reply({
-      success: false,
-      message: "This product could not be found."
-    }, 404);
+    return reply({ success: false, message: "This product could not be found." }, 404);
   }
 
   const response = await fetch(
@@ -420,13 +383,7 @@ async function updateWishlist(request, env, remove = false) {
       databaseError = { message: errorText };
     }
 
-    console.error("Wishlist save database error:", {
-      status: response.status,
-      code: databaseError.code || null,
-      message: databaseError.message || errorText,
-      details: databaseError.details || null,
-      hint: databaseError.hint || null
-    });
+    console.error("Wishlist save database error:", databaseError);
 
     return reply({
       success: false,
@@ -437,18 +394,12 @@ async function updateWishlist(request, env, remove = false) {
     }, 500);
   }
 
-  return reply({
-    success: true,
-    message: "Product saved to your wishlist."
-  });
+  return reply({ success: true, message: "Product saved to your wishlist." });
 }
 
 // --------------------------------------------------
 // P3.6: CUSTOMER PRICE-DROP ALERTS
 // --------------------------------------------------
-
-// GET /api/price-alerts
-// Customers can only view their own alerts.
 
 async function getCustomerPriceAlerts(request, env) {
   const { customer } = await getCustomer(request, env);
@@ -460,46 +411,32 @@ async function getCustomerPriceAlerts(request, env) {
 
   if (!response.ok) {
     console.error("Price alert load error:", await response.text());
-
     throw new Error("Could not load your price alerts.");
   }
 
   const alerts = await response.json();
 
   const enrichedAlerts = await Promise.all(
-    alerts.map(async (alert) => {
+    alerts.map(async alert => {
       try {
         const listingResponse = await fetch(
           `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(alert.listing_id)}&select=id,title,price,price_amount,status,image_urls`,
           { headers: dbHeaders(env) }
         );
 
-        if (!listingResponse.ok) {
-          return { ...alert, listing: null };
-        }
+        if (!listingResponse.ok) return { ...alert, listing: null };
 
         const listings = await listingResponse.json();
-
-        return {
-          ...alert,
-          listing: listings[0] || null
-        };
+        return { ...alert, listing: listings[0] || null };
       } catch (error) {
         console.error("Price alert listing lookup error:", error);
-
         return { ...alert, listing: null };
       }
     })
   );
 
-  return reply({
-    success: true,
-    alerts: enrichedAlerts
-  });
+  return reply({ success: true, alerts: enrichedAlerts });
 }
-
-// POST /api/price-alerts
-// Body: { listingId, targetPrice }
 
 async function createCustomerPriceAlert(request, env) {
   const { customer } = await getCustomer(request, env);
@@ -509,10 +446,7 @@ async function createCustomerPriceAlert(request, env) {
   const targetPrice = Number(body.targetPrice);
 
   if (!isValidUUID(listingId)) {
-    return reply({
-      success: false,
-      message: "A valid product ID is required."
-    }, 400);
+    return reply({ success: false, message: "A valid product ID is required." }, 400);
   }
 
   if (
@@ -520,10 +454,7 @@ async function createCustomerPriceAlert(request, env) {
     targetPrice <= 0 ||
     targetPrice > 1000000000000
   ) {
-    return reply({
-      success: false,
-      message: "Enter a valid target price."
-    }, 400);
+    return reply({ success: false, message: "Enter a valid target price." }, 400);
   }
 
   const listingResponse = await fetch(
@@ -533,7 +464,6 @@ async function createCustomerPriceAlert(request, env) {
 
   if (!listingResponse.ok) {
     console.error("Price alert product check error:", await listingResponse.text());
-
     throw new Error("Could not verify this product.");
   }
 
@@ -541,10 +471,7 @@ async function createCustomerPriceAlert(request, env) {
   const listing = listings[0];
 
   if (!listing) {
-    return reply({
-      success: false,
-      message: "This product could not be found."
-    }, 404);
+    return reply({ success: false, message: "This product could not be found." }, 404);
   }
 
   if (listing.status !== "available") {
@@ -572,7 +499,6 @@ async function createCustomerPriceAlert(request, env) {
     }, 400);
   }
 
-  // Avoid creating duplicate active alerts for the same customer and product.
   const existingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}&is_active=eq.true&select=id,target_price`,
     { headers: dbHeaders(env) }
@@ -580,7 +506,6 @@ async function createCustomerPriceAlert(request, env) {
 
   if (!existingResponse.ok) {
     console.error("Existing price alert lookup error:", await existingResponse.text());
-
     throw new Error("Could not check your existing price alerts.");
   }
 
@@ -597,9 +522,7 @@ async function createCustomerPriceAlert(request, env) {
     `${SUPABASE_URL}/rest/v1/customer_price_alerts`,
     {
       method: "POST",
-      headers: dbHeaders(env, {
-        Prefer: "return=representation"
-      }),
+      headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
         user_id: customer.id,
         listing_id: listingId,
@@ -611,7 +534,6 @@ async function createCustomerPriceAlert(request, env) {
 
   if (!insertResponse.ok) {
     const errorText = await insertResponse.text();
-
     console.error("Price alert creation error:", errorText);
 
     return reply({
@@ -631,62 +553,44 @@ async function createCustomerPriceAlert(request, env) {
   });
 }
 
-// POST /api/price-alerts/remove
-// Body: { alertId }
-// Only the owner can remove their alert.
-
 async function removeCustomerPriceAlert(request, env) {
   const { customer } = await getCustomer(request, env);
-
   const body = await request.json();
   const alertId = Number(body.alertId);
 
   if (!Number.isSafeInteger(alertId) || alertId <= 0) {
-    return reply({
-      success: false,
-      message: "A valid price alert ID is required."
-    }, 400);
+    return reply({ success: false, message: "A valid price alert ID is required." }, 400);
   }
 
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_price_alerts?id=eq.${encodeURIComponent(alertId)}&user_id=eq.${encodeURIComponent(customer.id)}`,
-    {
-      method: "DELETE",
-      headers: dbHeaders(env)
-    }
+    { method: "DELETE", headers: dbHeaders(env) }
   );
 
   if (!response.ok) {
     console.error("Price alert removal error:", await response.text());
-
     throw new Error("Could not remove your price alert.");
   }
 
-  return reply({
-    success: true,
-    message: "Your price alert has been removed."
-  });
-}// --------------------------------------------------
-// PROCESS PRICE ALERTS
-// Protected cron endpoint.
-// POST /api/price-alerts/process
-// Authorization: Bearer PRICE_ALERT_CRON_SECRET
+  return reply({ success: true, message: "Your price alert has been removed." });
+}
+
+// --------------------------------------------------
+// P3.6: PROCESS PRICE ALERTS
+// Uses PRICE_ALERT_SECRET from Cloudflare.
 // --------------------------------------------------
 
 async function processPriceAlerts(request, env) {
-  const secret = env.PRICE_ALERT_CRON_SECRET;
+  const secret = env.PRICE_ALERT_SECRET;
 
   if (!secret) {
-    throw new Error("PRICE_ALERT_CRON_SECRET is not configured.");
+    throw new Error("PRICE_ALERT_SECRET is not configured.");
   }
 
   const supplied = request.headers.get("Authorization") || "";
 
   if (supplied !== `Bearer ${secret}`) {
-    return reply({
-      success: false,
-      message: "Not authorized."
-    }, 401);
+    return reply({ success: false, message: "Not authorized." }, 401);
   }
 
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
@@ -698,9 +602,7 @@ async function processPriceAlerts(request, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!alertsResponse.ok) {
-    throw new Error("Could not load price alerts.");
-  }
+  if (!alertsResponse.ok) throw new Error("Could not load price alerts.");
 
   const alerts = await alertsResponse.json();
 
@@ -814,17 +716,11 @@ async function initializePayment(request, env) {
   const deliveryAddress = String(body.deliveryAddress || "").trim();
 
   if (!listingId || !customerName || !customerPhone || !deliveryAddress) {
-    return reply({
-      success: false,
-      message: "Please complete all order details."
-    }, 400);
+    return reply({ success: false, message: "Please complete all order details." }, 400);
   }
 
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-    return reply({
-      success: false,
-      message: "Quantity must be between 1 and 50."
-    }, 400);
+    return reply({ success: false, message: "Quantity must be between 1 and 50." }, 400);
   }
 
   const listingResponse = await fetch(
@@ -841,10 +737,7 @@ async function initializePayment(request, env) {
   const listing = listings[0];
 
   if (!listing) {
-    return reply({
-      success: false,
-      message: "This product is no longer available."
-    }, 404);
+    return reply({ success: false, message: "This product is no longer available." }, 404);
   }
 
   if (!["phone", "luxury", "car"].includes(listing.category)) {
@@ -854,9 +747,7 @@ async function initializePayment(request, env) {
     }, 400);
   }
 
-  const totalAmount =
-    Math.round(readPrice(listing.price) * quantity * 100) / 100;
-
+  const totalAmount = Math.round(readPrice(listing.price) * quantity * 100) / 100;
   const amountInKobo = Math.round(totalAmount * 100);
 
   if (!Number.isSafeInteger(amountInKobo) || amountInKobo <= 0) {
@@ -870,9 +761,7 @@ async function initializePayment(request, env) {
     `${SUPABASE_URL}/rest/v1/customer_orders`,
     {
       method: "POST",
-      headers: dbHeaders(env, {
-        Prefer: "return=representation"
-      }),
+      headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
         user_id: customer.id,
         order_number: orderNumber,
@@ -900,8 +789,7 @@ async function initializePayment(request, env) {
 
   if (!order) throw new Error("The order could not be saved.");
 
-  const reference = "ALAMIN_" +
-    crypto.randomUUID().replace(/-/g, "");
+  const reference = "ALAMIN_" + crypto.randomUUID().replace(/-/g, "");
 
   const paystackResponse = await fetch(
     "https://api.paystack.co/transaction/initialize",
@@ -916,10 +804,7 @@ async function initializePayment(request, env) {
         amount: amountInKobo,
         currency: "NGN",
         reference,
-        callback_url: new URL(
-          "/api/paystack/callback",
-          request.url
-        ).toString(),
+        callback_url: new URL("/api/paystack/callback", request.url).toString(),
         metadata: {
           order_id: order.id,
           order_number: orderNumber,
@@ -931,8 +816,7 @@ async function initializePayment(request, env) {
 
   const payment = await paystackResponse.json();
 
-  if (!paystackResponse.ok || !payment.status ||
-      !payment.data?.authorization_url) {
+  if (!paystackResponse.ok || !payment.status || !payment.data?.authorization_url) {
     await fetch(
       `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}`,
       {
@@ -942,9 +826,7 @@ async function initializePayment(request, env) {
       }
     );
 
-    throw new Error(
-      payment.message || "Paystack could not start payment."
-    );
+    throw new Error(payment.message || "Paystack could not start payment.");
   }
 
   const updateResponse = await fetch(
@@ -969,22 +851,12 @@ async function initializePayment(request, env) {
 
 // --------------------------------------------------
 // LOYALTY POINTS
-// Referral bonuses are handled ONLY by the database
-// trigger award_referral_rewards_after_payment().
 // --------------------------------------------------
 
-async function awardLoyalty(
-  env,
-  userId,
-  transactionId,
-  points,
-  description
-) {
+async function awardLoyalty(env, userId, transactionId, points, description) {
   const safePoints = Math.floor(Number(points));
 
-  if (!Number.isSafeInteger(safePoints) || safePoints <= 0) {
-    return;
-  }
+  if (!Number.isSafeInteger(safePoints) || safePoints <= 0) return;
 
   const orderKey = String(transactionId);
 
@@ -992,9 +864,7 @@ async function awardLoyalty(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions`,
     {
       method: "POST",
-      headers: dbHeaders(env, {
-        Prefer: "return=minimal"
-      }),
+      headers: dbHeaders(env, { Prefer: "return=minimal" }),
       body: JSON.stringify({
         user_id: userId,
         points: safePoints,
@@ -1038,9 +908,13 @@ async function processVerifiedOrder(env, order) {
       "Loyalty points for a verified purchase"
     );
   }
+}
 
-  // Referral rewards are handled by the database trigger.
-}async function verifyPayment(reference, env) {
+// --------------------------------------------------
+// PAYSTACK PAYMENT VERIFICATION
+// --------------------------------------------------
+
+async function verifyPayment(reference, env) {
   if (!env.PAYSTACK_SECRET_KEY) {
     throw new Error("PAYSTACK_SECRET_KEY is missing.");
   }
@@ -1048,9 +922,7 @@ async function processVerifiedOrder(env, order) {
   const response = await fetch(
     `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
     {
-      headers: {
-        Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`
-      }
+      headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}` }
     }
   );
 
@@ -1067,16 +939,12 @@ async function processVerifiedOrder(env, order) {
     { headers: dbHeaders(env) }
   );
 
-  if (!orderResponse.ok) {
-    throw new Error("Could not locate the order.");
-  }
+  if (!orderResponse.ok) throw new Error("Could not locate the order.");
 
   const orders = await orderResponse.json();
   const order = orders[0];
 
-  if (!order) {
-    throw new Error("No order matches this payment reference.");
-  }
+  if (!order) throw new Error("No order matches this payment reference.");
 
   const expectedKobo = Math.round(Number(order.total_amount) * 100);
 
@@ -1121,10 +989,7 @@ async function processVerifiedOrder(env, order) {
     );
 
     if (!updateResponse.ok) {
-      console.error(
-        "Payment status update error:",
-        await updateResponse.text()
-      );
+      console.error("Payment status update error:", await updateResponse.text());
       throw new Error("Could not update the verified payment.");
     }
 
@@ -1144,13 +1009,12 @@ async function processVerifiedOrder(env, order) {
   return true;
 }
 
+// --------------------------------------------------
+// REFERRALS
+// --------------------------------------------------
 
 async function getOrCreateReferral(request, env) {
-  const customer = await getCustomer(request, env);
-
-  if (!customer) {
-    return reply({ error: "Authentication required." }, 401);
-  }
+  const { customer } = await getCustomer(request, env);
 
   const lookupResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_referrals?user_id=eq.${encodeURIComponent(customer.id)}&select=referral_code`,
@@ -1164,10 +1028,7 @@ async function getOrCreateReferral(request, env) {
   const existing = await lookupResponse.json();
 
   if (existing.length > 0) {
-    return reply({
-      success: true,
-      referral_code: existing[0].referral_code
-    });
+    return reply({ success: true, referral_code: existing[0].referral_code });
   }
 
   const referralCode =
@@ -1177,10 +1038,7 @@ async function getOrCreateReferral(request, env) {
     `${SUPABASE_URL}/rest/v1/customer_referrals`,
     {
       method: "POST",
-      headers: {
-        ...dbHeaders(env),
-        Prefer: "return=representation"
-      },
+      headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
         user_id: customer.id,
         referral_code: referralCode
@@ -1198,10 +1056,7 @@ async function getOrCreateReferral(request, env) {
       const retry = await retryResponse.json();
 
       if (retry.length > 0) {
-        return reply({
-          success: true,
-          referral_code: retry[0].referral_code
-        });
+        return reply({ success: true, referral_code: retry[0].referral_code });
       }
     }
 
@@ -1216,18 +1071,11 @@ async function getOrCreateReferral(request, env) {
   });
 }
 
-
 async function claimReferral(request, env) {
-  const customer = await getCustomer(request, env);
-
-  if (!customer) {
-    return reply({ error: "Authentication required." }, 401);
-  }
-
+  const { customer } = await getCustomer(request, env);
   const body = await request.json();
-  const referralCode = String(body.referral_code || "")
-    .trim()
-    .toUpperCase();
+
+  const referralCode = String(body.referral_code || "").trim().toUpperCase();
 
   if (!referralCode) {
     return reply({ error: "Enter a referral code." }, 400);
@@ -1245,9 +1093,7 @@ async function claimReferral(request, env) {
   const referrals = await referralResponse.json();
   const referral = referrals[0];
 
-  if (!referral) {
-    return reply({ error: "Invalid referral code." }, 404);
-  }
+  if (!referral) return reply({ error: "Invalid referral code." }, 404);
 
   if (referral.user_id === customer.id) {
     return reply({ error: "You cannot use your own referral code." }, 400);
@@ -1272,10 +1118,7 @@ async function claimReferral(request, env) {
     `${SUPABASE_URL}/rest/v1/referral_rewards`,
     {
       method: "POST",
-      headers: {
-        ...dbHeaders(env),
-        Prefer: "return=representation"
-      },
+      headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
         referrer_user_id: referral.user_id,
         referred_user_id: customer.id,
@@ -1298,13 +1141,12 @@ async function claimReferral(request, env) {
   });
 }
 
+// --------------------------------------------------
+// CUSTOMER LOYALTY BALANCE
+// --------------------------------------------------
 
 async function getLoyaltyBalance(request, env) {
-  const customer = await getCustomer(request, env);
-
-  if (!customer) {
-    return reply({ error: "Authentication required." }, 401);
-  }
+  const { customer } = await getCustomer(request, env);
 
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(customer.id)}&select=id,points,description,created_at&order=created_at.desc`,
@@ -1322,26 +1164,25 @@ async function getLoyaltyBalance(request, env) {
     0
   );
 
-  return reply({
-    success: true,
-    balance,
-    transactions
-  });
+  return reply({ success: true, balance, transactions });
 }
 
+// --------------------------------------------------
+// CUSTOMER SUPPORT REPLY EMAIL
+// --------------------------------------------------
 
 async function sendSupportReplyEmail(request, env) {
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
     return reply({ error: "Email service is not configured." }, 500);
   }
 
-  const authorization = request.headers.get("Authorization");
+  const authorization = request.headers.get("Authorization") || "";
 
   if (!authorization) {
     return reply({ error: "Authentication required." }, 401);
   }
 
-  const token = authorization.replace(/^Bearer\s+/i, "");
+  const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
   const adminCheck = await fetch(
     `${SUPABASE_URL}/rest/v1/rpc/is_alamin_admin`,
@@ -1384,19 +1225,14 @@ async function sendSupportReplyEmail(request, env) {
     return reply({ error: "Invalid administrator message." }, 404);
   }
 
-  const customerEmail = await getAccountEmail(
-    supportMessage.user_id,
-    env
-  );
+  // Correct argument order: getAccountEmail(env, userId).
+  const customerEmail = await getAccountEmail(env, supportMessage.user_id);
 
-  if (!customerEmail) {
-    return reply({ error: "Customer email address not found." }, 404);
-  }
-
-  const emailResult = await sendEmail(env, {
-    to: customerEmail,
-    subject: "Reply from AL-AMIN LUXE GROUP Support",
-    html: `
+  await sendEmail(
+    env,
+    customerEmail,
+    "Reply from AL-AMIN LUXE GROUP Support",
+    `
       <div style="font-family:Arial,sans-serif;line-height:1.6">
         <h2>AL-AMIN LUXE GROUP</h2>
         <p>Our support team has replied to your message.</p>
@@ -1404,11 +1240,7 @@ async function sendSupportReplyEmail(request, env) {
         <p>Where Excellence Meets Elegance.</p>
       </div>
     `
-  });
-
-  if (!emailResult) {
-    return reply({ error: "Could not send support reply." }, 500);
-  }
+  );
 
   return reply({
     success: true,
@@ -1416,6 +1248,223 @@ async function sendSupportReplyEmail(request, env) {
   });
 }
 
+// --------------------------------------------------
+// P3.7: SMART SHOPPING ASSISTANT
+// Searches real available Supabase listings.
+// No paid AI API required.
+// --------------------------------------------------
+
+function detectAssistantCategory(value) {
+  const text = String(value || "").toLowerCase();
+
+  if (/\b(phone|phones|smartphone|smartphones|iphone|samsung)\b/.test(text)) {
+    return "phone";
+  }
+
+  if (/\b(car|cars|vehicle|vehicles|automobile|suv)\b/.test(text)) {
+    return "car";
+  }
+
+  if (/\b(property|properties|house|houses|land|real estate|apartment|rent)\b/.test(text)) {
+    return "property";
+  }
+
+  if (/\b(luxury|perfume|perfumes|watch|watches|accessory|accessories)\b/.test(text)) {
+    return "luxury";
+  }
+
+  return "";
+}
+
+function detectAssistantBudget(value) {
+  const text = String(value || "").toLowerCase();
+
+  const match = text.match(
+    /\b(?:under|below|less than|within|maximum|max|budget(?: of)?)\s*(?:₦|ngn)?\s*([\d,]+(?:\.\d+)?)\s*(million|millions|m|thousand|thousands|k)?\b/i
+  );
+
+  if (!match) return null;
+
+  const number = Number(match[1].replace(/,/g, ""));
+  const unit = String(match[2] || "").toLowerCase();
+
+  if (!Number.isFinite(number) || number <= 0) return null;
+
+  const multiplier =
+    unit === "m" || unit.startsWith("million") ? 1000000 :
+    unit === "k" || unit.startsWith("thousand") ? 1000 :
+    1;
+
+  const budget = number * multiplier;
+
+  return Number.isFinite(budget) && budget <= 1000000000000
+    ? budget
+    : null;
+}
+
+async function smartShoppingSearch(request, env) {
+  const body = await request.json();
+
+  const query = String(body.query || body.message || "")
+    .trim()
+    .slice(0, 160);
+
+  const requestedCategory = String(body.category || "").toLowerCase().trim();
+  const allowedCategories = ["car", "phone", "property", "luxury"];
+
+  let category = requestedCategory || detectAssistantCategory(query);
+
+  if (category && !allowedCategories.includes(category)) {
+    return reply({
+      success: false,
+      message: "Please choose cars, phones, properties or luxury products."
+    }, 400);
+  }
+
+  let maxBudget = null;
+
+  if (body.maxBudget !== undefined && body.maxBudget !== null && body.maxBudget !== "") {
+    maxBudget = Number(body.maxBudget);
+
+    if (
+      !Number.isFinite(maxBudget) ||
+      maxBudget <= 0 ||
+      maxBudget > 1000000000000
+    ) {
+      return reply({
+        success: false,
+        message: "Please enter a valid maximum budget."
+      }, 400);
+    }
+  } else {
+    maxBudget = detectAssistantBudget(query);
+  }
+
+  if (!query && !category) {
+    return reply({
+      success: false,
+      message: "Tell me what product you are looking for."
+    }, 400);
+  }
+
+  const params = new URLSearchParams();
+
+  params.set("status", "eq.available");
+  params.set(
+    "select",
+    "id,title,price,price_amount,category,description,location,condition,image_urls"
+  );
+  params.set("limit", "100");
+
+  if (category) {
+    params.set("category", `eq.${category}`);
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/listings?${params.toString()}`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!response.ok) {
+    console.error("Smart shopping search error:", await response.text());
+    throw new Error("The product catalogue could not be searched.");
+  }
+
+  const listings = await response.json();
+
+  const ignoredWords = new Set([
+    "i", "me", "my", "a", "an", "the", "for", "and", "or",
+    "please", "want", "need", "looking", "find", "show",
+    "get", "buy", "with", "under", "below", "less", "than",
+    "within", "budget", "maximum", "max", "of", "ngn",
+    "million", "millions", "thousand", "thousands"
+  ]);
+
+  const words = query
+    .toLowerCase()
+    .replace(/[₦,]/g, " ")
+    .split(/[^a-z0-9]+/)
+    .filter(word =>
+      word.length > 1 &&
+      !ignoredWords.has(word) &&
+      !/^\d+$/.test(word)
+    );
+
+  const matches = [];
+
+  for (const listing of listings) {
+    let price;
+
+    try {
+      price = getListingPrice(listing);
+    } catch {
+      continue;
+    }
+
+    if (maxBudget !== null && price > maxBudget) continue;
+
+    const searchableText = [
+      listing.title,
+      listing.description,
+      listing.category,
+      listing.location,
+      listing.condition
+    ].join(" ").toLowerCase();
+
+    let score = 0;
+
+    for (const word of words) {
+      if (String(listing.title || "").toLowerCase().includes(word)) {
+        score += 4;
+      } else if (searchableText.includes(word)) {
+        score += 1;
+      }
+    }
+
+    if (words.length && score === 0) continue;
+
+    matches.push({
+      id: listing.id,
+      title: listing.title,
+      price: listing.price,
+      price_amount: listing.price_amount ?? null,
+      category: listing.category,
+      description: listing.description,
+      location: listing.location,
+      condition: listing.condition,
+      image_urls: Array.isArray(listing.image_urls) ? listing.image_urls : [],
+      _score: score,
+      _numericPrice: price
+    });
+  }
+
+  matches.sort((a, b) =>
+    b._score - a._score || a._numericPrice - b._numericPrice
+  );
+
+  const results = matches.slice(0, 12).map(item => {
+    const { _score, _numericPrice, ...publicListing } = item;
+    return publicListing;
+  });
+
+  return reply({
+    success: true,
+    assistant: "AL-AMIN LUXE Shopping Assistant",
+    message: results.length
+      ? `I found ${results.length} matching available product(s).`
+      : "I couldn't find an available product matching those details. Try another category or budget.",
+    filters: {
+      category: category || null,
+      maxBudget
+    },
+    count: results.length,
+    results
+  });
+}
+
+// --------------------------------------------------
+// MAIN WORKER ROUTES
+// --------------------------------------------------
 
 export default {
   async fetch(request, env) {
@@ -1464,7 +1513,7 @@ export default {
       }
 
       if (path === "/api/orders/status-email" && method === "POST") {
-        return await sendOrderStatusEmail(request, env);
+        return await sendOrderStatusEmailWebhook(request, env);
       }
 
       if (path === "/api/wishlist" && method === "GET") {
@@ -1513,6 +1562,11 @@ export default {
 
       if (path === "/api/loyalty/balance" && method === "GET") {
         return await getLoyaltyBalance(request, env);
+      }
+
+      // P3.7 Smart Shopping Assistant
+      if (path === "/api/assistant/search" && method === "POST") {
+        return await smartShoppingSearch(request, env);
       }
 
       if (path.startsWith("/api/")) {
