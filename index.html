@@ -17,17 +17,10 @@
 
 <style>
 :root{
-  --navy:#172b38;
-  --navy2:#203d50;
-  --blue:#315a70;
-  --gold:#b99a59;
-  --gold-light:#e5d4ad;
-  --bg:#f5f7f9;
-  --white:#fff;
-  --text:#24343e;
-  --muted:#71808a;
-  --border:#e6ebef;
-  --green:#176b50;
+  --navy:#172b38;--navy2:#203d50;--blue:#315a70;
+  --gold:#b99a59;--gold-light:#e5d4ad;
+  --bg:#f5f7f9;--white:#fff;--text:#24343e;
+  --muted:#71808a;--border:#e6ebef;--green:#176b50;
   --shadow:0 15px 40px rgba(23,43,56,.09);
 }
 *{box-sizing:border-box}
@@ -43,25 +36,21 @@ img{max-width:100%}
 button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(1200px,90%);margin:auto}
 
-/* Top information bar */
 .topbar{
-  background:var(--navy);color:#e7edf1;
-  padding:8px 5%;font-size:12px;
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--navy);color:#e7edf1;padding:8px 5%;
+  font-size:12px;display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
 }
 .topbar strong{color:#fff}
 
-/* Header */
 header{
   position:sticky;top:0;z-index:1000;
   background:rgba(255,255,255,.97);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
 }
 .header-inner{
-  width:min(1250px,92%);margin:auto;
-  min-height:79px;display:flex;align-items:center;
-  justify-content:space-between;gap:22px;
+  width:min(1250px,92%);margin:auto;min-height:79px;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
 }
 .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
 .brand img{width:48px;height:48px;object-fit:contain;border-radius:8px}
@@ -76,37 +65,51 @@ header{
 nav{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:700;color:#40525e}
 nav a{transition:.2s}
 nav a:hover{color:var(--gold)}
-.header-actions{display:flex;align-items:center;gap:10px}
-.header-account{
-  border:1px solid var(--border);background:#fff;
-  color:var(--navy);padding:10px 15px;border-radius:7px;
-  font-size:12px;font-weight:800;cursor:pointer;
+.header-actions{display:flex;align-items:center;gap:9px}
+.header-account,.install-button{
+  border:1px solid var(--border);background:#fff;color:var(--navy);
+  padding:10px 13px;border-radius:7px;font-size:12px;
+  font-weight:800;cursor:pointer;
 }
-.header-account:hover{border-color:var(--gold);color:var(--gold)}
+.header-account:hover,.install-button:hover{
+  border-color:var(--gold);color:var(--gold)
+}
+.install-button{
+  background:var(--navy);color:#fff;border-color:var(--navy);
+}
+.install-button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.install-button[hidden]{display:none}
 .menu-toggle{
-  display:none;background:var(--navy);color:#fff;
-  border:0;border-radius:7px;padding:10px 13px;
-  font-size:19px;cursor:pointer;
+  display:none;background:var(--navy);color:#fff;border:0;
+  border-radius:7px;padding:10px 13px;font-size:19px;cursor:pointer;
 }
 
-/* Hero */
+/* Installation message */
+.install-message{
+  display:none;background:#fff;border-bottom:1px solid var(--border);
+  padding:13px 5%;text-align:center;font-size:13px;color:var(--navy);
+}
+.install-message.show{display:block}
+.install-message button{
+  margin-left:8px;border:0;background:none;color:var(--blue);
+  font-weight:800;text-decoration:underline;cursor:pointer;
+}
+
 .hero{
-  position:relative;min-height:590px;
-  display:flex;align-items:center;overflow:hidden;
-  background:
-    linear-gradient(90deg,rgba(12,27,37,.94),rgba(12,27,37,.76) 48%,rgba(12,27,37,.26)),
-    url("assets/hero-concept.png") center/cover no-repeat;
+  position:relative;min-height:590px;display:flex;align-items:center;
+  overflow:hidden;
+  background:linear-gradient(90deg,rgba(12,27,37,.94),rgba(12,27,37,.76) 48%,rgba(12,27,37,.26)),
+  url("assets/hero-concept.png") center/cover no-repeat;
 }
 .hero-inner{width:min(1200px,90%);margin:auto;padding:85px 0;position:relative;z-index:1}
 .hero-copy{max-width:690px}
 .eyebrow{
-  color:var(--gold-light);font-size:11px;
-  letter-spacing:3px;font-weight:900;text-transform:uppercase;
+  color:var(--gold-light);font-size:11px;letter-spacing:3px;
+  font-weight:900;text-transform:uppercase;
 }
 .hero h1{
-  color:#fff;font-size:clamp(42px,7vw,76px);
-  line-height:1.04;letter-spacing:-2px;
-  margin:19px 0 16px;font-weight:900;
+  color:#fff;font-size:clamp(42px,7vw,76px);line-height:1.04;
+  letter-spacing:-2px;margin:19px 0 16px;font-weight:900;
 }
 .hero h1 span{color:var(--gold-light)}
 .hero p{color:#e3e9ed;font-size:17px;max-width:570px;line-height:1.9}
@@ -124,7 +127,6 @@ nav a:hover{color:var(--gold)}
 .btn-outline:hover{background:#fff;color:var(--navy)}
 .hero-caption{margin-top:28px;color:#d5dfe4;font-size:11px;letter-spacing:2px;font-weight:800}
 
-/* Trust strip */
 .trust-strip{background:#fff;border-bottom:1px solid var(--border)}
 .trust-inner{
   width:min(1150px,90%);margin:auto;padding:22px 0;
@@ -133,7 +135,6 @@ nav a:hover{color:var(--gold)}
 .trust-item{text-align:center;color:var(--muted);font-size:12px}
 .trust-item strong{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
 
-/* Sections */
 section{padding:76px 0}
 .section-heading{text-align:center;max-width:700px;margin:0 auto 38px}
 .section-heading .eyebrow{color:var(--gold);letter-spacing:2px}
@@ -143,18 +144,15 @@ section{padding:76px 0}
 }
 .section-heading p{color:var(--muted);font-size:14px;margin:0}
 
-/* Categories */
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .category-card{
-  background:#fff;border:1px solid var(--border);
-  border-radius:12px;overflow:hidden;transition:.25s;
-  box-shadow:0 5px 20px rgba(23,43,56,.035);
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;transition:.25s;box-shadow:0 5px 20px rgba(23,43,56,.035);
 }
 .category-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .category-image{height:190px;overflow:hidden;background:#e9eef1}
 .category-image img{
-  width:100%;height:100%;object-fit:cover;
-  display:block;transition:transform .4s
+  width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s
 }
 .category-card:hover .category-image img{transform:scale(1.06)}
 .category-info{padding:19px}
@@ -162,7 +160,6 @@ section{padding:76px 0}
 .category-info p{font-size:13px;color:var(--muted);min-height:62px;margin:0 0 15px}
 .category-link{color:var(--blue);font-size:12px;font-weight:900}
 
-/* Experience showcase */
 .showcase{background:#fff}
 .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .showcase-card{
@@ -170,39 +167,29 @@ section{padding:76px 0}
   min-height:280px;background:#e9eef1
 }
 .showcase-card img{
-  position:absolute;width:100%;height:100%;
-  object-fit:cover;transition:transform .5s
+  position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .5s
 }
 .showcase-card:hover img{transform:scale(1.06)}
 .showcase-overlay{
   position:absolute;inset:0;
   background:linear-gradient(0deg,rgba(12,27,37,.88),transparent 75%);
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:22px;color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;
 }
 .showcase-overlay h3{margin:0;font-size:21px}
 .showcase-overlay p{margin:4px 0 0;font-size:12px;color:#e1e8eb}
 
-/* Brand statement */
-.brand-statement{
-  background:#f5f7f9;text-align:center;
-}
+.brand-statement{background:#f5f7f9;text-align:center}
 .statement-card{
-  width:min(850px,90%);margin:auto;background:#fff;
-  border:1px solid var(--border);border-radius:14px;
-  padding:42px 30px;box-shadow:0 8px 30px rgba(23,43,56,.04);
+  width:min(850px,90%);margin:auto;background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:42px 30px;box-shadow:0 8px 30px rgba(23,43,56,.04);
 }
 .statement-card .eyebrow{color:var(--gold)}
 .statement-card h2{
   color:var(--navy);font-size:clamp(25px,4vw,36px);
   line-height:1.25;margin:12px 0;
 }
-.statement-card p{
-  color:var(--muted);max-width:650px;
-  margin:0 auto;font-size:14px;
-}
+.statement-card p{color:var(--muted);max-width:650px;margin:0 auto;font-size:14px}
 
-/* How it works */
 .how-section{background:#eaf0f3}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .step{
@@ -213,7 +200,6 @@ section{padding:76px 0}
 .step h3{font-size:15px;color:var(--navy);margin:5px 0}
 .step p{font-size:12px;color:var(--muted);margin:0}
 
-/* Contact */
 .contact-section{
   background:linear-gradient(120deg,#172b38,#27495d);
   text-align:center;padding:75px 5%;
@@ -223,11 +209,10 @@ section{padding:76px 0}
 .contact-section .btn{margin:5px}
 .contact-number{color:#e5d4ad;font-size:13px;margin-top:13px}
 
-/* Footer */
 footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
 .footer-inner{
-  width:min(1200px,100%);margin:auto;
-  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  width:min(1200px,100%);margin:auto;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
 .footer-brand{font-size:16px;font-weight:900;color:#fff}
 .footer-brand small{display:block;font-size:10px;color:var(--gold-light);letter-spacing:1px}
@@ -238,7 +223,6 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
   display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 
-/* Floating WhatsApp */
 .wa-float{
   position:fixed;right:17px;bottom:17px;z-index:200;
   background:var(--green);color:#fff;padding:13px 17px;
@@ -247,17 +231,15 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
 }
 .wa-float:hover{filter:brightness(1.1)}
 
-/* Login modal */
 #alamin-auth{
   display:none;position:fixed;inset:0;z-index:9999;
   background:rgba(8,20,29,.75);backdrop-filter:blur(5px);
   align-items:center;justify-content:center;padding:18px;
 }
 #alamin-auth-box{
-  background:#fff;color:var(--navy);padding:27px;
-  border-radius:15px;width:100%;max-width:410px;
-  position:relative;box-shadow:0 25px 80px rgba(0,0,0,.25);
-  max-height:90vh;overflow-y:auto;
+  background:#fff;color:var(--navy);padding:27px;border-radius:15px;
+  width:100%;max-width:410px;position:relative;
+  box-shadow:0 25px 80px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto;
 }
 .auth-brand{text-align:center;margin-bottom:20px}
 .auth-brand img{width:58px;height:58px;object-fit:contain}
@@ -272,20 +254,15 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
 }
 #alamin-auth-box button{
   width:100%;padding:13px;margin-top:9px;border:0;
-  border-radius:7px;background:var(--navy);
-  color:#fff;font-weight:800;cursor:pointer;
+  border-radius:7px;background:var(--navy);color:#fff;
+  font-weight:800;cursor:pointer;
 }
 #alamin-auth-box button:hover{filter:brightness(1.12)}
 #alamin-auth-box .google{background:#f0e8d8;color:var(--navy)}
 #alamin-auth-box .close{background:#edf1f4;color:var(--navy)}
-#alamin-auth-message{
-  font-size:12px;margin-top:12px;color:var(--blue);text-align:center
-}
-a:focus-visible,button:focus-visible{
-  outline:3px solid #4b8b9f;outline-offset:3px
-}
+#alamin-auth-message{font-size:12px;margin-top:12px;color:var(--blue);text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3px}
 
-/* Responsive */
 @media(max-width:950px){
   nav{gap:13px;font-size:12px}
   .categories{grid-template-columns:repeat(2,1fr)}
@@ -310,7 +287,8 @@ a:focus-visible,button:focus-visible{
   .topbar{font-size:10px}
   .brand img{width:41px;height:41px}
   .brand-text{font-size:14px}
-  .header-account{padding:9px 10px;font-size:11px}
+  .header-account,.install-button{padding:9px 10px;font-size:10px}
+  .header-actions{gap:5px}
   .hero{min-height:480px}
   .hero h1{font-size:43px;letter-spacing:-1.5px}
   .hero p{font-size:14px}
@@ -328,6 +306,8 @@ a:focus-visible,button:focus-visible{
 }
 @media(max-width:350px){
   .steps{grid-template-columns:1fr}
+  .brand-text{font-size:12px}
+  .header-account,.install-button{padding:8px;font-size:9px}
 }
 </style>
 </head>
@@ -363,12 +343,20 @@ a:focus-visible,button:focus-visible{
     </nav>
 
     <div class="header-actions">
-      <button class="header-account" id="alamin-account-btn">
+      <button class="install-button" id="install-app-btn" type="button">
+        Install App
+      </button>
+      <button class="header-account" id="alamin-account-btn" type="button">
         My Account / Login
       </button>
     </div>
   </div>
 </header>
+
+<div class="install-message" id="install-message" role="status" aria-live="polite">
+  <span id="install-message-text"></span>
+  <button type="button" id="install-message-close">Dismiss</button>
+</div>
 
 <main>
 
@@ -395,22 +383,10 @@ a:focus-visible,button:focus-visible{
 
 <div class="trust-strip">
   <div class="trust-inner">
-    <div class="trust-item">
-      <strong>Quality Choices</strong>
-      Explore our collections
-    </div>
-    <div class="trust-item">
-      <strong>Direct Enquiries</strong>
-      Speak with our team
-    </div>
-    <div class="trust-item">
-      <strong>Customer Focus</strong>
-      Service that matters
-    </div>
-    <div class="trust-item">
-      <strong>One Destination</strong>
-      Multiple categories
-    </div>
+    <div class="trust-item"><strong>Quality Choices</strong>Explore our collections</div>
+    <div class="trust-item"><strong>Direct Enquiries</strong>Speak with our team</div>
+    <div class="trust-item"><strong>Customer Focus</strong>Service that matters</div>
+    <div class="trust-item"><strong>One Destination</strong>Multiple categories</div>
   </div>
 </div>
 
@@ -419,25 +395,19 @@ a:focus-visible,button:focus-visible{
     <div class="section-heading">
       <div class="eyebrow">EXPLORE OUR WORLD</div>
       <h2>Discover Our Collections</h2>
-      <p>
-        Explore our four business categories and find what you are looking for.
-      </p>
+      <p>Explore our four business categories and find what you are looking for.</p>
     </div>
 
     <div class="categories">
-
       <article class="category-card">
         <a href="cars.html">
           <div class="category-image">
-            <img
-              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
               alt="Luxury vehicle" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Automobiles</h3>
-            <p>
-              Discover available vehicles and enquire about your preferred model.
-            </p>
+            <p>Discover available vehicles and enquire about your preferred model.</p>
             <span class="category-link">EXPLORE CARS →</span>
           </div>
         </a>
@@ -446,15 +416,12 @@ a:focus-visible,button:focus-visible{
       <article class="category-card">
         <a href="phones.html">
           <div class="category-image">
-            <img
-              src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
               alt="Smartphone" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Smartphones</h3>
-            <p>
-              Explore new and fairly used smartphones from different brands.
-            </p>
+            <p>Explore new and fairly used smartphones from different brands.</p>
             <span class="category-link">EXPLORE PHONES →</span>
           </div>
         </a>
@@ -463,15 +430,12 @@ a:focus-visible,button:focus-visible{
       <article class="category-card">
         <a href="real-estate.html">
           <div class="category-image">
-            <img
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
               alt="Modern property" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Real Estate</h3>
-            <p>
-              Explore houses and land available for sale or rent.
-            </p>
+            <p>Explore houses and land available for sale or rent.</p>
             <span class="category-link">EXPLORE PROPERTY →</span>
           </div>
         </a>
@@ -480,20 +444,16 @@ a:focus-visible,button:focus-visible{
       <article class="category-card">
         <a href="luxury.html">
           <div class="category-image">
-            <img
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
               alt="Elegant luxury wristwatch" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Luxury & Accessories</h3>
-            <p>
-              Discover elegant accessories and selected lifestyle products.
-            </p>
+            <p>Discover elegant accessories and selected lifestyle products.</p>
             <span class="category-link">EXPLORE LUXURY →</span>
           </div>
         </a>
       </article>
-
     </div>
   </div>
 </section>
@@ -503,15 +463,12 @@ a:focus-visible,button:focus-visible{
     <div class="section-heading">
       <div class="eyebrow">THE AL-AMIN EXPERIENCE</div>
       <h2>More Than Just Shopping</h2>
-      <p>
-        A growing destination for products, property and lifestyle services.
-      </p>
+      <p>A growing destination for products, property and lifestyle services.</p>
     </div>
 
     <div class="showcase-grid">
       <a class="showcase-card" href="luxury.html">
-        <img
-          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
           alt="Fashion and accessories" loading="lazy">
         <div class="showcase-overlay">
           <h3>Style & Elegance</h3>
@@ -520,8 +477,7 @@ a:focus-visible,button:focus-visible{
       </a>
 
       <a class="showcase-card" href="cars.html">
-        <img
-          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
           alt="Premium automobile" loading="lazy">
         <div class="showcase-overlay">
           <h3>Automotive Lifestyle</h3>
@@ -530,8 +486,7 @@ a:focus-visible,button:focus-visible{
       </a>
 
       <a class="showcase-card" href="real-estate.html">
-        <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
           alt="Beautiful residential interior" loading="lazy">
         <div class="showcase-overlay">
           <h3>Property & Living</h3>
@@ -562,28 +517,11 @@ a:focus-visible,button:focus-visible{
       <h2>Your Journey Starts Here</h2>
       <p>Four simple steps to get started with us.</p>
     </div>
-
     <div class="steps">
-      <div class="step">
-        <div class="step-number">01</div>
-        <h3>Discover</h3>
-        <p>Explore our different collections.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">02</div>
-        <h3>Choose</h3>
-        <p>Find a product or property you like.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">03</div>
-        <h3>Enquire</h3>
-        <p>Ask us about availability and details.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">04</div>
-        <h3>Connect</h3>
-        <p>Continue directly with our team.</p>
-      </div>
+      <div class="step"><div class="step-number">01</div><h3>Discover</h3><p>Explore our different collections.</p></div>
+      <div class="step"><div class="step-number">02</div><h3>Choose</h3><p>Find a product or property you like.</p></div>
+      <div class="step"><div class="step-number">03</div><h3>Enquire</h3><p>Ask us about availability and details.</p></div>
+      <div class="step"><div class="step-number">04</div><h3>Connect</h3><p>Continue directly with our team.</p></div>
     </div>
   </div>
 </section>
@@ -591,9 +529,7 @@ a:focus-visible,button:focus-visible{
 <section class="contact-section" id="contact">
   <div class="eyebrow">WE ARE READY TO HELP</div>
   <h2>Let's Make Something Happen.</h2>
-  <p>
-    Tell us what you are looking for. Our team is ready to receive your enquiry.
-  </p>
+  <p>Tell us what you are looking for. Our team is ready to receive your enquiry.</p>
   <a class="btn btn-gold"
     href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
     Chat With Us on WhatsApp
@@ -609,7 +545,6 @@ a:focus-visible,button:focus-visible{
       AL-AMIN LUXE GROUP
       <small>WHERE EXCELLENCE MEETS ELEGANCE</small>
     </div>
-
     <div class="footer-links">
       <a href="cars.html">Cars</a>
       <a href="phones.html">Phones</a>
@@ -619,11 +554,8 @@ a:focus-visible,button:focus-visible{
       <a href="#contact">Contact</a>
     </div>
   </div>
-
   <div class="footer-bottom">
-    <span>
-      © <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.
-    </span>
+    <span>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</span>
     <span>Built with excellence.</span>
   </div>
 </footer>
@@ -646,10 +578,7 @@ const mainNav = document.getElementById("main-nav");
 menuToggle.addEventListener("click", () => {
   const isOpen = mainNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded",String(isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation" : "Open navigation"
-  );
+  menuToggle.setAttribute("aria-label",isOpen ? "Close navigation" : "Open navigation");
   menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
@@ -661,9 +590,89 @@ mainNav.querySelectorAll("a").forEach(link => {
     menuToggle.textContent = "☰";
   });
 });
-</script>
 
-<script>
+/* PWA installation */
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById("install-app-btn");
+const installMessage = document.getElementById("install-message");
+const installMessageText = document.getElementById("install-message-text");
+
+function showInstallMessage(message) {
+  installMessageText.textContent = message;
+  installMessage.classList.add("show");
+}
+
+document.getElementById("install-message-close").addEventListener("click",() => {
+  installMessage.classList.remove("show");
+});
+
+function isAppInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+}
+
+function updateInstallButton() {
+  if (isAppInstalled()) {
+    installButton.textContent = "App Installed";
+    installButton.disabled = true;
+    installButton.hidden = false;
+  }
+}
+
+window.addEventListener("beforeinstallprompt",event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+  installButton.disabled = false;
+  installButton.textContent = "Install App";
+});
+
+installButton.addEventListener("click",async () => {
+  if (isAppInstalled()) {
+    showInstallMessage("AL-AMIN LUXE GROUP is already installed on this device.");
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+
+    if (choice && choice.outcome === "accepted") {
+      showInstallMessage("Installation accepted. Your app is being added to your device.");
+    } else {
+      showInstallMessage("Installation was cancelled. You can install the app later.");
+    }
+
+    installButton.textContent = "Install App";
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    showInstallMessage(
+      "On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen."
+    );
+  } else {
+    showInstallMessage(
+      "If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS."
+    );
+  }
+});
+
+window.addEventListener("appinstalled",() => {
+  deferredInstallPrompt = null;
+  installButton.textContent = "App Installed";
+  installButton.disabled = true;
+  showInstallMessage("AL-AMIN LUXE GROUP has been installed successfully.");
+});
+
+updateInstallButton();
+
+/* Service worker */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load",() => {
     navigator.serviceWorker.register("/service-worker.js")
@@ -692,9 +701,7 @@ if ("serviceWorker" in navigator) {
 
     <button id="alamin-signup" type="button">Create Account</button>
     <button id="alamin-login" type="button">Login</button>
-    <button id="alamin-google" class="google" type="button">
-      Continue with Google
-    </button>
+    <button id="alamin-google" class="google" type="button">Continue with Google</button>
     <button id="alamin-close" class="close" type="button">Close</button>
 
     <p id="alamin-auth-message" aria-live="polite"></p>
@@ -869,8 +876,7 @@ if ("serviceWorker" in navigator) {
       }
 
       if (data.session) {
-        message.textContent =
-          "Account created! Taking you to your account...";
+        message.textContent = "Account created! Taking you to your account...";
         window.location.replace(getReturnTo());
         return;
       }
