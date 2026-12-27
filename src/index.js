@@ -3,6 +3,7 @@
 // Secure backend: Paystack, Resend, Referrals,
 // Loyalty Points, Price Alerts and Customer Support.
 // P3: Automatic payment and order status emails.
+// P3.5: Customer Wishlist.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -257,6 +258,111 @@ async function sendOrderStatusEmailWebhook(request, env) {
   return reply({
     success: true,
     message: "Order status email sent."
+  });
+}
+
+// --------------------------------------------------
+// P3.5: CUSTOMER WISHLIST
+// --------------------------------------------------
+
+async function getWishlist(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${encodeURIComponent(customer.id)}&select=id,listing_id,created_at,listing:listings!customer_wishlist_listing_fkey(id,title,price,category,status,description,location,condition,image_urls)&order=created_at.desc`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!response.ok) {
+    console.error("Wishlist load error:", await response.text());
+    throw new Error("Could not load your wishlist.");
+  }
+
+  const items = await response.json();
+
+  return reply({
+    success: true,
+    wishlist: items
+  });
+}
+
+async function updateWishlist(request, env, remove = false) {
+  const { customer } = await getCustomer(request, env);
+  const body = await request.json();
+
+  const listingId = String(body.listingId || "").trim();
+
+  const uuidPattern =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  if (!uuidPattern.test(listingId)) {
+    return reply({
+      success: false,
+      message: "A valid product ID is required."
+    }, 400);
+  }
+
+  if (remove) {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}`,
+      {
+        method: "DELETE",
+        headers: dbHeaders(env)
+      }
+    );
+
+    if (!response.ok) {
+      console.error("Wishlist removal error:", await response.text());
+      throw new Error("Could not remove this product.");
+    }
+
+    return reply({
+      success: true,
+      message: "Product removed from your wishlist."
+    });
+  }
+
+  const listingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&select=id`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!listingResponse.ok) {
+    console.error("Wishlist product check error:", await listingResponse.text());
+    throw new Error("Could not verify this product.");
+  }
+
+  const listings = await listingResponse.json();
+
+  if (!listings.length) {
+    return reply({
+      success: false,
+      message: "This product could not be found."
+    }, 404);
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_wishlist`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "resolution=ignore-duplicates,return=minimal"
+      }),
+      body: JSON.stringify({
+        user_id: customer.id,
+        listing_id: listingId
+      })
+    }
+  );
+
+  if (!response.ok) {
+    console.error("Wishlist save error:", await response.text());
+    throw new Error("Could not save this product.");
+  }
+
+  return reply({
+    success: true,
+    message: "Product saved to your wishlist."
   });
 }
 
@@ -1173,6 +1279,19 @@ export default {
 
       if (path === "/api/orders/status-email" && method === "POST") {
         return await sendOrderStatusEmailWebhook(request, env);
+      }
+
+      // P3.5: Customer wishlist routes.
+      if (path === "/api/wishlist" && method === "GET") {
+        return await getWishlist(request, env);
+      }
+
+      if (path === "/api/wishlist" && method === "POST") {
+        return await updateWishlist(request, env);
+      }
+
+      if (path === "/api/wishlist/remove" && method === "POST") {
+        return await updateWishlist(request, env, true);
       }
 
       if (path === "/api/support/reply-email" && method === "POST") {
