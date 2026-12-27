@@ -4,6 +4,7 @@
 // Loyalty Points, Price Alerts and Customer Support.
 // P3: Automatic payment and order status emails.
 // P3.5: Customer Wishlist.
+// P3.6: Customer Price-Drop Alerts.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -66,6 +67,29 @@ function readPrice(price) {
   }
 
   return amount;
+}
+
+// Use the numeric database price whenever available.
+// Fall back to the displayed text price for older listings.
+function getListingPrice(listing) {
+  const numericPrice = Number(listing?.price_amount);
+
+  if (
+    listing?.price_amount !== null &&
+    listing?.price_amount !== undefined &&
+    Number.isFinite(numericPrice) &&
+    numericPrice > 0
+  ) {
+    return numericPrice;
+  }
+
+  return readPrice(listing?.price);
+}
+
+function isValidUUID(value) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    String(value || "")
+  );
 }
 
 function escapeHtml(value) {
@@ -305,10 +329,7 @@ async function updateWishlist(request, env, remove = false) {
   const body = await request.json();
   const listingId = String(body.listingId || "").trim();
 
-  const uuidPattern =
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-  if (!uuidPattern.test(listingId)) {
+  if (!isValidUUID(listingId)) {
     return reply({
       success: false,
       message: "A valid product ID is required."
@@ -348,7 +369,6 @@ async function updateWishlist(request, env, remove = false) {
     });
   }
 
-  // Confirm that the product exists.
   const listingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/listings?id=eq.${productId}&select=id`,
     { headers: dbHeaders(env) }
@@ -378,7 +398,6 @@ async function updateWishlist(request, env, remove = false) {
     }, 404);
   }
 
-  // Save the wishlist entry.
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_wishlist?on_conflict=user_id,listing_id`,
     {
@@ -423,6 +442,361 @@ async function updateWishlist(request, env, remove = false) {
   return reply({
     success: true,
     message: "Product saved to your wishlist."
+  });
+}
+
+// --------------------------------------------------
+// P3.6: CUSTOMER PRICE-DROP ALERTS
+// --------------------------------------------------
+
+// GET /api/price-alerts
+// Customers can only view their own alerts.
+
+async function getCustomerPriceAlerts(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&select=id,user_id,listing_id,target_price,is_active,created_at,last_notified_at&order=created_at.desc`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!response.ok) {
+    console.error("Price alert load error:", await response.text());
+
+    throw new Error("Could not load your price alerts.");
+  }
+
+  const alerts = await response.json();
+
+  const enrichedAlerts = await Promise.all(
+    alerts.map(async (alert) => {
+      try {
+        const listingResponse = await fetch(
+          `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(alert.listing_id)}&select=id,title,price,price_amount,status,image_urls`,
+          { headers: dbHeaders(env) }
+        );
+
+        if (!listingResponse.ok) {
+          return { ...alert, listing: null };
+        }
+
+        const listings = await listingResponse.json();
+
+        return {
+          ...alert,
+          listing: listings[0] || null
+        };
+      } catch (error) {
+        console.error("Price alert listing lookup error:", error);
+
+        return { ...alert, listing: null };
+      }
+    })
+  );
+
+  return reply({
+    success: true,
+    alerts: enrichedAlerts
+  });
+}
+
+// POST /api/price-alerts
+// Body: { listingId, targetPrice }
+
+async function createCustomerPriceAlert(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const body = await request.json();
+
+  const listingId = String(body.listingId || "").trim();
+  const targetPrice = Number(body.targetPrice);
+
+  if (!isValidUUID(listingId)) {
+    return reply({
+      success: false,
+      message: "A valid product ID is required."
+    }, 400);
+  }
+
+  if (
+    !Number.isFinite(targetPrice) ||
+    targetPrice <= 0 ||
+    targetPrice > 1000000000000
+  ) {
+    return reply({
+      success: false,
+      message: "Enter a valid target price."
+    }, 400);
+  }
+
+  const listingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&select=id,title,price,price_amount,status`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!listingResponse.ok) {
+    console.error("Price alert product check error:", await listingResponse.text());
+
+    throw new Error("Could not verify this product.");
+  }
+
+  const listings = await listingResponse.json();
+  const listing = listings[0];
+
+  if (!listing) {
+    return reply({
+      success: false,
+      message: "This product could not be found."
+    }, 404);
+  }
+
+  if (listing.status !== "available") {
+    return reply({
+      success: false,
+      message: "Price alerts are only available for products currently available."
+    }, 400);
+  }
+
+  let currentPrice;
+
+  try {
+    currentPrice = getListingPrice(listing);
+  } catch {
+    return reply({
+      success: false,
+      message: "This product does not have a valid price for alerts."
+    }, 400);
+  }
+
+  if (targetPrice >= currentPrice) {
+    return reply({
+      success: false,
+      message: "Your target price must be lower than the current product price."
+    }, 400);
+  }
+
+  // Avoid creating duplicate active alerts for the same customer and product.
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}&is_active=eq.true&select=id,target_price`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!existingResponse.ok) {
+    console.error("Existing price alert lookup error:", await existingResponse.text());
+
+    throw new Error("Could not check your existing price alerts.");
+  }
+
+  const existingAlerts = await existingResponse.json();
+
+  if (existingAlerts.length) {
+    return reply({
+      success: false,
+      message: "You already have an active price alert for this product. Remove it first if you want to set a different target price."
+    }, 409);
+  }
+
+  const insertResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "return=representation"
+      }),
+      body: JSON.stringify({
+        user_id: customer.id,
+        listing_id: listingId,
+        target_price: targetPrice,
+        is_active: true
+      })
+    }
+  );
+
+  if (!insertResponse.ok) {
+    const errorText = await insertResponse.text();
+
+    console.error("Price alert creation error:", errorText);
+
+    return reply({
+      success: false,
+      message: "Could not save your price alert.",
+      details: errorText.slice(0, 500)
+    }, 500);
+  }
+
+  const savedAlerts = await insertResponse.json();
+
+  return reply({
+    success: true,
+    message: "Your price-drop alert has been created.",
+    alert: savedAlerts[0] || null,
+    current_price: currentPrice
+  });
+}
+
+// POST /api/price-alerts/remove
+// Body: { alertId }
+// Only the owner can remove their alert.
+
+async function removeCustomerPriceAlert(request, env) {
+  const { customer } = await getCustomer(request, env);
+
+  const body = await request.json();
+  const alertId = Number(body.alertId);
+
+  if (!Number.isSafeInteger(alertId) || alertId <= 0) {
+    return reply({
+      success: false,
+      message: "A valid price alert ID is required."
+    }, 400);
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?id=eq.${encodeURIComponent(alertId)}&user_id=eq.${encodeURIComponent(customer.id)}`,
+    {
+      method: "DELETE",
+      headers: dbHeaders(env)
+    }
+  );
+
+  if (!response.ok) {
+    console.error("Price alert removal error:", await response.text());
+
+    throw new Error("Could not remove your price alert.");
+  }
+
+  return reply({
+    success: true,
+    message: "Your price alert has been removed."
+  });
+}
+
+// --------------------------------------------------
+// PROCESS PRICE ALERTS
+// Protected cron endpoint.
+// POST /api/price-alerts/process
+// Authorization: Bearer PRICE_ALERT_CRON_SECRET
+// --------------------------------------------------
+
+async function processPriceAlerts(request, env) {
+  const secret = env.PRICE_ALERT_CRON_SECRET;
+
+  if (!secret) {
+    throw new Error("PRICE_ALERT_CRON_SECRET is not configured.");
+  }
+
+  const supplied = request.headers.get("Authorization") || "";
+
+  if (supplied !== `Bearer ${secret}`) {
+    return reply({
+      success: false,
+      message: "Not authorized."
+    }, 401);
+  }
+
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
+    throw new Error("Email service configuration is incomplete.");
+  }
+
+  const alertsResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?is_active=eq.true&select=id,user_id,listing_id,target_price,last_notified_at`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!alertsResponse.ok) {
+    throw new Error("Could not load price alerts.");
+  }
+
+  const alerts = await alertsResponse.json();
+
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (const alert of alerts) {
+    try {
+      const listingResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(alert.listing_id)}&select=id,title,price,price_amount,status`,
+        { headers: dbHeaders(env) }
+      );
+
+      if (!listingResponse.ok) {
+        failed++;
+        continue;
+      }
+
+      const listings = await listingResponse.json();
+      const listing = listings[0];
+
+      if (!listing || listing.status !== "available") {
+        skipped++;
+        continue;
+      }
+
+      const currentPrice = getListingPrice(listing);
+      const targetPrice = Number(alert.target_price);
+
+      if (!Number.isFinite(targetPrice) || targetPrice <= 0) {
+        failed++;
+        continue;
+      }
+
+      if (currentPrice > targetPrice) {
+        skipped++;
+        continue;
+      }
+
+      const email = await getAccountEmail(env, alert.user_id);
+
+      await sendEmail(
+        env,
+        email,
+        `Price alert: ${listing.title}`,
+        `
+          <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
+            <h2>AL-AMIN LUXE GROUP</h2>
+            <h3>Your price alert has been reached!</h3>
+            <p>The product you saved has reached your target price.</p>
+            <div style="background:#f3f6f8;padding:18px;border-radius:8px">
+              <p>Product: <strong>${escapeHtml(listing.title)}</strong></p>
+              <p>Current price: <strong>₦${currentPrice.toLocaleString("en-NG")}</strong></p>
+              <p>Your target price: <strong>₦${targetPrice.toLocaleString("en-NG")}</strong></p>
+            </div>
+            <p><a href="https://frosty-band-2854.muhammadmalamin475.workers.dev/">Visit AL-AMIN LUXE GROUP</a></p>
+            <p>Where Excellence Meets Elegance.</p>
+          </div>
+        `
+      );
+
+      const updateResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/customer_price_alerts?id=eq.${encodeURIComponent(alert.id)}&is_active=eq.true`,
+        {
+          method: "PATCH",
+          headers: dbHeaders(env),
+          body: JSON.stringify({
+            is_active: false,
+            last_notified_at: new Date().toISOString()
+          })
+        }
+      );
+
+      if (!updateResponse.ok) {
+        throw new Error("Could not mark the price alert as sent.");
+      }
+
+      sent++;
+    } catch (error) {
+      console.error("Price alert error:", error);
+      failed++;
+    }
+  }
+
+  return reply({
+    success: true,
+    checked: alerts.length,
+    emails_sent: sent,
+    skipped,
+    failed
   });
 }
 
@@ -1038,123 +1412,6 @@ async function getLoyaltyBalance(request, env) {
 }
 
 // --------------------------------------------------
-// PROCESS PRICE ALERTS
-// --------------------------------------------------
-
-async function processPriceAlerts(request, env) {
-  const secret = env.PRICE_ALERT_CRON_SECRET;
-
-  if (!secret) {
-    throw new Error("PRICE_ALERT_CRON_SECRET is not configured.");
-  }
-
-  const supplied = request.headers.get("Authorization") || "";
-
-  if (supplied !== `Bearer ${secret}`) {
-    return reply({
-      success: false,
-      message: "Not authorized."
-    }, 401);
-  }
-
-  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
-    throw new Error("Email service configuration is incomplete.");
-  }
-
-  const alertsResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_price_alerts?is_active=eq.true&select=id,user_id,listing_id,target_price,last_notified_at`,
-    { headers: dbHeaders(env) }
-  );
-
-  if (!alertsResponse.ok) {
-    throw new Error("Could not load price alerts.");
-  }
-
-  const alerts = await alertsResponse.json();
-
-  let sent = 0;
-  let skipped = 0;
-  let failed = 0;
-
-  for (const alert of alerts) {
-    try {
-      const listingResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(alert.listing_id)}&select=id,title,price,status`,
-        { headers: dbHeaders(env) }
-      );
-
-      if (!listingResponse.ok) {
-        failed++;
-        continue;
-      }
-
-      const listings = await listingResponse.json();
-      const listing = listings[0];
-
-      if (!listing || listing.status !== "available") {
-        skipped++;
-        continue;
-      }
-
-      const currentPrice = readPrice(listing.price);
-
-      if (currentPrice > Number(alert.target_price)) {
-        skipped++;
-        continue;
-      }
-
-      const email = await getAccountEmail(env, alert.user_id);
-
-      await sendEmail(
-        env,
-        email,
-        `Price alert: ${listing.title}`,
-        `
-          <div style="font-family:Arial,sans-serif;color:#172b38">
-            <h2>AL-AMIN LUXE GROUP</h2>
-            <p>Your saved product has reached your target price.</p>
-            <h3>${escapeHtml(listing.title)}</h3>
-            <p>Current price: <strong>₦${currentPrice.toLocaleString("en-NG")}</strong></p>
-            <p>Your target price: ₦${Number(alert.target_price).toLocaleString("en-NG")}</p>
-            <p>Visit our website to view the product.</p>
-            <p>Where Excellence Meets Elegance.</p>
-          </div>
-        `
-      );
-
-      const updateResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/customer_price_alerts?id=eq.${encodeURIComponent(alert.id)}`,
-        {
-          method: "PATCH",
-          headers: dbHeaders(env),
-          body: JSON.stringify({
-            is_active: false,
-            last_notified_at: new Date().toISOString()
-          })
-        }
-      );
-
-      if (!updateResponse.ok) {
-        throw new Error("Could not mark the price alert as sent.");
-      }
-
-      sent++;
-    } catch (error) {
-      console.error("Price alert error:", error);
-      failed++;
-    }
-  }
-
-  return reply({
-    success: true,
-    checked: alerts.length,
-    emails_sent: sent,
-    skipped,
-    failed
-  });
-}
-
-// --------------------------------------------------
 // SECURE ADMIN SUPPORT EMAIL
 // --------------------------------------------------
 
@@ -1352,6 +1609,28 @@ export default {
         return await updateWishlist(request, env, true);
       }
 
+      // P3.6: Customer price-alert routes.
+      if (path === "/api/price-alerts" && method === "GET") {
+        return await getCustomerPriceAlerts(request, env);
+      }
+
+      if (path === "/api/price-alerts" && method === "POST") {
+        return await createCustomerPriceAlert(request, env);
+      }
+
+      if (path === "/api/price-alerts/remove" && method === "POST") {
+        return await removeCustomerPriceAlert(request, env);
+      }
+
+      if (path === "/api/price-alerts" && method === "DELETE") {
+        return await removeCustomerPriceAlert(request, env);
+      }
+
+      // Protected automated price-alert processor.
+      if (path === "/api/price-alerts/process" && method === "POST") {
+        return await processPriceAlerts(request, env);
+      }
+
       if (path === "/api/support/reply-email" && method === "POST") {
         return await sendSupportReplyEmail(request, env);
       }
@@ -1366,10 +1645,6 @@ export default {
 
       if (path === "/api/loyalty/balance" && method === "GET") {
         return await getLoyaltyBalance(request, env);
-      }
-
-      if (path === "/api/price-alerts/process" && method === "POST") {
-        return await processPriceAlerts(request, env);
       }
 
     } catch (error) {
