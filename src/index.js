@@ -2,6 +2,7 @@
 // AL-AMIN LUXE GROUP
 // Secure backend: Paystack, Resend, Referrals,
 // Loyalty Points, Price Alerts and Customer Support.
+// P3: Automatic payment and order status emails.
 
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
@@ -122,6 +123,141 @@ async function getAccountEmail(env, userId) {
   }
 
   return account.email;
+}
+
+// --------------------------------------------------
+// EMAIL TEMPLATE: PAYMENT CONFIRMATION
+// --------------------------------------------------
+
+async function sendPaymentConfirmationEmail(env, order) {
+  const email = await getAccountEmail(env, order.user_id);
+
+  const amount = Number(order.total_amount);
+
+  await sendEmail(
+    env,
+    email,
+    "Payment confirmed - AL-AMIN LUXE GROUP",
+    `
+      <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
+        <h2>AL-AMIN LUXE GROUP</h2>
+        <h3>Payment successfully confirmed!</h3>
+        <p>Dear ${escapeHtml(order.customer_name || "Customer")},</p>
+        <p>We have successfully verified your payment. Thank you for shopping with us.</p>
+        <div style="background:#f3f6f8;padding:18px;border-radius:8px">
+          <p>Order number: <strong>${escapeHtml(order.order_number || order.id)}</strong></p>
+          <p>Product: <strong>${escapeHtml(order.product_name || "Your order")}</strong></p>
+          <p>Quantity: <strong>${escapeHtml(order.quantity || 1)}</strong></p>
+          <p>Amount paid: <strong>₦${amount.toLocaleString("en-NG")}</strong></p>
+          <p>Payment status: <strong>PAID</strong></p>
+        </div>
+        <p>You can view your order in your customer dashboard.</p>
+        <p><a href="https://frosty-band-2854.muhammadmalamin475.workers.dev/account.html">Open Customer Dashboard</a></p>
+        <p>Where Excellence Meets Elegance.</p>
+      </div>
+    `
+  );
+}
+
+// --------------------------------------------------
+// EMAIL TEMPLATE: AUTOMATIC ORDER STATUS UPDATES
+// --------------------------------------------------
+
+async function sendOrderStatusEmailWebhook(request, env) {
+  const secret = env.ORDER_STATUS_WEBHOOK_SECRET;
+
+  if (!secret) {
+    throw new Error("ORDER_STATUS_WEBHOOK_SECRET is missing.");
+  }
+
+  const authorization = request.headers.get("Authorization") || "";
+
+  if (authorization !== `Bearer ${secret}`) {
+    return reply({
+      success: false,
+      message: "Not authorized."
+    }, 401);
+  }
+
+  const payload = await request.json();
+  const order = payload.record;
+  const previous = payload.old_record;
+
+  if (!order || !order.id || !order.user_id) {
+    return reply({
+      success: false,
+      message: "Invalid order information."
+    }, 400);
+  }
+
+  const newStatus = String(order.order_status || "").toLowerCase();
+  const oldStatus = String(previous?.order_status || "").toLowerCase();
+
+  if (newStatus === oldStatus) {
+    return reply({
+      success: true,
+      message: "No order status change."
+    });
+  }
+
+  const messages = {
+    processing: {
+      subject: "Your order is being processed",
+      heading: "Your order is being prepared.",
+      description: "Our team is working on your order."
+    },
+    shipped: {
+      subject: "Your order has been shipped",
+      heading: "Your order is on its way!",
+      description: "Your order has been dispatched."
+    },
+    delivered: {
+      subject: "Your order has been delivered",
+      heading: "Your order has arrived!",
+      description: "Your order has been marked as delivered."
+    },
+    cancelled: {
+      subject: "Your order has been cancelled",
+      heading: "Your order was cancelled.",
+      description: "Please contact our support team if you need assistance."
+    }
+  };
+
+  const update = messages[newStatus];
+
+  if (!update) {
+    return reply({
+      success: true,
+      message: "No email configured for this status."
+    });
+  }
+
+  const email = await getAccountEmail(env, order.user_id);
+
+  await sendEmail(
+    env,
+    email,
+    `AL-AMIN LUXE GROUP: ${update.subject}`,
+    `
+      <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
+        <h2>AL-AMIN LUXE GROUP</h2>
+        <h3>${update.heading}</h3>
+        <p>${update.description}</p>
+        <div style="background:#f3f6f8;padding:18px;border-radius:8px">
+          <p>Order number: <strong>${escapeHtml(order.order_number || order.id)}</strong></p>
+          <p>Product: <strong>${escapeHtml(order.product_name || "Your order")}</strong></p>
+          <p>Status: <strong>${escapeHtml(newStatus.toUpperCase())}</strong></p>
+        </div>
+        <p><a href="https://frosty-band-2854.muhammadmalamin475.workers.dev/account.html">View your order</a></p>
+        <p>Where Excellence Meets Elegance.</p>
+      </div>
+    `
+  );
+
+  return reply({
+    success: true,
+    message: "Order status email sent."
+  });
 }
 
 // --------------------------------------------------
@@ -356,7 +492,6 @@ async function processVerifiedOrder(env, order) {
     throw new Error("Invalid order amount for loyalty calculation.");
   }
 
-  // 10 points for every complete ₦1,000 paid.
   const purchasePoints = Math.floor(amount / 1000) * 10;
 
   if (purchasePoints > 0) {
@@ -369,8 +504,7 @@ async function processVerifiedOrder(env, order) {
     );
   }
 
-  // Referral rewards are deliberately NOT processed here.
-  // The database trigger handles both referral bonuses.
+  // Referral rewards are handled by the database trigger.
 }
 
 // --------------------------------------------------
@@ -400,7 +534,7 @@ async function verifyPayment(reference, env) {
   const payment = result.data;
 
   const orderResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,user_id,total_amount,payment_status,payment_currency`,
+    `${SUPABASE_URL}/rest/v1/customer_orders?payment_reference=eq.${encodeURIComponent(reference)}&select=id,user_id,total_amount,payment_status,payment_currency,order_number,product_name,quantity,customer_name`,
     { headers: dbHeaders(env) }
   );
 
@@ -425,13 +559,10 @@ async function verifyPayment(reference, env) {
     return false;
   }
 
-  if (
-    payment.metadata &&
-    typeof payment.metadata === "object"
-  ) {
+  if (payment.metadata && typeof payment.metadata === "object") {
     if (
       payment.metadata.order_id &&
-      payment.metadata.order_id !== order.id
+      String(payment.metadata.order_id) !== String(order.id)
     ) {
       throw new Error("Payment order verification mismatch.");
     }
@@ -444,7 +575,9 @@ async function verifyPayment(reference, env) {
     }
   }
 
-  if (order.payment_status !== "paid") {
+  const newlyPaid = order.payment_status !== "paid";
+
+  if (newlyPaid) {
     const updateResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/customer_orders?id=eq.${encodeURIComponent(order.id)}&payment_status=neq.paid`,
       {
@@ -464,6 +597,13 @@ async function verifyPayment(reference, env) {
         await updateResponse.text()
       );
       throw new Error("Could not update the verified payment.");
+    }
+
+    // Email failure must not undo a verified payment.
+    try {
+      await sendPaymentConfirmationEmail(env, order);
+    } catch (error) {
+      console.error("Payment confirmation email error:", error);
     }
   }
 
@@ -593,7 +733,6 @@ async function claimReferral(request, env) {
     }, 400);
   }
 
-  // Check whether this customer has already claimed a referral.
   const existingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
     { headers: dbHeaders(env) }
@@ -612,7 +751,6 @@ async function claimReferral(request, env) {
     }, 409);
   }
 
-  // Save the referral claim.
   const insertResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/referral_rewards`,
     {
@@ -641,8 +779,6 @@ async function claimReferral(request, env) {
       databaseError = { message: errorText };
     }
 
-    // Check again in case another request saved the referral
-    // between our first check and this insert.
     const retryResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
       { headers: dbHeaders(env) }
@@ -659,8 +795,6 @@ async function claimReferral(request, env) {
       }
     }
 
-    // Only report a duplicate when Supabase confirms a
-    // duplicate-key conflict or HTTP 409.
     if (
       databaseError.code === "23505" ||
       insertResponse.status === 409
@@ -671,7 +805,6 @@ async function claimReferral(request, env) {
       }, 409);
     }
 
-    // Other database errors are genuine failures.
     console.error("Referral claim database error:", {
       status: insertResponse.status,
       code: databaseError.code || null,
@@ -687,7 +820,6 @@ async function claimReferral(request, env) {
   const savedRows = await insertResponse.json();
 
   if (!Array.isArray(savedRows) || savedRows.length === 0) {
-    // Confirm that the row exists before reporting success.
     const confirmResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
       { headers: dbHeaders(env) }
@@ -1005,7 +1137,8 @@ export default {
           paystackKey: Boolean(env.PAYSTACK_SECRET_KEY),
           resendKey: Boolean(env.RESEND_API_KEY),
           resendFromEmail: Boolean(env.RESEND_FROM_EMAIL),
-          priceAlertSecret: Boolean(env.PRICE_ALERT_CRON_SECRET)
+          priceAlertSecret: Boolean(env.PRICE_ALERT_CRON_SECRET),
+          orderStatusWebhookSecret: Boolean(env.ORDER_STATUS_WEBHOOK_SECRET)
         }
       });
     }
@@ -1036,6 +1169,10 @@ export default {
           ),
           303
         );
+      }
+
+      if (path === "/api/orders/status-email" && method === "POST") {
+        return await sendOrderStatusEmailWebhook(request, env);
       }
 
       if (path === "/api/support/reply-email" && method === "POST") {
