@@ -31,7 +31,7 @@ body{
   line-height:1.65;font-size:15px;
 }
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
+button,input,select{font:inherit}
 img{max-width:100%}
 button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(1200px,90%);margin:auto}
@@ -101,7 +101,6 @@ nav a:hover{color:var(--gold)}
   border-radius:7px;padding:10px 13px;font-size:19px;cursor:pointer;
 }
 
-/* Installation message */
 .install-message{
   display:none;background:#fff;border-bottom:1px solid var(--border);
   padding:13px 5%;text-align:center;font-size:13px;color:var(--navy);
@@ -217,6 +216,63 @@ section{padding:76px 0}
 .step h3{font-size:15px;color:var(--navy);margin:5px 0}
 .step p{font-size:12px;color:var(--muted);margin:0}
 
+/* P3.7 SMART SHOPPING ASSISTANT */
+.smart-assistant{background:#edf2f5;padding:70px 0}
+.assistant-panel{
+  width:min(900px,90%);margin:auto;background:#fff;
+  border:1px solid var(--border);border-radius:15px;
+  padding:30px;box-shadow:var(--shadow);
+}
+.assistant-panel h2{
+  color:var(--navy);font-size:clamp(25px,4vw,34px);
+  margin:8px 0;line-height:1.2;
+}
+.assistant-intro{color:var(--muted);font-size:14px;margin:0 0 22px}
+.assistant-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.assistant-form input,.assistant-form select{
+  width:100%;min-width:0;padding:14px;
+  border:1px solid var(--border);border-radius:8px;
+  background:#fff;color:var(--text);outline:none;
+}
+.assistant-form input:focus,.assistant-form select:focus{
+  border-color:var(--blue);box-shadow:0 0 0 3px #315a7018;
+}
+.assistant-query,.assistant-submit{grid-column:1/-1}
+.assistant-submit{width:100%}
+.assistant-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.assistant-status{
+  min-height:24px;margin:15px 0 0;color:var(--blue);
+  font-size:13px;text-align:center;
+}
+.assistant-results{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;margin-top:22px;
+}
+.assistant-result{
+  overflow:hidden;border:1px solid var(--border);
+  border-radius:10px;background:#fff;
+}
+.assistant-result img{
+  width:100%;height:190px;display:block;object-fit:cover;background:#edf1f4;
+}
+.assistant-result-content{padding:16px}
+.assistant-result h3{color:var(--navy);font-size:16px;margin:0 0 7px}
+.assistant-result p{color:var(--muted);font-size:12px;margin:5px 0}
+.assistant-result .assistant-price{
+  color:var(--green);font-size:15px;font-weight:900;
+}
+.assistant-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.assistant-result-actions a{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 12px;border-radius:6px;background:var(--navy);
+  color:#fff;font-size:11px;font-weight:800;
+}
+.assistant-result-actions a.whatsapp{background:#176b50}
+.assistant-empty{
+  grid-column:1/-1;padding:20px;text-align:center;
+  color:var(--muted);background:#f7f9fa;border-radius:8px;font-size:13px;
+}
+
 .contact-section{
   background:linear-gradient(120deg,#172b38,#27495d);
   text-align:center;padding:75px 5%;
@@ -320,6 +376,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .wa-float{right:12px;bottom:12px;padding:11px 14px}
   .footer-inner{flex-direction:column}
   .statement-card{padding:32px 20px}
+  .assistant-panel{padding:21px 16px}
+  .assistant-form{grid-template-columns:1fr}
+  .assistant-query,.assistant-submit{grid-column:1}
+  .assistant-results{grid-template-columns:1fr}
+  .assistant-result img{height:210px}
 }
 @media(max-width:350px){
   .steps{grid-template-columns:1fr}
@@ -356,23 +417,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <a href="real-estate.html">Real Estate</a>
       <a href="luxury.html">Luxury</a>
       <a href="#categories">Collections</a>
+      <a href="#smart-assistant">Smart Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="header-actions">
-      <!-- NEW: Separate direct link to the customer account dashboard -->
-      <a class="header-account-link" href="account.html">
-        My Account
-      </a>
-
-      <button class="install-button" id="install-app-btn" type="button">
-        Install App
-      </button>
-
-      <!-- Existing login popup remains separate -->
-      <button class="header-account" id="alamin-account-btn" type="button">
-        Login
-      </button>
+      <a class="header-account-link" href="account.html">My Account</a>
+      <button class="install-button" id="install-app-btn" type="button">Install App</button>
+      <button class="header-account" id="alamin-account-btn" type="button">Login</button>
     </div>
   </div>
 </header>
@@ -414,6 +466,49 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </div>
 
+<!-- P3.7 SMART SHOPPING ASSISTANT -->
+<section class="smart-assistant" id="smart-assistant">
+  <div class="assistant-panel">
+    <div class="eyebrow">YOUR PERSONAL SHOPPING HELPER</div>
+    <h2>What Are You Looking For?</h2>
+    <p class="assistant-intro">
+      Tell us what you need. Our Smart Shopping Assistant will search
+      available AL-AMIN LUXE GROUP listings for you.
+    </p>
+
+    <form class="assistant-form" id="assistant-form">
+      <input class="assistant-query" id="assistant-query"
+        type="search"
+        placeholder="Example: Find me an iPhone under 500k"
+        aria-label="Describe what you are looking for"
+        maxlength="250" required>
+
+      <select id="assistant-category" aria-label="Choose a category">
+        <option value="">All categories</option>
+        <option value="phone">Smartphones</option>
+        <option value="car">Cars</option>
+        <option value="property">Real Estate</option>
+        <option value="luxury">Luxury & Accessories</option>
+      </select>
+
+      <input id="assistant-budget" type="number" min="0" step="any"
+        placeholder="Maximum budget (₦), optional"
+        aria-label="Maximum budget in naira">
+
+      <button class="btn assistant-submit" id="assistant-submit" type="submit">
+        Search Our Collections
+      </button>
+    </form>
+
+    <p class="assistant-status" id="assistant-status"
+       role="status" aria-live="polite">
+      Search our real available listings.
+    </p>
+
+    <div class="assistant-results" id="assistant-results" aria-live="polite"></div>
+  </div>
+</section>
+
 <section id="categories">
   <div class="container">
     <div class="section-heading">
@@ -426,8 +521,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <article class="category-card">
         <a href="cars.html">
           <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
-              alt="Luxury vehicle" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Luxury vehicle" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Automobiles</h3>
@@ -440,8 +534,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <article class="category-card">
         <a href="phones.html">
           <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
-              alt="Smartphone" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Smartphone" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Smartphones</h3>
@@ -454,8 +547,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <article class="category-card">
         <a href="real-estate.html">
           <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56c0a?auto=format&fit=crop&w=900&q=85"
-              alt="Modern property" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56c0a?auto=format&fit=crop&w=900&q=85" alt="Modern property" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Real Estate</h3>
@@ -468,8 +560,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <article class="category-card">
         <a href="luxury.html">
           <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
-              alt="Elegant luxury wristwatch" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Elegant luxury wristwatch" loading="lazy">
           </div>
           <div class="category-info">
             <h3>Luxury & Accessories</h3>
@@ -492,8 +583,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 
     <div class="showcase-grid">
       <a class="showcase-card" href="luxury.html">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
-          alt="Fashion and accessories" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Fashion and accessories" loading="lazy">
         <div class="showcase-overlay">
           <h3>Style & Elegance</h3>
           <p>Discover luxury accessories.</p>
@@ -501,8 +591,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       </a>
 
       <a class="showcase-card" href="cars.html">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
-          alt="Premium automobile" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Premium automobile" loading="lazy">
         <div class="showcase-overlay">
           <h3>Automotive Lifestyle</h3>
           <p>Find your next vehicle.</p>
@@ -510,8 +599,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       </a>
 
       <a class="showcase-card" href="real-estate.html">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
-          alt="Beautiful residential interior" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Beautiful residential interior" loading="lazy">
         <div class="showcase-overlay">
           <h3>Property & Living</h3>
           <p>Explore property opportunities.</p>
@@ -618,7 +706,6 @@ mainNav.querySelectorAll("a").forEach(link => {
 
 /* PWA installation */
 let deferredInstallPrompt = null;
-
 const installButton = document.getElementById("install-app-btn");
 const installMessage = document.getElementById("install-message");
 const installMessageText = document.getElementById("install-message-text");
@@ -661,7 +748,6 @@ installButton.addEventListener("click",async () => {
 
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
-
     const choice = await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
 
@@ -978,6 +1064,301 @@ if ("serviceWorker" in navigator) {
         error.message || "Google sign-in failed. Please try again.";
     }
   };
+})();
+</script>
+
+<!-- P3.7 SMART SHOPPING ASSISTANT FUNCTION -->
+<script>
+(function(){
+  "use strict";
+
+  const form = document.getElementById("assistant-form");
+  const queryInput = document.getElementById("assistant-query");
+  const categoryInput = document.getElementById("assistant-category");
+  const budgetInput = document.getElementById("assistant-budget");
+  const submitButton = document.getElementById("assistant-submit");
+  const status = document.getElementById("assistant-status");
+  const resultsBox = document.getElementById("assistant-results");
+
+  if(!form) return;
+
+  const categoryPages = {
+    phone:"phones.html",
+    car:"cars.html",
+    property:"real-estate.html",
+    luxury:"luxury.html"
+  };
+
+  function safeImageUrl(value){
+    if(typeof value !== "string") return "";
+
+    try{
+      const url = new URL(value,window.location.origin);
+
+      if(url.protocol !== "https:" && url.protocol !== "http:"){
+        return "";
+      }
+
+      return url.href;
+    }catch(error){
+      return "";
+    }
+  }
+
+  function addText(parent,tag,className,value){
+    const element = document.createElement(tag);
+    if(className) element.className = className;
+
+    element.textContent =
+      value === undefined || value === null
+        ? ""
+        : String(value);
+
+    parent.appendChild(element);
+    return element;
+  }
+
+  function getListingImage(listing){
+    const images = listing.image_urls;
+
+    if(Array.isArray(images)){
+      for(const image of images){
+        const safe = safeImageUrl(image);
+        if(safe) return safe;
+      }
+    }
+
+    if(typeof images === "string"){
+      try{
+        const parsed = JSON.parse(images);
+
+        if(Array.isArray(parsed)){
+          for(const image of parsed){
+            const safe = safeImageUrl(image);
+            if(safe) return safe;
+          }
+        }
+      }catch(error){
+        const safe = safeImageUrl(images);
+        if(safe) return safe;
+      }
+    }
+
+    return "";
+  }
+
+  function formatPrice(listing){
+    const value =
+      listing.price_amount ??
+      listing.price ??
+      listing.display_price ??
+      "";
+
+    if(value === "" || value === null){
+      return "Contact us for price";
+    }
+
+    if(typeof value === "number"){
+      return "₦" + value.toLocaleString("en-NG");
+    }
+
+    return String(value);
+  }
+
+  function getCategory(listing){
+    const category = String(listing.category || "").toLowerCase();
+
+    if(category === "cars") return "car";
+    if(category === "phones") return "phone";
+    if(category === "real-estate") return "property";
+
+    return category;
+  }
+
+  function showEmpty(message){
+    resultsBox.replaceChildren();
+    addText(resultsBox,"div","assistant-empty",message);
+  }
+
+  function renderListings(listings){
+    resultsBox.replaceChildren();
+
+    if(!Array.isArray(listings) || listings.length === 0){
+      showEmpty(
+        "No matching available listings were found. Try another search or contact our team on WhatsApp."
+      );
+      return;
+    }
+
+    listings.slice(0,12).forEach(listing => {
+      if(!listing || typeof listing !== "object") return;
+
+      const card = document.createElement("article");
+      card.className = "assistant-result";
+
+      const imageUrl = getListingImage(listing);
+
+      if(imageUrl){
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = String(listing.title || "AL-AMIN listing");
+        image.loading = "lazy";
+        image.onerror = function(){
+          this.style.display = "none";
+        };
+        card.appendChild(image);
+      }
+
+      const content = document.createElement("div");
+      content.className = "assistant-result-content";
+
+      addText(content,"h3","",listing.title || "Available listing");
+
+      addText(content,"p","assistant-price",formatPrice(listing));
+
+      if(listing.location){
+        addText(content,"p","","Location: " + listing.location);
+      }
+
+      if(listing.condition){
+        addText(content,"p","","Condition: " + listing.condition);
+      }
+
+      if(listing.description){
+        const description = String(listing.description);
+
+        addText(
+          content,
+          "p",
+          "",
+          description.length > 150
+            ? description.slice(0,147) + "..."
+            : description
+        );
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "assistant-result-actions";
+
+      const category = getCategory(listing);
+      const page = categoryPages[category] || "luxury.html";
+
+      const pageLink = document.createElement("a");
+      pageLink.href = page;
+      pageLink.textContent = "Explore Category";
+      actions.appendChild(pageLink);
+
+      const whatsapp = document.createElement("a");
+      whatsapp.className = "whatsapp";
+      whatsapp.target = "_blank";
+      whatsapp.rel = "noopener noreferrer";
+
+      const enquiry =
+        "Hello AL-AMIN LUXE GROUP, I am interested in: " +
+        String(listing.title || "one of your listings") +
+        ". Please provide more details.";
+
+      whatsapp.href =
+        "https://wa.me/2349166606745?text=" +
+        encodeURIComponent(enquiry);
+
+      whatsapp.textContent = "Enquire on WhatsApp";
+      actions.appendChild(whatsapp);
+
+      content.appendChild(actions);
+      card.appendChild(content);
+      resultsBox.appendChild(card);
+    });
+
+    if(!resultsBox.children.length){
+      showEmpty("No matching listings could be displayed.");
+    }
+  }
+
+  form.addEventListener("submit",async function(event){
+    event.preventDefault();
+
+    const query = queryInput.value.trim();
+    const category = categoryInput.value;
+    const budgetValue = budgetInput.value.trim();
+
+    if(!query && !category){
+      status.textContent =
+        "Please describe what you are looking for or select a category.";
+      queryInput.focus();
+      return;
+    }
+
+    let maxBudget = null;
+
+    if(budgetValue){
+      maxBudget = Number(budgetValue);
+
+      if(!Number.isFinite(maxBudget) || maxBudget < 0){
+        status.textContent = "Please enter a valid maximum budget.";
+        budgetInput.focus();
+        return;
+      }
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Searching...";
+    status.textContent = "Searching available listings...";
+    resultsBox.replaceChildren();
+
+    try{
+      const response = await fetch("/api/assistant/search",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          query:query,
+          category:category,
+          maxBudget:maxBudget
+        })
+      });
+
+      let data = {};
+
+      try{
+        data = await response.json();
+      }catch(error){
+        throw new Error("The server returned an invalid response.");
+      }
+
+      if(!response.ok || data.success === false){
+        throw new Error(
+          data.message || "The search could not be completed."
+        );
+      }
+
+      const listings =
+        data.listings ||
+        data.results ||
+        data.items ||
+        data.matches ||
+        [];
+
+      renderListings(listings);
+
+      status.textContent = listings.length
+        ? listings.length + " matching listing(s) found."
+        : "Search completed.";
+
+    }catch(error){
+      console.error("Smart Shopping Assistant:",error);
+
+      status.textContent =
+        error.message || "Something went wrong. Please try again.";
+
+      showEmpty(
+        "We could not complete your search. Please try again or contact us on WhatsApp."
+      );
+
+    }finally{
+      submitButton.disabled = false;
+      submitButton.textContent = "Search Our Collections";
+    }
+  });
 })();
 </script>
 
