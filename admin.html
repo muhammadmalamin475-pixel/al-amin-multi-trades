@@ -7,13 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#102638">
 <title>Admin Dashboard | AL-AMIN LUXE GROUP</title>
-
 <style>
-:root{
---navy:#18324b;--dark:#102638;--ink:#263746;
---muted:#687887;--line:#e0e7ed;--soft:#f4f7f9;
---green:#16834a;--red:#b93838;--white:#fff;
-}
+:root{--navy:#18324b;--dark:#102638;--ink:#263746;--muted:#687887;--line:#e0e7ed;--soft:#f4f7f9;--green:#16834a;--red:#b93838}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.6 Arial,sans-serif}
 .wrap{max-width:1150px;margin:auto;padding:24px 16px}
@@ -37,7 +32,6 @@ button.danger{background:var(--red)}
 button.secondary{background:#e9eef2;color:#31485b;border:1px solid #d6dfe6}
 button.gold{background:#c5a45b;color:#172b38}
 button.whatsapp{background:#16834a;color:white}
-button.whatsapp:hover{background:#106b3c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
@@ -45,14 +39,12 @@ button.whatsapp:hover{background:#106b3c}
 .item img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:var(--soft)}
 .item b{display:block;color:var(--navy);margin-top:9px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px}
-.stat strong{display:block;font-size:25px;color:var(--navy)}
+.stat strong{display:block;font-size:25px;color:var(--navy);overflow-wrap:anywhere}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .msg{padding:11px 13px;border-radius:7px;background:#f0f3f6;border:1px solid var(--line);margin:12px 0;overflow-wrap:anywhere}
-.ok{color:#176b3c}
-.err{color:#a52f2f}
-.order-card{margin:12px 0}
-.order-card p{margin:7px 0}
+.ok{color:#176b3c}.err{color:#a52f2f}
+.order-card{margin:12px 0}.order-card p{margin:7px 0}
 .order-info{font-size:14px;line-height:1.8;color:#526270}
 .order-controls{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 .order-controls button{width:100%}
@@ -74,77 +66,96 @@ a.muted{color:#526a7d;text-decoration:none}
 .support-message.admin{background:#e5eff8;border:1px solid #cbddeb;margin-left:auto}
 .support-message strong{display:block;font-size:12px;margin-bottom:5px;color:var(--navy)}
 .support-message time{display:block;font-size:11px;color:var(--muted);margin-top:7px}
-.support-reply{margin-top:12px}
-.support-reply textarea{min-height:75px}
+.support-reply{margin-top:12px}.support-reply textarea{min-height:75px}
 .support-unread{background:#fff3dc;color:#805400}
-.support-actions{display:flex;gap:8px;flex-wrap:wrap}
-.support-actions button{margin-right:0}
-.support-status-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.support-status-actions button{margin:0}
+.support-actions,.support-status-actions,.redemption-actions{display:flex;gap:8px;flex-wrap:wrap}
+.support-actions button,.support-status-actions button,.redemption-actions button{margin:0}
+.support-status-actions{align-items:center;margin-top:12px}
 .redemption-card{border:1px solid var(--line);border-radius:10px;padding:15px;margin:13px 0;background:#fff}
 .redemption-details{font-size:14px;line-height:1.8;color:#526270}
-.redemption-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.redemption-actions button{margin:0}
-.redemption-note{background:#f4f7f9;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:10px;font-size:13px}
-.payment-note{background:#f0f6fa;border:1px solid #d9e6ee;border-radius:8px;padding:12px;margin-top:12px;font-size:13px;color:#435667}
-@media(max-width:650px){
-.grid{grid-template-columns:1fr}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.wrap{padding:15px 11px}
-.panel{padding:15px}
-.support-message{max-width:100%}
-.brand{font-size:18px}
-}
+.redemption-actions{margin-top:10px}
+.redemption-note,.payment-note{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px;font-size:13px}
+.redemption-note{background:#f4f7f9}
+.payment-note{background:#f0f6fa;border-color:#d9e6ee;color:#435667}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.analytics-card{background:#f8fafb;border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
+.analytics-card strong{display:block;color:var(--navy);font-size:22px;overflow-wrap:anywhere}
+.analytics-card span{font-size:13px;color:var(--muted)}
+.analytics-list{margin:0;padding:0;list-style:none}
+.analytics-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.analytics-list li:last-child{border-bottom:0}
+.bar-row{display:grid;grid-template-columns:105px 1fr 45px;gap:9px;align-items:center;margin:12px 0;font-size:13px}
+.bar-track{height:10px;background:#e9eef2;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:#426681;border-radius:20px;min-width:0}
+.analytics-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.analytics-section{border:1px solid var(--line);border-radius:9px;padding:15px;min-width:0}
+@media(max-width:750px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-two{grid-template-columns:1fr}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:15px 11px}.panel{padding:15px}.support-message{max-width:100%}.brand{font-size:18px}.bar-row{grid-template-columns:85px 1fr 38px}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
 <div class="top">
-  <div>
-    <div class="brand">AL-AMIN LUXE GROUP · ADMIN</div>
-    <div class="muted small">Where Excellence Meets Elegance.</div>
-  </div>
+  <div><div class="brand">AL-AMIN LUXE GROUP · ADMIN</div><div class="muted small">Where Excellence Meets Elegance.</div></div>
   <a href="/" class="muted">View public website ↗</a>
 </div>
 
 <div id="loading" class="panel">Connecting to your admin dashboard…</div>
-
-<div id="setup" class="panel hidden">
-  <h2>Database configuration required</h2>
-  <p>Check your config.js Supabase project URL and anon/public key.</p>
-</div>
+<div id="setup" class="panel hidden"><h2>Database configuration required</h2><p>Check your config.js Supabase project URL and anon/public key.</p></div>
 
 <section id="login" class="panel hidden">
-  <h1>Admin login</h1>
-  <p class="muted">Sign in with your administrator email and password.</p>
-  <form id="loginForm">
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
-    <button id="loginBtn" type="submit">Sign in</button>
-  </form>
-  <div id="loginMsg" class="msg hidden"></div>
+<h1>Admin login</h1><p class="muted">Sign in with your administrator email and password.</p>
+<form id="loginForm">
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginBtn" type="submit">Sign in</button>
+</form><div id="loginMsg" class="msg hidden"></div>
 </section>
 
 <section id="app" class="hidden">
-
 <div class="top">
-  <div>
-    <h1>Admin dashboard</h1>
-    <div id="who" class="muted small"></div>
-    <p class="muted small">Manage products, customer orders, loyalty rewards and support messages.</p>
-  </div>
-  <button id="logout" class="secondary" type="button">Sign out</button>
+<div><h1>Admin dashboard</h1><div id="who" class="muted small"></div><p class="muted small">Manage products, sales, customer orders, loyalty rewards and support messages.</p></div>
+<button id="logout" class="secondary" type="button">Sign out</button>
 </div>
 
 <div class="stats">
-  <div class="stat"><div class="muted small">Total listings</div><strong id="totalCount">0</strong></div>
-  <div class="stat"><div class="muted small">Available</div><strong id="availableCount">0</strong></div>
-  <div class="stat"><div class="muted small">Sold</div><strong id="soldCount">0</strong></div>
-  <div class="stat"><div class="muted small">Rented</div><strong id="rentedCount">0</strong></div>
+<div class="stat"><div class="muted small">Total listings</div><strong id="totalCount">0</strong></div>
+<div class="stat"><div class="muted small">Available</div><strong id="availableCount">0</strong></div>
+<div class="stat"><div class="muted small">Sold</div><strong id="soldCount">0</strong></div>
+<div class="stat"><div class="muted small">Rented</div><strong id="rentedCount">0</strong></div>
+</div>
+
+<!-- ADMIN ANALYTICS -->
+<div class="panel" id="analyticsPanel">
+<h2>Business Analytics</h2>
+<p class="muted small">Sales figures are calculated from orders marked as paid. Unpaid orders are excluded from revenue.</p>
+<button id="refreshAnalytics" class="secondary" type="button">Refresh analytics</button>
+<div id="analyticsMsg" class="msg hidden"></div>
+<div class="analytics-grid">
+<div class="analytics-card"><span>Verified revenue</span><strong id="analyticsRevenue">₦0</strong></div>
+<div class="analytics-card"><span>Paid orders</span><strong id="analyticsPaidOrders">0</strong></div>
+<div class="analytics-card"><span>All orders</span><strong id="analyticsTotalOrders">0</strong></div>
+<div class="analytics-card"><span>Average paid order</span><strong id="analyticsAverage">₦0</strong></div>
+</div>
+<div class="analytics-two">
+<div class="analytics-section">
+<h3>Order status overview</h3>
+<div id="analyticsStatuses" class="muted small">Loading…</div>
+</div>
+<div class="analytics-section">
+<h3>Revenue by month</h3>
+<div id="analyticsMonths" class="muted small">Loading…</div>
+</div>
+<div class="analytics-section">
+<h3>Top products by paid orders</h3>
+<div id="analyticsProducts" class="muted small">Loading…</div>
+</div>
+<div class="analytics-section">
+<h3>Listings by category</h3>
+<div id="analyticsCategories" class="muted small">Loading…</div>
+</div>
+</div>
+<p class="muted small">Note: Revenue is an estimate based on the total_amount values stored against paid orders. Confirm it against your payment provider records before using it for accounting.</p>
 </div>
 
 <div class="panel">
@@ -152,62 +163,19 @@ a.muted{color:#526a7d;text-decoration:none}
 <form id="listingForm">
 <input type="hidden" id="listingId">
 <div class="grid">
-  <div>
-    <label for="category">Category</label>
-    <select id="category" required>
-      <option value="car">Car</option>
-      <option value="phone">Phone</option>
-      <option value="property">House / Land</option>
-      <option value="luxury">Luxury & Accessories</option>
-    </select>
-  </div>
-  <div>
-    <label for="status">Status</label>
-    <select id="status">
-      <option value="available">Available</option>
-      <option value="sold">Sold</option>
-      <option value="rented">Rented</option>
-      <option value="hidden">Hidden</option>
-    </select>
-  </div>
+<div><label for="category">Category</label><select id="category" required><option value="car">Car</option><option value="phone">Phone</option><option value="property">House / Land</option><option value="luxury">Luxury & Accessories</option></select></div>
+<div><label for="status">Status</label><select id="status"><option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="hidden">Hidden</option></select></div>
 </div>
-
-<div id="subcategoryWrap" class="hidden">
-<label for="subcategory">Luxury subcategory</label>
-<select id="subcategory">
-<option value="">Choose a luxury category</option>
-<option value="wristwatch">Wristwatches</option>
-<option value="perfume">Perfumes</option>
-<option value="sunglasses">Sunglasses</option>
-<option value="bags-wallets">Bags & Wallets</option>
-<option value="accessories">Accessories</option>
-</select>
-</div>
-
-<label for="title">Product name / title</label>
-<input id="title" required placeholder="e.g. Toyota Camry 2018">
-<div class="grid">
-<div>
-<label for="price">Price (₦)</label>
-<input id="price" required placeholder="e.g. 18,500,000">
-</div>
-<div>
-<label for="location">Location</label>
-<input id="location" placeholder="e.g. Kaduna">
-</div>
-</div>
-<label for="condition">Condition / extra details</label>
-<input id="condition" placeholder="Foreign used · 128GB · 3 bedrooms">
-<label for="description">Description</label>
-<textarea id="description" placeholder="Add useful details for customers"></textarea>
-<label>Existing pictures</label>
-<div id="existingPhotos" class="photo-grid"></div>
+<div id="subcategoryWrap" class="hidden"><label for="subcategory">Luxury subcategory</label><select id="subcategory"><option value="">Choose a luxury category</option><option value="wristwatch">Wristwatches</option><option value="perfume">Perfumes</option><option value="sunglasses">Sunglasses</option><option value="bags-wallets">Bags & Wallets</option><option value="accessories">Accessories</option></select></div>
+<label for="title">Product name / title</label><input id="title" required placeholder="e.g. Toyota Camry 2018">
+<div class="grid"><div><label for="price">Price (₦)</label><input id="price" required placeholder="e.g. 18,500,000"></div><div><label for="location">Location</label><input id="location" placeholder="e.g. Kaduna"></div></div>
+<label for="condition">Condition / extra details</label><input id="condition" placeholder="Foreign used · 128GB · 3 bedrooms">
+<label for="description">Description</label><textarea id="description" placeholder="Add useful details for customers"></textarea>
+<label>Existing pictures</label><div id="existingPhotos" class="photo-grid"></div>
 <p id="photoCount" class="muted small">0 of 12 pictures</p>
-<label for="images">Add more pictures</label>
-<input id="images" type="file" accept="image/*" multiple>
+<label for="images">Add more pictures</label><input id="images" type="file" accept="image/*" multiple>
 <p class="muted small">Maximum 12 pictures per listing.</p>
-<button id="saveBtn" type="submit">Save product</button>
-<button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button>
+<button id="saveBtn" type="submit">Save product</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel edit</button>
 <div id="formMsg" class="msg hidden"></div>
 </form>
 </div>
@@ -215,20 +183,8 @@ a.muted{color:#526a7d;text-decoration:none}
 <div class="panel">
 <h2>Your listings</h2>
 <div class="grid">
-<div>
-<label for="listingSearch">Search listings</label>
-<input id="listingSearch" type="search" placeholder="Search name, category or location">
-</div>
-<div>
-<label for="listingFilter">Filter category</label>
-<select id="listingFilter">
-<option value="">All categories</option>
-<option value="car">Cars</option>
-<option value="phone">Phones</option>
-<option value="property">Real estate</option>
-<option value="luxury">Luxury & Accessories</option>
-</select>
-</div>
+<div><label for="listingSearch">Search listings</label><input id="listingSearch" type="search" placeholder="Search name, category or location"></div>
+<div><label for="listingFilter">Filter category</label><select id="listingFilter"><option value="">All categories</option><option value="car">Cars</option><option value="phone">Phones</option><option value="property">Real estate</option><option value="luxury">Luxury & Accessories</option></select></div>
 </div>
 <div id="listingItems" class="items">Loading listings…</div>
 </div>
@@ -237,23 +193,10 @@ a.muted{color:#526a7d;text-decoration:none}
 <h2>Customer Loyalty Redemptions</h2>
 <p class="muted small">Review customers' requests to exchange loyalty points for discounts. Approve, reject, or mark an approved redemption as completed.</p>
 <div class="grid">
-<div>
-<label for="redemptionFilter">Filter requests</label>
-<select id="redemptionFilter">
-<option value="">All requests</option>
-<option value="pending">Pending</option>
-<option value="approved">Approved</option>
-<option value="rejected">Rejected</option>
-<option value="completed">Completed</option>
-</select>
+<div><label for="redemptionFilter">Filter requests</label><select id="redemptionFilter"><option value="">All requests</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="completed">Completed</option></select></div>
+<div><label>Redemption management</label><button id="refreshRedemptions" class="secondary" type="button">Refresh redemptions</button></div>
 </div>
-<div>
-<label>Redemption management</label>
-<button id="refreshRedemptions" class="secondary" type="button">Refresh redemptions</button>
-</div>
-</div>
-<div id="redemptionsMsg" class="msg hidden"></div>
-<div id="redemptionItems">Loading loyalty redemption requests…</div>
+<div id="redemptionsMsg" class="msg hidden"></div><div id="redemptionItems">Loading loyalty redemption requests…</div>
 <div class="redemption-note"><b>Reward rate:</b> 100 points = ₦100 discount. Mark a request as completed only after the customer has received the agreed discount.</div>
 </div>
 
@@ -261,726 +204,287 @@ a.muted{color:#526a7d;text-decoration:none}
 <h2>Customer orders management</h2>
 <p class="muted small">View customer details and manage order delivery progress. Customers receive an account notification when their order status changes.</p>
 <div class="grid">
-<div>
-<label for="orderSearch">Search orders</label>
-<input id="orderSearch" type="search" placeholder="Search order number or customer">
-</div>
-<div>
-<label for="orderFilter">Filter by order status</label>
-<select id="orderFilter">
-<option value="">All order statuses</option>
-<option value="pending">Pending</option>
-<option value="processing">Processing</option>
-<option value="shipped">Shipped</option>
-<option value="delivered">Delivered</option>
-<option value="cancelled">Cancelled</option>
-</select>
-</div>
+<div><label for="orderSearch">Search orders</label><input id="orderSearch" type="search" placeholder="Search order number or customer"></div>
+<div><label for="orderFilter">Filter by order status</label><select id="orderFilter"><option value="">All order statuses</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div>
 </div>
 <div class="payment-note"><strong>Payment security:</strong> Payment status is verified through Paystack. This dashboard cannot manually mark an order as paid or change its payment status.</div>
 <button id="refreshOrders" class="secondary" type="button">Refresh orders</button>
-<div id="ordersMsg" class="msg hidden"></div>
-<div id="orderItems">Loading customer orders…</div>
+<div id="ordersMsg" class="msg hidden"></div><div id="orderItems">Loading customer orders…</div>
 </div>
 
 <div class="panel" id="supportPanel">
 <h2>Customer Support Inbox</h2>
 <p class="muted small">Manage conversations, reply to customers, and track whether each support ticket is open or resolved.</p>
 <div class="grid">
-  <div>
-    <label for="supportFilter">Filter support tickets</label>
-    <select id="supportFilter">
-      <option value="">All tickets</option>
-      <option value="open">Open tickets</option>
-      <option value="resolved">Resolved tickets</option>
-    </select>
-  </div>
-  <div>
-    <label>Support management</label>
-    <button id="refreshSupport" class="secondary" type="button">Refresh support messages</button>
-  </div>
+<div><label for="supportFilter">Filter support tickets</label><select id="supportFilter"><option value="">All tickets</option><option value="open">Open tickets</option><option value="resolved">Resolved tickets</option></select></div>
+<div><label>Support management</label><button id="refreshSupport" class="secondary" type="button">Refresh support messages</button></div>
 </div>
-<div id="supportMsg" class="msg hidden"></div>
-<div id="supportItems">Loading customer support messages…</div>
+<div id="supportMsg" class="msg hidden"></div><div id="supportItems">Loading customer support messages…</div>
 </div>
-
 </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-
 <script>
 'use strict';
-
-const $ = id => document.getElementById(id);
-
-let sb=null,user=null;
-let existingImageUrls=[];
-let allListings=[],allOrders=[],allSupportMessages=[];
-let customerProfiles=new Map(),redemptionProfiles=new Map();
-let allRedemptions=[];
-
+const $=id=>document.getElementById(id);
+let sb=null,user=null,existingImageUrls=[],allListings=[],allOrders=[],allSupportMessages=[];
+let customerProfiles=new Map(),redemptionProfiles=new Map(),allRedemptions=[];
 const MAX_PHOTOS=12;
+const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories'};
 
-const categoryNames={
-  car:'Cars',phone:'Phones',property:'Real estate',
-  luxury:'Luxury & Accessories'
-};
-
-function esc(value=''){
-  return String(value).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-
-function safeImage(url){
-  return /^https?:\/\//i.test(String(url||''))?url:'';
-}
-
-function showMessage(id,text,error=false){
-  const el=$(id);
-  el.textContent=text;
-  el.classList.remove('hidden','ok','err');
-  el.classList.add(error?'err':'ok');
-}
-
-function money(value){
-  const n=Number(value);
-  return Number.isFinite(n)?'₦'+n.toLocaleString('en-NG'):'To be confirmed';
-}
-
-function updateSubcategoryVisibility(){
-  const isLuxury=$('category').value==='luxury';
-  $('subcategoryWrap').classList.toggle('hidden',!isLuxury);
-  $('subcategory').required=isLuxury;
-}
-
-function updatePhotoCount(){
-  const added=$('images').files?.length||0;
-  $('photoCount').textContent=
-    `${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS}`;
-}
-
+function esc(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeImage(url){return /^https?:\/\//i.test(String(url||''))?url:'';}
+function showMessage(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','ok','err');el.classList.add(error?'err':'ok');}
+function money(value){const n=Number(value);return Number.isFinite(n)?'₦'+n.toLocaleString('en-NG'):'To be confirmed';}
+function updateSubcategoryVisibility(){const yes=$('category').value==='luxury';$('subcategoryWrap').classList.toggle('hidden',!yes);$('subcategory').required=yes;}
+function updatePhotoCount(){const added=$('images').files?.length||0;$('photoCount').textContent=`${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS}`;}
 function renderExistingPhotos(){
-  const root=$('existingPhotos');
-  if(!existingImageUrls.length){
-    root.innerHTML='<p class="muted small">No saved pictures on this listing.</p>';
-  }else{
-    root.innerHTML=existingImageUrls.map((url,index)=>`
-      <div class="photo-item">
-        <img src="${esc(safeImage(url))}" alt="Listing photo">
-        <button type="button" class="danger" data-remove-photo="${index}">Remove photo</button>
-      </div>
-    `).join('');
-  }
-  updatePhotoCount();
+const root=$('existingPhotos');
+root.innerHTML=existingImageUrls.length?existingImageUrls.map((url,i)=>`<div class="photo-item"><img src="${esc(safeImage(url))}" alt="Listing photo"><button type="button" class="danger" data-remove-photo="${i}">Remove photo</button></div>`).join(''):'<p class="muted small">No saved pictures on this listing.</p>';
+updatePhotoCount();
 }
-
 function clearForm(){
-  $('listingForm').reset();
-  $('listingId').value='';
-  existingImageUrls=[];
-  updateSubcategoryVisibility();
-  renderExistingPhotos();
-  $('formTitle').textContent='Add a product';
-  $('saveBtn').textContent='Save product';
-  $('cancelEdit').classList.add('hidden');
-  $('formMsg').classList.add('hidden');
+$('listingForm').reset();$('listingId').value='';existingImageUrls=[];updateSubcategoryVisibility();renderExistingPhotos();
+$('formTitle').textContent='Add a product';$('saveBtn').textContent='Save product';$('cancelEdit').classList.add('hidden');$('formMsg').classList.add('hidden');
 }
 
 function renderListings(){
-  const query=$('listingSearch').value.trim().toLowerCase();
-  const category=$('listingFilter').value;
-
-  const filtered=allListings.filter(item=>{
-    const words=[item.title,item.category,item.location,item.condition,item.status].join(' ').toLowerCase();
-    return (!query||words.includes(query))&&(!category||item.category===category);
-  });
-
-  if(!filtered.length){
-    $('listingItems').textContent=allListings.length?'No matching listings.':'No listings yet.';
-    return;
-  }
-
-  $('listingItems').innerHTML=filtered.map(item=>{
-    const image=safeImage(item.image_urls?.[0]);
-    return `
-      <article class="item">
-        ${image?`<img src="${esc(image)}" alt="${esc(item.title)}">`:''}
-        <b>${esc(item.title)}</b>
-        <div class="muted small">${esc(categoryNames[item.category]||item.category)} · ${money(item.price)} · ${esc(item.status)}</div>
-        <p class="small">${esc(item.location||'')}</p>
-        <button type="button" data-edit="${esc(item.id)}">Edit</button>
-        <button type="button" class="danger" data-delete="${esc(item.id)}">Delete</button>
-      </article>
-    `;
-  }).join('');
+const query=$('listingSearch').value.trim().toLowerCase(),category=$('listingFilter').value;
+const filtered=allListings.filter(x=>{const words=[x.title,x.category,x.location,x.condition,x.status].join(' ').toLowerCase();return(!query||words.includes(query))&&(!category||x.category===category);});
+if(!filtered.length){$('listingItems').textContent=allListings.length?'No matching listings.':'No listings yet.';return;}
+$('listingItems').innerHTML=filtered.map(x=>{const image=safeImage(x.image_urls?.[0]);return `<article class="item">${image?`<img src="${esc(image)}" alt="${esc(x.title)}">`:''}<b>${esc(x.title)}</b><div class="muted small">${esc(categoryNames[x.category]||x.category)} · ${money(x.price)} · ${esc(x.status)}</div><p class="small">${esc(x.location||'')}</p><button type="button" data-edit="${esc(x.id)}">Edit</button><button type="button" class="danger" data-delete="${esc(x.id)}">Delete</button></article>`;}).join('');
+}
+async function loadListings(){
+$('listingItems').textContent='Loading listings…';
+const {data,error}=await sb.from('listings').select('*').order('created_at',{ascending:false});
+if(error){$('listingItems').textContent='Listings error: '+error.message;return;}
+allListings=data||[];
+$('totalCount').textContent=allListings.length;
+$('availableCount').textContent=allListings.filter(x=>x.status==='available').length;
+$('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
+$('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
+renderListings();renderAnalytics();
 }
 
-async function loadListings(){
-  $('listingItems').textContent='Loading listings…';
-  const {data,error}=await sb.from('listings').select('*').order('created_at',{ascending:false});
-  if(error){$('listingItems').textContent='Listings error: '+error.message;return;}
-  allListings=data||[];
-  $('totalCount').textContent=allListings.length;
-  $('availableCount').textContent=allListings.filter(x=>x.status==='available').length;
-  $('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
-  $('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
-  renderListings();
+/* ADMIN ANALYTICS */
+function paidOrders(){return allOrders.filter(o=>String(o.payment_status||'').toLowerCase()==='paid');}
+function renderAnalytics(){
+const paid=paidOrders();
+const revenue=paid.reduce((sum,o)=>sum+(Number(o.total_amount)||0),0);
+$('analyticsRevenue').textContent=money(revenue);
+$('analyticsPaidOrders').textContent=paid.length;
+$('analyticsTotalOrders').textContent=allOrders.length;
+$('analyticsAverage').textContent=money(paid.length?revenue/paid.length:0);
+
+const statuses=['pending','processing','shipped','delivered','cancelled'];
+$('analyticsStatuses').innerHTML=statuses.map(s=>{
+const count=allOrders.filter(o=>(o.order_status||'pending')===s).length;
+const pct=allOrders.length?Math.round(count/allOrders.length*100):0;
+return `<div class="bar-row"><span>${esc(s)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><b>${count}</b></div>`;
+}).join('')||'No order data yet.';
+
+const monthly=new Map();
+paid.forEach(o=>{
+if(!o.created_at)return;
+const d=new Date(o.created_at);
+if(Number.isNaN(d.getTime()))return;
+const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+monthly.set(key,(monthly.get(key)||0)+(Number(o.total_amount)||0));
+});
+const months=[...monthly.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);
+const maxMonth=Math.max(1,...months.map(x=>x[1]));
+$('analyticsMonths').innerHTML=months.length?months.map(([key,value])=>{
+const [year,month]=key.split('-');
+const label=new Date(Number(year),Number(month)-1,1).toLocaleDateString('en-NG',{month:'short',year:'2-digit'});
+return `<div class="bar-row"><span>${esc(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,value/maxMonth*100)}%"></div></div><b>${esc(money(value))}</b></div>`;
+}).join(''):'No paid orders recorded by month yet.';
+
+const products=new Map();
+paid.forEach(o=>{
+const name=String(o.product_name||'Unspecified product');
+const qty=Math.max(1,Number(o.quantity)||1);
+products.set(name,(products.get(name)||0)+qty);
+});
+const top=[...products.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+$('analyticsProducts').innerHTML=top.length?'<ul class="analytics-list">'+top.map(([name,qty])=>`<li><span>${esc(name)}</span><b>${qty}</b></li>`).join('')+'</ul>':'No paid product sales recorded yet.';
+
+const categories={};
+allListings.forEach(x=>{const name=categoryNames[x.category]||x.category||'Other';categories[name]=(categories[name]||0)+1;});
+const categoryRows=Object.entries(categories).sort((a,b)=>b[1]-a[1]);
+$('analyticsCategories').innerHTML=categoryRows.length?'<ul class="analytics-list">'+categoryRows.map(([name,count])=>`<li><span>${esc(name)}</span><b>${count}</b></li>`).join('')+'</ul>':'No listings available.';
 }
 
 /* LOYALTY REDEMPTIONS */
-
 function renderRedemptions(){
-  const root=$('redemptionItems');
-  const filter=$('redemptionFilter').value;
-  const filtered=allRedemptions.filter(item=>!filter||item.redemption_status===filter);
-
-  if(!filtered.length){
-    root.innerHTML='<p class="muted">No matching loyalty redemption requests.</p>';
-    return;
-  }
-
-  root.innerHTML=filtered.map(item=>{
-    const profile=redemptionProfiles.get(item.user_id);
-    const status=item.redemption_status||'pending';
-    const canApprove=status==='pending';
-    const canReject=status==='pending'||status==='approved';
-    const canComplete=status==='approved';
-
-    return `
-      <article class="redemption-card">
-        <h3>Redemption request #${esc(item.id)}</h3>
-        <div class="redemption-details">
-          <p><b>Customer:</b> ${esc(profile?.full_name||'Customer')}</p>
-          <p><b>Phone:</b> ${esc(profile?.phone||'Not provided')}</p>
-          <p><b>Customer account:</b> ${esc(item.user_id)}</p>
-          <p><b>Points requested:</b> ${Number(item.points_requested||0).toLocaleString('en-NG')}</p>
-          <p><b>Discount value:</b> ${money(item.discount_amount)}</p>
-          <p><b>Status:</b> <span class="tag">${esc(status)}</span></p>
-          <p><b>Request date:</b> ${item.created_at?esc(new Date(item.created_at).toLocaleString('en-NG')):'—'}</p>
-          <p><b>Processed date:</b> ${item.processed_at?esc(new Date(item.processed_at).toLocaleString('en-NG')):'Not processed'}</p>
-        </div>
-        <div class="redemption-actions">
-          ${canApprove?`<button type="button" data-redemption-id="${esc(item.id)}" data-redemption-decision="approved">Approve</button>`:''}
-          ${canReject?`<button type="button" class="danger" data-redemption-id="${esc(item.id)}" data-redemption-decision="rejected">Reject</button>`:''}
-          ${canComplete?`<button type="button" class="whatsapp" data-redemption-id="${esc(item.id)}" data-redemption-decision="completed">Mark completed</button>`:''}
-        </div>
-      </article>
-    `;
-  }).join('');
+const filter=$('redemptionFilter').value,filtered=allRedemptions.filter(x=>!filter||x.redemption_status===filter),root=$('redemptionItems');
+if(!filtered.length){root.innerHTML='<p class="muted">No matching loyalty redemption requests.</p>';return;}
+root.innerHTML=filtered.map(x=>{
+const p=redemptionProfiles.get(x.user_id),status=x.redemption_status||'pending';
+return `<article class="redemption-card"><h3>Redemption request #${esc(x.id)}</h3><div class="redemption-details">
+<p><b>Customer:</b> ${esc(p?.full_name||'Customer')}</p><p><b>Phone:</b> ${esc(p?.phone||'Not provided')}</p><p><b>Customer account:</b> ${esc(x.user_id)}</p><p><b>Points requested:</b> ${Number(x.points_requested||0).toLocaleString('en-NG')}</p><p><b>Discount value:</b> ${money(x.discount_amount)}</p><p><b>Status:</b> <span class="tag">${esc(status)}</span></p><p><b>Request date:</b> ${x.created_at?esc(new Date(x.created_at).toLocaleString('en-NG')):'—'}</p><p><b>Processed date:</b> ${x.processed_at?esc(new Date(x.processed_at).toLocaleString('en-NG')):'Not processed'}</p></div>
+<div class="redemption-actions">${status==='pending'?`<button type="button" data-redemption-id="${esc(x.id)}" data-redemption-decision="approved">Approve</button>`:''}${status==='pending'||status==='approved'?`<button type="button" class="danger" data-redemption-id="${esc(x.id)}" data-redemption-decision="rejected">Reject</button>`:''}${status==='approved'?`<button type="button" class="whatsapp" data-redemption-id="${esc(x.id)}" data-redemption-decision="completed">Mark completed</button>`:''}</div></article>`;
+}).join('');
 }
-
 async function loadRedemptions(){
-  $('redemptionItems').textContent='Loading loyalty redemption requests…';
-  $('redemptionsMsg').classList.add('hidden');
-
-  const {data,error}=await sb.from('loyalty_redemptions').select('*').order('created_at',{ascending:false});
-  if(error){
-    $('redemptionItems').textContent='Could not load redemption requests: '+error.message;
-    showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);
-    return;
-  }
-
-  allRedemptions=data||[];
-  redemptionProfiles=new Map();
-  const userIds=[...new Set(allRedemptions.map(item=>item.user_id).filter(Boolean))];
-
-  if(userIds.length){
-    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
-      .select('id,phone,full_name').in('id',userIds);
-    if(profileError){
-      console.warn('Could not retrieve redemption customer profiles:',profileError.message);
-    }else{
-      (profiles||[]).forEach(profile=>redemptionProfiles.set(profile.id,profile));
-    }
-  }
-  renderRedemptions();
+$('redemptionItems').textContent='Loading loyalty redemption requests…';$('redemptionsMsg').classList.add('hidden');
+const {data,error}=await sb.from('loyalty_redemptions').select('*').order('created_at',{ascending:false});
+if(error){$('redemptionItems').textContent='Could not load redemption requests: '+error.message;showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);return;}
+allRedemptions=data||[];redemptionProfiles=new Map();
+const ids=[...new Set(allRedemptions.map(x=>x.user_id).filter(Boolean))];
+if(ids.length){const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);if(r.error)console.warn(r.error.message);else(r.data||[]).forEach(p=>redemptionProfiles.set(p.id,p));}
+renderRedemptions();
 }
-
 async function processRedemption(id,decision,button){
-  const labels={approved:'approved',rejected:'rejected',completed:'marked as completed'};
-  const confirmation={
-    approved:'Approve this customer loyalty redemption request?',
-    rejected:'Reject this customer loyalty redemption request?',
-    completed:'Confirm that the customer has received the agreed discount and mark this redemption as completed?'
-  };
-
-  if(!confirmation[decision]||!confirm(confirmation[decision]))return;
-  button.disabled=true;
-  button.textContent='Processing…';
-
-  try{
-    const {data,error}=await sb.rpc('admin_process_loyalty_redemption',{
-      p_redemption_id:Number(id),p_decision:decision
-    });
-    if(error)throw error;
-    if(data&&data.success===false)throw new Error(data.message||'The redemption could not be processed.');
-    await loadRedemptions();
-    showMessage('redemptionsMsg',`Redemption #${id} was successfully ${labels[decision]}.`);
-  }catch(error){
-    showMessage('redemptionsMsg','Could not process redemption: '+error.message,true);
-  }finally{
-    button.disabled=false;
-    button.textContent=decision==='approved'?'Approve':decision==='rejected'?'Reject':'Mark completed';
-  }
+const questions={approved:'Approve this customer loyalty redemption request?',rejected:'Reject this customer loyalty redemption request?',completed:'Confirm the customer has received the agreed discount?'};
+if(!questions[decision]||!confirm(questions[decision]))return;
+button.disabled=true;button.textContent='Processing…';
+try{
+const {data,error}=await sb.rpc('admin_process_loyalty_redemption',{p_redemption_id:Number(id),p_decision:decision});
+if(error)throw error;if(data&&data.success===false)throw new Error(data.message||'Could not process redemption.');
+await loadRedemptions();showMessage('redemptionsMsg',`Redemption #${id} successfully ${decision}.`);
+}catch(e){showMessage('redemptionsMsg','Could not process redemption: '+e.message,true);}
+finally{button.disabled=false;button.textContent=decision==='approved'?'Approve':decision==='rejected'?'Reject':'Mark completed';}
 }
 
 /* ORDERS */
-
 function renderOrders(){
-  const query=$('orderSearch').value.trim().toLowerCase();
-  const filter=$('orderFilter').value;
-
-  const filtered=allOrders.filter(order=>{
-    const searchText=[order.order_number,order.product_name,order.customer_name,order.customer_phone,order.delivery_address,order.email].join(' ').toLowerCase();
-    return (!query||searchText.includes(query))&&(!filter||(order.order_status||'pending')===filter);
-  });
-
-  const root=$('orderItems');
-  if(!filtered.length){root.innerHTML='<p class="muted">No matching customer orders.</p>';return;}
-
-  root.innerHTML=filtered.map(order=>`
-    <article class="order-card">
-      <h3>${esc(order.product_name||'Customer order')}</h3>
-      <div class="order-info">
-        <p><b>Order number:</b> ${esc(order.order_number||'Not assigned')}</p>
-        <p><b>Customer:</b> ${esc(order.customer_name||'Not provided')}</p>
-        <p><b>Phone:</b> ${esc(order.customer_phone||'Not provided')}</p>
-        <p><b>Delivery address:</b> ${esc(order.delivery_address||'Not provided')}</p>
-        <p><b>Customer account ID:</b> ${esc(order.user_id||'—')}</p>
-        <p><b>Quantity:</b> ${esc(order.quantity??1)}</p>
-        <p><b>Total:</b> ${money(order.total_amount)}</p>
-        <p><b>Date:</b> ${order.created_at?esc(new Date(order.created_at).toLocaleString('en-NG')):'—'}</p>
-        <p><b>Current order status:</b> <span class="tag">${esc(order.order_status||'pending')}</span></p>
-        <p><b>Payment status:</b> <span class="tag ${esc(order.payment_status||'pending')}">${esc(order.payment_status||'pending')}</span></p>
-      </div>
-      <div class="order-controls">
-        <div>
-          <label for="order-status-${esc(order.id)}">Delivery status</label>
-          <select id="order-status-${esc(order.id)}">
-            ${['pending','processing','shipped','delivered','cancelled'].map(s=>`
-              <option value="${s}" ${(order.order_status||'pending')===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>
-            `).join('')}
-          </select>
-        </div>
-      </div>
-      <button type="button" data-save-order="${esc(order.id)}">Save order updates</button>
-    </article>
-  `).join('');
+const query=$('orderSearch').value.trim().toLowerCase(),filter=$('orderFilter').value;
+const filtered=allOrders.filter(o=>{
+const text=[o.order_number,o.product_name,o.customer_name,o.customer_phone,o.delivery_address,o.email].join(' ').toLowerCase();
+return(!query||text.includes(query))&&(!filter||(o.order_status||'pending')===filter);
+});
+const root=$('orderItems');
+if(!filtered.length){root.innerHTML='<p class="muted">No matching customer orders.</p>';return;}
+root.innerHTML=filtered.map(o=>`<article class="order-card"><h3>${esc(o.product_name||'Customer order')}</h3><div class="order-info">
+<p><b>Order number:</b> ${esc(o.order_number||'Not assigned')}</p><p><b>Customer:</b> ${esc(o.customer_name||'Not provided')}</p><p><b>Phone:</b> ${esc(o.customer_phone||'Not provided')}</p><p><b>Delivery address:</b> ${esc(o.delivery_address||'Not provided')}</p><p><b>Customer account ID:</b> ${esc(o.user_id||'—')}</p><p><b>Quantity:</b> ${esc(o.quantity??1)}</p><p><b>Total:</b> ${money(o.total_amount)}</p><p><b>Date:</b> ${o.created_at?esc(new Date(o.created_at).toLocaleString('en-NG')):'—'}</p><p><b>Current order status:</b> <span class="tag">${esc(o.order_status||'pending')}</span></p><p><b>Payment status:</b> <span class="tag ${esc(o.payment_status||'pending')}">${esc(o.payment_status||'pending')}</span></p></div>
+<div class="order-controls"><div><label for="order-status-${esc(o.id)}">Delivery status</label><select id="order-status-${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${(o.order_status||'pending')===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div></div><button type="button" data-save-order="${esc(o.id)}">Save order updates</button></article>`).join('');
 }
-
 async function loadOrders(){
-  $('orderItems').textContent='Loading customer orders…';
-  $('ordersMsg').classList.add('hidden');
-  const {data,error}=await sb.from('customer_orders').select('*').order('created_at',{ascending:false});
-  if(error){$('orderItems').textContent='Could not load orders: '+error.message;return;}
-  allOrders=data||[];
-  renderOrders();
+$('orderItems').textContent='Loading customer orders…';$('ordersMsg').classList.add('hidden');
+const {data,error}=await sb.from('customer_orders').select('*').order('created_at',{ascending:false});
+if(error){$('orderItems').textContent='Could not load orders: '+error.message;showMessage('analyticsMsg','Orders could not be loaded, so analytics may be incomplete: '+error.message,true);return;}
+allOrders=data||[];renderOrders();renderAnalytics();
 }
 
 /* CUSTOMER SUPPORT */
-
 function formatWhatsAppNumber(value){
-  let phone=String(value||'').replace(/\D/g,'');
-  if(phone.startsWith('00'))phone=phone.slice(2);
-  if(phone.startsWith('0')&&phone.length===11)phone='234'+phone.slice(1);
-  else if(phone.length===10)phone='234'+phone;
-  if(phone.length<10||phone.length>15)return '';
-  return phone;
+let p=String(value||'').replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);
+if(p.startsWith('0')&&p.length===11)p='234'+p.slice(1);else if(p.length===10)p='234'+p;
+return p.length<10||p.length>15?'':p;
 }
-
-function getCustomerPhone(userId){
-  return customerProfiles.get(userId)?.phone||'';
-}
-
+function getCustomerPhone(id){return customerProfiles.get(id)?.phone||'';}
 function groupSupportTickets(messages){
-  const groups=new Map();
-
-  messages.forEach(message=>{
-    const key=message.ticket_id||('message-'+message.id);
-    if(!groups.has(key)){
-      groups.set(key,{
-        ticket_id:message.ticket_id,
-        user_id:message.user_id,
-        subject:message.subject||'Customer support request',
-        status:message.ticket_status||'open',
-        messages:[]
-      });
-    }
-
-    const group=groups.get(key);
-    group.messages.push(message);
-
-    // All messages for a ticket are updated together when its status changes.
-    if(message.ticket_status)group.status=message.ticket_status;
-  });
-
-  return [...groups.values()].sort((a,b)=>{
-    const latestA=new Date(a.messages[a.messages.length-1]?.created_at||0).getTime();
-    const latestB=new Date(b.messages[b.messages.length-1]?.created_at||0).getTime();
-    return latestB-latestA;
-  });
+const groups=new Map();
+messages.forEach(m=>{
+const key=m.ticket_id||('message-'+m.id);
+if(!groups.has(key))groups.set(key,{ticket_id:m.ticket_id,user_id:m.user_id,subject:m.subject||'Customer support request',status:m.ticket_status||'open',messages:[]});
+const g=groups.get(key);g.messages.push(m);if(m.ticket_status)g.status=m.ticket_status;
+});
+return [...groups.values()].sort((a,b)=>new Date(b.messages.at(-1)?.created_at||0)-new Date(a.messages.at(-1)?.created_at||0));
 }
-
 function openCustomerWhatsApp(index){
-  const ticket=groupSupportTickets(allSupportMessages)[index];
-  const textarea=$('reply-'+index);
-  if(!ticket||!textarea)return;
-
-  const message=textarea.value.trim();
-  if(!message){
-    showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);
-    return;
-  }
-
-  const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
-  if(!phone){
-    showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);
-    return;
-  }
-
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+const ticket=groupSupportTickets(allSupportMessages)[index],textarea=$('reply-'+index);if(!ticket||!textarea)return;
+const message=textarea.value.trim();if(!message){showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);return;}
+const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));if(!phone){showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);return;}
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 }
-
 function renderSupport(){
-  const root=$('supportItems');
-  const filter=$('supportFilter').value;
-  const allTickets=groupSupportTickets(allSupportMessages);
-  const tickets=allTickets.filter(ticket=>!filter||ticket.status===filter);
-
-  if(!tickets.length){
-    root.innerHTML=allTickets.length
-      ?'<p class="muted">No tickets match this status filter.</p>'
-      :'<p class="muted">No customer support messages yet.</p>';
-    return;
-  }
-
-  root.innerHTML=tickets.map(ticket=>{
-    const index=allTickets.indexOf(ticket);
-    const latest=ticket.messages[ticket.messages.length-1];
-    const unread=ticket.messages.some(m=>m.sender==='customer'&&!m.is_read);
-    const phone=getCustomerPhone(ticket.user_id);
-    const status=ticket.status==='resolved'?'resolved':'open';
-
-    return `
-      <article class="support-ticket">
-        <h3>${esc(ticket.subject)}</h3>
-        <div class="support-meta">Ticket: ${esc(ticket.ticket_id||'—')}</div>
-        <div class="support-meta">Customer account: ${esc(ticket.user_id||'—')}</div>
-        <div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div>
-        <div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div>
-        <div class="support-meta">Ticket status: <span class="tag ${status}">${status}</span></div>
-        ${unread?'<span class="tag support-unread">New customer message</span>':''}
-        <p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
-
-        <div class="support-status-actions">
-          ${status==='open'
-            ?`<button type="button" class="whatsapp" data-ticket-status="${index}" data-new-status="resolved">Mark resolved</button>`
-            :`<button type="button" data-ticket-status="${index}" data-new-status="open">Reopen ticket</button>`}
-          <button type="button" class="secondary" data-open-ticket="${index}">Open conversation</button>
-        </div>
-
-        <div id="support-thread-${index}" class="hidden">
-          <div class="support-conversation">
-            ${ticket.messages.map(message=>`
-              <div class="support-message ${message.sender==='admin'?'admin':'customer'}">
-                <strong>${message.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>
-                ${esc(message.message||'')}
-                <time>${message.created_at?esc(new Date(message.created_at).toLocaleString('en-NG')):''}</time>
-              </div>
-            `).join('')}
-          </div>
-
-          <form class="support-reply" data-reply-ticket="${index}">
-            <label for="reply-${index}">Your reply</label>
-            <textarea id="reply-${index}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea>
-            <div class="support-actions">
-              <button type="submit">Send reply</button>
-              <button type="button" class="whatsapp" data-whatsapp-ticket="${index}">Open WhatsApp</button>
-              <button type="button" class="secondary" data-close-ticket="${index}">Close conversation</button>
-            </div>
-          </form>
-          <div id="reply-msg-${index}" class="msg hidden"></div>
-        </div>
-      </article>
-    `;
-  }).join('');
+const root=$('supportItems'),filter=$('supportFilter').value,all=groupSupportTickets(allSupportMessages),tickets=all.filter(t=>!filter||t.status===filter);
+if(!tickets.length){root.innerHTML=all.length?'<p class="muted">No tickets match this status filter.</p>':'<p class="muted">No customer support messages yet.</p>';return;}
+root.innerHTML=tickets.map(t=>{
+const i=all.indexOf(t),latest=t.messages.at(-1),unread=t.messages.some(m=>m.sender==='customer'&&!m.is_read),phone=getCustomerPhone(t.user_id),status=t.status==='resolved'?'resolved':'open';
+return `<article class="support-ticket"><h3>${esc(t.subject)}</h3><div class="support-meta">Ticket: ${esc(t.ticket_id||'—')}</div><div class="support-meta">Customer account: ${esc(t.user_id||'—')}</div><div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div><div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div><div class="support-meta">Ticket status: <span class="tag ${status}">${status}</span></div>${unread?'<span class="tag support-unread">New customer message</span>':''}<p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
+<div class="support-status-actions">${status==='open'?`<button type="button" class="whatsapp" data-ticket-status="${i}" data-new-status="resolved">Mark resolved</button>`:`<button type="button" data-ticket-status="${i}" data-new-status="open">Reopen ticket</button>`}<button type="button" class="secondary" data-open-ticket="${i}">Open conversation</button></div>
+<div id="support-thread-${i}" class="hidden"><div class="support-conversation">${t.messages.map(m=>`<div class="support-message ${m.sender==='admin'?'admin':'customer'}"><strong>${m.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>${esc(m.message||'')}<time>${m.created_at?esc(new Date(m.created_at).toLocaleString('en-NG')):''}</time></div>`).join('')}</div>
+<form class="support-reply" data-reply-ticket="${i}"><label for="reply-${i}">Your reply</label><textarea id="reply-${i}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea><div class="support-actions"><button type="submit">Send reply</button><button type="button" class="whatsapp" data-whatsapp-ticket="${i}">Open WhatsApp</button><button type="button" class="secondary" data-close-ticket="${i}">Close conversation</button></div></form><div id="reply-msg-${i}" class="msg hidden"></div></div></article>`;
+}).join('');
 }
-
 async function loadSupportMessages(){
-  $('supportItems').textContent='Loading customer support messages…';
-  $('supportMsg').classList.add('hidden');
-
-  const {data,error}=await sb.from('customer_support_messages')
-    .select('*').order('created_at',{ascending:true});
-
-  if(error){
-    $('supportItems').textContent='Could not load support messages: '+error.message;
-    showMessage('supportMsg','Check the customer_support_messages table permissions: '+error.message,true);
-    return;
-  }
-
-  allSupportMessages=data||[];
-  customerProfiles=new Map();
-
-  const userIds=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
-  if(userIds.length){
-    const {data:profiles,error:profileError}=await sb.from('customer_profiles')
-      .select('id,phone,full_name').in('id',userIds);
-
-    if(profileError){
-      console.warn('Could not retrieve customer phone numbers:',profileError.message);
-    }else{
-      (profiles||[]).forEach(profile=>customerProfiles.set(profile.id,profile));
-    }
-  }
-
-  renderSupport();
+$('supportItems').textContent='Loading customer support messages…';$('supportMsg').classList.add('hidden');
+const {data,error}=await sb.from('customer_support_messages').select('*').order('created_at',{ascending:true});
+if(error){$('supportItems').textContent='Could not load support messages: '+error.message;showMessage('supportMsg','Check customer_support_messages permissions: '+error.message,true);return;}
+allSupportMessages=data||[];customerProfiles=new Map();
+const ids=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
+if(ids.length){const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);if(r.error)console.warn(r.error.message);else(r.data||[]).forEach(p=>customerProfiles.set(p.id,p));}
+renderSupport();
 }
-
-/* UPDATE A WHOLE SUPPORT TICKET */
-
 async function updateSupportTicketStatus(ticket,newStatus,button){
-  if(!ticket?.ticket_id)return;
-
-  if(!['open','resolved'].includes(newStatus))return;
-
-  const question=newStatus==='resolved'
-    ?'Mark this support ticket as resolved?'
-    :'Reopen this support ticket?';
-
-  if(!confirm(question))return;
-
-  button.disabled=true;
-  const originalText=button.textContent;
-  button.textContent='Updating…';
-
-  try{
-    const {error}=await sb.from('customer_support_messages')
-      .update({ticket_status:newStatus})
-      .eq('ticket_id',ticket.ticket_id);
-
-    if(error)throw error;
-
-    allSupportMessages=allSupportMessages.map(message=>
-      message.ticket_id===ticket.ticket_id
-        ?{...message,ticket_status:newStatus}
-        :message
-    );
-
-    renderSupport();
-    showMessage('supportMsg',newStatus==='resolved'
-      ?'Support ticket marked as resolved.'
-      :'Support ticket reopened successfully.');
-
-  }catch(error){
-    showMessage('supportMsg','Could not update ticket status: '+error.message,true);
-    button.disabled=false;
-    button.textContent=originalText;
-  }
+if(!ticket?.ticket_id||!['open','resolved'].includes(newStatus))return;
+if(!confirm(newStatus==='resolved'?'Mark this support ticket as resolved?':'Reopen this support ticket?'))return;
+button.disabled=true;const original=button.textContent;button.textContent='Updating…';
+try{
+const {error}=await sb.from('customer_support_messages').update({ticket_status:newStatus}).eq('ticket_id',ticket.ticket_id);
+if(error)throw error;
+allSupportMessages=allSupportMessages.map(m=>m.ticket_id===ticket.ticket_id?{...m,ticket_status:newStatus}:m);
+renderSupport();showMessage('supportMsg',newStatus==='resolved'?'Support ticket marked as resolved.':'Support ticket reopened successfully.');
+}catch(e){showMessage('supportMsg','Could not update ticket status: '+e.message,true);button.disabled=false;button.textContent=original;}
 }
-
-/* SEND SUPPORT REPLY */
-
 async function sendSupportReply(ticket,reply,button){
-  const message=reply.trim();
-  if(!message)return false;
-
-  button.disabled=true;
-  button.textContent='Sending…';
-  let saved=false;
-
-  try{
-    const {data:inserted,error}=await sb.from('customer_support_messages')
-      .insert({
-        ticket_id:ticket.ticket_id,
-        user_id:ticket.user_id,
-        subject:ticket.subject,
-        message,
-        sender:'admin',
-        is_read:false,
-        ticket_status:'open'
-      })
-      .select('id').single();
-
-    if(error)throw error;
-    saved=true;
-
-    // A new admin reply reopens the ticket.
-    const {error:statusError}=await sb.from('customer_support_messages')
-      .update({ticket_status:'open'})
-      .eq('ticket_id',ticket.ticket_id);
-
-    await loadSupportMessages();
-
-    if(statusError){
-      showMessage('supportMsg','Reply saved, but ticket status could not be reopened: '+statusError.message,true);
-    }
-
-    const {data:{session},error:sessionError}=await sb.auth.getSession();
-
-    if(sessionError||!session?.access_token){
-      showMessage('supportMsg','Reply saved successfully. Email notification could not be requested. You can use WhatsApp as an alternative.',true);
-      return true;
-    }
-
-    const response=await fetch('/api/support/reply-email',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'Authorization':'Bearer '+session.access_token
-      },
-      body:JSON.stringify({messageId:inserted.id})
-    });
-
-    const result=await response.json().catch(()=>({}));
-
-    if(!response.ok){
-      showMessage('supportMsg','Reply saved, but email notification failed: '+(result.error||result.message||'Check email configuration.'),true);
-      return true;
-    }
-
-    showMessage('supportMsg','Reply saved successfully. Email notification request accepted by the server.');
-    return true;
-
-  }catch(error){
-    showMessage('supportMsg','Could not save your reply: '+error.message,true);
-    return saved;
-  }finally{
-    button.disabled=false;
-    button.textContent='Send reply';
-  }
+const message=reply.trim();if(!message)return false;button.disabled=true;button.textContent='Sending…';let saved=false;
+try{
+const {data:inserted,error}=await sb.from('customer_support_messages').insert({ticket_id:ticket.ticket_id,user_id:ticket.user_id,subject:ticket.subject,message,sender:'admin',is_read:false,ticket_status:'open'}).select('id').single();
+if(error)throw error;saved=true;
+const {error:statusError}=await sb.from('customer_support_messages').update({ticket_status:'open'}).eq('ticket_id',ticket.ticket_id);
+await loadSupportMessages();
+if(statusError)showMessage('supportMsg','Reply saved, but ticket status could not be reopened: '+statusError.message,true);
+const {data:{session},error:sessionError}=await sb.auth.getSession();
+if(sessionError||!session?.access_token){showMessage('supportMsg','Reply saved. Email notification could not be requested. WhatsApp is available as an alternative.',true);return true;}
+const response=await fetch('/api/support/reply-email',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({messageId:inserted.id})});
+const result=await response.json().catch(()=>({}));
+if(!response.ok){showMessage('supportMsg','Reply saved, but email notification failed: '+(result.error||result.message||'Check email configuration.'),true);return true;}
+showMessage('supportMsg','Reply saved successfully. Email notification request accepted by the server.');return true;
+}catch(e){showMessage('supportMsg','Could not save your reply: '+e.message,true);return saved;}
+finally{button.disabled=false;button.textContent='Send reply';}
 }
 
 /* ADMIN VERIFICATION */
-
 async function verifyAdmin(){
-  const {data,error}=await sb.rpc('is_alamin_admin');
-  if(error)throw new Error('Administrator verification failed: '+error.message);
-
-  if(data!==true){
-    await sb.auth.signOut();
-    user=null;
-    $('app').classList.add('hidden');
-    $('login').classList.remove('hidden');
-    showMessage('loginMsg','This account is not authorised to access the admin dashboard.',true);
-    return false;
-  }
-  return true;
+const {data,error}=await sb.rpc('is_alamin_admin');
+if(error)throw new Error('Administrator verification failed: '+error.message);
+if(data!==true){await sb.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');showMessage('loginMsg','This account is not authorised to access the admin dashboard.',true);return false;}
+return true;
 }
-
 async function showApp(){
-  if(!user)return;
-
-  $('loading').classList.add('hidden');
-  $('login').classList.add('hidden');
-  $('app').classList.add('hidden');
-
-  try{
-    const allowed=await verifyAdmin();
-    if(!allowed)return;
-
-    $('who').textContent=user.email||'Administrator';
-    $('app').classList.remove('hidden');
-
-    await Promise.all([
-      loadListings(),loadRedemptions(),loadOrders(),loadSupportMessages()
-    ]);
-  }catch(error){
-    $('app').classList.add('hidden');
-    $('login').classList.remove('hidden');
-    showMessage('loginMsg',error.message,true);
-  }
+if(!user)return;
+$('loading').classList.add('hidden');$('login').classList.add('hidden');$('app').classList.add('hidden');
+try{
+if(!await verifyAdmin())return;
+$('who').textContent=user.email||'Administrator';$('app').classList.remove('hidden');
+await Promise.all([loadListings(),loadRedemptions(),loadOrders(),loadSupportMessages()]);
+}catch(e){$('app').classList.add('hidden');$('login').classList.remove('hidden');showMessage('loginMsg',e.message,true);}
 }
 
 /* STARTUP */
-
 async function start(){
-  const loading=$('loading');
-
-  try{
-    const url=window.ALAMIN_SUPABASE_URL;
-    const key=window.ALAMIN_SUPABASE_ANON_KEY;
-
-    if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_')){
-      loading.classList.add('hidden');
-      $('setup').classList.remove('hidden');
-      return;
-    }
-
-    if(!window.supabase||!window.supabase.createClient){
-      throw new Error('Supabase library did not load. Refresh the page and try again.');
-    }
-
-    sb=window.supabase.createClient(url,key);
-
-    sb.auth.onAuthStateChange((event,session)=>{
-      if(event==='SIGNED_IN'&&session){
-        user=session.user;
-        setTimeout(()=>showApp(),0);
-      }
-      if(event==='SIGNED_OUT'){
-        user=null;
-        $('app').classList.add('hidden');
-        $('login').classList.remove('hidden');
-      }
-    });
-
-    const sessionResult=await Promise.race([
-      sb.auth.getSession(),
-      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Connection timed out. Please refresh the page and try again.')),15000))
-    ]);
-
-    if(sessionResult.error)throw sessionResult.error;
-
-    loading.classList.add('hidden');
-
-    if(sessionResult.data.session){
-      user=sessionResult.data.session.user;
-      await showApp();
-    }else{
-      $('login').classList.remove('hidden');
-    }
-
-  }catch(error){
-    loading.textContent='Dashboard connection error: '+(error.message||'Unknown error')+' Please refresh the page and try again.';
-    loading.classList.remove('hidden');
-    $('login').classList.add('hidden');
-    console.error('Admin dashboard startup error:',error);
-  }
+const loading=$('loading');
+try{
+const url=window.ALAMIN_SUPABASE_URL,key=window.ALAMIN_SUPABASE_ANON_KEY;
+if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_')){loading.classList.add('hidden');$('setup').classList.remove('hidden');return;}
+if(!window.supabase?.createClient)throw new Error('Supabase library did not load. Refresh the page and try again.');
+sb=window.supabase.createClient(url,key);
+sb.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_IN'&&session){user=session.user;setTimeout(()=>showApp(),0);}
+if(event==='SIGNED_OUT'){user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');}
+});
+const result=await Promise.race([sb.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Connection timed out. Please refresh the page and try again.')),15000))]);
+if(result.error)throw result.error;
+loading.classList.add('hidden');
+if(result.data.session){user=result.data.session.user;await showApp();}else $('login').classList.remove('hidden');
+}catch(e){loading.textContent='Dashboard connection error: '+(e.message||'Unknown error')+' Please refresh the page and try again.';loading.classList.remove('hidden');$('login').classList.add('hidden');console.error(e);}
 }
 
-/* LOGIN */
-
-$('loginForm').addEventListener('submit',async event=>{
-  event.preventDefault();
-  const button=$('loginBtn');
-  button.disabled=true;
-  button.textContent='Signing in…';
-
-  try{
-    const {error}=await sb.auth.signInWithPassword({
-      email:$('email').value.trim(),
-      password:$('password').value
-    });
-    if(error)throw error;
-  }catch(error){
-    showMessage('loginMsg',error.message,true);
-  }finally{
-    button.disabled=false;
-    button.textContent='Sign in';
-  }
+/* LOGIN AND LOGOUT */
+$('loginForm').addEventListener('submit',async e=>{
+e.preventDefault();const button=$('loginBtn');button.disabled=true;button.textContent='Signing in…';
+try{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;}
+catch(err){showMessage('loginMsg',err.message,true);}
+finally{button.disabled=false;button.textContent='Sign in';}
 });
+$('logout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)alert(error.message);});
 
-$('logout').addEventListener('click',async()=>{
-  const {error}=await sb.auth.signOut();
-  if(error)alert(error.message);
-});
-
-/* PRODUCT FORM */
-
+/* EVENT LISTENERS */
 $('category').addEventListener('change',updateSubcategoryVisibility);
 $('cancelEdit').addEventListener('click',clearForm);
 $('listingSearch').addEventListener('input',renderListings);
@@ -988,286 +492,119 @@ $('listingFilter').addEventListener('change',renderListings);
 $('orderSearch').addEventListener('input',renderOrders);
 $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
+$('refreshAnalytics').addEventListener('click',async()=>{
+$('analyticsMsg').classList.add('hidden');
+await Promise.all([loadOrders(),loadListings()]);
+showMessage('analyticsMsg','Analytics refreshed.');
+});
 $('refreshSupport').addEventListener('click',loadSupportMessages);
 $('supportFilter').addEventListener('change',renderSupport);
 $('redemptionFilter').addEventListener('change',renderRedemptions);
 $('refreshRedemptions').addEventListener('click',loadRedemptions);
 
-$('redemptionItems').addEventListener('click',async event=>{
-  const button=event.target.closest('[data-redemption-id]');
-  if(!button)return;
-  await processRedemption(button.dataset.redemptionId,button.dataset.redemptionDecision,button);
+$('redemptionItems').addEventListener('click',async e=>{
+const b=e.target.closest('[data-redemption-id]');if(b)await processRedemption(b.dataset.redemptionId,b.dataset.redemptionDecision,b);
 });
-
 $('images').addEventListener('change',()=>{
-  updatePhotoCount();
-  const total=existingImageUrls.length+($('images').files?.length||0);
-  if(total>MAX_PHOTOS){
-    showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
-  }else{
-    $('formMsg').classList.add('hidden');
-  }
+updatePhotoCount();const total=existingImageUrls.length+($('images').files?.length||0);
+if(total>MAX_PHOTOS)showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);else $('formMsg').classList.add('hidden');
+});
+$('existingPhotos').addEventListener('click',e=>{
+const b=e.target.closest('[data-remove-photo]');if(!b)return;existingImageUrls.splice(Number(b.dataset.removePhoto),1);renderExistingPhotos();
 });
 
-$('existingPhotos').addEventListener('click',event=>{
-  const button=event.target.closest('[data-remove-photo]');
-  if(!button)return;
-  existingImageUrls.splice(Number(button.dataset.removePhoto),1);
-  renderExistingPhotos();
-});
-
-$('listingForm').addEventListener('submit',async event=>{
-  event.preventDefault();
-  const button=$('saveBtn');
-  const id=$('listingId').value;
-  const files=[...$('images').files];
-
-  if(existingImageUrls.length+files.length>MAX_PHOTOS){
-    showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent='Saving…';
-
-  try{
-    const urls=[...existingImageUrls];
-
-    for(const file of files){
-      if(!file.type.startsWith('image/'))throw new Error('Select image files only.');
-
-      const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';
-      const path=crypto.randomUUID()+'.'+extension;
-
-      const {error}=await sb.storage.from('listing-images').upload(path,file,{
-        upsert:false,contentType:file.type
-      });
-      if(error)throw error;
-
-      const {data}=sb.storage.from('listing-images').getPublicUrl(path);
-      urls.push(data.publicUrl);
-    }
-
-    const row={
-      category:$('category').value,
-      title:$('title').value.trim(),
-      price:$('price').value.trim(),
-      location:$('location').value.trim(),
-      condition:$('condition').value.trim(),
-      description:$('description').value.trim(),
-      status:$('status').value,
-      image_urls:urls
-    };
-
-    if(row.category==='luxury')row.subcategory=$('subcategory').value;
-
-    const result=id
-      ?await sb.from('listings').update(row).eq('id',id)
-      :await sb.from('listings').insert(row);
-
-    if(result.error)throw result.error;
-
-    clearForm();
-    await loadListings();
-    showMessage('formMsg','Product saved successfully.');
-
-  }catch(error){
-    showMessage('formMsg',error.message,true);
-  }finally{
-    button.disabled=false;
-    button.textContent=$('listingId').value?'Update product':'Save product';
-  }
+/* SAVE PRODUCT */
+$('listingForm').addEventListener('submit',async e=>{
+e.preventDefault();const button=$('saveBtn'),id=$('listingId').value,files=[...$('images').files];
+if(existingImageUrls.length+files.length>MAX_PHOTOS){showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);return;}
+button.disabled=true;button.textContent='Saving…';
+try{
+const urls=[...existingImageUrls];
+for(const file of files){
+if(!file.type.startsWith('image/'))throw new Error('Select image files only.');
+const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg',path=crypto.randomUUID()+'.'+extension;
+const {error}=await sb.storage.from('listing-images').upload(path,file,{upsert:false,contentType:file.type});
+if(error)throw error;const {data}=sb.storage.from('listing-images').getPublicUrl(path);urls.push(data.publicUrl);
+}
+const row={category:$('category').value,title:$('title').value.trim(),price:$('price').value.trim(),location:$('location').value.trim(),condition:$('condition').value.trim(),description:$('description').value.trim(),status:$('status').value,image_urls:urls};
+if(row.category==='luxury')row.subcategory=$('subcategory').value;
+const result=id?await sb.from('listings').update(row).eq('id',id):await sb.from('listings').insert(row);
+if(result.error)throw result.error;
+clearForm();await loadListings();showMessage('formMsg','Product saved successfully.');
+}catch(err){showMessage('formMsg',err.message,true);}
+finally{button.disabled=false;button.textContent=$('listingId').value?'Update product':'Save product';}
 });
 
 /* EDIT AND DELETE LISTINGS */
-
-$('listingItems').addEventListener('click',async event=>{
-  const button=event.target.closest('button');
-  if(!button)return;
-
-  if(button.dataset.edit){
-    try{
-      const {data,error}=await sb.from('listings').select('*').eq('id',button.dataset.edit).single();
-      if(error)throw error;
-
-      $('listingId').value=data.id;
-      $('category').value=data.category||'car';
-      updateSubcategoryVisibility();
-      $('subcategory').value=data.subcategory||'';
-      $('status').value=data.status||'available';
-      $('title').value=data.title||'';
-      $('price').value=data.price||'';
-      $('location').value=data.location||'';
-      $('condition').value=data.condition||'';
-      $('description').value=data.description||'';
-
-      existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];
-      $('images').value='';
-      renderExistingPhotos();
-
-      $('formTitle').textContent='Edit listing';
-      $('saveBtn').textContent='Update product';
-      $('cancelEdit').classList.remove('hidden');
-      window.scrollTo({top:0,behavior:'smooth'});
-
-    }catch(error){
-      alert('Could not open product: '+error.message);
-    }
-  }
-
-  if(button.dataset.delete&&confirm('Delete this listing?')){
-    try{
-      const {error}=await sb.from('listings').delete().eq('id',button.dataset.delete);
-      if(error)throw error;
-      await loadListings();
-    }catch(error){
-      alert('Could not delete listing: '+error.message);
-    }
-  }
+$('listingItems').addEventListener('click',async e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.edit){
+try{
+const {data,error}=await sb.from('listings').select('*').eq('id',b.dataset.edit).single();if(error)throw error;
+$('listingId').value=data.id;$('category').value=data.category||'car';updateSubcategoryVisibility();$('subcategory').value=data.subcategory||'';
+$('status').value=data.status||'available';$('title').value=data.title||'';$('price').value=data.price||'';$('location').value=data.location||'';
+$('condition').value=data.condition||'';$('description').value=data.description||'';
+existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];$('images').value='';renderExistingPhotos();
+$('formTitle').textContent='Edit listing';$('saveBtn').textContent='Update product';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}catch(err){alert('Could not open product: '+err.message);}
+}
+if(b.dataset.delete&&confirm('Delete this listing?')){
+try{const {error}=await sb.from('listings').delete().eq('id',b.dataset.delete);if(error)throw error;await loadListings();}
+catch(err){alert('Could not delete listing: '+err.message);}
+}
 });
 
 /* UPDATE ORDERS AND NOTIFY CUSTOMERS */
-
-$('orderItems').addEventListener('click',async event=>{
-  const button=event.target.closest('[data-save-order]');
-  if(!button)return;
-
-  const id=button.dataset.saveOrder;
-  const orderStatus=$('order-status-'+id);
-  if(!orderStatus)return;
-
-  const previousOrder=allOrders.find(order=>String(order.id)===String(id));
-  if(!previousOrder){
-    showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);
-    return;
-  }
-
-  const oldStatus=previousOrder.order_status||'pending';
-  const newStatus=orderStatus.value;
-  button.disabled=true;
-  button.textContent='Saving…';
-
-  try{
-    const {error:updateError}=await sb.from('customer_orders').update({order_status:newStatus}).eq('id',id);
-    if(updateError)throw updateError;
-
-    if(oldStatus!==newStatus){
-      if(!previousOrder.user_id){
-        await loadOrders();
-        showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);
-        return;
-      }
-
-      const orderReference=previousOrder.order_number?'Order '+previousOrder.order_number:'Your order';
-      const productName=previousOrder.product_name||'your purchase';
-      const notificationMessage=`${orderReference} for ${productName} has been updated to ${newStatus.toUpperCase()}.`;
-
-      const {error:notificationError}=await sb.from('customer_notifications').insert({
-        user_id:previousOrder.user_id,
-        title:'Your order status has been updated',
-        message:notificationMessage,
-        is_read:false
-      });
-
-      await loadOrders();
-
-      if(notificationError){
-        showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);
-        return;
-      }
-
-      showMessage('ordersMsg','Order updated successfully! Customer notification saved.');
-    }else{
-      await loadOrders();
-      showMessage('ordersMsg','Order delivery information updated successfully.');
-    }
-
-  }catch(error){
-    showMessage('ordersMsg','Could not update order: '+error.message,true);
-  }finally{
-    button.disabled=false;
-    button.textContent='Save order updates';
-  }
+$('orderItems').addEventListener('click',async e=>{
+const button=e.target.closest('[data-save-order]');if(!button)return;
+const id=button.dataset.saveOrder,select=$('order-status-'+id),previous=allOrders.find(o=>String(o.id)===String(id));
+if(!select||!previous){showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);return;}
+const oldStatus=previous.order_status||'pending',newStatus=select.value;
+button.disabled=true;button.textContent='Saving…';
+try{
+const {error}=await sb.from('customer_orders').update({order_status:newStatus}).eq('id',id);if(error)throw error;
+if(oldStatus!==newStatus){
+if(!previous.user_id){await loadOrders();showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);return;}
+const ref=previous.order_number?'Order '+previous.order_number:'Your order',product=previous.product_name||'your purchase';
+const {error:notificationError}=await sb.from('customer_notifications').insert({user_id:previous.user_id,title:'Your order status has been updated',message:`${ref} for ${product} has been updated to ${newStatus.toUpperCase()}.`,is_read:false});
+await loadOrders();
+if(notificationError){showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);return;}
+showMessage('ordersMsg','Order updated successfully! Customer notification saved.');
+}else{await loadOrders();showMessage('ordersMsg','Order delivery information updated successfully.');}
+}catch(err){showMessage('ordersMsg','Could not update order: '+err.message,true);}
+finally{button.disabled=false;button.textContent='Save order updates';}
 });
 
 /* SUPPORT CONVERSATIONS */
-
-$('supportItems').addEventListener('click',async event=>{
-  const statusButton=event.target.closest('[data-ticket-status]');
-  if(statusButton){
-    const index=Number(statusButton.dataset.ticketStatus);
-    const ticket=groupSupportTickets(allSupportMessages)[index];
-    await updateSupportTicketStatus(ticket,statusButton.dataset.newStatus,statusButton);
-    return;
-  }
-
-  const whatsappButton=event.target.closest('[data-whatsapp-ticket]');
-  if(whatsappButton){
-    openCustomerWhatsApp(Number(whatsappButton.dataset.whatsappTicket));
-    return;
-  }
-
-  const openButton=event.target.closest('[data-open-ticket]');
-  const closeButton=event.target.closest('[data-close-ticket]');
-
-  if(openButton){
-    const index=Number(openButton.dataset.openTicket);
-    const thread=$('support-thread-'+index);
-    if(thread){
-      thread.classList.toggle('hidden');
-      openButton.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';
-    }
-
-    const ticket=groupSupportTickets(allSupportMessages)[index];
-    if(ticket){
-      const unreadIds=ticket.messages.filter(m=>m.sender==='customer'&&!m.is_read).map(m=>m.id);
-      if(unreadIds.length){
-        const {error}=await sb.from('customer_support_messages').update({is_read:true}).in('id',unreadIds);
-        if(!error){
-          allSupportMessages=allSupportMessages.map(m=>unreadIds.includes(m.id)?{...m,is_read:true}:m);
-          renderSupport();
-          const refreshed=$('support-thread-'+index);
-          if(refreshed)refreshed.classList.remove('hidden');
-          const refreshedButton=$('supportItems').querySelector(`[data-open-ticket="${index}"]`);
-          if(refreshedButton)refreshedButton.textContent='Hide conversation';
-        }
-      }
-    }
-  }
-
-  if(closeButton){
-    const index=Number(closeButton.dataset.closeTicket);
-    const thread=$('support-thread-'+index);
-    if(thread)thread.classList.add('hidden');
-    const open=$('supportItems').querySelector(`[data-open-ticket="${index}"]`);
-    if(open)open.textContent='Open conversation';
-  }
+$('supportItems').addEventListener('click',async e=>{
+const statusButton=e.target.closest('[data-ticket-status]');
+if(statusButton){const ticket=groupSupportTickets(allSupportMessages)[Number(statusButton.dataset.ticketStatus)];await updateSupportTicketStatus(ticket,statusButton.dataset.newStatus,statusButton);return;}
+const wa=e.target.closest('[data-whatsapp-ticket]');if(wa){openCustomerWhatsApp(Number(wa.dataset.whatsappTicket));return;}
+const open=e.target.closest('[data-open-ticket]'),close=e.target.closest('[data-close-ticket]');
+if(open){
+const i=Number(open.dataset.openTicket),thread=$('support-thread-'+i);
+if(thread){thread.classList.toggle('hidden');open.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';}
+const ticket=groupSupportTickets(allSupportMessages)[i];
+if(ticket){
+const ids=ticket.messages.filter(m=>m.sender==='customer'&&!m.is_read).map(m=>m.id);
+if(ids.length){
+const {error}=await sb.from('customer_support_messages').update({is_read:true}).in('id',ids);
+if(!error){allSupportMessages=allSupportMessages.map(m=>ids.includes(m.id)?{...m,is_read:true}:m);renderSupport();const t=$('support-thread-'+i);if(t)t.classList.remove('hidden');const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);if(btn)btn.textContent='Hide conversation';}
+}
+}
+}
+if(close){const i=Number(close.dataset.closeTicket),thread=$('support-thread-'+i);if(thread)thread.classList.add('hidden');const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);if(btn)btn.textContent='Open conversation';}
 });
-
-/* SEND SUPPORT REPLIES */
-
-$('supportItems').addEventListener('submit',async event=>{
-  const form=event.target.closest('[data-reply-ticket]');
-  if(!form)return;
-  event.preventDefault();
-
-  const index=Number(form.dataset.replyTicket);
-  const ticket=groupSupportTickets(allSupportMessages)[index];
-  const textarea=$('reply-'+index);
-  const button=form.querySelector('button[type="submit"]');
-  if(!ticket||!textarea||!textarea.value.trim())return;
-
-  const saved=await sendSupportReply(ticket,textarea.value,button);
-  if(saved){
-    const refreshedTextarea=$('reply-'+index);
-    if(refreshedTextarea)refreshedTextarea.value='';
-  }
+$('supportItems').addEventListener('submit',async e=>{
+const form=e.target.closest('[data-reply-ticket]');if(!form)return;e.preventDefault();
+const i=Number(form.dataset.replyTicket),ticket=groupSupportTickets(allSupportMessages)[i],textarea=$('reply-'+i),button=form.querySelector('button[type="submit"]');
+if(!ticket||!textarea||!textarea.value.trim())return;
+const saved=await sendSupportReply(ticket,textarea.value,button);if(saved){const fresh=$('reply-'+i);if(fresh)fresh.value='';}
 });
 
 renderExistingPhotos();
 updateSubcategoryVisibility();
 start();
-
 </script>
 </body>
 </html>
