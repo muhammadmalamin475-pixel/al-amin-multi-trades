@@ -123,6 +123,76 @@ header{
 }
 .quick-nav a:hover{background:var(--gold-light);border-color:#ead9ae}
 
+/* CUSTOMER DASHBOARD SHORTCUTS */
+.dashboard-shortcuts{
+  max-width:1120px;
+  margin:0 auto 22px;
+  padding:0 16px;
+}
+.shortcut-heading{
+  font-size:17px;
+  color:var(--navy);
+  font-weight:bold;
+  margin:0 0 12px;
+}
+.shortcut-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.shortcut-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:105px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  color:var(--navy);
+  text-decoration:none;
+  box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.shortcut-card:hover{
+  background:#fffdf8;
+  color:var(--navy);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.shortcut-icon{
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:var(--gold-light);
+  font-size:23px;
+}
+.shortcut-info{
+  min-width:0;
+  flex:1;
+}
+.shortcut-info strong{
+  display:block;
+  font-size:14px;
+  color:var(--navy);
+}
+.shortcut-info small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-top:5px;
+}
+.shortcut-arrow{
+  color:var(--gold);
+  font-size:19px;
+  font-weight:bold;
+  flex-shrink:0;
+}
 main{max-width:1120px;margin:0 auto;padding:0 16px 35px}
 .card{
   background:white;
@@ -444,6 +514,9 @@ footer strong{color:var(--navy);letter-spacing:1px}
   .step{font-size:9px}
   .quick-nav{margin-bottom:16px}
   .support-message{max-width:96%}
+  .dashboard-shortcuts{padding:0 12px}
+  .shortcut-grid{grid-template-columns:1fr;gap:9px}
+  .shortcut-card{min-height:76px;padding:13px 15px}
 }
 </style>
 </head>
@@ -466,6 +539,40 @@ footer strong{color:var(--navy);letter-spacing:1px}
     <div class="hero-line"></div>
   </div>
 </header>
+
+<!-- NEW CUSTOMER DASHBOARD SHORTCUTS -->
+<section class="dashboard-shortcuts">
+  <h2 class="shortcut-heading">Your Account Services</h2>
+
+  <div class="shortcut-grid">
+    <a class="shortcut-card" href="#loyalty-wallet">
+      <span class="shortcut-icon">💳</span>
+      <span class="shortcut-info">
+        <strong>Rewards Wallet</strong>
+        <small>Check your loyalty points</small>
+      </span>
+      <span class="shortcut-arrow">→</span>
+    </a>
+
+    <a class="shortcut-card" href="#loyalty-redemption">
+      <span class="shortcut-icon">🎁</span>
+      <span class="shortcut-info">
+        <strong>Redeem Points</strong>
+        <small>Request your rewards</small>
+      </span>
+      <span class="shortcut-arrow">→</span>
+    </a>
+
+    <a class="shortcut-card" href="#referral-programme">
+      <span class="shortcut-icon">👥</span>
+      <span class="shortcut-info">
+        <strong>Refer & Earn</strong>
+        <small>Invite friends and earn points</small>
+      </span>
+      <span class="shortcut-arrow">→</span>
+    </a>
+  </div>
+</section>
 
 <nav class="quick-nav">
   <a href="#profile">My Profile</a>
