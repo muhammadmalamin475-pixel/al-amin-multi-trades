@@ -270,6 +270,49 @@ h1{
   transition:.2s;
 }
 .enquire:hover{background:var(--gold);color:var(--navy)}
+
+/* Wishlist */
+.wishlist-button{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:0 0 10px;
+  padding:13px 10px;
+  border:1px solid var(--navy);
+  border-radius:3px;
+  background:white;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:800;
+  transition:.2s;
+}
+.wishlist-button:hover{
+  background:#f4f1e9;
+  border-color:var(--gold);
+}
+.wishlist-button.saved{
+  background:#f5f1e8;
+  border-color:var(--gold);
+  color:#806332;
+}
+.wishlist-button:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+.wishlist-note{
+  display:none;
+  margin:0 0 12px;
+  padding:10px;
+  border-radius:4px;
+  background:#f3f5f6;
+  color:var(--navy);
+  font-size:12px;
+  line-height:1.5;
+}
+.wishlist-note.show{display:block}
+
 .status{
   text-align:center;
   color:var(--muted);
@@ -530,12 +573,16 @@ footer{
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const WHATSAPP='2349166606745';
+const API_BASE=window.location.origin;
 const productList=document.getElementById('product-list');
 const vehicleSearch=document.getElementById('vehicle-search');
 const vehicleSort=document.getElementById('vehicle-sort');
 const vehicleCount=document.getElementById('vehicle-count');
 
 let allVehicles=[];
+let supabaseClient=null;
+let customerSession=null;
+let wishlistIds=new Set();
 
 function escapeHTML(value){
   return String(value??'').replace(/[&<>"']/g,c=>({
@@ -603,6 +650,13 @@ function numericPrice(item){
   return Number.isFinite(value)?value:null;
 }
 
+function showWishlistMessage(index,message){
+  const note=document.getElementById(`wishlist-note-${index}`);
+  if(!note)return;
+  note.textContent=message;
+  note.classList.add('show');
+}
+
 function renderVehicles(items){
   if(!items.length){
     productList.innerHTML=`
@@ -622,6 +676,8 @@ function renderVehicles(items){
     const description=getVehicleDescription(item);
     const price=item.price??item.display_price??'';
     const images=window.productImages[index];
+    const listingId=String(item.id||'');
+    const isSaved=wishlistIds.has(listingId);
 
     const first=images[0]||
       'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80';
@@ -651,6 +707,19 @@ function renderVehicles(items){
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
           ${price!==''?`<div class="price">${escapeHTML(price)}</div>`:''}
+
+          <div id="wishlist-note-${index}" class="wishlist-note" aria-live="polite"></div>
+
+          <button
+            type="button"
+            class="wishlist-button ${isSaved?'saved':''}"
+            id="wishlist-button-${index}"
+            onclick="toggleWishlist(${index})"
+            ${!listingId?'disabled':''}
+          >
+            ${isSaved?'♥ Remove from Wishlist':'♡ Add to Wishlist'}
+          </button>
+
           <a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
         </div>
       </article>`;
@@ -700,6 +769,64 @@ function filterAndSortVehicles(){
 vehicleSearch.addEventListener('input',filterAndSortVehicles);
 vehicleSort.addEventListener('change',filterAndSortVehicles);
 
+window.toggleWishlist=async function(index){
+  const item=window.vehicleListings?.[index];
+  if(!item?.id)return;
+
+  const button=document.getElementById(`wishlist-button-${index}`);
+  if(!button)return;
+
+  if(!customerSession?.access_token){
+    showWishlistMessage(index,'Please sign in to save vehicles to your wishlist.');
+    setTimeout(()=>{
+      window.location.href='account.html';
+    },1200);
+    return;
+  }
+
+  const listingId=String(item.id);
+  const wasSaved=wishlistIds.has(listingId);
+  const endpoint=wasSaved?'/api/wishlist/remove':'/api/wishlist';
+
+  button.disabled=true;
+  button.textContent='Please wait...';
+
+  try{
+    const response=await fetch(API_BASE+endpoint,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+customerSession.access_token
+      },
+      body:JSON.stringify({listingId})
+    });
+
+    const result=await response.json();
+
+    if(!response.ok||result.success===false){
+      throw new Error(result.message||'Wishlist update failed.');
+    }
+
+    if(wasSaved){
+      wishlistIds.delete(listingId);
+      showWishlistMessage(index,'Vehicle removed from your wishlist.');
+    }else{
+      wishlistIds.add(listingId);
+      showWishlistMessage(index,'Vehicle saved to your wishlist.');
+    }
+
+    button.classList.toggle('saved',!wasSaved);
+    button.textContent=wasSaved?'♡ Add to Wishlist':'♥ Remove from Wishlist';
+
+  }catch(error){
+    console.error('Wishlist update error:',error);
+    button.textContent=wasSaved?'♥ Remove from Wishlist':'♡ Add to Wishlist';
+    showWishlistMessage(index,error.message||'Could not update your wishlist. Please try again.');
+  }finally{
+    button.disabled=false;
+  }
+};
+
 window.changePhoto=function(index,direction){
   const images=window.productImages?.[index]||[];
   if(images.length<2)return;
@@ -737,6 +864,37 @@ document.addEventListener('keydown',function(event){
   if(event.key==='Escape')closePhotoViewer();
 });
 
+async function loadCustomerWishlist(){
+  wishlistIds=new Set();
+
+  if(!customerSession?.access_token)return;
+
+  try{
+    const response=await fetch(API_BASE+'/api/wishlist',{
+      method:'GET',
+      headers:{
+        'Authorization':'Bearer '+customerSession.access_token
+      }
+    });
+
+    const result=await response.json();
+
+    if(!response.ok||result.success===false){
+      throw new Error(result.message||'Could not load wishlist.');
+    }
+
+    const records=Array.isArray(result.wishlist)?result.wishlist:[];
+
+    records.forEach(record=>{
+      const id=record.listing_id||record.listing?.id;
+      if(id)wishlistIds.add(String(id));
+    });
+
+  }catch(error){
+    console.error('Wishlist loading error:',error);
+  }
+}
+
 async function loadVehicles(){
   try{
     if(
@@ -747,12 +905,20 @@ async function loadVehicles(){
       throw new Error('Database configuration missing.');
     }
 
-    const client=window.supabase.createClient(
+    supabaseClient=window.supabase.createClient(
       window.ALAMIN_SUPABASE_URL,
       window.ALAMIN_SUPABASE_ANON_KEY
     );
 
-    const {data,error}=await client
+    const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+
+    if(sessionError)console.warn('Customer session check:',sessionError.message);
+
+    customerSession=sessionData?.session||null;
+
+    await loadCustomerWishlist();
+
+    const {data,error}=await supabaseClient
       .from('listings')
       .select('*')
       .eq('status','available')
@@ -774,6 +940,23 @@ async function loadVehicles(){
         Please refresh the page or contact us on WhatsApp.
       </div>`;
   }
+}
+
+/* Keep the page's customer session updated if authentication changes. */
+if(window.supabase&&window.ALAMIN_SUPABASE_URL&&window.ALAMIN_SUPABASE_ANON_KEY){
+  const authClient=window.supabase.createClient(
+    window.ALAMIN_SUPABASE_URL,
+    window.ALAMIN_SUPABASE_ANON_KEY
+  );
+
+  authClient.auth.onAuthStateChange(async(event,session)=>{
+    customerSession=session||null;
+    await loadCustomerWishlist();
+
+    if(allVehicles.length){
+      filterAndSortVehicles();
+    }
+  });
 }
 
 loadVehicles();
