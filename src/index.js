@@ -132,7 +132,6 @@ async function getAccountEmail(env, userId) {
 
 async function sendPaymentConfirmationEmail(env, order) {
   const email = await getAccountEmail(env, order.user_id);
-
   const amount = Number(order.total_amount);
 
   await sendEmail(
@@ -274,8 +273,18 @@ async function getWishlist(request, env) {
   );
 
   if (!response.ok) {
-    console.error("Wishlist load error:", await response.text());
-    throw new Error("Could not load your wishlist.");
+    const errorText = await response.text();
+
+    console.error("Wishlist load error:", {
+      status: response.status,
+      error: errorText
+    });
+
+    return reply({
+      success: false,
+      message: `Could not load your wishlist (HTTP ${response.status}).`,
+      details: errorText.slice(0, 700)
+    }, 500);
   }
 
   const items = await response.json();
@@ -288,8 +297,12 @@ async function getWishlist(request, env) {
 
 async function updateWishlist(request, env, remove = false) {
   const { customer } = await getCustomer(request, env);
-  const body = await request.json();
 
+  if (!env.SUPABASE_SERVICE_ROLE_KEY) {
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY is missing in Cloudflare.");
+  }
+
+  const body = await request.json();
   const listingId = String(body.listingId || "").trim();
 
   const uuidPattern =
@@ -302,9 +315,12 @@ async function updateWishlist(request, env, remove = false) {
     }, 400);
   }
 
+  const userId = encodeURIComponent(customer.id);
+  const productId = encodeURIComponent(listingId);
+
   if (remove) {
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}`,
+      `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${userId}&listing_id=eq.${productId}`,
       {
         method: "DELETE",
         headers: dbHeaders(env)
@@ -312,8 +328,18 @@ async function updateWishlist(request, env, remove = false) {
     );
 
     if (!response.ok) {
-      console.error("Wishlist removal error:", await response.text());
-      throw new Error("Could not remove this product.");
+      const errorText = await response.text();
+
+      console.error("Wishlist removal error:", {
+        status: response.status,
+        error: errorText
+      });
+
+      return reply({
+        success: false,
+        message: `Wishlist removal failed (HTTP ${response.status}).`,
+        details: errorText.slice(0, 700)
+      }, 500);
     }
 
     return reply({
@@ -322,14 +348,25 @@ async function updateWishlist(request, env, remove = false) {
     });
   }
 
+  // Confirm that the product exists.
   const listingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&select=id`,
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${productId}&select=id`,
     { headers: dbHeaders(env) }
   );
 
   if (!listingResponse.ok) {
-    console.error("Wishlist product check error:", await listingResponse.text());
-    throw new Error("Could not verify this product.");
+    const errorText = await listingResponse.text();
+
+    console.error("Wishlist product check error:", {
+      status: listingResponse.status,
+      error: errorText
+    });
+
+    return reply({
+      success: false,
+      message: "Could not verify this product.",
+      details: errorText.slice(0, 700)
+    }, 500);
   }
 
   const listings = await listingResponse.json();
@@ -341,8 +378,9 @@ async function updateWishlist(request, env, remove = false) {
     }, 404);
   }
 
+  // Save the wishlist entry.
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_wishlist`,
+    `${SUPABASE_URL}/rest/v1/customer_wishlist?on_conflict=user_id,listing_id`,
     {
       method: "POST",
       headers: dbHeaders(env, {
@@ -356,8 +394,30 @@ async function updateWishlist(request, env, remove = false) {
   );
 
   if (!response.ok) {
-    console.error("Wishlist save error:", await response.text());
-    throw new Error("Could not save this product.");
+    const errorText = await response.text();
+    let databaseError = {};
+
+    try {
+      databaseError = JSON.parse(errorText);
+    } catch {
+      databaseError = { message: errorText };
+    }
+
+    console.error("Wishlist save database error:", {
+      status: response.status,
+      code: databaseError.code || null,
+      message: databaseError.message || errorText,
+      details: databaseError.details || null,
+      hint: databaseError.hint || null
+    });
+
+    return reply({
+      success: false,
+      message: `Wishlist save failed (HTTP ${response.status}).`,
+      details: databaseError.message || errorText,
+      code: databaseError.code || null,
+      hint: databaseError.hint || null
+    }, 500);
   }
 
   return reply({
@@ -705,7 +765,6 @@ async function verifyPayment(reference, env) {
       throw new Error("Could not update the verified payment.");
     }
 
-    // Email failure must not undo a verified payment.
     try {
       await sendPaymentConfirmationEmail(env, order);
     } catch (error) {
@@ -876,7 +935,6 @@ async function claimReferral(request, env) {
 
   if (!insertResponse.ok) {
     const errorText = await insertResponse.text();
-
     let databaseError = {};
 
     try {
