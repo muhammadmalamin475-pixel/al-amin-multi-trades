@@ -484,7 +484,6 @@ let allSupportMessages = [];
 let customerProfiles = new Map();
 let redemptionProfiles = new Map();
 let allRedemptions = [];
-let dashboardReady = false;
 
 const MAX_PHOTOS = 12;
 
@@ -1074,13 +1073,17 @@ async function loadSupportMessages() {
   renderSupport();
 }
 
+/* CORRECTED SUPPORT REPLY FUNCTION */
+
 async function sendSupportReply(ticket,reply,button,index) {
   const message=reply.trim();
 
-  if(!message) return;
+  if(!message) return false;
 
   button.disabled=true;
   button.textContent='Sending…';
+
+  let saved=false;
 
   try {
     const {
@@ -1100,21 +1103,23 @@ async function sendSupportReply(ticket,reply,button,index) {
 
     if(error) throw error;
 
+    saved=true;
+
     const {
       data:{session},
       error:sessionError
     }=await sb.auth.getSession();
 
-    if(sessionError||!session?.access_token) {
-      await loadSupportMessages();
+    await loadSupportMessages();
 
+    if(sessionError||!session?.access_token) {
       showMessage(
         'supportMsg',
-        'Your reply was saved in the customer dashboard, but the email notification could not be requested. Use WhatsApp as an alternative.',
+        'Reply saved successfully. Email notification could not be requested. You can use WhatsApp as an alternative.',
         true
       );
 
-      return;
+      return true;
     }
 
     const response=await fetch('/api/support/reply-email',{
@@ -1128,31 +1133,33 @@ async function sendSupportReply(ticket,reply,button,index) {
 
     const result=await response.json().catch(()=>({}));
 
-    await loadSupportMessages();
-
     if(!response.ok) {
       showMessage(
         'supportMsg',
-        'Your reply was saved, but the email notification failed: '+
-        (result.error||result.message||
-        'Check your email configuration. You can use WhatsApp as an alternative.'),
+        'Reply saved, but email notification failed: '+
+        (result.error||result.message||'Check email configuration.'),
         true
       );
 
-      return;
+      return true;
     }
 
     showMessage(
       'supportMsg',
-      'Reply saved successfully. The email notification request was accepted by the server. This does not confirm that the email reached the customer.'
+      'Reply saved successfully. Email notification request accepted by the server.'
     );
+
+    return true;
 
   } catch(error) {
     showMessage(
       'supportMsg',
-      'Could not complete the reply: '+error.message,
+      'Could not save your reply: '+error.message,
       true
     );
+
+    return saved;
+
   } finally {
     button.disabled=false;
     button.textContent='Send reply';
@@ -1201,8 +1208,6 @@ async function showApp() {
 
     $('who').textContent=user.email||'Administrator';
     $('app').classList.remove('hidden');
-
-    dashboardReady=true;
 
     await Promise.all([
       loadListings(),
@@ -1255,7 +1260,6 @@ async function start() {
 
       if(event==='SIGNED_OUT') {
         user=null;
-        dashboardReady=false;
 
         $('app').classList.add('hidden');
         $('login').classList.remove('hidden');
@@ -1710,7 +1714,7 @@ $('supportItems').addEventListener('click',async event=>{
   }
 });
 
-/* SEND SUPPORT REPLIES */
+/* CORRECTED SEND SUPPORT REPLIES LISTENER */
 
 $('supportItems').addEventListener('submit',async event=>{
   const form=event.target.closest('[data-reply-ticket]');
@@ -1728,10 +1732,19 @@ $('supportItems').addEventListener('submit',async event=>{
 
   const reply=textarea.value;
 
-  await sendSupportReply(ticket,reply,button,index);
+  const saved=await sendSupportReply(
+    ticket,
+    reply,
+    button,
+    index
+  );
 
-  if(!button.disabled) {
-    textarea.value='';
+  if(saved) {
+    const refreshedTextarea=$('reply-'+index);
+
+    if(refreshedTextarea) {
+      refreshedTextarea.value='';
+    }
   }
 });
 
