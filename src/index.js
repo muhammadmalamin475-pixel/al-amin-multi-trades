@@ -1,8 +1,7 @@
 
 // AL-AMIN LUXE GROUP
 // Secure backend: Paystack, Resend, Referrals,
-// Loyalty Points, Price Alerts and Customer Support.
-// P3: Automatic payment and order status emails.
+// Loyalty Points, Price Alerts, Customer Support.
 // P3.5: Customer Wishlist.
 // P3.6: Customer Price-Drop Alerts.
 // P3.7: Smart Shopping Assistant.
@@ -10,7 +9,13 @@
 const SUPABASE_URL = "https://femycverzmrofyxaipgm.supabase.co";
 
 function reply(data, status = 200) {
-  return Response.json(data, { status });
+  return Response.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": "*"
+    }
+  });
 }
 
 function dbHeaders(env, extra = {}) {
@@ -31,10 +36,7 @@ async function getCustomer(request, env) {
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
   if (!token) throw new Error("Please log in first.");
-
-  if (!env.SUPABASE_ANON_KEY) {
-    throw new Error("SUPABASE_ANON_KEY is missing.");
-  }
+  if (!env.SUPABASE_ANON_KEY) throw new Error("SUPABASE_ANON_KEY is missing.");
 
   const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
     headers: {
@@ -43,9 +45,7 @@ async function getCustomer(request, env) {
     }
   });
 
-  if (!response.ok) {
-    throw new Error("Your login session could not be verified.");
-  }
+  if (!response.ok) throw new Error("Your login session could not be verified.");
 
   const customer = await response.json();
 
@@ -81,6 +81,7 @@ function getListingPrice(listing) {
   if (
     listing?.price_amount !== null &&
     listing?.price_amount !== undefined &&
+    listing?.price_amount !== "" &&
     Number.isFinite(numericPrice) &&
     numericPrice > 0
   ) {
@@ -147,15 +148,13 @@ async function getAccountEmail(env, userId) {
 
   const account = await response.json();
 
-  if (!account.email) {
-    throw new Error("Customer email is unavailable.");
-  }
+  if (!account.email) throw new Error("Customer email is unavailable.");
 
   return account.email;
 }
 
 // --------------------------------------------------
-// P3: PAYMENT CONFIRMATION EMAIL
+// PAYMENT CONFIRMATION EMAIL
 // --------------------------------------------------
 
 async function sendPaymentConfirmationEmail(env, order) {
@@ -179,7 +178,6 @@ async function sendPaymentConfirmationEmail(env, order) {
           <p>Amount paid: <strong>₦${amount.toLocaleString("en-NG")}</strong></p>
           <p>Payment status: <strong>PAID</strong></p>
         </div>
-        <p>You can view your order in your customer dashboard.</p>
         <p><a href="https://frosty-band-2854.muhammadmalamin475.workers.dev/account.html">Open Customer Dashboard</a></p>
         <p>Where Excellence Meets Elegance.</p>
       </div>
@@ -188,7 +186,7 @@ async function sendPaymentConfirmationEmail(env, order) {
 }
 
 // --------------------------------------------------
-// P3: AUTOMATIC ORDER STATUS EMAILS
+// AUTOMATIC ORDER STATUS EMAILS
 // --------------------------------------------------
 
 async function sendOrderStatusEmailWebhook(request, env) {
@@ -272,7 +270,7 @@ async function sendOrderStatusEmailWebhook(request, env) {
 }
 
 // --------------------------------------------------
-// P3.5: CUSTOMER WISHLIST
+// CUSTOMER WISHLIST
 // --------------------------------------------------
 
 async function getWishlist(request, env) {
@@ -317,7 +315,7 @@ async function updateWishlist(request, env, remove = false) {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Wishlist removal error:", errorText);
+
       return reply({
         success: false,
         message: `Wishlist removal failed (HTTP ${response.status}).`,
@@ -334,13 +332,7 @@ async function updateWishlist(request, env, remove = false) {
   );
 
   if (!listingResponse.ok) {
-    const errorText = await listingResponse.text();
-    console.error("Wishlist product check error:", errorText);
-    return reply({
-      success: false,
-      message: "Could not verify this product.",
-      details: errorText.slice(0, 700)
-    }, 500);
+    return reply({ success: false, message: "Could not verify this product." }, 500);
   }
 
   const listings = await listingResponse.json();
@@ -370,7 +362,6 @@ async function updateWishlist(request, env, remove = false) {
       databaseError = { message: errorText };
     }
 
-    console.error("Wishlist save database error:", databaseError);
     return reply({
       success: false,
       message: `Wishlist save failed (HTTP ${response.status}).`,
@@ -384,7 +375,7 @@ async function updateWishlist(request, env, remove = false) {
 }
 
 // --------------------------------------------------
-// P3.6: CUSTOMER PRICE-DROP ALERTS
+// CUSTOMER PRICE-DROP ALERTS
 // --------------------------------------------------
 
 async function getCustomerPriceAlerts(request, env) {
@@ -444,10 +435,7 @@ async function createCustomerPriceAlert(request, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!listingResponse.ok) {
-    console.error("Price alert product check error:", await listingResponse.text());
-    throw new Error("Could not verify this product.");
-  }
+  if (!listingResponse.ok) throw new Error("Could not verify this product.");
 
   const listings = await listingResponse.json();
   const listing = listings[0];
@@ -486,10 +474,7 @@ async function createCustomerPriceAlert(request, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!existingResponse.ok) {
-    console.error("Existing price alert lookup error:", await existingResponse.text());
-    throw new Error("Could not check your existing price alerts.");
-  }
+  if (!existingResponse.ok) throw new Error("Could not check your existing price alerts.");
 
   const existingAlerts = await existingResponse.json();
 
@@ -516,7 +501,7 @@ async function createCustomerPriceAlert(request, env) {
 
   if (!insertResponse.ok) {
     const errorText = await insertResponse.text();
-    console.error("Price alert creation error:", errorText);
+
     return reply({
       success: false,
       message: "Could not save your price alert.",
@@ -548,16 +533,13 @@ async function removeCustomerPriceAlert(request, env) {
     { method: "DELETE", headers: dbHeaders(env) }
   );
 
-  if (!response.ok) {
-    console.error("Price alert removal error:", await response.text());
-    throw new Error("Could not remove your price alert.");
-  }
+  if (!response.ok) throw new Error("Could not remove your price alert.");
 
   return reply({ success: true, message: "Your price alert has been removed." });
 }
 
 // --------------------------------------------------
-// P3.6: PROCESS PRICE ALERTS
+// PROCESS PRICE ALERTS
 // --------------------------------------------------
 
 async function processPriceAlerts(request, env) {
@@ -565,9 +547,7 @@ async function processPriceAlerts(request, env) {
 
   if (!secret) throw new Error("PRICE_ALERT_SECRET is not configured.");
 
-  const supplied = request.headers.get("Authorization") || "";
-
-  if (supplied !== `Bearer ${secret}`) {
+  if ((request.headers.get("Authorization") || "") !== `Bearer ${secret}`) {
     return reply({ success: false, message: "Not authorized." }, 401);
   }
 
@@ -611,12 +591,7 @@ async function processPriceAlerts(request, env) {
       const currentPrice = getListingPrice(listing);
       const targetPrice = Number(alert.target_price);
 
-      if (!Number.isFinite(targetPrice) || targetPrice <= 0) {
-        failed++;
-        continue;
-      }
-
-      if (currentPrice > targetPrice) {
+      if (!Number.isFinite(targetPrice) || targetPrice <= 0 || currentPrice > targetPrice) {
         skipped++;
         continue;
       }
@@ -631,12 +606,9 @@ async function processPriceAlerts(request, env) {
           <div style="font-family:Arial,sans-serif;color:#172b38;max-width:600px;margin:auto">
             <h2>AL-AMIN LUXE GROUP</h2>
             <h3>Your price alert has been reached!</h3>
-            <p>The product you saved has reached your target price.</p>
-            <div style="background:#f3f6f8;padding:18px;border-radius:8px">
-              <p>Product: <strong>${escapeHtml(listing.title)}</strong></p>
-              <p>Current price: <strong>₦${currentPrice.toLocaleString("en-NG")}</strong></p>
-              <p>Your target price: <strong>₦${targetPrice.toLocaleString("en-NG")}</strong></p>
-            </div>
+            <p>Product: <strong>${escapeHtml(listing.title)}</strong></p>
+            <p>Current price: <strong>₦${currentPrice.toLocaleString("en-NG")}</strong></p>
+            <p>Your target price: <strong>₦${targetPrice.toLocaleString("en-NG")}</strong></p>
             <p><a href="https://frosty-band-2854.muhammadmalamin475.workers.dev/">Visit AL-AMIN LUXE GROUP</a></p>
             <p>Where Excellence Meets Elegance.</p>
           </div>
@@ -655,9 +627,7 @@ async function processPriceAlerts(request, env) {
         }
       );
 
-      if (!updateResponse.ok) {
-        throw new Error("Could not mark the price alert as sent.");
-      }
+      if (!updateResponse.ok) throw new Error("Could not mark the price alert as sent.");
 
       sent++;
     } catch (error) {
@@ -680,9 +650,7 @@ async function processPriceAlerts(request, env) {
 // --------------------------------------------------
 
 async function initializePayment(request, env) {
-  if (!env.PAYSTACK_SECRET_KEY) {
-    throw new Error("PAYSTACK_SECRET_KEY is missing.");
-  }
+  if (!env.PAYSTACK_SECRET_KEY) throw new Error("PAYSTACK_SECRET_KEY is missing.");
 
   const { customer } = await getCustomer(request, env);
   const body = await request.json();
@@ -706,10 +674,7 @@ async function initializePayment(request, env) {
     { headers: dbHeaders(env) }
   );
 
-  if (!listingResponse.ok) {
-    console.error("Availability error:", await listingResponse.text());
-    throw new Error("Could not check product availability.");
-  }
+  if (!listingResponse.ok) throw new Error("Could not check product availability.");
 
   const listings = await listingResponse.json();
   const listing = listings[0];
@@ -816,9 +781,7 @@ async function initializePayment(request, env) {
     }
   );
 
-  if (!updateResponse.ok) {
-    throw new Error("Could not save the payment reference. Contact support.");
-  }
+  if (!updateResponse.ok) throw new Error("Could not save the payment reference. Contact support.");
 
   return reply({
     success: true,
@@ -893,15 +856,11 @@ async function processVerifiedOrder(env, order) {
 // --------------------------------------------------
 
 async function verifyPayment(reference, env) {
-  if (!env.PAYSTACK_SECRET_KEY) {
-    throw new Error("PAYSTACK_SECRET_KEY is missing.");
-  }
+  if (!env.PAYSTACK_SECRET_KEY) throw new Error("PAYSTACK_SECRET_KEY is missing.");
 
   const response = await fetch(
     `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-    {
-      headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}` }
-    }
+    { headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}` } }
   );
 
   const result = await response.json();
@@ -935,17 +894,11 @@ async function verifyPayment(reference, env) {
   }
 
   if (payment.metadata && typeof payment.metadata === "object") {
-    if (
-      payment.metadata.order_id &&
-      String(payment.metadata.order_id) !== String(order.id)
-    ) {
+    if (payment.metadata.order_id && String(payment.metadata.order_id) !== String(order.id)) {
       throw new Error("Payment order verification mismatch.");
     }
 
-    if (
-      payment.metadata.customer_id &&
-      payment.metadata.customer_id !== order.user_id
-    ) {
+    if (payment.metadata.customer_id && payment.metadata.customer_id !== order.user_id) {
       throw new Error("Payment customer verification mismatch.");
     }
   }
@@ -967,7 +920,6 @@ async function verifyPayment(reference, env) {
     );
 
     if (!updateResponse.ok) {
-      console.error("Payment status update error:", await updateResponse.text());
       throw new Error("Could not update the verified payment.");
     }
 
@@ -1009,8 +961,8 @@ async function getOrCreateReferral(request, env) {
     return reply({ success: true, referral_code: existing[0].referral_code });
   }
 
-  const referralCode =
-    "AL" + crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+  const referralCode = "AL" +
+    crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
 
   const createResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_referrals`,
@@ -1052,7 +1004,8 @@ async function claimReferral(request, env) {
   const { customer } = await getCustomer(request, env);
   const body = await request.json();
 
-  const referralCode = String(body.referral_code || "").trim().toUpperCase();
+  const referralCode = String(body.referralCode || body.referral_code || "")
+    .trim().toUpperCase();
 
   if (!referralCode) return reply({ error: "Enter a referral code." }, 400);
 
@@ -1069,7 +1022,6 @@ async function claimReferral(request, env) {
   const referral = referrals[0];
 
   if (!referral) return reply({ error: "Invalid referral code." }, 404);
-
   if (referral.user_id === customer.id) {
     return reply({ error: "You cannot use your own referral code." }, 400);
   }
@@ -1153,9 +1105,7 @@ async function sendSupportReplyEmail(request, env) {
 
   const authorization = request.headers.get("Authorization") || "";
 
-  if (!authorization) {
-    return reply({ error: "Authentication required." }, 401);
-  }
+  if (!authorization) return reply({ error: "Authentication required." }, 401);
 
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
@@ -1165,8 +1115,7 @@ async function sendSupportReplyEmail(request, env) {
       method: "POST",
       headers: {
         ...dbHeaders(env),
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json"
+        Authorization: `Bearer ${token}`
       },
       body: "{}"
     }
@@ -1216,10 +1165,7 @@ async function sendSupportReplyEmail(request, env) {
     `
   );
 
-  return reply({
-    success: true,
-    message: "Support reply email sent successfully."
-  });
+  return reply({ success: true, message: "Support reply email sent successfully." });
 }
 
 // --------------------------------------------------
@@ -1230,7 +1176,7 @@ function detectAssistantCategory(value) {
   const text = String(value || "").toLowerCase();
 
   if (/\b(phone|phones|smartphone|smartphones|iphone|samsung)\b/.test(text)) return "phone";
-  if (/\b(car|cars|vehicle|vehicles|automobile|suv)\b/.test(text)) return "car";
+  if (/\b(car|cars|vehicle|vehicles|automobile|suv|benz|mercedes|toyota)\b/.test(text)) return "car";
   if (/\b(property|properties|house|houses|land|real estate|apartment|rent)\b/.test(text)) return "property";
   if (/\b(luxury|perfume|perfumes|watch|watches|accessory|accessories)\b/.test(text)) return "luxury";
 
@@ -1301,7 +1247,10 @@ async function smartShoppingSearch(request, env) {
   const params = new URLSearchParams();
 
   params.set("status", "eq.available");
-  params.set("select", "id,title,price,price_amount,category,description,location,condition,image_urls");
+  params.set(
+    "select",
+    "id,title,price,price_amount,category,description,location,condition,image_urls"
+  );
   params.set("limit", "100");
 
   if (category) params.set("category", `eq.${category}`);
@@ -1312,7 +1261,8 @@ async function smartShoppingSearch(request, env) {
   );
 
   if (!response.ok) {
-    console.error("Smart shopping search error:", await response.text());
+    const errorText = await response.text();
+    console.error("Smart shopping search error:", errorText);
     throw new Error("The product catalogue could not be searched.");
   }
 
@@ -1323,7 +1273,10 @@ async function smartShoppingSearch(request, env) {
     "please", "want", "need", "looking", "find", "show",
     "get", "buy", "with", "under", "below", "less", "than",
     "within", "budget", "maximum", "max", "of", "ngn",
-    "million", "millions", "thousand", "thousands"
+    "million", "millions", "thousand", "thousands",
+    "phone", "phones", "smartphone", "smartphones",
+    "car", "cars", "vehicle", "vehicles", "property",
+    "properties", "house", "houses", "land", "luxury"
   ]);
 
   const words = query.toLowerCase()
@@ -1338,6 +1291,8 @@ async function smartShoppingSearch(request, env) {
   const matches = [];
 
   for (const listing of listings) {
+    if (!listing || listing.status === "hidden") continue;
+
     let price;
 
     try {
@@ -1400,7 +1355,8 @@ async function smartShoppingSearch(request, env) {
       : "I couldn't find an available product matching those details. Try another category or budget.",
     filters: { category: category || null, maxBudget },
     count: results.length,
-    results
+    results,
+    listings: results
   });
 }
 
@@ -1411,10 +1367,23 @@ async function smartShoppingSearch(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const path = url.pathname;
-    const method = request.method;
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const method = request.method.toUpperCase();
 
     try {
+      // Browser preflight support
+      if (method === "OPTIONS" && path.startsWith("/api/")) {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type, Authorization",
+            "Access-Control-Max-Age": "86400"
+          }
+        });
+      }
+
       if (path === "/api/health" && method === "GET") {
         return reply({
           success: true,
@@ -1430,6 +1399,18 @@ export default {
             orderStatusWebhookSecret: !!env.ORDER_STATUS_WEBHOOK_SECRET
           }
         });
+      }
+
+      if (path === "/api/assistant/search" && method === "GET") {
+        return reply({
+          success: true,
+          assistant: "AL-AMIN LUXE Shopping Assistant",
+          message: "Assistant route is active. Send a POST request with a product query to search available listings."
+        });
+      }
+
+      if (path === "/api/assistant/search" && method === "POST") {
+        return await smartShoppingSearch(request, env);
       }
 
       if (path === "/api/paystack/initialize" && method === "POST") {
@@ -1503,22 +1484,13 @@ export default {
         return await getLoyaltyBalance(request, env);
       }
 
-      // P3.7 Smart Shopping Assistant: GET health test.
-      if (path === "/api/assistant/search" && method === "GET") {
-        return reply({
-          success: true,
-          assistant: "AL-AMIN LUXE Shopping Assistant",
-          message: "Assistant route is active. Send a POST request with a product query to search available listings."
-        });
-      }
-
-      // P3.7 Smart Shopping Assistant: actual catalogue search.
-      if (path === "/api/assistant/search" && method === "POST") {
-        return await smartShoppingSearch(request, env);
-      }
-
       if (path.startsWith("/api/")) {
-        return reply({ error: "API route not found." }, 404);
+        return reply({
+          success: false,
+          error: "API route not found.",
+          path,
+          method
+        }, 404);
       }
 
       return env.ASSETS.fetch(request);
