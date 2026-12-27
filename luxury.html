@@ -6,108 +6,463 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102638">
 <meta name="description" content="Discover premium perfumes, watches, sunglasses, bags and luxury accessories at AL-AMIN LUXE GROUP.">
-<title>Luxury & Accessories | AL-AMIN LUXE GROUP</title>
+<title>Luxury Collection | AL-AMIN LUXE GROUP</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --navy:#102638;
-  --navy2:#18394d;
-  --gold:#b99a62;
-  --cream:#f7f5f0;
-  --ink:#202b32;
-  --muted:#74808a;
-  --white:#fff;
-  --line:#e8e5de;
+--navy:#102638;
+--navy2:#18394d;
+--gold:#b99a62;
+--cream:#f7f5f0;
+--ink:#202b32;
+--muted:#74808a;
+--white:#fff;
+--line:#e8e5de;
+--green:#168b56;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
 a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit}
+
+header{
+background:var(--navy);
+color:white;
+padding:15px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+position:sticky;
+top:0;
+z-index:20;
+box-shadow:0 4px 18px #0002;
+}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:48px;height:48px;object-fit:contain}
-.brand strong{font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px}
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-nav a{color:#e8e8e8}
+.brand img{width:45px;height:45px;object-fit:contain}
+.brand strong{
+font-family:'Playfair Display',serif;
+font-size:19px;
+letter-spacing:.7px;
+}
+nav{display:flex;gap:19px;flex-wrap:wrap;font-size:13px}
+nav a{color:#e8edf0;transition:.2s}
 nav a:hover{color:var(--gold)}
-.hero{min-height:390px;padding:75px 7%;color:white;display:flex;align-items:center;background:linear-gradient(90deg,rgba(10,25,37,.94),rgba(10,25,37,.55)),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center/cover}
-.hero-content{max-width:650px}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
-h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);line-height:1.12;margin:18px 0}
-.hero p{color:#e0e4e6;line-height:1.8;max-width:520px}
-.gold-button{display:inline-block;background:var(--gold);color:#172532;padding:14px 23px;margin-top:15px;font-weight:700;font-size:13px;border:0;cursor:pointer}
+
+.hero{
+min-height:440px;
+padding:75px 7%;
+color:white;
+display:flex;
+align-items:center;
+background:
+linear-gradient(90deg,rgba(10,25,37,.95),rgba(10,25,37,.48)),
+url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content{max-width:680px}
+.eyebrow{
+color:var(--gold);
+text-transform:uppercase;
+letter-spacing:3px;
+font-size:11px;
+font-weight:800;
+}
+h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(39px,6vw,66px);
+line-height:1.12;
+margin:18px 0;
+}
+.hero p{color:#e0e4e6;line-height:1.9;max-width:550px;font-size:15px}
+.gold-button{
+display:inline-block;
+background:var(--gold);
+color:#172532;
+padding:15px 24px;
+margin-top:15px;
+font-weight:800;
+font-size:12px;
+letter-spacing:.5px;
+border:0;
+cursor:pointer;
+transition:.2s;
+}
+.gold-button:hover{background:#d1b77e;transform:translateY(-2px)}
+
 .section{padding:65px 6%}
 .section-heading{text-align:center;margin-bottom:35px}
-.section-heading h2{font-family:'Playfair Display',serif;font-size:35px;color:var(--navy);margin:10px 0}
-.section-heading p{color:var(--muted);font-size:14px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}
-.category{background:white;padding:22px 10px;text-align:center;border:1px solid var(--line);transition:.2s;cursor:pointer}
-.category:hover{border-color:var(--gold);transform:translateY(-3px)}
-.category.active{border-color:var(--gold);background:#f7f2e8}
+.section-heading h2{
+font-family:'Playfair Display',serif;
+font-size:clamp(29px,4vw,38px);
+color:var(--navy);
+margin:10px 0;
+}
+.section-heading p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:1050px;
+margin:auto;
+}
+.category{
+background:white;
+padding:22px 10px;
+text-align:center;
+border:1px solid var(--line);
+border-radius:8px;
+transition:.2s;
+cursor:pointer;
+}
+.category:hover,.category.active{
+border-color:var(--gold);
+background:#faf7f0;
+transform:translateY(-3px);
+}
 .category span{display:block;font-size:27px;margin-bottom:10px}
-.category strong{font-size:13px}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.product{background:white;border:1px solid var(--line);overflow:hidden}
-.product-image{position:relative;height:270px;background:#eeece7}
-.product-image img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-controls{position:absolute;bottom:12px;right:12px;display:flex;gap:7px}
-.gallery-controls button{border:0;width:34px;height:34px;border-radius:50%;background:white;cursor:pointer;font-size:20px}
+.category strong{font-size:13px;color:var(--navy)}
+
+.shop-area{background:#fafafa}
+.toolbar{
+max-width:1150px;
+margin:0 auto 25px;
+padding:17px;
+background:white;
+border:1px solid var(--line);
+border-radius:9px;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:12px;
+}
+.toolbar input,.toolbar select{
+width:100%;
+padding:13px;
+border:1px solid var(--line);
+border-radius:5px;
+outline:none;
+background:white;
+color:var(--ink);
+font-size:13px;
+}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+
+.results-count{
+max-width:1150px;
+margin:0 auto 18px;
+font-size:13px;
+color:var(--muted);
+}
+
+.products{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:24px;
+}
+.product{
+background:white;
+border:1px solid var(--line);
+border-radius:9px;
+overflow:hidden;
+transition:.25s;
+}
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 14px 35px #10263812;
+}
+.product-image{
+position:relative;
+height:270px;
+background:#eeece7;
+overflow:hidden;
+cursor:zoom-in;
+}
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .35s;
+}
+.product:hover .product-image img{transform:scale(1.035)}
+.image-count{
+position:absolute;
+top:12px;
+left:12px;
+background:#102638d9;
+color:white;
+padding:7px 10px;
+font-size:10px;
+border-radius:4px;
+}
+.gallery-controls{
+position:absolute;
+bottom:12px;
+right:12px;
+display:flex;
+gap:7px;
+}
+.gallery-controls button{
+border:0;
+width:35px;
+height:35px;
+border-radius:50%;
+background:white;
+color:var(--navy);
+cursor:pointer;
+font-size:20px;
+box-shadow:0 2px 10px #0002;
+}
+.gallery-controls button:hover{background:var(--gold)}
 .product-info{padding:20px}
-.product-info h3{font-family:'Playfair Display',serif;font-size:21px;margin:0 0 9px;color:var(--navy)}
-.product-info p{color:var(--muted);font-size:13px;line-height:1.7}
-.price{color:var(--navy);font-weight:700;margin:14px 0}
+.product-type{
+display:inline-block;
+background:#f4f0e7;
+color:#78623b;
+padding:6px 9px;
+font-size:10px;
+font-weight:800;
+text-transform:uppercase;
+letter-spacing:.5px;
+border-radius:3px;
+margin-bottom:12px;
+}
+.product-info h3{
+font-family:'Playfair Display',serif;
+font-size:21px;
+margin:0 0 9px;
+color:var(--navy);
+}
+.product-info p{
+color:var(--muted);
+font-size:13px;
+line-height:1.75;
+margin:0;
+}
+.price{
+color:var(--navy);
+font-weight:800;
+font-size:18px;
+margin:15px 0;
+}
 .product-actions{display:grid;gap:9px;margin-top:15px}
-.enquire,.order-button{display:block;text-align:center;padding:13px;font-size:12px;font-weight:700;border:0;cursor:pointer}
+.enquire,.order-button{
+display:block;
+width:100%;
+text-align:center;
+padding:14px;
+font-size:12px;
+font-weight:800;
+border:0;
+cursor:pointer;
+border-radius:4px;
+transition:.2s;
+}
 .enquire{background:var(--navy);color:white}
-.enquire:hover{background:var(--gold);color:var(--navy)}
+.enquire:hover{background:var(--navy2)}
 .order-button{background:var(--gold);color:var(--navy)}
 .order-button:hover{background:#a98950}
 .order-button:disabled{opacity:.6;cursor:not-allowed}
-.status{text-align:center;color:var(--muted);padding:35px 10px;grid-column:1/-1;line-height:1.8}
-.collections{background:#eeeae1}
-.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.collection{min-height:220px;display:flex;align-items:end;padding:24px;color:white;background-size:cover;background-position:center;position:relative}
-.collection:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.collection div{position:relative}
-.collection h3{font-family:'Playfair Display',serif;font-size:24px;margin:0 0 5px}
-.contact{background:var(--navy);color:white;text-align:center;padding:65px 20px}
-.contact h2{font-family:'Playfair Display',serif;font-size:34px}
-.contact p{color:#d2d9dd;line-height:1.8}
-footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font-size:12px}
-.whatsapp{position:fixed;right:18px;bottom:20px;background:#168b56;color:white;padding:14px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:5;box-shadow:0 5px 20px #0003}
 
-/* Order form */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
+.status{
+text-align:center;
+color:var(--muted);
+padding:40px 15px;
+grid-column:1/-1;
+line-height:1.8;
+background:white;
+border:1px solid var(--line);
+border-radius:8px;
+}
+
+.collections{background:#eeeae1}
+.collection-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.collection{
+min-height:230px;
+display:flex;
+align-items:end;
+padding:24px;
+color:white;
+background-size:cover;
+background-position:center;
+position:relative;
+border-radius:7px;
+overflow:hidden;
+}
+.collection:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,rgba(0,0,0,.78));
+}
+.collection div{position:relative}
+.collection h3{
+font-family:'Playfair Display',serif;
+font-size:25px;
+margin:0 0 5px;
+}
+.collection small{color:#e4e4e4}
+
+.contact{
+background:var(--navy);
+color:white;
+text-align:center;
+padding:70px 20px;
+}
+.contact h2{
+font-family:'Playfair Display',serif;
+font-size:clamp(28px,4vw,38px);
+}
+.contact p{color:#d2d9dd;line-height:1.8}
+footer{
+background:#0b1c29;
+color:#b9c1c7;
+text-align:center;
+padding:27px 15px;
+font-size:12px;
+line-height:1.7;
+}
+.whatsapp{
+position:fixed;
+right:18px;
+bottom:20px;
+background:var(--green);
+color:white;
+padding:14px 18px;
+border-radius:30px;
+font-size:13px;
+font-weight:800;
+z-index:25;
+box-shadow:0 5px 20px #0003;
+}
+
+/* Checkout modal */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.68);
+z-index:50;
+align-items:center;
+justify-content:center;
+padding:15px;
+overflow-y:auto;
+}
 .modal.show{display:flex}
-.modal-box{background:white;width:100%;max-width:480px;padding:25px;border-radius:8px;max-height:95vh;overflow-y:auto}
-.modal-box h2{font-family:'Playfair Display',serif;color:var(--navy);margin:0 0 8px}
+.modal-box{
+background:white;
+width:100%;
+max-width:480px;
+padding:25px;
+border-radius:9px;
+max-height:95vh;
+overflow-y:auto;
+}
+.modal-box h2{
+font-family:'Playfair Display',serif;
+color:var(--navy);
+margin:0 0 8px;
+}
 .modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
-.modal-box label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-.modal-box input,.modal-box textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:14px}
+.modal-box label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin:14px 0 6px;
+}
+.modal-box input,.modal-box textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--line);
+border-radius:4px;
+font:inherit;
+font-size:14px;
+}
 .modal-box textarea{min-height:85px;resize:vertical}
-.modal-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.modal-buttons button{padding:13px;border:0;cursor:pointer;font-weight:700}
+.modal-buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:18px;
+}
+.modal-buttons button{
+padding:13px;
+border:0;
+cursor:pointer;
+font-weight:800;
+}
 .submit-order{background:var(--navy);color:white}
 .submit-order:disabled{opacity:.6;cursor:not-allowed}
 .cancel-order{background:#eee;color:var(--ink)}
 #order-message{font-size:13px;margin-top:12px;line-height:1.6}
-.login-link{display:inline-block;color:var(--navy);font-weight:700;text-decoration:underline;margin-top:8px}
-
-@media(max-width:850px){
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.login-link{
+display:inline-block;
+color:var(--navy);
+font-weight:700;
+text-decoration:underline;
+margin-top:8px;
 }
-@media(max-width:560px){
-  header{padding:14px 5%}
-  nav{gap:12px}
-  .hero{min-height:350px;padding:55px 6%}
-  .section{padding:48px 5%}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .products{grid-template-columns:1fr}
-  .collection-grid{grid-template-columns:1fr}
-  .product-image{height:300px}
+
+/* Full-screen gallery */
+.lightbox{
+display:none;
+position:fixed;
+inset:0;
+background:#07131eee;
+z-index:100;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.lightbox.open{display:flex}
+.lightbox img{
+max-width:95%;
+max-height:85vh;
+object-fit:contain;
+}
+.lightbox-close,.lightbox-prev,.lightbox-next{
+position:absolute;
+border:0;
+background:white;
+color:var(--navy);
+width:43px;
+height:43px;
+border-radius:50%;
+font-size:23px;
+cursor:pointer;
+}
+.lightbox-close{top:20px;right:20px}
+.lightbox-prev{left:15px}
+.lightbox-next{right:15px}
+
+@media(max-width:900px){
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+header{padding:13px 5%;gap:12px}
+.brand strong{font-size:16px}
+.brand img{width:38px;height:38px}
+nav{gap:12px;font-size:12px}
+.hero{min-height:370px;padding:55px 6%}
+.section{padding:48px 5%}
+.categories{grid-template-columns:repeat(2,1fr)}
+.toolbar{grid-template-columns:1fr;padding:13px}
+.products{grid-template-columns:1fr;gap:18px}
+.product-image{height:280px}
+.collection-grid{grid-template-columns:1fr}
+.collection{min-height:210px}
 }
 </style>
 </head>
@@ -115,540 +470,702 @@ footer{background:#0b1c29;color:#b9c1c7;text-align:center;padding:25px 15px;font
 <body>
 
 <header>
-  <a class="brand" href="index.html">
-    <img src="logo.png" alt="AL-AMIN LUXE GROUP" onerror="this.style.display='none'">
-    <strong>AL-AMIN LUXE GROUP</strong>
-  </a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="cars.html">Cars</a>
-    <a href="phones.html">Phones</a>
-    <a href="real-estate.html">Real Estate</a>
-    <a href="luxury.html">Luxury</a>
-  </nav>
+<a class="brand" href="index.html">
+<img src="logo.png" alt="AL-AMIN LUXE GROUP" onerror="this.style.display='none'">
+<strong>AL-AMIN LUXE GROUP</strong>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="cars.html">Cars</a>
+<a href="phones.html">Phones</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="luxury.html">Luxury</a>
+</nav>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <span class="eyebrow">The Luxury Collection</span>
-    <h1>Elegance in Every Detail.</h1>
-    <p>Discover a refined collection of premium perfumes, wristwatches, sunglasses, bags and accessories. Carefully selected for those who appreciate quality.</p>
-    <a href="#products" class="gold-button">EXPLORE COLLECTION</a>
-  </div>
+<div class="hero-content">
+<span class="eyebrow">The Luxury Collection</span>
+<h1>Elegance in Every Detail.</h1>
+<p>Discover a refined collection of premium perfumes, wristwatches, sunglasses, bags and accessories. Carefully selected for those who appreciate quality.</p>
+<a href="#products" class="gold-button">EXPLORE COLLECTION</a>
+</div>
 </section>
 
 <section class="section">
-  <div class="section-heading">
-    <span class="eyebrow">Explore Our Selection</span>
-    <h2>Luxury Categories</h2>
-    <p>Discover the details that define your personal style.</p>
-  </div>
+<div class="section-heading">
+<span class="eyebrow">Explore Our Selection</span>
+<h2>Luxury Categories</h2>
+<p>Discover the details that define your personal style.</p>
+</div>
 
-  <div class="categories">
-    <a class="category active" href="#products" data-filter="all"><span>✦</span><strong>All Products</strong></a>
-    <a class="category" href="#products" data-filter="wristwatch"><span>⌚</span><strong>Wristwatches</strong></a>
-    <a class="category" href="#products" data-filter="perfume"><span>◈</span><strong>Perfumes</strong></a>
-    <a class="category" href="#products" data-filter="sunglasses"><span>🕶</span><strong>Sunglasses</strong></a>
-    <a class="category" href="#products" data-filter="bags-wallets"><span>👜</span><strong>Bags &amp; Wallets</strong></a>
-    <a class="category" href="#products" data-filter="accessories"><span>✦</span><strong>Accessories</strong></a>
-  </div>
+<div class="categories">
+<button class="category active" type="button" data-filter="all">
+<span>✦</span><strong>All Products</strong>
+</button>
+<button class="category" type="button" data-filter="wristwatch">
+<span>⌚</span><strong>Wristwatches</strong>
+</button>
+<button class="category" type="button" data-filter="perfume">
+<span>◈</span><strong>Perfumes</strong>
+</button>
+<button class="category" type="button" data-filter="sunglasses">
+<span>🕶</span><strong>Sunglasses</strong>
+</button>
+<button class="category" type="button" data-filter="bags-wallets">
+<span>👜</span><strong>Bags &amp; Wallets</strong>
+</button>
+<button class="category" type="button" data-filter="accessories">
+<span>✦</span><strong>Accessories</strong>
+</button>
+</div>
 </section>
 
-<section class="section" id="products">
-  <div class="section-heading">
-    <span class="eyebrow">Our Products</span>
-    <h2>Available Luxury Products</h2>
-    <p>Explore our latest available collection.</p>
-  </div>
-  <div class="products" id="product-list">
-    <div class="status">Loading luxury collection...</div>
-  </div>
+<section class="section shop-area" id="products">
+<div class="section-heading">
+<span class="eyebrow">Our Products</span>
+<h2>Available Luxury Products</h2>
+<p>Explore our latest available collection.</p>
+</div>
+
+<div class="toolbar">
+<input id="search-input" type="search" placeholder="Search perfumes, watches, bags and more...">
+<select id="sort-filter">
+<option value="newest">Newest first</option>
+<option value="price-low">Price: Low to high</option>
+<option value="price-high">Price: High to low</option>
+</select>
+</div>
+
+<div class="results-count" id="results-count">Loading luxury products...</div>
+
+<div class="products" id="product-list">
+<div class="status">Loading luxury collection...</div>
+</div>
 </section>
 
 <section class="section collections">
-  <div class="section-heading">
-    <span class="eyebrow">Our Standards</span>
-    <h2>A Touch of Distinction</h2>
-    <p>Quality, style and attention to detail.</p>
-  </div>
-  <div class="collection-grid">
-    <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85')">
-      <div><h3>Timeless Watches</h3><small>Refined craftsmanship</small></div>
-    </div>
-    <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85')">
-      <div><h3>Fine Fragrances</h3><small>Leave a lasting impression</small></div>
-    </div>
-    <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85')">
-      <div><h3>Premium Accessories</h3><small>Style in every detail</small></div>
-    </div>
-  </div>
+<div class="section-heading">
+<span class="eyebrow">Our Standards</span>
+<h2>A Touch of Distinction</h2>
+<p>Quality, style and attention to detail.</p>
+</div>
+
+<div class="collection-grid">
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Timeless Watches</h3><small>Refined craftsmanship</small></div>
+</div>
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Fine Fragrances</h3><small>Leave a lasting impression</small></div>
+</div>
+<div class="collection" style="background-image:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85')">
+<div><h3>Premium Accessories</h3><small>Style in every detail</small></div>
+</div>
+</div>
 </section>
 
 <section class="contact">
-  <span class="eyebrow">AL-AMIN LUXE GROUP</span>
-  <h2>Where Excellence Meets Elegance.</h2>
-  <p>Interested in an item? Contact our team for enquiries and assistance.</p>
-  <a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20luxury%20collection.">CONTACT US ON WHATSAPP</a>
+<span class="eyebrow">AL-AMIN LUXE GROUP</span>
+<h2>Where Excellence Meets Elegance.</h2>
+<p>Interested in an item? Contact our team for enquiries and assistance.</p>
+<a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20luxury%20collection.">CONTACT US ON WHATSAPP</a>
 </section>
 
 <footer>
-  © <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.
-  <br><br>Where Excellence Meets Elegance.
+© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.
+<br><br>Where Excellence Meets Elegance.
 </footer>
 
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
 <!-- Order form -->
 <div class="modal" id="order-modal">
-  <div class="modal-box">
-    <h2>Place Your Order</h2>
-    <p id="order-product-name">Complete your delivery details below.</p>
+<div class="modal-box">
+<h2>Place Your Order</h2>
+<p id="order-product-name">Complete your delivery details below.</p>
 
-    <div id="order-form-area">
-      <form id="order-form">
-        <label for="customer-name">Full Name</label>
-        <input id="customer-name" type="text" required placeholder="Enter your full name">
+<div id="order-form-area">
+<form id="order-form">
+<label for="customer-name">Full Name</label>
+<input id="customer-name" type="text" required placeholder="Enter your full name">
 
-        <label for="customer-phone">Phone Number</label>
-        <input id="customer-phone" type="tel" required placeholder="e.g. 08012345678">
+<label for="customer-phone">Phone Number</label>
+<input id="customer-phone" type="tel" required placeholder="e.g. 08012345678">
 
-        <label for="delivery-address">Delivery Address</label>
-        <textarea id="delivery-address" required placeholder="Enter your complete delivery address"></textarea>
+<label for="delivery-address">Delivery Address</label>
+<textarea id="delivery-address" required placeholder="Enter your complete delivery address"></textarea>
 
-        <label for="order-quantity">Quantity</label>
-        <input id="order-quantity" type="number" min="1" max="50" value="1" required>
+<label for="order-quantity">Quantity</label>
+<input id="order-quantity" type="number" min="1" max="50" value="1" required>
 
-        <div id="order-total" class="price"></div>
+<div id="order-total" class="price"></div>
 
-        <div class="modal-buttons">
-          <button class="submit-order" id="submit-order" type="submit">CONTINUE TO PAYSTACK</button>
-          <button class="cancel-order" type="button" onclick="closeOrder()">CANCEL</button>
-        </div>
-      </form>
-    </div>
+<div class="modal-buttons">
+<button class="submit-order" id="submit-order" type="submit">CONTINUE TO PAYSTACK</button>
+<button class="cancel-order" type="button" onclick="closeOrder()">CANCEL</button>
+</div>
+</form>
+</div>
 
-    <div id="order-message" role="status"></div>
-  </div>
+<div id="order-message" role="status"></div>
+</div>
+</div>
+
+<!-- Photo viewer -->
+<div class="lightbox" id="lightbox" aria-label="Product photo viewer">
+<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+<button class="lightbox-prev" onclick="moveLightbox(-1)" aria-label="Previous">‹</button>
+<img id="lightbox-image" src="" alt="Luxury product photograph">
+<button class="lightbox-next" onclick="moveLightbox(1)" aria-label="Next">›</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent=new Date().getFullYear();
 
-const WHATSAPP = '2349166606745';
-const productList = document.getElementById('product-list');
-const orderModal = document.getElementById('order-modal');
-const orderForm = document.getElementById('order-form');
+const WHATSAPP='2349166606745';
+const productList=document.getElementById('product-list');
+const orderModal=document.getElementById('order-modal');
+const orderForm=document.getElementById('order-form');
+const searchInput=document.getElementById('search-input');
+const sortFilter=document.getElementById('sort-filter');
+const resultsCount=document.getElementById('results-count');
 
 let db;
-let allLuxuryProducts = [];
-let displayedProducts = [];
-let selectedLuxuryCategory = 'all';
-let selectedOrderProduct = null;
-let currentUser = null;
+let allLuxuryProducts=[];
+let displayedProducts=[];
+let selectedLuxuryCategory='all';
+let selectedOrderProduct=null;
+let currentUser=null;
+let photoIndexes=[];
+let lightboxProductIndex=0;
+let lightboxPhotoIndex=0;
 
 function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[char]));
+return String(value??'').replace(/[&<>"']/g,char=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[char]));
 }
 
 function getImages(item){
-  let images = [];
+let images=[];
 
-  ['images','photos','gallery','additional_images','image_urls'].forEach(key=>{
-    const value = item[key];
+['images','photos','gallery','additional_images','image_urls'].forEach(key=>{
+const value=item[key];
 
-    if(Array.isArray(value)){
-      images.push(...value);
-    }else if(typeof value === 'string' && value.trim()){
-      try{
-        const parsed = JSON.parse(value);
-        if(Array.isArray(parsed)) images.push(...parsed);
-        else images.push(value);
-      }catch{
-        images.push(value);
-      }
-    }
-  });
+if(Array.isArray(value)){
+images.push(...value);
+}else if(typeof value==='string'&&value.trim()){
+try{
+const parsed=JSON.parse(value);
+if(Array.isArray(parsed))images.push(...parsed);
+else images.push(value);
+}catch{
+images.push(value);
+}
+}
+});
 
-  ['image_url','image','photo_url'].forEach(key=>{
-    if(typeof item[key] === 'string' && item[key]){
-      images.unshift(item[key]);
-    }
-  });
+['image_url','image','photo_url'].forEach(key=>{
+if(typeof item[key]==='string'&&item[key]){
+images.unshift(item[key]);
+}
+});
 
-  return [...new Set(images.map(image=>{
-    if(typeof image === 'string') return image.trim();
-    return image?.url || image?.publicUrl || image?.public_url || '';
-  }).filter(Boolean))];
+return [...new Set(images.map(image=>{
+if(typeof image==='string')return image.trim();
+return image?.url||image?.publicUrl||image?.public_url||'';
+}).filter(image=>/^https?:\/\//i.test(image)))];
 }
 
 function getProductName(item){
-  return item.name || item.title || item.product_name || 'Luxury Item';
+return item.name||item.title||item.product_name||'Luxury Item';
 }
 
 function getProductPrice(item){
-  return item.price || item.display_price || '';
+return item.price||item.display_price||'';
 }
 
 function getNumericPrice(price){
-  const cleaned = String(price ?? '')
-    .replace(/₦|NGN/gi,'')
-    .replace(/,/g,'')
-    .trim();
+const cleaned=String(price??'')
+.replace(/₦|NGN/gi,'')
+.replace(/,/g,'')
+.trim();
 
-  if(!/^\d+(?:\.\d{1,2})?$/.test(cleaned)) return 0;
+if(!/^\d+(?:\.\d{1,2})?$/.test(cleaned))return 0;
 
-  const value = Number(cleaned);
-  return Number.isFinite(value) && value > 0 ? value : 0;
+const value=Number(cleaned);
+return Number.isFinite(value)&&value>0?value:0;
 }
 
 function formatNaira(value){
-  return '₦' + Number(value).toLocaleString('en-NG',{
-    minimumFractionDigits:0,
-    maximumFractionDigits:2
-  });
+return '₦'+Number(value).toLocaleString('en-NG',{
+minimumFractionDigits:0,
+maximumFractionDigits:2
+});
+}
+
+/* Automatically identify luxury product categories */
+function getLuxuryCategory(item){
+const explicit=String(
+item.subcategory||item.product_type||item.type||''
+).toLowerCase();
+
+const text=[
+explicit,
+item.name,
+item.title,
+item.product_name,
+item.description
+].join(' ').toLowerCase();
+
+if(/watch|wristwatch|timepiece/.test(text))return 'wristwatch';
+if(/perfume|fragrance|cologne|eau de/.test(text))return 'perfume';
+if(/sunglasses|eyeglasses|shades|eyewear/.test(text))return 'sunglasses';
+if(/bag|handbag|wallet|purse|backpack/.test(text))return 'bags-wallets';
+
+return 'accessories';
 }
 
 function renderProducts(items){
-  displayedProducts = items;
+displayedProducts=items;
+photoIndexes=items.map(()=>0);
 
-  if(!items.length){
-    productList.innerHTML = `
-      <div class="status">
-        No luxury products are currently available.<br>
-        Please check back soon or contact us on WhatsApp.
-      </div>`;
-    return;
-  }
+resultsCount.textContent=
+`${items.length} ${items.length===1?'product':'products'} found`;
 
-  window.productImages = items.map(getImages);
-  window.photoIndexes = items.map(()=>0);
-
-  productList.innerHTML = items.map((item,index)=>{
-    const name = getProductName(item);
-    const description = item.description || 'Contact us for more information about this item.';
-    const price = getProductPrice(item);
-    const images = window.productImages[index];
-
-    const firstImage = images[0] ||
-      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
-
-    const message = `Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
-
-    return `
-      <article class="product">
-        <div class="product-image">
-          <img id="product-image-${index}"
-            src="${escapeHTML(firstImage)}"
-            alt="${escapeHTML(name)}"
-            loading="lazy">
-
-          ${images.length > 1 ? `
-            <div class="gallery-controls">
-              <button type="button" onclick="changePhoto(${index},-1)" aria-label="Previous photo">‹</button>
-              <button type="button" onclick="changePhoto(${index},1)" aria-label="Next photo">›</button>
-            </div>` : ''}
-        </div>
-
-        <div class="product-info">
-          <h3>${escapeHTML(name)}</h3>
-          <p>${escapeHTML(description)}</p>
-          ${price ? `<div class="price">${escapeHTML(price)}</div>` : ''}
-
-          <div class="product-actions">
-            <button class="order-button" type="button" onclick="openOrder(${index})">
-              BUY NOW / PAY SECURELY
-            </button>
-
-            <a class="enquire" target="_blank" rel="noopener"
-              href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">
-              ENQUIRE ON WHATSAPP
-            </a>
-          </div>
-        </div>
-      </article>`;
-  }).join('');
+if(!items.length){
+productList.innerHTML=`
+<div class="status">
+No matching luxury products found.<br>
+Try another search or contact us on WhatsApp.
+</div>`;
+return;
 }
 
-window.changePhoto = function(index,direction){
-  const images = window.productImages?.[index] || [];
-  if(images.length < 2) return;
+productList.innerHTML=items.map((item,index)=>{
+const name=getProductName(item);
+const description=item.description||'Contact us for more information about this item.';
+const price=getProductPrice(item);
+const images=getImages(item);
+const category=getLuxuryCategory(item);
 
-  window.photoIndexes[index] =
-    (window.photoIndexes[index] + direction + images.length) % images.length;
+const firstImage=images[0]||
+'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85';
 
-  const image = document.getElementById(`product-image-${index}`);
-  if(image) image.src = images[window.photoIndexes[index]];
+const message=`Hello AL-AMIN LUXE GROUP, I am interested in ${name}. Please give me more details.`;
+
+return `
+<article class="product">
+<div class="product-image" onclick="openLightbox(${index})">
+<img id="product-image-${index}"
+src="${escapeHTML(firstImage)}"
+alt="${escapeHTML(name)}"
+loading="lazy">
+
+${images.length?`
+<span class="image-count" id="image-count-${index}">PHOTO 1 / ${images.length}</span>
+`:''}
+
+${images.length>1?`
+<div class="gallery-controls" onclick="event.stopPropagation()">
+<button type="button" onclick="changePhoto(${index},-1)" aria-label="Previous photo">‹</button>
+<button type="button" onclick="changePhoto(${index},1)" aria-label="Next photo">›</button>
+</div>`:''}
+</div>
+
+<div class="product-info">
+<span class="product-type">${escapeHTML(category.replace('-',' & '))}</span>
+<h3>${escapeHTML(name)}</h3>
+<p>${escapeHTML(description)}</p>
+
+${price?`<div class="price">${escapeHTML(price)}</div>`:''}
+
+<div class="product-actions">
+<button class="order-button" type="button" onclick="openOrder(${index})">
+BUY NOW / PAY SECURELY
+</button>
+
+<a class="enquire" target="_blank" rel="noopener"
+href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">
+ENQUIRE ON WHATSAPP
+</a>
+</div>
+</div>
+</article>`;
+}).join('');
+}
+
+/* Search, category and sorting */
+function filterLuxuryProducts(){
+const search=searchInput.value.trim().toLowerCase();
+
+let filtered=allLuxuryProducts.filter(item=>{
+const searchable=[
+getProductName(item),
+item.description,
+item.subcategory,
+item.product_type,
+item.type
+].join(' ').toLowerCase();
+
+const matchesSearch=!search||searchable.includes(search);
+const matchesCategory=
+selectedLuxuryCategory==='all'||
+getLuxuryCategory(item)===selectedLuxuryCategory;
+
+return matchesSearch&&matchesCategory;
+});
+
+const sort=sortFilter.value;
+
+if(sort==='price-low'){
+filtered.sort((a,b)=>
+getNumericPrice(getProductPrice(a))-getNumericPrice(getProductPrice(b))
+);
+}else if(sort==='price-high'){
+filtered.sort((a,b)=>
+getNumericPrice(getProductPrice(b))-getNumericPrice(getProductPrice(a))
+);
+}else{
+filtered.sort((a,b)=>
+new Date(b.created_at||0)-new Date(a.created_at||0)
+);
+}
+
+renderProducts(filtered);
+}
+
+searchInput.addEventListener('input',filterLuxuryProducts);
+sortFilter.addEventListener('change',filterLuxuryProducts);
+
+document.querySelectorAll('.category[data-filter]').forEach(button=>{
+button.addEventListener('click',()=>{
+selectedLuxuryCategory=button.dataset.filter;
+
+document.querySelectorAll('.category[data-filter]').forEach(item=>{
+item.classList.toggle('active',item===button);
+});
+
+filterLuxuryProducts();
+});
+});
+
+/* Product photo gallery */
+window.changePhoto=function(index,direction){
+const images=getImages(displayedProducts[index]);
+if(images.length<2)return;
+
+photoIndexes[index]=(photoIndexes[index]+direction+images.length)%images.length;
+
+const img=document.getElementById(`product-image-${index}`);
+if(img)img.src=images[photoIndexes[index]];
+
+const count=document.getElementById(`image-count-${index}`);
+if(count)count.textContent=`PHOTO ${photoIndexes[index]+1} / ${images.length}`;
 };
 
-/* Product category filters */
-document.querySelectorAll('.category[data-filter]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    selectedLuxuryCategory = button.dataset.filter;
+/* Full-screen product photos */
+window.openLightbox=function(index){
+const images=getImages(displayedProducts[index]);
+if(!images.length)return;
 
-    document.querySelectorAll('.category[data-filter]').forEach(item=>{
-      item.classList.toggle('active',item === button);
-    });
+lightboxProductIndex=index;
+lightboxPhotoIndex=photoIndexes[index]||0;
 
-    const filtered = selectedLuxuryCategory === 'all'
-      ? allLuxuryProducts
-      : allLuxuryProducts.filter(item =>
-          String(item.subcategory || '').toLowerCase() === selectedLuxuryCategory
-        );
+updateLightbox();
+document.getElementById('lightbox').classList.add('open');
+document.body.style.overflow='hidden';
+};
 
-    renderProducts(filtered);
-  });
+function updateLightbox(){
+const images=getImages(displayedProducts[lightboxProductIndex]);
+if(!images.length)return;
+
+document.getElementById('lightbox-image').src=images[lightboxPhotoIndex];
+}
+
+window.closeLightbox=function(){
+document.getElementById('lightbox').classList.remove('open');
+document.body.style.overflow='';
+};
+
+window.moveLightbox=function(direction){
+const images=getImages(displayedProducts[lightboxProductIndex]);
+if(!images.length)return;
+
+lightboxPhotoIndex=
+(lightboxPhotoIndex+direction+images.length)%images.length;
+
+photoIndexes[lightboxProductIndex]=lightboxPhotoIndex;
+updateLightbox();
+
+const image=document.getElementById(`product-image-${lightboxProductIndex}`);
+if(image)image.src=images[lightboxPhotoIndex];
+
+const count=document.getElementById(`image-count-${lightboxProductIndex}`);
+if(count)count.textContent=`PHOTO ${lightboxPhotoIndex+1} / ${images.length}`;
+};
+
+document.getElementById('lightbox').addEventListener('click',event=>{
+if(event.target.id==='lightbox')closeLightbox();
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'){
+closeLightbox();
+closeOrder();
+}
+
+if(document.getElementById('lightbox').classList.contains('open')){
+if(event.key==='ArrowRight')moveLightbox(1);
+if(event.key==='ArrowLeft')moveLightbox(-1);
+}
 });
 
 /* Customer login and return */
 function sendToLogin(product){
-  const returnTo = '/luxury.html?placeOrder=' + encodeURIComponent(product.id);
+const returnTo='/luxury.html?placeOrder='+encodeURIComponent(product.id);
 
-  window.location.href =
-    'index.html?returnTo=' + encodeURIComponent(returnTo);
+window.location.href=
+'index.html?returnTo='+encodeURIComponent(returnTo);
 }
 
 /* Open checkout */
-window.openOrder = async function(index){
-  const product = displayedProducts[index];
-  if(!product) return;
+window.openOrder=async function(index){
+const product=displayedProducts[index];
+if(!product)return;
 
-  try{
-    const {data,error} = await db.auth.getSession();
+try{
+const {data,error}=await db.auth.getSession();
+if(error)throw error;
 
-    if(error) throw error;
+if(!data.session){
+sendToLogin(product);
+return;
+}
 
-    if(!data.session){
-      sendToLogin(product);
-      return;
-    }
+selectedOrderProduct=product;
+currentUser=data.session.user;
 
-    selectedOrderProduct = product;
-    currentUser = data.session.user;
+document.getElementById('order-product-name').textContent=
+getProductName(product)+' — Complete your order details.';
 
-    document.getElementById('order-product-name').textContent =
-      getProductName(product) + ' — Complete your order details.';
+document.getElementById('order-message').textContent='';
+document.getElementById('order-form-area').style.display='block';
 
-    document.getElementById('order-message').textContent = '';
-    document.getElementById('order-form-area').style.display = 'block';
+document.getElementById('customer-name').value=
+currentUser.user_metadata?.full_name||
+currentUser.user_metadata?.name||'';
 
-    document.getElementById('customer-name').value =
-      currentUser.user_metadata?.full_name ||
-      currentUser.user_metadata?.name || '';
+document.getElementById('customer-phone').value='';
+document.getElementById('delivery-address').value='';
+document.getElementById('order-quantity').value=1;
 
-    document.getElementById('customer-phone').value = '';
-    document.getElementById('delivery-address').value = '';
-    document.getElementById('order-quantity').value = 1;
+document.getElementById('submit-order').disabled=false;
+document.getElementById('submit-order').textContent='CONTINUE TO PAYSTACK';
 
-    document.getElementById('submit-order').disabled = false;
-    document.getElementById('submit-order').textContent = 'CONTINUE TO PAYSTACK';
+updateOrderTotal();
+orderModal.classList.add('show');
 
-    updateOrderTotal();
-    orderModal.classList.add('show');
+const {data:profile}=await db
+.from('customer_profiles')
+.select('full_name,phone')
+.eq('id',currentUser.id)
+.maybeSingle();
 
-    const {data:profile} = await db
-      .from('customer_profiles')
-      .select('full_name,phone')
-      .eq('id',currentUser.id)
-      .maybeSingle();
+if(profile&&currentUser&&selectedOrderProduct===product){
+if(profile.full_name){
+document.getElementById('customer-name').value=profile.full_name;
+}
+if(profile.phone){
+document.getElementById('customer-phone').value=profile.phone;
+}
+}
 
-    if(profile && currentUser && selectedOrderProduct === product){
-      if(profile.full_name){
-        document.getElementById('customer-name').value = profile.full_name;
-      }
-
-      if(profile.phone){
-        document.getElementById('customer-phone').value = profile.phone;
-      }
-    }
-
-  }catch(error){
-    console.error('Checkout error:',error);
-    alert(error.message || 'Could not open checkout. Please try again.');
-  }
+}catch(error){
+console.error('Checkout error:',error);
+alert(error.message||'Could not open checkout. Please try again.');
+}
 };
 
-/* Display estimated order total */
+/* Order total */
 function updateOrderTotal(){
-  if(!selectedOrderProduct) return;
+if(!selectedOrderProduct)return;
 
-  const quantity = Math.max(
-    1,
-    Number(document.getElementById('order-quantity').value) || 1
-  );
+const quantity=Math.max(
+1,
+Number(document.getElementById('order-quantity').value)||1
+);
 
-  const price = getNumericPrice(getProductPrice(selectedOrderProduct));
+const price=getNumericPrice(getProductPrice(selectedOrderProduct));
 
-  document.getElementById('order-total').textContent = price > 0
-    ? 'Estimated total: ' + formatNaira(price * quantity)
-    : 'This product needs a fixed price before online payment.';
+document.getElementById('order-total').textContent=price>0
+?'Estimated total: '+formatNaira(price*quantity)
+:'This product needs a fixed price before online payment.';
 }
 
 document.getElementById('order-quantity')
-  .addEventListener('input',updateOrderTotal);
+.addEventListener('input',updateOrderTotal);
 
 /* Close checkout */
-window.closeOrder = function(){
-  orderModal.classList.remove('show');
-  orderForm.reset();
+window.closeOrder=function(){
+orderModal.classList.remove('show');
+orderForm.reset();
 
-  document.getElementById('order-message').textContent = '';
-  document.getElementById('order-form-area').style.display = 'block';
+document.getElementById('order-message').textContent='';
+document.getElementById('order-form-area').style.display='block';
 
-  document.getElementById('submit-order').disabled = false;
-  document.getElementById('submit-order').textContent = 'CONTINUE TO PAYSTACK';
+document.getElementById('submit-order').disabled=false;
+document.getElementById('submit-order').textContent='CONTINUE TO PAYSTACK';
 
-  selectedOrderProduct = null;
-  currentUser = null;
+selectedOrderProduct=null;
+currentUser=null;
 };
 
-/* Close when customer taps outside the form */
-orderModal.addEventListener('click',function(event){
-  if(event.target === orderModal){
-    closeOrder();
-  }
+orderModal.addEventListener('click',event=>{
+if(event.target===orderModal)closeOrder();
 });
 
-/* Secure Paystack checkout */
+/* Secure server-side Paystack checkout */
 orderForm.addEventListener('submit',async event=>{
-  event.preventDefault();
+event.preventDefault();
 
-  if(!selectedOrderProduct) return;
+if(!selectedOrderProduct)return;
 
-  const submitButton = document.getElementById('submit-order');
-  const messageBox = document.getElementById('order-message');
+const submitButton=document.getElementById('submit-order');
+const messageBox=document.getElementById('order-message');
 
-  const customerName = document.getElementById('customer-name').value.trim();
-  const customerPhone = document.getElementById('customer-phone').value.trim();
-  const deliveryAddress = document.getElementById('delivery-address').value.trim();
-  const quantity = Number(document.getElementById('order-quantity').value);
+const customerName=document.getElementById('customer-name').value.trim();
+const customerPhone=document.getElementById('customer-phone').value.trim();
+const deliveryAddress=document.getElementById('delivery-address').value.trim();
+const quantity=Number(document.getElementById('order-quantity').value);
 
-  if(!customerName || !customerPhone || !deliveryAddress){
-    messageBox.textContent = 'Please complete all your delivery details.';
-    return;
-  }
+if(!customerName||!customerPhone||!deliveryAddress){
+messageBox.textContent='Please complete all your delivery details.';
+return;
+}
 
-  if(!Number.isInteger(quantity) || quantity < 1 || quantity > 50){
-    messageBox.textContent = 'Quantity must be between 1 and 50.';
-    return;
-  }
+if(!Number.isInteger(quantity)||quantity<1||quantity>50){
+messageBox.textContent='Quantity must be between 1 and 50.';
+return;
+}
 
-  submitButton.disabled = true;
-  submitButton.textContent = 'CONNECTING TO PAYSTACK...';
-  messageBox.textContent = '';
+submitButton.disabled=true;
+submitButton.textContent='CONNECTING TO PAYSTACK...';
+messageBox.textContent='';
 
-  try{
-    const {data,error} = await db.auth.getSession();
+try{
+const {data,error}=await db.auth.getSession();
+if(error)throw error;
 
-    if(error) throw error;
+const session=data.session;
 
-    const session = data.session;
+if(!session){
+throw new Error('Your login session has expired. Please sign in again.');
+}
 
-    if(!session){
-      throw new Error('Your login session has expired. Please sign in again.');
-    }
+const response=await fetch('/api/paystack/initialize',{
+method:'POST',
+headers:{
+'Content-Type':'application/json',
+Authorization:`Bearer ${session.access_token}`
+},
+body:JSON.stringify({
+listingId:selectedOrderProduct.id,
+quantity,
+customerName,
+customerPhone,
+deliveryAddress
+})
+});
 
-    const response = await fetch('/api/paystack/initialize',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        Authorization:`Bearer ${session.access_token}`
-      },
-      body:JSON.stringify({
-        listingId:selectedOrderProduct.id,
-        quantity,
-        customerName,
-        customerPhone,
-        deliveryAddress
-      })
-    });
+const result=await response.json();
 
-    const result = await response.json();
+if(!response.ok||!result.success||!result.authorization_url){
+throw new Error(result.message||'Could not start payment.');
+}
 
-    if(!response.ok || !result.success || !result.authorization_url){
-      throw new Error(result.message || 'Could not start payment.');
-    }
+window.location.assign(result.authorization_url);
 
-    window.location.assign(result.authorization_url);
+}catch(error){
+console.error('Paystack checkout error:',error);
 
-  }catch(error){
-    console.error('Paystack checkout error:',error);
+messageBox.textContent=
+error.message||'Payment could not be started. Please try again.';
 
-    messageBox.textContent =
-      error.message || 'Payment could not be started. Please try again.';
-
-    submitButton.disabled = false;
-    submitButton.textContent = 'TRY AGAIN';
-  }
+submitButton.disabled=false;
+submitButton.textContent='TRY AGAIN';
+}
 });
 
 /* Load luxury products */
 async function loadLuxuryProducts(){
-  try{
-    if(
-      !window.supabase ||
-      !window.ALAMIN_SUPABASE_URL ||
-      !window.ALAMIN_SUPABASE_ANON_KEY
-    ){
-      throw new Error('Database configuration was not found. Check config.js.');
-    }
+try{
+if(
+!window.supabase||
+!window.ALAMIN_SUPABASE_URL||
+!window.ALAMIN_SUPABASE_ANON_KEY
+){
+throw new Error('Database configuration was not found. Check config.js.');
+}
 
-    db = window.supabase.createClient(
-      window.ALAMIN_SUPABASE_URL,
-      window.ALAMIN_SUPABASE_ANON_KEY
-    );
+db=window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
 
-    const {data,error} = await db
-      .from('listings')
-      .select('*')
-      .eq('status','available')
-      .eq('category','luxury')
-      .order('created_at',{ascending:false});
+const {data,error}=await db
+.from('listings')
+.select('*')
+.eq('status','available')
+.eq('category','luxury')
+.order('created_at',{ascending:false});
 
-    if(error) throw error;
+if(error)throw error;
 
-    allLuxuryProducts = data || [];
-    renderProducts(allLuxuryProducts);
+allLuxuryProducts=data||[];
+filterLuxuryProducts();
 
-    /* Reopen selected product after customer signs in */
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get('placeOrder');
+/* Reopen selected product after login */
+const params=new URLSearchParams(window.location.search);
+const productId=params.get('placeOrder');
 
-    if(productId){
-      const index = displayedProducts.findIndex(
-        item => String(item.id) === String(productId)
-      );
+if(productId){
+const index=displayedProducts.findIndex(
+item=>String(item.id)===String(productId)
+);
 
-      if(index !== -1){
-        await openOrder(index);
-      }else{
-        alert('That product is no longer available.');
-      }
+if(index!==-1){
+await openOrder(index);
+}else{
+alert('That product is no longer available.');
+}
 
-      window.history.replaceState(
-        {},
-        document.title,
-        window.location.pathname
-      );
-    }
+window.history.replaceState(
+{},
+document.title,
+window.location.pathname
+);
+}
 
-  }catch(error){
-    console.error('Luxury products error:',error);
+}catch(error){
+console.error('Luxury products error:',error);
 
-    productList.innerHTML = `
-      <div class="status">
-        We could not load the collection right now.<br>
-        Please refresh the page or contact us on WhatsApp.
-      </div>`;
-  }
+resultsCount.textContent='Collection temporarily unavailable';
+
+productList.innerHTML=`
+<div class="status">
+We could not load the collection right now.<br>
+Please refresh the page or contact us on WhatsApp.
+</div>`;
+}
 }
 
 loadLuxuryProducts();
