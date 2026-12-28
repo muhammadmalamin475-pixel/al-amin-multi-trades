@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
@@ -23,6 +24,31 @@
 
   <url>
     <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/luxury.html</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/blog.html</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/smartphone-buying-guide.html</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/used-car-buying-guide.html</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/land-buying-guide.html</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://frosty-band-2854.muhammadmalamin475.workers.dev/luxury-buying-guide.html</loc>
     <priority>0.8</priority>
   </url>
 
