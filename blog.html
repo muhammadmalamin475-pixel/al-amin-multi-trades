@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,13 +8,16 @@
 <title>AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle</title>
 
 <meta name="description" content="Discover practical buying guides and helpful advice on smartphones, cars, real estate and luxury products in Nigeria from AL-AMIN LUXE GROUP.">
-
 <meta name="keywords" content="Nigeria smartphone buying guide, used cars Nigeria, buying land in Nigeria, luxury products, AL-AMIN LUXE GROUP">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle">
 <meta property="og:description" content="Knowledge and practical buying guides for smarter decisions about technology, automobiles, property and luxury.">
 <meta property="og:site_name" content="AL-AMIN LUXE GROUP">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AL-AMIN LUXE JOURNAL">
+<meta name="twitter:description" content="Practical buying guides from AL-AMIN LUXE GROUP.">
 
 <link rel="icon" href="/logo.png">
 
@@ -40,7 +42,6 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:100px;
 }
 
 body {
@@ -358,75 +359,6 @@ nav a.active {
   font-size:14px;
 }
 
-.article {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:32px;
-  margin-top:30px;
-  scroll-margin-top:100px;
-}
-
-.article h2 {
-  color:var(--navy);
-  font-size:25px;
-  line-height:1.35;
-  margin:10px 0 18px;
-}
-
-.article h3 {
-  color:var(--navy);
-  margin:25px 0 8px;
-  font-size:18px;
-}
-
-.article p {
-  margin:12px 0;
-  color:#46545e;
-}
-
-.article ul {
-  padding-left:22px;
-  color:#46545e;
-}
-
-.article li {
-  margin:8px 0;
-}
-
-.article .updated {
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:18px;
-}
-
-.note {
-  background:#f4f6f7;
-  border-left:4px solid var(--gold);
-  padding:16px;
-  margin:20px 0;
-  color:var(--navy);
-  font-size:14px;
-}
-
-.article-cta {
-  background:#f5f7f8;
-  padding:18px;
-  border-radius:8px;
-  margin-top:22px;
-}
-
-.article-cta p {
-  margin:0 0 8px;
-  font-size:14px;
-}
-
-.article-cta a {
-  color:var(--navy);
-  font-weight:bold;
-  font-size:13px;
-}
-
 .cta {
   background:#eaf0f3;
   border-radius:12px;
@@ -527,14 +459,6 @@ footer p {
     padding:35px 16px;
   }
 
-  .article {
-    padding:23px 18px;
-  }
-
-  .article h2 {
-    font-size:22px;
-  }
-
   .journal-tools {
     padding:17px;
   }
@@ -579,25 +503,31 @@ footer p {
 
 <section class="hero">
   <div class="eyebrow">AL-AMIN LUXE GROUP</div>
+
   <h1>The AL-AMIN<br>LUXE Journal</h1>
+
   <p>
     Knowledge, buying guides and useful ideas to help you make
     better decisions about technology, automobiles, property
     and everyday luxury.
   </p>
+
   <div class="hero-tag">Where Excellence Meets Elegance.</div>
 </section>
 
 <main class="container">
 
   <h2 class="section-title">Explore Our Journal</h2>
+
   <p class="section-intro">
     Practical information for smarter shopping and better decisions.
   </p>
 
   <section class="journal-tools" aria-label="Journal search and filters">
+
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">⌕</span>
+
       <input
         type="search"
         id="articleSearch"
@@ -607,78 +537,135 @@ footer p {
     </div>
 
     <div class="categories" aria-label="Filter articles">
-      <button class="filter-btn active" type="button" data-filter="all">All Articles</button>
-      <button class="filter-btn" type="button" data-filter="smartphones">Smartphones</button>
-      <button class="filter-btn" type="button" data-filter="cars">Automobiles</button>
-      <button class="filter-btn" type="button" data-filter="property">Real Estate</button>
-      <button class="filter-btn" type="button" data-filter="luxury">Luxury</button>
+
+      <button class="filter-btn active" type="button" data-filter="all">
+        All Articles
+      </button>
+
+      <button class="filter-btn" type="button" data-filter="smartphones">
+        Smartphones
+      </button>
+
+      <button class="filter-btn" type="button" data-filter="cars">
+        Automobiles
+      </button>
+
+      <button class="filter-btn" type="button" data-filter="property">
+        Real Estate
+      </button>
+
+      <button class="filter-btn" type="button" data-filter="luxury">
+        Luxury
+      </button>
+
     </div>
 
     <p class="results-info" id="resultsInfo" aria-live="polite">
       Showing all articles.
     </p>
+
   </section>
 
   <div class="grid" id="articleGrid">
 
+    <!-- SMARTPHONE GUIDE -->
     <article class="article-card" data-category="smartphones">
+
       <div class="article-image image-tech">
         <span aria-hidden="true">📱</span>
         <span class="featured-label">FEATURED GUIDE</span>
       </div>
+
       <div class="article-content">
+
         <div class="category">Technology</div>
+
         <h3>How to Choose the Right Smartphone in Nigeria</h3>
+
         <p>
           Learn what to check before buying a new or fairly used
           smartphone, including battery, storage and performance.
         </p>
-        <a class="read-link" href="#smartphones">Read Article →</a>
+
+        <a class="read-link" href="smartphone-buying-guide.html">
+          Read Full Guide →
+        </a>
+
       </div>
     </article>
 
+    <!-- USED CAR GUIDE -->
     <article class="article-card" data-category="cars">
+
       <div class="article-image image-car">
         <span aria-hidden="true">🚘</span>
       </div>
+
       <div class="article-content">
+
         <div class="category">Automobiles</div>
+
         <h3>What to Check Before Buying a Used Car</h3>
+
         <p>
           A practical checklist for inspecting a used vehicle
           before making a purchase decision.
         </p>
-        <a class="read-link" href="#cars-guide">Read Article →</a>
+
+        <a class="read-link" href="used-car-buying-guide.html">
+          Read Full Guide →
+        </a>
+
       </div>
     </article>
 
+    <!-- LAND BUYING GUIDE -->
     <article class="article-card" data-category="property">
+
       <div class="article-image image-property">
         <span aria-hidden="true">🏡</span>
       </div>
+
       <div class="article-content">
+
         <div class="category">Real Estate</div>
+
         <h3>Important Things to Check Before Buying Land</h3>
+
         <p>
-          Understand the importance of property documents,
-          ownership checks and professional advice.
+          Understand land documents, ownership checks,
+          survey plans and professional advice.
         </p>
-        <a class="read-link" href="#property-guide">Read Article →</a>
+
+        <a class="read-link" href="land-buying-guide.html">
+          Read Full Guide →
+        </a>
+
       </div>
     </article>
 
+    <!-- LUXURY BUYING GUIDE -->
     <article class="article-card" data-category="luxury">
+
       <div class="article-image image-luxury">
         <span aria-hidden="true">⌚</span>
       </div>
+
       <div class="article-content">
+
         <div class="category">Luxury & Lifestyle</div>
+
         <h3>How to Choose Quality Perfumes and Watches</h3>
+
         <p>
           Learn how to assess fragrance, product quality,
           authenticity and value before buying luxury accessories.
         </p>
-        <a class="read-link" href="#luxury-guide">Read Article →</a>
+
+        <a class="read-link" href="luxury-buying-guide.html">
+          Read Full Guide →
+        </a>
+
       </div>
     </article>
 
@@ -689,299 +676,36 @@ footer p {
     <p>Try another search word or select a different category.</p>
   </div>
 
-  <section class="article" id="smartphones" data-category="smartphones">
-    <div class="category">Technology & Smartphones</div>
-    <h2>How to Choose the Right Smartphone in Nigeria</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Smartphone Buying Guide</div>
-
-    <p>
-      Choosing a smartphone is not just about selecting the newest
-      model or the most attractive design. A good phone should
-      match your daily needs, your budget and the way you use it.
-    </p>
-
-    <h3>1. Understand what you need the phone for</h3>
-    <p>
-      Before buying, consider whether you mainly use your phone
-      for calls, messaging, social media, online learning,
-      photography, gaming or business. Different activities
-      require different levels of performance.
-    </p>
-
-    <h3>2. Check the battery condition</h3>
-    <p>
-      Battery performance matters when you spend much of your
-      day away from a charging point. When buying a used phone,
-      check how quickly its battery drains and whether it becomes
-      unusually hot during normal use.
-    </p>
-
-    <h3>3. Consider storage and memory</h3>
-    <p>
-      Photos, videos, applications and documents occupy storage.
-      Think about how much space you actually need. Also consider
-      the phone's RAM and whether it can comfortably handle the
-      applications you use.
-    </p>
-
-    <h3>4. Inspect a fairly used phone carefully</h3>
-    <ul>
-      <li>Test the touchscreen across the entire display.</li>
-      <li>Check the cameras and flash.</li>
-      <li>Test the speakers, microphone and charging port.</li>
-      <li>Check Wi-Fi, mobile network and SIM functionality.</li>
-      <li>Look for cracks, water damage and signs of repairs.</li>
-      <li>Confirm that the phone is not locked to another account.</li>
-    </ul>
-
-    <h3>5. Ask for a receipt and verify the device</h3>
-    <p>
-      Ask the seller for proof of purchase where available.
-      Check the device's identity and confirm that it has not
-      been reported lost or blocked. Do not rely on appearance alone.
-    </p>
-
-    <div class="note">
-      A good buying decision is one you make after testing the
-      phone, understanding its condition and confirming its price.
-    </div>
-
-    <h3>Final thoughts</h3>
-    <p>
-      The best smartphone is not necessarily the most expensive.
-      It is the one that performs reliably for your needs and
-      fits your budget.
-    </p>
-
-    <div class="article-cta">
-      <p>Looking for a smartphone?</p>
-      <a href="phones.html">Explore Smartphones →</a>
-    </div>
-  </section>
-
-  <section class="article" id="cars-guide" data-category="cars">
-    <div class="category">Automobiles & Buying Advice</div>
-    <h2>What to Check Before Buying a Used Car</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Car Buying Guide</div>
-
-    <p>
-      Buying a used car can be a major financial decision.
-      A vehicle may look attractive on the outside but still
-      have mechanical or documentation problems. Careful
-      inspection helps you make a better-informed choice.
-    </p>
-
-    <h3>1. Inspect the exterior and body</h3>
-    <p>
-      Look for uneven paint, rust, dents, damaged lights,
-      poorly aligned panels and signs of previous accidents.
-      Ask questions about any repairs you notice.
-    </p>
-
-    <h3>2. Check the engine and mechanical condition</h3>
-    <p>
-      Look for unusual noises, leaks, warning lights and
-      excessive smoke. Arrange for a qualified independent
-      mechanic to inspect the vehicle before you pay.
-    </p>
-
-    <h3>3. Test the vehicle</h3>
-    <p>
-      If possible, take a proper test drive with permission.
-      Pay attention to braking, steering, suspension,
-      transmission and unusual vibrations.
-    </p>
-
-    <h3>4. Verify the documents</h3>
-    <p>
-      Check the vehicle identification details and available
-      ownership documents. Confirm that the seller has the
-      legal authority to sell the vehicle. Seek professional
-      assistance if anything is unclear.
-    </p>
-
-    <h3>5. Calculate the full cost</h3>
-    <p>
-      Consider insurance, maintenance, repairs, fuel consumption
-      and registration-related expenses. The purchase price is
-      only part of the total cost of owning a vehicle.
-    </p>
-
-    <div class="note">
-      Never rush into paying for a vehicle because of pressure
-      from a seller. Independent inspection and document checks
-      are important.
-    </div>
-
-    <h3>Final thoughts</h3>
-    <p>
-      A careful inspection can help you avoid expensive surprises.
-      Compare available vehicles and make your decision after
-      checking their condition and documentation.
-    </p>
-
-    <div class="article-cta">
-      <p>Searching for your next vehicle?</p>
-      <a href="cars.html">Explore Available Cars →</a>
-    </div>
-  </section>
-
-  <section class="article" id="property-guide" data-category="property">
-    <div class="category">Real Estate & Property</div>
-    <h2>Important Things to Check Before Buying Land in Nigeria</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Property Guide</div>
-
-    <p>
-      Buying land is a serious decision. Before committing your
-      money, take time to investigate the land, the seller and
-      the documents connected to the property.
-    </p>
-
-    <h3>1. Confirm who owns the land</h3>
-    <p>
-      Ask who owns the property and how the seller obtained it.
-      Do not rely only on verbal assurances or documents shown
-      in photographs.
-    </p>
-
-    <h3>2. Investigate the land documents</h3>
-    <p>
-      Depending on the property, relevant documents may include
-      a Certificate of Occupancy, registered title documents,
-      a deed of assignment or other evidence of ownership.
-      The appropriate documents depend on the land and its history.
-    </p>
-
-    <h3>3. Conduct an official search</h3>
-    <p>
-      Ask a qualified property lawyer to investigate the title
-      through the appropriate land registry and government
-      authorities. This can help identify ownership disputes,
-      restrictions or other problems.
-    </p>
-
-    <h3>4. Visit the actual property</h3>
-    <p>
-      Visit the land and confirm its location, boundaries,
-      access roads and surrounding development. A qualified
-      surveyor can help establish the correct boundaries.
-    </p>
-
-    <h3>5. Understand the total cost</h3>
-    <p>
-      Apart from the agreed purchase price, ask about applicable
-      legal, survey, registration and other transaction costs.
-      Understand all payments before signing an agreement.
-    </p>
-
-    <div class="note">
-      Property documents and land ownership can be complicated.
-      Always obtain independent legal and professional advice
-      before paying or signing.
-    </div>
-
-    <h3>Final thoughts</h3>
-    <p>
-      A property that looks like a good opportunity still needs
-      proper investigation. Take your time, verify the documents
-      and make decisions based on reliable evidence.
-    </p>
-
-    <div class="article-cta">
-      <p>Looking for property opportunities?</p>
-      <a href="real-estate.html">Explore Real Estate →</a>
-    </div>
-  </section>
-
-  <section class="article" id="luxury-guide" data-category="luxury">
-    <div class="category">Luxury & Lifestyle</div>
-    <h2>How to Choose Quality Perfumes and Watches</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Luxury Buying Guide</div>
-
-    <p>
-      Luxury accessories can add personality and style to everyday
-      life. However, choosing well means looking beyond attractive
-      packaging and popular brand names.
-    </p>
-
-    <h3>1. Understand the fragrance</h3>
-    <p>
-      Perfumes have different scent profiles. Some are fresh and
-      light, while others are warm, woody, sweet or spicy.
-      Choose a fragrance that suits your taste and the occasions
-      when you intend to wear it.
-    </p>
-
-    <h3>2. Test before choosing a perfume</h3>
-    <p>
-      If possible, test a fragrance on your skin and allow it
-      some time to develop. A scent can change after the first
-      few minutes. Consider how comfortable it feels throughout
-      the day.
-    </p>
-
-    <h3>3. Consider watch quality and design</h3>
-    <p>
-      Look at the watch movement, materials, readability,
-      water-resistance rating and overall construction.
-      Choose a design that fits your lifestyle rather than
-      purchasing only because it is fashionable.
-    </p>
-
-    <h3>4. Check authenticity</h3>
-    <p>
-      Buy from a trustworthy seller. Examine packaging,
-      product details, serial or identification information
-      where applicable, and proof of purchase. Be careful
-      with prices that seem unusually low.
-    </p>
-
-    <h3>5. Compare value, not just price</h3>
-    <p>
-      Consider quality, durability, comfort and after-sales
-      support. A product that suits your needs and lasts
-      is often better value than one chosen only for its
-      appearance.
-    </p>
-
-    <div class="note">
-      Good luxury shopping is about quality, authenticity,
-      personal taste and making an informed decision.
-    </div>
-
-    <h3>Final thoughts</h3>
-    <p>
-      Whether you are choosing a fragrance, watch or accessory,
-      take time to compare your options and confirm the product's
-      condition and authenticity before purchasing.
-    </p>
-
-    <div class="article-cta">
-      <p>Discover luxury products and accessories.</p>
-      <a href="luxury.html">Explore the Luxury Collection →</a>
-    </div>
-  </section>
-
   <section class="cta">
+
     <h2>Discover AL-AMIN LUXE GROUP</h2>
+
     <p>
       Explore automobiles, smartphones, real estate and
       luxury products. Contact us to make an enquiry.
     </p>
-    <a class="btn" href="https://wa.me/2349166606745" target="_blank" rel="noopener noreferrer">
+
+    <a
+      class="btn"
+      href="https://wa.me/2349166606745"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Contact Us on WhatsApp
     </a>
+
   </section>
 
 </main>
 
 <footer>
+
   <strong>AL-AMIN LUXE GROUP</strong>
+
   <p>Where Excellence Meets Elegance.</p>
 
   <div class="footer-links">
     <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
     <a href="cars.html">Cars</a>
     <a href="phones.html">Phones</a>
     <a href="real-estate.html">Property</a>
@@ -990,29 +714,47 @@ footer p {
     <a href="blog.html">Journal</a>
   </div>
 
-  <p>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
+  <p>
+    © <span id="year"></span> AL-AMIN LUXE GROUP.
+    All rights reserved.
+  </p>
+
   <a class="back-top" href="#">Back to top ↑</a>
+
 </footer>
 
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-const searchInput = document.getElementById("articleSearch");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll(".article-card");
-const articles = document.querySelectorAll(".article[data-category]");
-const noResults = document.getElementById("noResults");
-const resultsInfo = document.getElementById("resultsInfo");
+const searchInput =
+  document.getElementById("articleSearch");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+const cards =
+  document.querySelectorAll(".article-card");
+
+const noResults =
+  document.getElementById("noResults");
+
+const resultsInfo =
+  document.getElementById("resultsInfo");
 
 let selectedCategory = "all";
 
 function filterJournal() {
-  const query = searchInput.value.trim().toLowerCase();
+
+  const query =
+    searchInput.value.trim().toLowerCase();
+
   let visibleCount = 0;
 
   cards.forEach(card => {
+
     const category = card.dataset.category;
+
     const text = card.textContent.toLowerCase();
 
     const categoryMatch =
@@ -1022,42 +764,37 @@ function filterJournal() {
     const searchMatch =
       !query || text.includes(query);
 
-    const show = categoryMatch && searchMatch;
+    const show =
+      categoryMatch && searchMatch;
 
     card.style.display = show ? "" : "none";
 
-    if (show) visibleCount++;
-  });
+    if (show) {
+      visibleCount++;
+    }
 
-  articles.forEach(article => {
-    const category = article.dataset.category;
-    const text = article.textContent.toLowerCase();
-
-    const categoryMatch =
-      selectedCategory === "all" ||
-      category === selectedCategory;
-
-    const searchMatch =
-      !query || text.includes(query);
-
-    article.style.display =
-      categoryMatch && searchMatch ? "" : "none";
   });
 
   noResults.style.display =
     visibleCount === 0 ? "block" : "none";
 
   if (visibleCount === 0) {
+
     resultsInfo.textContent = "No matching articles.";
+
   } else {
+
     resultsInfo.textContent =
       "Showing " + visibleCount +
       (visibleCount === 1 ? " article." : " articles.");
+
   }
 }
 
 filterButtons.forEach(button => {
+
   button.addEventListener("click", () => {
+
     selectedCategory = button.dataset.filter;
 
     filterButtons.forEach(item => {
@@ -1065,8 +802,11 @@ filterButtons.forEach(button => {
     });
 
     button.classList.add("active");
+
     filterJournal();
+
   });
+
 });
 
 searchInput.addEventListener("input", filterJournal);
