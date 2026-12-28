@@ -42,7 +42,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   gap:12px;flex-wrap:wrap;
 }
 .topbar strong{color:#fff}
-
 header{
   position:sticky;top:0;z-index:1000;
   background:rgba(255,255,255,.97);
@@ -66,41 +65,24 @@ header{
 .main-nav a{transition:.2s}
 .main-nav a:hover{color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:9px}
-
-.header-account,
-.header-account-link,
-.install-button{
+.header-account,.header-account-link,.install-button{
   border:1px solid var(--border);background:#fff;color:var(--navy);
   padding:10px 13px;border-radius:7px;font-size:12px;
   font-weight:800;cursor:pointer;white-space:nowrap;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center;transition:.2s;
 }
-.header-account:hover,
-.header-account-link:hover,
-.install-button:hover{
+.header-account:hover,.header-account-link:hover,.install-button:hover{
   border-color:var(--gold);color:var(--gold)
 }
-.header-account-link{
-  background:var(--gold-light);
-  border-color:var(--gold-light);
-  color:var(--navy);
-}
-.header-account-link:hover{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--navy);
-}
-.install-button{
-  background:var(--navy);color:#fff;border-color:var(--navy);
-}
+.header-account-link{background:var(--gold-light);border-color:var(--gold-light);color:var(--navy)}
+.header-account-link:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.install-button{background:var(--navy);color:#fff;border-color:var(--navy)}
 .install-button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 .install-button[hidden]{display:none}
 .menu-toggle{
   display:none;background:var(--navy);color:#fff;border:0;
   border-radius:7px;padding:10px 13px;font-size:19px;cursor:pointer;
 }
-
 .install-message{
   display:none;background:#fff;border-bottom:1px solid var(--border);
   padding:13px 5%;text-align:center;font-size:13px;color:var(--navy);
@@ -119,10 +101,7 @@ header{
 }
 .hero-inner{width:min(1200px,90%);margin:auto;padding:85px 0;position:relative;z-index:1}
 .hero-copy{max-width:690px}
-.eyebrow{
-  color:var(--gold-light);font-size:11px;letter-spacing:3px;
-  font-weight:900;text-transform:uppercase;
-}
+.eyebrow{color:var(--gold-light);font-size:11px;letter-spacing:3px;font-weight:900;text-transform:uppercase}
 .hero h1{
   color:#fff;font-size:clamp(42px,7vw,76px);line-height:1.04;
   letter-spacing:-2px;margin:19px 0 16px;font-weight:900;
@@ -167,9 +146,7 @@ section{padding:76px 0}
 }
 .category-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .category-image{height:190px;overflow:hidden;background:#e9eef1}
-.category-image img{
-  width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s
-}
+.category-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .category-card:hover .category-image img{transform:scale(1.06)}
 .category-info{padding:19px}
 .category-info h3{margin:0 0 6px;color:var(--navy);font-size:19px}
@@ -178,13 +155,8 @@ section{padding:76px 0}
 
 .showcase{background:#fff}
 .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.showcase-card{
-  position:relative;overflow:hidden;border-radius:12px;
-  min-height:280px;background:#e9eef1
-}
-.showcase-card img{
-  position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .5s
-}
+.showcase-card{position:relative;overflow:hidden;border-radius:12px;min-height:280px;background:#e9eef1}
+.showcase-card img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .showcase-card:hover img{transform:scale(1.06)}
 .showcase-overlay{
   position:absolute;inset:0;
@@ -200,33 +172,24 @@ section{padding:76px 0}
   border-radius:14px;padding:42px 30px;box-shadow:0 8px 30px rgba(23,43,56,.04);
 }
 .statement-card .eyebrow{color:var(--gold)}
-.statement-card h2{
-  color:var(--navy);font-size:clamp(25px,4vw,36px);
-  line-height:1.25;margin:12px 0;
-}
+.statement-card h2{color:var(--navy);font-size:clamp(25px,4vw,36px);line-height:1.25;margin:12px 0}
 .statement-card p{color:var(--muted);max-width:650px;margin:0 auto;font-size:14px}
 
 .how-section{background:#eaf0f3}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.step{
-  background:#fff;border:1px solid var(--border);
-  border-radius:10px;padding:23px 17px;text-align:center;
-}
+.step{background:#fff;border:1px solid var(--border);border-radius:10px;padding:23px 17px;text-align:center}
 .step-number{color:var(--gold);font-size:24px;font-weight:900}
 .step h3{font-size:15px;color:var(--navy);margin:5px 0}
 .step p{font-size:12px;color:var(--muted);margin:0}
 
-/* SMART SHOPPING ASSISTANT */
+/* CONVERSATIONAL AI ASSISTANT */
 .smart-assistant{background:#edf2f5;padding:70px 0}
 .assistant-panel{
   width:min(900px,90%);margin:auto;background:#fff;
   border:1px solid var(--border);border-radius:15px;
   padding:30px;box-shadow:var(--shadow);
 }
-.assistant-panel h2{
-  color:var(--navy);font-size:clamp(25px,4vw,34px);
-  margin:8px 0;line-height:1.2;
-}
+.assistant-panel h2{color:var(--navy);font-size:clamp(25px,4vw,34px);margin:8px 0;line-height:1.2}
 .assistant-intro{color:var(--muted);font-size:14px;margin:0 0 22px}
 .assistant-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .assistant-form input,.assistant-form select{
@@ -240,27 +203,14 @@ section{padding:76px 0}
 .assistant-query,.assistant-submit{grid-column:1/-1}
 .assistant-submit{width:100%}
 .assistant-submit:disabled{opacity:.65;cursor:wait;transform:none}
-.assistant-status{
-  min-height:24px;margin:15px 0 0;color:var(--blue);
-  font-size:13px;text-align:center;
-}
-.assistant-results{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;margin-top:22px;
-}
-.assistant-result{
-  overflow:hidden;border:1px solid var(--border);
-  border-radius:10px;background:#fff;
-}
-.assistant-result img{
-  width:100%;height:190px;display:block;object-fit:cover;background:#edf1f4;
-}
+.assistant-status{min-height:24px;margin:15px 0 0;color:var(--blue);font-size:13px;text-align:center}
+.assistant-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:22px}
+.assistant-result{overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#fff}
+.assistant-result img{width:100%;height:190px;display:block;object-fit:cover;background:#edf1f4}
 .assistant-result-content{padding:16px}
 .assistant-result h3{color:var(--navy);font-size:16px;margin:0 0 7px}
 .assistant-result p{color:var(--muted);font-size:12px;margin:5px 0}
-.assistant-result .assistant-price{
-  color:var(--green);font-size:15px;font-weight:900;
-}
+.assistant-result .assistant-price{color:var(--green);font-size:15px;font-weight:900}
 .assistant-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .assistant-result-actions a{
   display:inline-flex;align-items:center;justify-content:center;
@@ -268,15 +218,28 @@ section{padding:76px 0}
   color:#fff;font-size:11px;font-weight:800;
 }
 .assistant-result-actions a.whatsapp{background:#176b50}
+.ai-chat-box{
+  background:#f6f8fa;border:1px solid var(--border);
+  border-radius:12px;padding:16px;min-height:180px;
+  max-height:390px;overflow-y:auto;display:flex;
+  flex-direction:column;gap:12px;margin:20px 0;
+}
+.ai-message{
+  max-width:88%;padding:13px 15px;border-radius:11px;
+  font-size:13px;line-height:1.65;overflow-wrap:anywhere;
+}
+.ai-message strong{display:block;color:var(--navy);font-size:11px;margin-bottom:5px}
+.ai-message p{margin:0;white-space:pre-wrap}
+.assistant-message{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--text)}
+.user-message{align-self:flex-end;background:var(--navy);color:#fff}
+.user-message strong{color:var(--gold-light)}
+.ai-typing{color:var(--muted);font-size:12px;padding:5px}
 .assistant-empty{
   grid-column:1/-1;padding:20px;text-align:center;
   color:var(--muted);background:#f7f9fa;border-radius:8px;font-size:13px;
 }
 
-.contact-section{
-  background:linear-gradient(120deg,#172b38,#27495d);
-  text-align:center;padding:75px 5%;
-}
+.contact-section{background:linear-gradient(120deg,#172b38,#27495d);text-align:center;padding:75px 5%}
 .contact-section h2{font-size:clamp(29px,4vw,42px);color:#fff;margin:0}
 .contact-section p{max-width:590px;margin:12px auto 24px;color:#dce5e9;font-size:14px}
 .contact-section .btn{margin:5px}
@@ -295,7 +258,6 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
   border-top:1px solid #344550;font-size:11px;color:#9eabb3;
   display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-
 .wa-float{
   position:fixed;right:17px;bottom:17px;z-index:200;
   background:var(--green);color:#fff;padding:13px 17px;
@@ -322,9 +284,7 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
   width:100%;box-sizing:border-box;padding:13px;margin:7px 0;
   border:1px solid #dce3e8;border-radius:7px;outline:none;
 }
-#alamin-auth-box input:focus{
-  border-color:var(--blue);box-shadow:0 0 0 3px #315a7018
-}
+#alamin-auth-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315a7018}
 #alamin-auth-box button{
   width:100%;padding:13px;margin-top:9px;border:0;
   border-radius:7px;background:var(--navy);color:#fff;
@@ -335,8 +295,6 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
 #alamin-auth-box .close{background:#edf1f4;color:var(--navy)}
 #alamin-auth-message{font-size:12px;margin-top:12px;color:var(--blue);text-align:center}
 a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3px}
-
-/* PREMIUM MOBILE APP NAVIGATION */
 .app-bottom-nav{display:none}
 
 @media(max-width:950px){
@@ -344,68 +302,34 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .categories{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:760px){
-  body{
-    padding-bottom:calc(76px + env(safe-area-inset-bottom));
-    background:#f5f7f9;
-  }
-
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom));background:#f5f7f9}
   html{scroll-padding-top:85px}
-
-  .topbar{
-    justify-content:center;text-align:center;
-    padding:7px 10px;font-size:10px;
-  }
-
-  .header-inner{
-    min-height:65px;flex-wrap:wrap;padding:9px 0;gap:10px;
-  }
-
+  .topbar{justify-content:center;text-align:center;padding:7px 10px;font-size:10px}
+  .header-inner{min-height:65px;flex-wrap:wrap;padding:9px 0;gap:10px}
   .brand img{width:40px;height:40px}
   .brand-text{font-size:13px}
   .brand-text small{font-size:8px;letter-spacing:1.5px}
-
   .menu-toggle{display:block;padding:9px 12px}
   .header-actions{margin-left:auto;gap:5px}
-  .header-account,.header-account-link,.install-button{
-    padding:9px 10px;font-size:10px;
-  }
-
-  .main-nav{
-    display:none;width:100%;padding:8px 0 12px;
-    flex-direction:column;align-items:stretch;gap:0;
-  }
+  .header-account,.header-account-link,.install-button{padding:9px 10px;font-size:10px}
+  .main-nav{display:none;width:100%;padding:8px 0 12px;flex-direction:column;align-items:stretch;gap:0}
   .main-nav.open{display:flex}
-  .main-nav a{
-    padding:11px 5px;border-top:1px solid var(--border);
-    font-size:13px;
-  }
-
-  .hero{
-    min-height:460px;
-    border-radius:0 0 20px 20px;
-    background-position:58% center;
-  }
+  .main-nav a{padding:11px 5px;border-top:1px solid var(--border);font-size:13px}
+  .hero{min-height:460px;border-radius:0 0 20px 20px;background-position:58% center}
   .hero-inner{padding:48px 0}
   .hero h1{font-size:40px;line-height:1.1;letter-spacing:-1.3px}
   .hero p{font-size:14px;line-height:1.75}
   .hero-buttons{gap:9px;margin-top:23px}
   .hero-buttons .btn{width:100%;min-height:48px}
   .hero-caption{font-size:10px;margin-top:20px}
-
-  .trust-inner{
-    padding:17px 0;gap:16px 8px;
-    grid-template-columns:repeat(2,1fr);
-  }
+  .trust-inner{padding:17px 0;gap:16px 8px;grid-template-columns:repeat(2,1fr)}
   .trust-item{font-size:10px}
   .trust-item strong{font-size:12px}
-
   section{padding:43px 0}
   .section-heading{margin-bottom:24px}
   .section-heading h2{font-size:28px}
   .section-heading p{font-size:13px}
-
   .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .category-card{border-radius:12px}
   .category-image{height:135px}
@@ -413,88 +337,57 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .category-info h3{font-size:15px}
   .category-info p{font-size:11px;min-height:65px;margin-bottom:10px}
   .category-link{font-size:10px}
-
   .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .showcase-card{min-height:190px;border-radius:11px}
   .showcase-overlay{padding:13px}
   .showcase-overlay h3{font-size:15px}
   .showcase-overlay p{font-size:10px}
-
   .statement-card{padding:30px 19px;border-radius:13px}
   .statement-card h2{font-size:27px}
   .statement-card p{font-size:13px}
-
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .step{padding:17px 11px}
   .step-number{font-size:21px}
   .step h3{font-size:13px}
   .step p{font-size:11px}
-
   .smart-assistant{padding:42px 0}
-  .assistant-panel{
-    width:92%;padding:20px 15px;border-radius:14px;
-  }
+  .assistant-panel{width:92%;padding:20px 15px;border-radius:14px}
   .assistant-panel h2{font-size:26px}
   .assistant-intro{font-size:13px}
   .assistant-form{grid-template-columns:1fr;gap:10px}
   .assistant-query,.assistant-submit{grid-column:1}
-  .assistant-form input,.assistant-form select{
-    min-height:48px;border-radius:9px;font-size:13px;
-  }
+  .assistant-form input,.assistant-form select{min-height:48px;border-radius:9px;font-size:13px}
   .assistant-submit{min-height:49px}
   .assistant-results{grid-template-columns:1fr;gap:12px}
   .assistant-result img{height:190px}
-
+  .ai-chat-box{min-height:170px;max-height:350px;padding:12px}
+  .ai-message{max-width:94%;font-size:12px}
   .contact-section{padding:48px 18px}
   .contact-section h2{font-size:29px}
   .contact-section p{font-size:13px}
-
   footer{padding:25px 18px 18px}
   .footer-inner{flex-direction:column;gap:15px}
   .footer-links{gap:12px}
   .footer-bottom{font-size:10px}
-
-  .wa-float{
-    right:12px;
-    bottom:calc(84px + env(safe-area-inset-bottom));
-    padding:11px 14px;font-size:11px;
-  }
-
-  /* Fixed app navigation */
+  .wa-float{right:12px;bottom:calc(84px + env(safe-area-inset-bottom));padding:11px 14px;font-size:11px}
   .app-bottom-nav{
-    position:fixed;
-    left:0;right:0;bottom:0;
-    z-index:3000;
+    position:fixed;left:0;right:0;bottom:0;z-index:3000;
     height:calc(65px + env(safe-area-inset-bottom));
     padding:5px 5px env(safe-area-inset-bottom);
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    align-items:center;
-    background:rgba(255,255,255,.97);
-    backdrop-filter:blur(16px);
-    border-top:1px solid #e4e9ed;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:center;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);border-top:1px solid #e4e9ed;
     box-shadow:0 -5px 22px rgba(23,43,56,.09);
   }
-
   .app-bottom-nav a{
-    min-width:0;height:100%;
-    display:flex;flex-direction:column;
-    align-items:center;justify-content:center;
-    gap:3px;color:#77858e;
-    font-size:9px;font-weight:800;
-    letter-spacing:.1px;
-    transition:color .2s;
+    min-width:0;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;color:#77858e;
+    font-size:9px;font-weight:800;letter-spacing:.1px;transition:color .2s;
   }
-
-  .app-bottom-nav a .nav-icon{
-    font-size:20px;line-height:1.2;
-    font-weight:500;
-  }
-
+  .app-bottom-nav a .nav-icon{font-size:20px;line-height:1.2;font-weight:500}
   .app-bottom-nav a.active{color:var(--navy)}
   .app-bottom-nav a.active .nav-icon{color:var(--gold)}
 }
-
 @media(max-width:380px){
   .header-account-link{display:none}
   .brand-text{font-size:12px}
@@ -506,15 +399,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .category-info p{font-size:10px}
   .app-bottom-nav a{font-size:8px}
 }
-
-@media(min-width:761px){
-  .app-bottom-nav{display:none}
-}
+@media(min-width:761px){.app-bottom-nav{display:none}}
 </style>
 </head>
 
 <body>
-
 <div class="topbar">
   <span>WELCOME TO <strong>AL-AMIN LUXE GROUP</strong></span>
   <span>WhatsApp: <strong>+234 916 660 6745</strong></span>
@@ -524,15 +413,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   <div class="header-inner">
     <a class="brand" href="#home" aria-label="AL-AMIN LUXE GROUP home">
       <img src="/logo.png" alt="AL-AMIN logo" onerror="this.style.display='none'">
-      <span class="brand-text">
-        AL-AMIN LUXE GROUP
-        <small>EXCELLENCE · ELEGANCE</small>
-      </span>
+      <span class="brand-text">AL-AMIN LUXE GROUP<small>EXCELLENCE · ELEGANCE</small></span>
     </a>
-
-    <button class="menu-toggle" id="menu-toggle"
-      aria-label="Open navigation" aria-expanded="false">☰</button>
-
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="cars.html">Cars</a>
@@ -543,7 +426,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <a href="#smart-assistant">Smart Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
-
     <div class="header-actions">
       <a class="header-account-link" href="account.html">My Account</a>
       <button class="install-button" id="install-app-btn" type="button">Install App</button>
@@ -558,22 +440,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 </div>
 
 <main>
-
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">WHERE EXCELLENCE MEETS ELEGANCE</div>
       <h1>Discover a World of <span>Possibilities.</span></h1>
-      <p>
-        Explore quality cars, smartphones, real estate and luxury accessories.
-        Discover what you need and connect directly with AL-AMIN LUXE GROUP.
-      </p>
+      <p>Explore quality cars, smartphones, real estate and luxury accessories. Discover what you need and connect directly with AL-AMIN LUXE GROUP.</p>
       <div class="hero-buttons">
         <a class="btn btn-gold" href="#categories">Explore Collections</a>
-        <a class="btn btn-outline"
-          href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
-          Speak With Us
-        </a>
+        <a class="btn btn-outline" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Speak With Us</a>
       </div>
       <div class="hero-caption">QUALITY · TRUST · EXCELLENCE</div>
     </div>
@@ -589,22 +464,25 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </div>
 
+<!-- CONVERSATIONAL AI SHOPPING ASSISTANT -->
 <section class="smart-assistant" id="smart-assistant">
   <div class="assistant-panel">
-    <div class="eyebrow">YOUR PERSONAL SHOPPING HELPER</div>
-    <h2>What Are You Looking For?</h2>
+    <div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
+    <h2>How Can I Help You Today?</h2>
     <p class="assistant-intro">
-      Tell us what you need. Our Smart Shopping Assistant will search
-      available AL-AMIN LUXE GROUP listings for you.
+      Ask naturally about our cars, smartphones, properties, luxury products,
+      prices and available collections.
     </p>
 
-    <form class="assistant-form" id="assistant-form">
-      <input class="assistant-query" id="assistant-query"
-        type="search"
-        placeholder="Example: Find me an iPhone under 500k"
-        aria-label="Describe what you are looking for"
-        maxlength="250" required>
+    <div class="ai-chat-box" id="ai-chat-box" aria-live="polite">
+      <div class="ai-message assistant-message">
+        <strong>AL-AMIN Assistant</strong>
+        <p>Welcome! I'm your AL-AMIN LUXE GROUP shopping assistant.
+        What are you looking for today?</p>
+      </div>
+    </div>
 
+    <form class="assistant-form" id="assistant-form">
       <select id="assistant-category" aria-label="Choose a category">
         <option value="">All categories</option>
         <option value="phone">Smartphones</option>
@@ -614,20 +492,31 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       </select>
 
       <input id="assistant-budget" type="number" min="0" step="any"
-        placeholder="Maximum budget (₦), optional"
+        placeholder="Maximum budget in ₦ (optional)"
         aria-label="Maximum budget in naira">
 
+      <input class="assistant-query" id="assistant-query"
+        type="text" maxlength="500"
+        placeholder="Ask me anything... e.g. I need an iPhone under ₦500k"
+        aria-label="Your message" required>
+
       <button class="btn assistant-submit" id="assistant-submit" type="submit">
-        Search Our Collections
+        Send Message
       </button>
     </form>
 
-    <p class="assistant-status" id="assistant-status"
-       role="status" aria-live="polite">
-      Search our real available listings.
+    <p class="assistant-status" id="assistant-status" role="status" aria-live="polite">
+      Your shopping assistant is ready.
     </p>
 
-    <div class="assistant-results" id="assistant-results" aria-live="polite"></div>
+    <div class="assistant-results" id="assistant-results"></div>
+
+    <p class="assistant-intro" style="text-align:center;margin-top:18px">
+      Need personal assistance?
+      <a href="https://wa.me/2349166606745" style="color:var(--green);font-weight:800">
+        Chat with our team on WhatsApp
+      </a>
+    </p>
   </div>
 </section>
 
@@ -638,7 +527,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <h2>Discover Our Collections</h2>
       <p>Explore our four business categories and find what you are looking for.</p>
     </div>
-
     <div class="categories">
       <article class="category-card">
         <a href="cars.html">
@@ -652,7 +540,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
           </div>
         </a>
       </article>
-
       <article class="category-card">
         <a href="phones.html">
           <div class="category-image">
@@ -665,7 +552,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
           </div>
         </a>
       </article>
-
       <article class="category-card">
         <a href="real-estate.html">
           <div class="category-image">
@@ -678,7 +564,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
           </div>
         </a>
       </article>
-
       <article class="category-card">
         <a href="luxury.html">
           <div class="category-image">
@@ -702,30 +587,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <h2>More Than Just Shopping</h2>
       <p>A growing destination for products, property and lifestyle services.</p>
     </div>
-
     <div class="showcase-grid">
       <a class="showcase-card" href="luxury.html">
         <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Fashion and accessories" loading="lazy">
-        <div class="showcase-overlay">
-          <h3>Style & Elegance</h3>
-          <p>Discover luxury accessories.</p>
-        </div>
+        <div class="showcase-overlay"><h3>Style & Elegance</h3><p>Discover luxury accessories.</p></div>
       </a>
-
       <a class="showcase-card" href="cars.html">
         <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Premium automobile" loading="lazy">
-        <div class="showcase-overlay">
-          <h3>Automotive Lifestyle</h3>
-          <p>Find your next vehicle.</p>
-        </div>
+        <div class="showcase-overlay"><h3>Automotive Lifestyle</h3><p>Find your next vehicle.</p></div>
       </a>
-
       <a class="showcase-card" href="real-estate.html">
         <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Beautiful residential interior" loading="lazy">
-        <div class="showcase-overlay">
-          <h3>Property & Living</h3>
-          <p>Explore property opportunities.</p>
-        </div>
+        <div class="showcase-overlay"><h3>Property & Living</h3><p>Explore property opportunities.</p></div>
       </a>
     </div>
   </div>
@@ -735,12 +608,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   <div class="statement-card">
     <div class="eyebrow">OUR PROMISE</div>
     <h2>Where Excellence Meets Elegance.</h2>
-    <p>
-      At AL-AMIN LUXE GROUP, our vision is to bring different lifestyle
-      opportunities together in one destination. From automobiles and
-      smartphones to real estate and luxury accessories, we are building
-      a convenient place to discover, enquire and connect.
-    </p>
+    <p>At AL-AMIN LUXE GROUP, our vision is to bring different lifestyle opportunities together in one destination. From automobiles and smartphones to real estate and luxury accessories, we are building a convenient place to discover, enquire and connect.</p>
   </div>
 </section>
 
@@ -764,21 +632,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   <div class="eyebrow">WE ARE READY TO HELP</div>
   <h2>Let's Make Something Happen.</h2>
   <p>Tell us what you are looking for. Our team is ready to receive your enquiry.</p>
-  <a class="btn btn-gold"
-    href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
-    Chat With Us on WhatsApp
-  </a>
+  <a class="btn btn-gold" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat With Us on WhatsApp</a>
   <div class="contact-number">WhatsApp Business: +234 916 660 6745</div>
 </section>
-
 </main>
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand">
-      AL-AMIN LUXE GROUP
-      <small>WHERE EXCELLENCE MEETS ELEGANCE</small>
-    </div>
+    <div class="footer-brand">AL-AMIN LUXE GROUP<small>WHERE EXCELLENCE MEETS ELEGANCE</small></div>
     <div class="footer-links">
       <a href="cars.html">Cars</a>
       <a href="phones.html">Phones</a>
@@ -795,33 +656,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </footer>
 
-<a class="wa-float"
-  href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">
-  WhatsApp Us
-</a>
+<a class="wa-float" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">WhatsApp Us</a>
 
-<!-- MOBILE APP NAVIGATION -->
 <nav class="app-bottom-nav" aria-label="App navigation">
-  <a href="/" class="active" aria-label="Home">
-    <span class="nav-icon">⌂</span>
-    <span>Home</span>
-  </a>
-  <a href="/#categories" aria-label="Collections">
-    <span class="nav-icon">▦</span>
-    <span>Explore</span>
-  </a>
-  <a href="/#smart-assistant" aria-label="Search">
-    <span class="nav-icon">⌕</span>
-    <span>Search</span>
-  </a>
-  <a href="https://wa.me/2349166606745" aria-label="WhatsApp">
-    <span class="nav-icon">◉</span>
-    <span>Enquiry</span>
-  </a>
-  <a href="/account.html" aria-label="Account">
-    <span class="nav-icon">♙</span>
-    <span>Account</span>
-  </a>
+  <a href="/" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></a>
+  <a href="/#categories" aria-label="Collections"><span class="nav-icon">▦</span><span>Explore</span></a>
+  <a href="/#smart-assistant" aria-label="Search"><span class="nav-icon">⌕</span><span>Search</span></a>
+  <a href="https://wa.me/2349166606745" aria-label="WhatsApp"><span class="nav-icon">◉</span><span>Enquiry</span></a>
+  <a href="/account.html" aria-label="Account"><span class="nav-icon">♙</span><span>Account</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -830,7 +672,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Mobile navigation */
 const menuToggle = document.getElementById("menu-toggle");
 const mainNav = document.getElementById("main-nav");
 
@@ -891,33 +732,20 @@ installButton.addEventListener("click",async () => {
     showInstallMessage("AL-AMIN LUXE GROUP is already installed on this device.");
     return;
   }
-
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     const choice = await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-
-    if (choice && choice.outcome === "accepted") {
-      showInstallMessage("Installation accepted. Your app is being added to your device.");
-    } else {
-      showInstallMessage("Installation was cancelled. You can install the app later.");
-    }
-
+    showInstallMessage(choice && choice.outcome === "accepted"
+      ? "Installation accepted. Your app is being added to your device."
+      : "Installation was cancelled. You can install the app later.");
     installButton.textContent = "Install App";
     return;
   }
-
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-  if (isIOS) {
-    showInstallMessage(
-      "On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen."
-    );
-  } else {
-    showInstallMessage(
-      "If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS."
-    );
-  }
+  showInstallMessage(isIOS
+    ? "On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen."
+    : "If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS.");
 });
 
 window.addEventListener("appinstalled",() => {
@@ -929,7 +757,6 @@ window.addEventListener("appinstalled",() => {
 
 updateInstallButton();
 
-/* Service worker */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load",() => {
     navigator.serviceWorker.register("/service-worker.js")
@@ -946,21 +773,13 @@ if ("serviceWorker" in navigator) {
       <h2>Welcome</h2>
       <p>AL-AMIN LUXE GROUP customer account</p>
     </div>
-
-    <input id="alamin-email" type="email"
-      placeholder="Email address" autocomplete="email">
-
-    <input id="alamin-password" type="password"
-      placeholder="Password" autocomplete="current-password">
-
-    <input id="alamin-referral-code" type="text"
-      placeholder="Referral code (optional)" autocomplete="off">
-
+    <input id="alamin-email" type="email" placeholder="Email address" autocomplete="email">
+    <input id="alamin-password" type="password" placeholder="Password" autocomplete="current-password">
+    <input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off">
     <button id="alamin-signup" type="button">Create Account</button>
     <button id="alamin-login" type="button">Login</button>
     <button id="alamin-google" class="google" type="button">Continue with Google</button>
     <button id="alamin-close" class="close" type="button">Close</button>
-
     <p id="alamin-auth-message" aria-live="polite"></p>
   </div>
 </div>
@@ -1000,15 +819,12 @@ if ("serviceWorker" in navigator) {
   referralInput.addEventListener("input",() => {
     const code = referralInput.value.trim().toUpperCase();
     referralInput.value = code;
-
     if (code) sessionStorage.setItem("alamin_referral_code",code);
     else sessionStorage.removeItem("alamin_referral_code");
   });
 
   function getReturnTo() {
-    if (requestedReturn &&
-        requestedReturn.startsWith("/") &&
-        !requestedReturn.startsWith("//")) {
+    if (requestedReturn && requestedReturn.startsWith("/") && !requestedReturn.startsWith("//")) {
       return requestedReturn;
     }
     return "/account.html";
@@ -1023,9 +839,7 @@ if ("serviceWorker" in navigator) {
   function clearReferralFromAddress() {
     const url = new URL(window.location.href);
     url.searchParams.delete("ref");
-    window.history.replaceState(
-      {},document.title,url.pathname + url.search + url.hash
-    );
+    window.history.replaceState({},document.title,url.pathname + url.search + url.hash);
   }
 
   document.getElementById("alamin-account-btn").onclick = () => {
@@ -1079,9 +893,7 @@ if ("serviceWorker" in navigator) {
         return;
       }
 
-      console.error("Referral claim failed:",
-        result.message || result.database_error || "Unknown error");
-
+      console.error("Referral claim failed:",result.message || result.database_error || "Unknown error");
     } catch (error) {
       console.error("Referral claim request failed:",error);
     }
@@ -1090,9 +902,7 @@ if ("serviceWorker" in navigator) {
   authClient.auth.onAuthStateChange((event,session) => {
     if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
       setTimeout(() => {
-        claimReferralAfterLogin().catch(error =>
-          console.error("Referral processing error:",error)
-        );
+        claimReferralAfterLogin().catch(error => console.error("Referral processing error:",error));
       },0);
     }
   });
@@ -1102,7 +912,6 @@ if ("serviceWorker" in navigator) {
   document.getElementById("alamin-signup").onclick = async () => {
     const email = document.getElementById("alamin-email").value.trim();
     const password = document.getElementById("alamin-password").value;
-
     const referralCode = (
       referralInput.value ||
       sessionStorage.getItem("alamin_referral_code") ||
@@ -1112,15 +921,13 @@ if ("serviceWorker" in navigator) {
     message.textContent = "Creating your account...";
 
     if (!email || password.length < 6) {
-      message.textContent =
-        "Enter your email and a password of at least 6 characters.";
+      message.textContent = "Enter your email and a password of at least 6 characters.";
       return;
     }
 
     try {
       const {data,error} = await authClient.auth.signUp({
-        email,
-        password,
+        email,password,
         options:{
           emailRedirectTo:homeUrl(referralCode),
           data:{referral_code:referralCode || null}
@@ -1138,19 +945,15 @@ if ("serviceWorker" in navigator) {
         return;
       }
 
-      message.textContent =
-        "Account created! Please check your email and confirm your account. You will return after confirmation.";
-
+      message.textContent = "Account created! Please check your email and confirm your account. You will return after confirmation.";
     } catch (error) {
-      message.textContent =
-        error.message || "Account creation failed. Please try again.";
+      message.textContent = error.message || "Account creation failed. Please try again.";
     }
   };
 
   document.getElementById("alamin-login").onclick = async () => {
     const email = document.getElementById("alamin-email").value.trim();
     const password = document.getElementById("alamin-password").value;
-
     message.textContent = "Signing you in...";
 
     if (!email || !password) {
@@ -1159,10 +962,7 @@ if ("serviceWorker" in navigator) {
     }
 
     try {
-      const {error} = await authClient.auth.signInWithPassword({
-        email,password
-      });
-
+      const {error} = await authClient.auth.signInWithPassword({email,password});
       if (error) {
         message.textContent = error.message;
         return;
@@ -1175,45 +975,36 @@ if ("serviceWorker" in navigator) {
       ).trim().toUpperCase();
 
       if (code) await claimReferralAfterLogin();
-
       window.location.replace(getReturnTo());
-
     } catch (error) {
-      message.textContent =
-        error.message || "Login failed. Please try again.";
+      message.textContent = error.message || "Login failed. Please try again.";
     }
   };
 
   document.getElementById("alamin-google").onclick = async () => {
     message.textContent = "Connecting to Google...";
-
     const referralCode = (
       referralInput.value ||
       sessionStorage.getItem("alamin_referral_code") ||
       ""
     ).trim().toUpperCase();
 
-    if (referralCode) {
-      sessionStorage.setItem("alamin_referral_code",referralCode);
-    }
+    if (referralCode) sessionStorage.setItem("alamin_referral_code",referralCode);
 
     try {
       const {error} = await authClient.auth.signInWithOAuth({
         provider:"google",
         options:{redirectTo:homeUrl(referralCode)}
       });
-
       if (error) message.textContent = error.message;
-
     } catch (error) {
-      message.textContent =
-        error.message || "Google sign-in failed. Please try again.";
+      message.textContent = error.message || "Google sign-in failed. Please try again.";
     }
   };
 })();
 </script>
 
-<!-- SMART SHOPPING ASSISTANT -->
+<!-- CONVERSATIONAL AI SHOPPING ASSISTANT -->
 <script>
 (function(){
   "use strict";
@@ -1225,8 +1016,11 @@ if ("serviceWorker" in navigator) {
   const submitButton = document.getElementById("assistant-submit");
   const status = document.getElementById("assistant-status");
   const resultsBox = document.getElementById("assistant-results");
+  const chatBox = document.getElementById("ai-chat-box");
 
-  if(!form) return;
+  if(!form || !chatBox) return;
+
+  let conversationHistory = [];
 
   const categoryPages = {
     phone:"phones.html",
@@ -1235,16 +1029,42 @@ if ("serviceWorker" in navigator) {
     luxury:"luxury.html"
   };
 
+  function addMessage(role,message){
+    const bubble = document.createElement("div");
+    bubble.className = "ai-message " +
+      (role === "user" ? "user-message" : "assistant-message");
+
+    const heading = document.createElement("strong");
+    heading.textContent = role === "user" ? "You" : "AL-AMIN Assistant";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = String(message || "");
+
+    bubble.appendChild(heading);
+    bubble.appendChild(paragraph);
+    chatBox.appendChild(bubble);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function showTyping(){
+    const typing = document.createElement("div");
+    typing.className = "ai-typing";
+    typing.id = "ai-typing";
+    typing.textContent = "AL-AMIN Assistant is thinking...";
+    chatBox.appendChild(typing);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function removeTyping(){
+    const typing = document.getElementById("ai-typing");
+    if(typing) typing.remove();
+  }
+
   function safeImageUrl(value){
     if(typeof value !== "string") return "";
-
     try{
       const url = new URL(value,window.location.origin);
-
-      if(url.protocol !== "https:" && url.protocol !== "http:"){
-        return "";
-      }
-
+      if(url.protocol !== "https:" && url.protocol !== "http:") return "";
       return url.href;
     }catch(error){
       return "";
@@ -1254,12 +1074,7 @@ if ("serviceWorker" in navigator) {
   function addText(parent,tag,className,value){
     const element = document.createElement(tag);
     if(className) element.className = className;
-
-    element.textContent =
-      value === undefined || value === null
-        ? ""
-        : String(value);
-
+    element.textContent = value === undefined || value === null ? "" : String(value);
     parent.appendChild(element);
     return element;
   }
@@ -1277,7 +1092,6 @@ if ("serviceWorker" in navigator) {
     if(typeof images === "string"){
       try{
         const parsed = JSON.parse(images);
-
         if(Array.isArray(parsed)){
           for(const image of parsed){
             const safe = safeImageUrl(image);
@@ -1289,52 +1103,28 @@ if ("serviceWorker" in navigator) {
         if(safe) return safe;
       }
     }
-
     return "";
   }
 
   function formatPrice(listing){
-    const value =
-      listing.price_amount ??
-      listing.price ??
-      listing.display_price ??
-      "";
-
-    if(value === "" || value === null){
-      return "Contact us for price";
-    }
-
-    if(typeof value === "number"){
-      return "₦" + value.toLocaleString("en-NG");
-    }
-
+    const value = listing.price_amount ?? listing.price ?? listing.display_price ?? "";
+    if(value === "" || value === null) return "Contact us for price";
+    if(typeof value === "number") return "₦" + value.toLocaleString("en-NG");
     return String(value);
   }
 
   function getCategory(listing){
     const category = String(listing.category || "").toLowerCase();
-
     if(category === "cars") return "car";
     if(category === "phones") return "phone";
     if(category === "real-estate") return "property";
-
     return category;
-  }
-
-  function showEmpty(message){
-    resultsBox.replaceChildren();
-    addText(resultsBox,"div","assistant-empty",message);
   }
 
   function renderListings(listings){
     resultsBox.replaceChildren();
 
-    if(!Array.isArray(listings) || listings.length === 0){
-      showEmpty(
-        "No matching available listings were found. Try another search or contact our team on WhatsApp."
-      );
-      return;
-    }
+    if(!Array.isArray(listings) || listings.length === 0) return;
 
     listings.slice(0,12).forEach(listing => {
       if(!listing || typeof listing !== "object") return;
@@ -1343,15 +1133,12 @@ if ("serviceWorker" in navigator) {
       card.className = "assistant-result";
 
       const imageUrl = getListingImage(listing);
-
       if(imageUrl){
         const image = document.createElement("img");
         image.src = imageUrl;
         image.alt = String(listing.title || "AL-AMIN listing");
         image.loading = "lazy";
-        image.onerror = function(){
-          this.style.display = "none";
-        };
+        image.onerror = function(){this.style.display = "none";};
         card.appendChild(image);
       }
 
@@ -1361,25 +1148,12 @@ if ("serviceWorker" in navigator) {
       addText(content,"h3","",listing.title || "Available listing");
       addText(content,"p","assistant-price",formatPrice(listing));
 
-      if(listing.location){
-        addText(content,"p","","Location: " + listing.location);
-      }
-
-      if(listing.condition){
-        addText(content,"p","","Condition: " + listing.condition);
-      }
+      if(listing.location) addText(content,"p","","Location: " + listing.location);
+      if(listing.condition) addText(content,"p","","Condition: " + listing.condition);
 
       if(listing.description){
         const description = String(listing.description);
-
-        addText(
-          content,
-          "p",
-          "",
-          description.length > 150
-            ? description.slice(0,147) + "..."
-            : description
-        );
+        addText(content,"p","",description.length > 150 ? description.slice(0,147) + "..." : description);
       }
 
       const actions = document.createElement("div");
@@ -1397,16 +1171,11 @@ if ("serviceWorker" in navigator) {
       whatsapp.className = "whatsapp";
       whatsapp.target = "_blank";
       whatsapp.rel = "noopener noreferrer";
-
-      const enquiry =
+      whatsapp.href = "https://wa.me/2349166606745?text=" + encodeURIComponent(
         "Hello AL-AMIN LUXE GROUP, I am interested in: " +
         String(listing.title || "one of your listings") +
-        ". Please provide more details.";
-
-      whatsapp.href =
-        "https://wa.me/2349166606745?text=" +
-        encodeURIComponent(enquiry);
-
+        ". Please provide more details."
+      );
       whatsapp.textContent = "Enquire on WhatsApp";
       actions.appendChild(whatsapp);
 
@@ -1414,31 +1183,29 @@ if ("serviceWorker" in navigator) {
       card.appendChild(content);
       resultsBox.appendChild(card);
     });
-
-    if(!resultsBox.children.length){
-      showEmpty("No matching listings could be displayed.");
-    }
   }
 
   form.addEventListener("submit",async function(event){
     event.preventDefault();
 
-    const query = queryInput.value.trim();
+    const message = queryInput.value.trim();
     const category = categoryInput.value;
     const budgetValue = budgetInput.value.trim();
 
-    if(!query && !category){
-      status.textContent =
-        "Please describe what you are looking for or select a category.";
+    if(!message){
+      status.textContent = "Please enter your message.";
       queryInput.focus();
       return;
     }
 
-    let maxBudget = null;
+    if(message.length > 500){
+      status.textContent = "Your message is too long.";
+      return;
+    }
 
+    let maxBudget = null;
     if(budgetValue){
       maxBudget = Number(budgetValue);
-
       if(!Number.isFinite(maxBudget) || maxBudget < 0){
         status.textContent = "Please enter a valid maximum budget.";
         budgetInput.focus();
@@ -1447,23 +1214,28 @@ if ("serviceWorker" in navigator) {
     }
 
     submitButton.disabled = true;
-    submitButton.textContent = "Searching...";
-    status.textContent = "Searching available listings...";
+    submitButton.textContent = "Please wait...";
+    queryInput.disabled = true;
+    addMessage("user",message);
+    showTyping();
+    status.textContent = "Connecting to your AI shopping assistant...";
     resultsBox.replaceChildren();
 
+    conversationHistory.push({role:"user",content:message});
+
     try{
-      const response = await fetch("/api/assistant/search",{
+      const response = await fetch("/api/assistant/chat",{
         method:"POST",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({
-          query:query,
+          message:message,
+          history:conversationHistory.slice(-8),
           category:category,
           maxBudget:maxBudget
         })
       });
 
       let data = {};
-
       try{
         data = await response.json();
       }catch(error){
@@ -1471,10 +1243,20 @@ if ("serviceWorker" in navigator) {
       }
 
       if(!response.ok || data.success === false){
-        throw new Error(
-          data.message || "The search could not be completed."
-        );
+        throw new Error(data.message || "The assistant could not respond.");
       }
+
+      const answer =
+        data.reply ||
+        data.assistant ||
+        data.message ||
+        "I received your message. How else can I help you?";
+
+      removeTyping();
+      addMessage("assistant",answer);
+
+      conversationHistory.push({role:"assistant",content:String(answer)});
+      conversationHistory = conversationHistory.slice(-8);
 
       const listings =
         data.listings ||
@@ -1485,23 +1267,29 @@ if ("serviceWorker" in navigator) {
 
       renderListings(listings);
 
-      status.textContent = listings.length
-        ? listings.length + " matching listing(s) found."
-        : "Search completed.";
+      status.textContent = Array.isArray(listings) && listings.length
+        ? listings.length + " matching product(s) found."
+        : "Your assistant is ready for another question.";
+
+      queryInput.value = "";
 
     }catch(error){
-      console.error("Smart Shopping Assistant:",error);
+      console.error("AL-AMIN AI Assistant:",error);
+      removeTyping();
 
-      status.textContent =
-        error.message || "Something went wrong. Please try again.";
-
-      showEmpty(
-        "We could not complete your search. Please try again or contact us on WhatsApp."
+      addMessage(
+        "assistant",
+        "I'm sorry, I couldn't connect properly just now. Please try again, or contact our team directly on WhatsApp: +234 916 660 6745."
       );
+
+      status.textContent = error.message || "Connection problem. Please try again.";
+      conversationHistory.pop();
 
     }finally{
       submitButton.disabled = false;
-      submitButton.textContent = "Search Our Collections";
+      submitButton.textContent = "Send Message";
+      queryInput.disabled = false;
+      queryInput.focus();
     }
   });
 })();
