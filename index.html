@@ -182,62 +182,30 @@ section{padding:76px 0}
 .step h3{font-size:15px;color:var(--navy);margin:5px 0}
 .step p{font-size:12px;color:var(--muted);margin:0}
 
-/* CONVERSATIONAL AI ASSISTANT */
+/* DEDICATED AI ASSISTANT LAUNCH SECTION */
 .smart-assistant{background:#edf2f5;padding:70px 0}
 .assistant-panel{
   width:min(900px,90%);margin:auto;background:#fff;
   border:1px solid var(--border);border-radius:15px;
-  padding:30px;box-shadow:var(--shadow);
+  padding:38px 30px;text-align:center;box-shadow:var(--shadow);
 }
-.assistant-panel h2{color:var(--navy);font-size:clamp(25px,4vw,34px);margin:8px 0;line-height:1.2}
-.assistant-intro{color:var(--muted);font-size:14px;margin:0 0 22px}
-.assistant-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.assistant-form input,.assistant-form select{
-  width:100%;min-width:0;padding:14px;
-  border:1px solid var(--border);border-radius:8px;
-  background:#fff;color:var(--text);outline:none;
+.assistant-panel h2{
+  color:var(--navy);font-size:clamp(25px,4vw,34px);
+  margin:10px 0;line-height:1.2
 }
-.assistant-form input:focus,.assistant-form select:focus{
-  border-color:var(--blue);box-shadow:0 0 0 3px #315a7018;
-}
-.assistant-query,.assistant-submit{grid-column:1/-1}
-.assistant-submit{width:100%}
-.assistant-submit:disabled{opacity:.65;cursor:wait;transform:none}
-.assistant-status{min-height:24px;margin:15px 0 0;color:var(--blue);font-size:13px;text-align:center}
-.assistant-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:22px}
-.assistant-result{overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#fff}
-.assistant-result img{width:100%;height:190px;display:block;object-fit:cover;background:#edf1f4}
-.assistant-result-content{padding:16px}
-.assistant-result h3{color:var(--navy);font-size:16px;margin:0 0 7px}
-.assistant-result p{color:var(--muted);font-size:12px;margin:5px 0}
-.assistant-result .assistant-price{color:var(--green);font-size:15px;font-weight:900}
-.assistant-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.assistant-result-actions a{
+.assistant-intro{color:var(--muted);font-size:14px;margin:0 auto 22px;max-width:650px}
+.assistant-launch{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:9px 12px;border-radius:6px;background:var(--navy);
-  color:#fff;font-size:11px;font-weight:800;
+  gap:10px;min-height:54px;padding:15px 28px;
+  background:var(--gold);border:1px solid var(--gold);
+  color:var(--navy);border-radius:8px;font-size:14px;font-weight:900;
+  transition:.22s;
 }
-.assistant-result-actions a.whatsapp{background:#176b50}
-.ai-chat-box{
-  background:#f6f8fa;border:1px solid var(--border);
-  border-radius:12px;padding:16px;min-height:180px;
-  max-height:390px;overflow-y:auto;display:flex;
-  flex-direction:column;gap:12px;margin:20px 0;
+.assistant-launch:hover{
+  background:#d0b477;border-color:#d0b477;
+  transform:translateY(-2px)
 }
-.ai-message{
-  max-width:88%;padding:13px 15px;border-radius:11px;
-  font-size:13px;line-height:1.65;overflow-wrap:anywhere;
-}
-.ai-message strong{display:block;color:var(--navy);font-size:11px;margin-bottom:5px}
-.ai-message p{margin:0;white-space:pre-wrap}
-.assistant-message{align-self:flex-start;background:#fff;border:1px solid var(--border);color:var(--text)}
-.user-message{align-self:flex-end;background:var(--navy);color:#fff}
-.user-message strong{color:var(--gold-light)}
-.ai-typing{color:var(--muted);font-size:12px;padding:5px}
-.assistant-empty{
-  grid-column:1/-1;padding:20px;text-align:center;
-  color:var(--muted);background:#f7f9fa;border-radius:8px;font-size:13px;
-}
+.assistant-note{color:var(--muted);font-size:12px;margin:17px 0 0}
 
 .contact-section{background:linear-gradient(120deg,#172b38,#27495d);text-align:center;padding:75px 5%}
 .contact-section h2{font-size:clamp(29px,4vw,42px);color:#fff;margin:0}
@@ -351,17 +319,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .step h3{font-size:13px}
   .step p{font-size:11px}
   .smart-assistant{padding:42px 0}
-  .assistant-panel{width:92%;padding:20px 15px;border-radius:14px}
+  .assistant-panel{width:92%;padding:28px 17px;border-radius:14px}
   .assistant-panel h2{font-size:26px}
   .assistant-intro{font-size:13px}
-  .assistant-form{grid-template-columns:1fr;gap:10px}
-  .assistant-query,.assistant-submit{grid-column:1}
-  .assistant-form input,.assistant-form select{min-height:48px;border-radius:9px;font-size:13px}
-  .assistant-submit{min-height:49px}
-  .assistant-results{grid-template-columns:1fr;gap:12px}
-  .assistant-result img{height:190px}
-  .ai-chat-box{min-height:170px;max-height:350px;padding:12px}
-  .ai-message{max-width:94%;font-size:12px}
+  .assistant-launch{width:100%;min-height:51px}
   .contact-section{padding:48px 18px}
   .contact-section h2{font-size:29px}
   .contact-section p{font-size:13px}
@@ -423,7 +384,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <a href="real-estate.html">Real Estate</a>
       <a href="luxury.html">Luxury</a>
       <a href="#categories">Collections</a>
-      <a href="#smart-assistant">Smart Assistant</a>
+      <a href="assistant.html">AI Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
@@ -464,58 +425,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </div>
 
-<!-- CONVERSATIONAL AI SHOPPING ASSISTANT -->
-<section class="smart-assistant" id="smart-assistant">
+<!-- DEDICATED AI ASSISTANT LAUNCH BUTTON -->
+<section class="smart-assistant">
   <div class="assistant-panel">
     <div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
-    <h2>How Can I Help You Today?</h2>
+    <h2>Meet Your Personal Shopping Assistant.</h2>
     <p class="assistant-intro">
-      Ask naturally about our cars, smartphones, properties, luxury products,
-      prices and available collections.
+      Ask about cars, smartphones, properties, luxury products,
+      prices and available collections. Your AI assistant is ready to help.
     </p>
-
-    <div class="ai-chat-box" id="ai-chat-box" aria-live="polite">
-      <div class="ai-message assistant-message">
-        <strong>AL-AMIN Assistant</strong>
-        <p>Welcome! I'm your AL-AMIN LUXE GROUP shopping assistant.
-        What are you looking for today?</p>
-      </div>
-    </div>
-
-    <form class="assistant-form" id="assistant-form">
-      <select id="assistant-category" aria-label="Choose a category">
-        <option value="">All categories</option>
-        <option value="phone">Smartphones</option>
-        <option value="car">Cars</option>
-        <option value="property">Real Estate</option>
-        <option value="luxury">Luxury & Accessories</option>
-      </select>
-
-      <input id="assistant-budget" type="number" min="0" step="any"
-        placeholder="Maximum budget in ₦ (optional)"
-        aria-label="Maximum budget in naira">
-
-      <input class="assistant-query" id="assistant-query"
-        type="text" maxlength="500"
-        placeholder="Ask me anything... e.g. I need an iPhone under ₦500k"
-        aria-label="Your message" required>
-
-      <button class="btn assistant-submit" id="assistant-submit" type="submit">
-        Send Message
-      </button>
-    </form>
-
-    <p class="assistant-status" id="assistant-status" role="status" aria-live="polite">
-      Your shopping assistant is ready.
-    </p>
-
-    <div class="assistant-results" id="assistant-results"></div>
-
-    <p class="assistant-intro" style="text-align:center;margin-top:18px">
-      Need personal assistance?
-      <a href="https://wa.me/2349166606745" style="color:var(--green);font-weight:800">
-        Chat with our team on WhatsApp
-      </a>
+    <a class="assistant-launch" href="assistant.html">
+      <span aria-hidden="true">✦</span>
+      Open AI Assistant
+    </a>
+    <p class="assistant-note">
+      Discover products, get recommendations and ask questions in one place.
     </p>
   </div>
 </section>
@@ -645,6 +569,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <a href="phones.html">Phones</a>
       <a href="real-estate.html">Real Estate</a>
       <a href="luxury.html">Luxury</a>
+      <a href="assistant.html">AI Assistant</a>
       <a href="account.html">My Account</a>
       <a href="#categories">Collections</a>
       <a href="#contact">Contact</a>
@@ -661,7 +586,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 <nav class="app-bottom-nav" aria-label="App navigation">
   <a href="/" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></a>
   <a href="/#categories" aria-label="Collections"><span class="nav-icon">▦</span><span>Explore</span></a>
-  <a href="/#smart-assistant" aria-label="Search"><span class="nav-icon">⌕</span><span>Search</span></a>
+  <a href="/assistant.html" aria-label="AI Assistant"><span class="nav-icon">✦</span><span>AI Assistant</span></a>
   <a href="https://wa.me/2349166606745" aria-label="WhatsApp"><span class="nav-icon">◉</span><span>Enquiry</span></a>
   <a href="/account.html" aria-label="Account"><span class="nav-icon">♙</span><span>Account</span></a>
 </nav>
@@ -1001,297 +926,6 @@ if ("serviceWorker" in navigator) {
       message.textContent = error.message || "Google sign-in failed. Please try again.";
     }
   };
-})();
-</script>
-
-<!-- CONVERSATIONAL AI SHOPPING ASSISTANT -->
-<script>
-(function(){
-  "use strict";
-
-  const form = document.getElementById("assistant-form");
-  const queryInput = document.getElementById("assistant-query");
-  const categoryInput = document.getElementById("assistant-category");
-  const budgetInput = document.getElementById("assistant-budget");
-  const submitButton = document.getElementById("assistant-submit");
-  const status = document.getElementById("assistant-status");
-  const resultsBox = document.getElementById("assistant-results");
-  const chatBox = document.getElementById("ai-chat-box");
-
-  if(!form || !chatBox) return;
-
-  let conversationHistory = [];
-
-  const categoryPages = {
-    phone:"phones.html",
-    car:"cars.html",
-    property:"real-estate.html",
-    luxury:"luxury.html"
-  };
-
-  function addMessage(role,message){
-    const bubble = document.createElement("div");
-    bubble.className = "ai-message " +
-      (role === "user" ? "user-message" : "assistant-message");
-
-    const heading = document.createElement("strong");
-    heading.textContent = role === "user" ? "You" : "AL-AMIN Assistant";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = String(message || "");
-
-    bubble.appendChild(heading);
-    bubble.appendChild(paragraph);
-    chatBox.appendChild(bubble);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
-
-  function showTyping(){
-    const typing = document.createElement("div");
-    typing.className = "ai-typing";
-    typing.id = "ai-typing";
-    typing.textContent = "AL-AMIN Assistant is thinking...";
-    chatBox.appendChild(typing);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
-
-  function removeTyping(){
-    const typing = document.getElementById("ai-typing");
-    if(typing) typing.remove();
-  }
-
-  function safeImageUrl(value){
-    if(typeof value !== "string") return "";
-    try{
-      const url = new URL(value,window.location.origin);
-      if(url.protocol !== "https:" && url.protocol !== "http:") return "";
-      return url.href;
-    }catch(error){
-      return "";
-    }
-  }
-
-  function addText(parent,tag,className,value){
-    const element = document.createElement(tag);
-    if(className) element.className = className;
-    element.textContent = value === undefined || value === null ? "" : String(value);
-    parent.appendChild(element);
-    return element;
-  }
-
-  function getListingImage(listing){
-    const images = listing.image_urls;
-
-    if(Array.isArray(images)){
-      for(const image of images){
-        const safe = safeImageUrl(image);
-        if(safe) return safe;
-      }
-    }
-
-    if(typeof images === "string"){
-      try{
-        const parsed = JSON.parse(images);
-        if(Array.isArray(parsed)){
-          for(const image of parsed){
-            const safe = safeImageUrl(image);
-            if(safe) return safe;
-          }
-        }
-      }catch(error){
-        const safe = safeImageUrl(images);
-        if(safe) return safe;
-      }
-    }
-    return "";
-  }
-
-  function formatPrice(listing){
-    const value = listing.price_amount ?? listing.price ?? listing.display_price ?? "";
-    if(value === "" || value === null) return "Contact us for price";
-    if(typeof value === "number") return "₦" + value.toLocaleString("en-NG");
-    return String(value);
-  }
-
-  function getCategory(listing){
-    const category = String(listing.category || "").toLowerCase();
-    if(category === "cars") return "car";
-    if(category === "phones") return "phone";
-    if(category === "real-estate") return "property";
-    return category;
-  }
-
-  function renderListings(listings){
-    resultsBox.replaceChildren();
-
-    if(!Array.isArray(listings) || listings.length === 0) return;
-
-    listings.slice(0,12).forEach(listing => {
-      if(!listing || typeof listing !== "object") return;
-
-      const card = document.createElement("article");
-      card.className = "assistant-result";
-
-      const imageUrl = getListingImage(listing);
-      if(imageUrl){
-        const image = document.createElement("img");
-        image.src = imageUrl;
-        image.alt = String(listing.title || "AL-AMIN listing");
-        image.loading = "lazy";
-        image.onerror = function(){this.style.display = "none";};
-        card.appendChild(image);
-      }
-
-      const content = document.createElement("div");
-      content.className = "assistant-result-content";
-
-      addText(content,"h3","",listing.title || "Available listing");
-      addText(content,"p","assistant-price",formatPrice(listing));
-
-      if(listing.location) addText(content,"p","","Location: " + listing.location);
-      if(listing.condition) addText(content,"p","","Condition: " + listing.condition);
-
-      if(listing.description){
-        const description = String(listing.description);
-        addText(content,"p","",description.length > 150 ? description.slice(0,147) + "..." : description);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "assistant-result-actions";
-
-      const category = getCategory(listing);
-      const page = categoryPages[category] || "luxury.html";
-
-      const pageLink = document.createElement("a");
-      pageLink.href = page;
-      pageLink.textContent = "Explore Category";
-      actions.appendChild(pageLink);
-
-      const whatsapp = document.createElement("a");
-      whatsapp.className = "whatsapp";
-      whatsapp.target = "_blank";
-      whatsapp.rel = "noopener noreferrer";
-      whatsapp.href = "https://wa.me/2349166606745?text=" + encodeURIComponent(
-        "Hello AL-AMIN LUXE GROUP, I am interested in: " +
-        String(listing.title || "one of your listings") +
-        ". Please provide more details."
-      );
-      whatsapp.textContent = "Enquire on WhatsApp";
-      actions.appendChild(whatsapp);
-
-      content.appendChild(actions);
-      card.appendChild(content);
-      resultsBox.appendChild(card);
-    });
-  }
-
-  form.addEventListener("submit",async function(event){
-    event.preventDefault();
-
-    const message = queryInput.value.trim();
-    const category = categoryInput.value;
-    const budgetValue = budgetInput.value.trim();
-
-    if(!message){
-      status.textContent = "Please enter your message.";
-      queryInput.focus();
-      return;
-    }
-
-    if(message.length > 500){
-      status.textContent = "Your message is too long.";
-      return;
-    }
-
-    let maxBudget = null;
-    if(budgetValue){
-      maxBudget = Number(budgetValue);
-      if(!Number.isFinite(maxBudget) || maxBudget < 0){
-        status.textContent = "Please enter a valid maximum budget.";
-        budgetInput.focus();
-        return;
-      }
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Please wait...";
-    queryInput.disabled = true;
-    addMessage("user",message);
-    showTyping();
-    status.textContent = "Connecting to your AI shopping assistant...";
-    resultsBox.replaceChildren();
-
-    conversationHistory.push({role:"user",content:message});
-
-    try{
-      const response = await fetch("/api/assistant/chat",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          message:message,
-          history:conversationHistory.slice(-8),
-          category:category,
-          maxBudget:maxBudget
-        })
-      });
-
-      let data = {};
-      try{
-        data = await response.json();
-      }catch(error){
-        throw new Error("The server returned an invalid response.");
-      }
-
-      if(!response.ok || data.success === false){
-        throw new Error(data.message || "The assistant could not respond.");
-      }
-
-      const answer =
-        data.reply ||
-        data.assistant ||
-        data.message ||
-        "I received your message. How else can I help you?";
-
-      removeTyping();
-      addMessage("assistant",answer);
-
-      conversationHistory.push({role:"assistant",content:String(answer)});
-      conversationHistory = conversationHistory.slice(-8);
-
-      const listings =
-        data.listings ||
-        data.results ||
-        data.items ||
-        data.matches ||
-        [];
-
-      renderListings(listings);
-
-      status.textContent = Array.isArray(listings) && listings.length
-        ? listings.length + " matching product(s) found."
-        : "Your assistant is ready for another question.";
-
-      queryInput.value = "";
-
-    }catch(error){
-      console.error("AL-AMIN AI Assistant:",error);
-      removeTyping();
-
-      addMessage(
-        "assistant",
-        "I'm sorry, I couldn't connect properly just now. Please try again, or contact our team directly on WhatsApp: +234 916 660 6745."
-      );
-
-      status.textContent = error.message || "Connection problem. Please try again.";
-      conversationHistory.pop();
-
-    }finally{
-      submitButton.disabled = false;
-      submitButton.textContent = "Send Message";
-      queryInput.disabled = false;
-      queryInput.focus();
-    }
-  });
 })();
 </script>
 
