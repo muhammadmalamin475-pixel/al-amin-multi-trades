@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b3a">
+
+<title>AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle</title>
+
+<meta name="description" content="Explore useful guides on smartphones, cars, real estate and luxury products in Nigeria from AL-AMIN LUXE GROUP.">
+
+<link rel="icon" href="/logo.png">
+
+<style>
+:root {
+  --navy:#172b3a;
+  --navy2:#243e50;
+  --gold:#c5aa78;
+  --bg:#f5f7f8;
+  --white:#fff;
+  --text:#27343d;
+  --muted:#687783;
+  --border:#e5e9ec;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+a { text-decoration:none; color:inherit; }
+
+header {
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.nav {
+  max-width:1150px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--navy);
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:.5px;
+}
+
+.brand span { color:#a98b55; }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  align-items:center;
+}
+
+nav a {
+  color:var(--navy);
+  font-size:13px;
+  font-weight:600;
+}
+
+nav a:hover { color:#a98b55; }
+
+.hero {
+  background:linear-gradient(120deg,#172b3a,#304d60);
+  color:white;
+  padding:75px 20px;
+  text-align:center;
+}
+
+.hero .eyebrow {
+  color:#e1c99d;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-size:clamp(32px,6vw,52px);
+  line-height:1.15;
+  margin:16px 0;
+}
+
+.hero p {
+  max-width:650px;
+  margin:auto;
+  color:#e1e8ed;
+  font-size:16px;
+}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:45px 20px;
+}
+
+.section-title {
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:10px;
+}
+
+.section-intro {
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.categories {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:32px;
+}
+
+.categories a {
+  background:white;
+  border:1px solid var(--border);
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+.categories a:hover {
+  background:var(--navy);
+  color:white;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.article-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.article-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(23,43,58,.08);
+}
+
+.article-image {
+  height:175px;
+  background:linear-gradient(135deg,#dce4e9,#b9c9d2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+}
+
+.article-content { padding:22px; }
+
+.category {
+  color:#a48754;
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.article-card h3 {
+  color:var(--navy);
+  font-size:19px;
+  line-height:1.4;
+  margin:10px 0;
+}
+
+.article-card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.read-link {
+  display:inline-block;
+  margin-top:17px;
+  color:var(--navy);
+  font-weight:bold;
+  font-size:13px;
+}
+
+.read-link:hover { color:#a48754; }
+
+.article {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:30px;
+  margin-top:30px;
+  scroll-margin-top:90px;
+}
+
+.article h2 {
+  color:var(--navy);
+  font-size:25px;
+  line-height:1.35;
+  margin:10px 0 18px;
+}
+
+.article h3 {
+  color:var(--navy);
+  margin:25px 0 8px;
+  font-size:18px;
+}
+
+.article p {
+  margin:12px 0;
+  color:#46545e;
+}
+
+.article ul {
+  padding-left:22px;
+  color:#46545e;
+}
+
+.article li { margin:8px 0; }
+
+.article .updated {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:18px;
+}
+
+.note {
+  background:#f4f6f7;
+  border-left:4px solid var(--gold);
+  padding:16px;
+  margin:20px 0;
+  color:var(--navy);
+  font-size:14px;
+}
+
+.cta {
+  background:#eaf0f3;
+  border-radius:12px;
+  padding:28px;
+  text-align:center;
+  margin-top:35px;
+}
+
+.cta h2 { color:var(--navy); }
+
+.cta p {
+  color:var(--muted);
+  margin:10px auto 18px;
+  max-width:600px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:12px 22px;
+  border-radius:6px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+footer {
+  background:var(--navy);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+}
+
+footer p {
+  color:#d3dce2;
+  font-size:13px;
+  margin:8px 0;
+}
+
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:18px 0;
+}
+
+.footer-links a {
+  color:#e3cda4;
+  font-size:13px;
+}
+
+@media(max-width:750px) {
+  .nav {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  nav { gap:12px; }
+
+  .grid { grid-template-columns:1fr; }
+
+  .hero { padding:55px 20px; }
+
+  .article { padding:22px 18px; }
+
+  .article h2 { font-size:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">
+      AL-AMIN <span>LUXE GROUP</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="cars.html">Cars</a>
+      <a href="phones.html">Phones</a>
+      <a href="real-estate.html">Property</a>
+      <a href="luxury.html">Luxury</a>
+      <a href="blog.html">Journal</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">AL-AMIN LUXE GROUP</div>
+  <h1>The AL-AMIN<br>LUXE Journal</h1>
+  <p>
+    Knowledge, buying guides and useful ideas to help you make
+    better decisions about technology, automobiles, property
+    and everyday luxury.
+  </p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">Explore Our Journal</h2>
+  <p class="section-intro">
+    Practical information for smarter shopping and better decisions.
+  </p>
+
+  <div class="categories">
+    <a href="#smartphones">Smartphones</a>
+    <a href="#cars-guide">Automobiles</a>
+    <a href="#property-guide">Real Estate</a>
+  </div>
+
+  <div class="grid">
+
+    <article class="article-card">
+      <div class="article-image" aria-hidden="true">📱</div>
+      <div class="article-content">
+        <div class="category">Technology</div>
+        <h3>How to Choose the Right Smartphone in Nigeria</h3>
+        <p>
+          Learn what to check before buying a new or fairly used
+          smartphone, including battery, storage and performance.
+        </p>
+        <a class="read-link" href="#smartphones">Read Article →</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div class="article-image" aria-hidden="true">🚘</div>
+      <div class="article-content">
+        <div class="category">Automobiles</div>
+        <h3>What to Check Before Buying a Used Car</h3>
+        <p>
+          A practical checklist for inspecting a used vehicle
+          before making a purchase decision.
+        </p>
+        <a class="read-link" href="#cars-guide">Read Article →</a>
+      </div>
+    </article>
+
+    <article class="article-card">
+      <div class="article-image" aria-hidden="true">🏡</div>
+      <div class="article-content">
+        <div class="category">Real Estate</div>
+        <h3>Important Things to Check Before Buying Land</h3>
+        <p>
+          Understand the importance of property documents,
+          ownership checks and professional advice.
+        </p>
+        <a class="read-link" href="#property-guide">Read Article →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="article" id="smartphones">
+    <div class="category">Technology & Smartphones</div>
+    <h2>How to Choose the Right Smartphone in Nigeria</h2>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Buying Guide</div>
+
+    <p>
+      Choosing a smartphone is not just about selecting the newest
+      model or the most attractive design. A good phone should
+      match your daily needs, your budget and the way you use it.
+    </p>
+
+    <h3>1. Understand what you need the phone for</h3>
+    <p>
+      Before buying, consider whether you mainly use your phone
+      for calls, messaging, social media, online learning,
+      photography, gaming or business. Different activities
+      require different levels of performance.
+    </p>
+
+    <h3>2. Check the battery condition</h3>
+    <p>
+      Battery performance matters when you spend much of your
+      day away from a charging point. When buying a used phone,
+      check how quickly its battery drains and whether it becomes
+      unusually hot during normal use.
+    </p>
+
+    <h3>3. Consider storage and memory</h3>
+    <p>
+      Photos, videos, applications and documents occupy storage.
+      Think about how much space you actually need. Also consider
+      the phone's RAM and whether it can comfortably handle the
+      applications you use.
+    </p>
+
+    <h3>4. Inspect a fairly used phone carefully</h3>
+    <ul>
+      <li>Test the touchscreen across the entire display.</li>
+      <li>Check the cameras and flash.</li>
+      <li>Test the speakers, microphone and charging port.</li>
+      <li>Check Wi-Fi, mobile network and SIM functionality.</li>
+      <li>Look for cracks, water damage and signs of repairs.</li>
+      <li>Confirm that the phone is not locked to another account.</li>
+    </ul>
+
+    <h3>5. Ask for a receipt and verify the device</h3>
+    <p>
+      Ask the seller for proof of purchase where available.
+      Check the device's identity and confirm that it has not
+      been reported lost or blocked. Do not rely on appearance alone.
+    </p>
+
+    <div class="note">
+      A good buying decision is one you make after testing the
+      phone, understanding its condition and confirming its price.
+    </div>
+
+    <h3>Final thoughts</h3>
+    <p>
+      The best smartphone is not necessarily the most expensive.
+      It is the one that performs reliably for your needs and
+      fits your budget.
+    </p>
+
+    <p>
+      Explore available smartphones on AL-AMIN LUXE GROUP and
+      confirm the price, condition and specifications with the
+      seller before purchasing.
+    </p>
+    <a class="read-link" href="phones.html">Explore Smartphones →</a>
+  </section>
+
+  <section class="article" id="cars-guide">
+    <div class="category">Automobiles & Buying Advice</div>
+    <h2>What to Check Before Buying a Used Car</h2>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Buying Guide</div>
+
+    <p>
+      Buying a used car can be a major financial decision.
+      A vehicle may look attractive on the outside but still
+      have mechanical or documentation problems. Careful
+      inspection helps you make a better-informed choice.
+    </p>
+
+    <h3>1. Inspect the exterior and body</h3>
+    <p>
+      Look for uneven paint, rust, dents, damaged lights,
+      poorly aligned panels and signs of previous accidents.
+      Ask questions about any repairs you notice.
+    </p>
+
+    <h3>2. Check the engine and mechanical condition</h3>
+    <p>
+      Look for unusual noises, leaks, warning lights and
+      excessive smoke. Arrange for a qualified independent
+      mechanic to inspect the vehicle before you pay.
+    </p>
+
+    <h3>3. Test the vehicle</h3>
+    <p>
+      If possible, take a proper test drive with permission.
+      Pay attention to braking, steering, suspension,
+      transmission and unusual vibrations.
+    </p>
+
+    <h3>4. Verify the documents</h3>
+    <p>
+      Check the vehicle identification details and available
+      ownership documents. Confirm that the seller has the
+      legal authority to sell the vehicle. Seek professional
+      assistance if anything is unclear.
+    </p>
+
+    <h3>5. Calculate the full cost</h3>
+    <p>
+      Consider insurance, maintenance, repairs, fuel consumption
+      and registration-related expenses. The purchase price is
+      only part of the total cost of owning a vehicle.
+    </p>
+
+    <div class="note">
+      Never rush into paying for a vehicle because of pressure
+      from a seller. Independent inspection and document checks
+      are important.
+    </div>
+
+    <h3>Final thoughts</h3>
+    <p>
+      A careful inspection can help you avoid expensive surprises.
+      Compare available vehicles and make your decision after
+      checking their condition and documentation.
+    </p>
+
+    <a class="read-link" href="cars.html">Explore Available Cars →</a>
+  </section>
+
+  <section class="article" id="property-guide">
+    <div class="category">Real Estate & Property</div>
+    <h2>Important Things to Check Before Buying Land in Nigeria</h2>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Property Guide</div>
+
+    <p>
+      Buying land is a serious decision. Before committing your
+      money, take time to investigate the land, the seller and
+      the documents connected to the property.
+    </p>
+
+    <h3>1. Confirm who owns the land</h3>
+    <p>
+      Ask who owns the property and how the seller obtained it.
+      Do not rely only on verbal assurances or documents shown
+      in photographs.
+    </p>
+
+    <h3>2. Investigate the land documents</h3>
+    <p>
+      Depending on the property, relevant documents may include
+      a Certificate of Occupancy, registered title documents,
+      a deed of assignment or other evidence of ownership.
+      The appropriate documents depend on the land and its history.
+    </p>
+
+    <h3>3. Conduct an official search</h3>
+    <p>
+      Ask a qualified property lawyer to investigate the title
+      through the appropriate land registry and government
+      authorities. This can help identify ownership disputes,
+      restrictions or other problems.
+    </p>
+
+    <h3>4. Visit the actual property</h3>
+    <p>
+      Visit the land and confirm its location, boundaries,
+      access roads and surrounding development. A qualified
+      surveyor can help establish the correct boundaries.
+    </p>
+
+    <h3>5. Understand the total cost</h3>
+    <p>
+      Apart from the agreed purchase price, ask about applicable
+      legal, survey, registration and other transaction costs.
+      Understand all payments before signing an agreement.
+    </p>
+
+    <div class="note">
+      Property documents and land ownership can be complicated.
+      Always obtain independent legal and professional advice
+      before paying or signing.
+    </div>
+
+    <h3>Final thoughts</h3>
+    <p>
+      A property that looks like a good opportunity still needs
+      proper investigation. Take your time, verify the documents
+      and make decisions based on reliable evidence.
+    </p>
+
+    <a class="read-link" href="real-estate.html">Explore Real Estate →</a>
+  </section>
+
+  <section class="cta">
+    <h2>Discover AL-AMIN LUXE GROUP</h2>
+    <p>
+      Explore automobiles, smartphones, real estate and
+      luxury products. Contact us to make an enquiry.
+    </p>
+    <a class="btn" href="https://wa.me/2349166606745">
+      Contact Us on WhatsApp
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <strong>AL-AMIN LUXE GROUP</strong>
+  <p>Where Excellence Meets Elegance.</p>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="blog.html">Journal</a>
+  </div>
+
+  <p>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
