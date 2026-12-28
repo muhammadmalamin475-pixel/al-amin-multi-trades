@@ -32,6 +32,19 @@ function dbHeaders(env, extra = {}) {
   };
 }
 
+// Generate a numeric bigint ID for tables that have no ID default.
+// The timestamp and random component are sent as a string to avoid
+// JavaScript number precision loss.
+function newBigintId() {
+  const random = new Uint32Array(1);
+  crypto.getRandomValues(random);
+
+  return (
+    BigInt(Date.now()) * 1000000n +
+    BigInt(random[0])
+  ).toString();
+}
+
 async function getCustomer(request, env) {
   const authorization = request.headers.get("Authorization") || "";
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
@@ -349,7 +362,11 @@ async function updateWishlist(request, env, remove = false) {
       headers: dbHeaders(env, {
         Prefer: "resolution=ignore-duplicates,return=minimal"
       }),
-      body: JSON.stringify({ user_id: customer.id, listing_id: listingId })
+      body: JSON.stringify({
+        id: newBigintId(),
+        user_id: customer.id,
+        listing_id: listingId
+      })
     }
   );
 
@@ -492,6 +509,7 @@ async function createCustomerPriceAlert(request, env) {
       method: "POST",
       headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
+        id: newBigintId(),
         user_id: customer.id,
         listing_id: listingId,
         target_price: targetPrice,
@@ -671,7 +689,7 @@ async function initializePayment(request, env) {
   }
 
   const listingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&status=eq.available&select=id,title,price,category`,
+    `${SUPABASE_URL}/rest/v1/listings?id=eq.${encodeURIComponent(listingId)}&status=eq.available&select=id,title,price,price_amount,category`,
     { headers: dbHeaders(env) }
   );
 
@@ -691,7 +709,7 @@ async function initializePayment(request, env) {
     }, 400);
   }
 
-  const totalAmount = Math.round(readPrice(listing.price) * quantity * 100) / 100;
+  const totalAmount = Math.round(getListingPrice(listing) * quantity * 100) / 100;
   const amountInKobo = Math.round(totalAmount * 100);
 
   if (!Number.isSafeInteger(amountInKobo) || amountInKobo <= 0) {
@@ -802,12 +820,27 @@ async function awardLoyalty(env, userId, transactionId, points, description) {
 
   const orderKey = String(transactionId);
 
+  // Check for an existing transaction before inserting.
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(userId)}&order_id=eq.${encodeURIComponent(orderKey)}&select=id`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!existingResponse.ok) {
+    throw new Error("Could not check existing loyalty transactions.");
+  }
+
+  const existing = await existingResponse.json();
+
+  if (existing.length) return;
+
   const response = await fetch(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions`,
     {
       method: "POST",
       headers: dbHeaders(env, { Prefer: "return=minimal" }),
       body: JSON.stringify({
+        id: newBigintId(),
         user_id: userId,
         points: safePoints,
         description,
@@ -817,16 +850,6 @@ async function awardLoyalty(env, userId, transactionId, points, description) {
   );
 
   if (response.ok) return;
-
-  const existingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(userId)}&order_id=eq.${encodeURIComponent(orderKey)}&select=id`,
-    { headers: dbHeaders(env) }
-  );
-
-  if (existingResponse.ok) {
-    const existing = await existingResponse.json();
-    if (existing.length) return;
-  }
 
   console.error("Loyalty award error:", await response.text());
   throw new Error("Could not record loyalty points.");
@@ -971,6 +994,7 @@ async function getOrCreateReferral(request, env) {
       method: "POST",
       headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
+        id: newBigintId(),
         user_id: customer.id,
         referral_code: referralCode
       })
@@ -990,6 +1014,7 @@ async function getOrCreateReferral(request, env) {
       }
     }
 
+    console.error("Referral creation error:", await createResponse.text());
     return reply({ error: "Could not create referral code." }, 500);
   }
 
@@ -1048,7 +1073,8 @@ async function claimReferral(request, env) {
       method: "POST",
       headers: dbHeaders(env, { Prefer: "return=representation" }),
       body: JSON.stringify({
-        referrer_user_id: referral.user_id,
+        id: newBigintId(),
+        referrer_id: referral.user_id,
         referred_user_id: customer.id,
         referral_code: referralCode,
         reward_points: 0,
@@ -1058,6 +1084,8 @@ async function claimReferral(request, env) {
   );
 
   if (!insertResponse.ok) {
+    console.error("Referral claim error:", await insertResponse.text());
+
     return reply({
       error: "Referral could not be claimed. It may already have been used."
     }, 409);
@@ -1134,8 +1162,9 @@ async function sendSupportReplyEmail(request, env) {
     return reply({ error: "Valid message ID and reply are required." }, 400);
   }
 
+  // Live database uses "sender", not "sender_type".
   const messageResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${messageId}&select=id,user_id,sender_type`,
+    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${messageId}&select=id,user_id,sender`,
     { headers: dbHeaders(env) }
   );
 
@@ -1146,8 +1175,12 @@ async function sendSupportReplyEmail(request, env) {
   const messages = await messageResponse.json();
   const supportMessage = messages[0];
 
-  if (!supportMessage || supportMessage.sender_type !== "admin") {
+  if (!supportMessage || supportMessage.sender !== "admin") {
     return reply({ error: "Invalid administrator message." }, 404);
+  }
+
+  if (!supportMessage.user_id) {
+    return reply({ error: "The support message has no customer account." }, 400);
   }
 
   const customerEmail = await getAccountEmail(env, supportMessage.user_id);
