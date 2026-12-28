@@ -412,7 +412,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
     position:fixed;left:0;right:0;bottom:0;z-index:3000;
     height:calc(65px + env(safe-area-inset-bottom));
     padding:5px 5px env(safe-area-inset-bottom);
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
     align-items:center;background:rgba(255,255,255,.97);
     backdrop-filter:blur(16px);border-top:1px solid var(--border);
     box-shadow:0 -5px 22px rgba(23,43,58,.07);
@@ -436,6 +436,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .category-info h3{font-size:14px}
   .category-info p{font-size:10px}
   .app-bottom-nav a{font-size:8px}
+  .app-bottom-nav a .nav-icon{font-size:18px}
 }
 @media(min-width:761px){.app-bottom-nav{display:none}}
 @media(prefers-reduced-motion:reduce){
@@ -685,12 +686,26 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 
 <a class="wa-float" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">WhatsApp Us</a>
 
+<!-- UPDATED MOBILE NAVIGATION: JOURNAL ADDED -->
 <nav class="app-bottom-nav" aria-label="App navigation">
-  <a href="/" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></a>
-  <a href="/#categories" aria-label="Collections"><span class="nav-icon">▦</span><span>Explore</span></a>
-  <a href="/assistant.html" aria-label="AI Assistant"><span class="nav-icon">✦</span><span>AI Assistant</span></a>
-  <a href="https://wa.me/2349166606745" aria-label="WhatsApp"><span class="nav-icon">◉</span><span>Enquiry</span></a>
-  <a href="/account.html" aria-label="Account"><span class="nav-icon">♙</span><span>Account</span></a>
+  <a href="/" class="active" aria-label="Home">
+    <span class="nav-icon">⌂</span><span>Home</span>
+  </a>
+  <a href="/#categories" aria-label="Collections">
+    <span class="nav-icon">▦</span><span>Explore</span>
+  </a>
+  <a href="/blog.html" aria-label="Journal">
+    <span class="nav-icon">✎</span><span>Journal</span>
+  </a>
+  <a href="/assistant.html" aria-label="AI Assistant">
+    <span class="nav-icon">✦</span><span>AI</span>
+  </a>
+  <a href="https://wa.me/2349166606745" aria-label="WhatsApp">
+    <span class="nav-icon">◉</span><span>Enquiry</span>
+  </a>
+  <a href="/account.html" aria-label="Account">
+    <span class="nav-icon">♙</span><span>Account</span>
+  </a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
