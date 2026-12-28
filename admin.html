@@ -131,7 +131,6 @@ a.muted{color:#526a7d;text-decoration:none}
 <div class="stat"><div class="muted small">Rented</div><strong id="rentedCount">0</strong></div>
 </div>
 
-<!-- INVENTORY MANAGEMENT -->
 <div class="panel" id="inventoryPanel">
 <h2>Inventory Management</h2>
 <p class="muted small">Monitor the quantity of products and identify items that need restocking.</p>
@@ -144,7 +143,6 @@ a.muted{color:#526a7d;text-decoration:none}
 <p class="stock-note">Low stock means the quantity is at or below the threshold you set. Out of stock means quantity is zero.</p>
 </div>
 
-<!-- ADMIN ANALYTICS -->
 <div class="panel" id="analyticsPanel">
 <h2>Business Analytics</h2>
 <p class="muted small">Sales figures are calculated from orders marked as paid. Unpaid orders are excluded from revenue.</p>
@@ -170,10 +168,23 @@ a.muted{color:#526a7d;text-decoration:none}
 <form id="listingForm">
 <input type="hidden" id="listingId">
 <div class="grid">
-<div><label for="category">Category</label><select id="category" required><option value="car">Car</option><option value="phone">Phone</option><option value="property">House / Land</option><option value="luxury">Luxury & Accessories</option></select></div>
+<div>
+<label for="category">Category</label>
+<select id="category" required>
+<option value="car">Car</option>
+<option value="phone">Phone</option>
+<option value="property">House / Land</option>
+<option value="luxury">Luxury & Accessories</option>
+<option value="fashion">Fashion</option>
+</select>
+</div>
 <div><label for="status">Status</label><select id="status"><option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="hidden">Hidden</option></select></div>
 </div>
-<div id="subcategoryWrap" class="hidden"><label for="subcategory">Luxury subcategory</label><select id="subcategory"><option value="">Choose a luxury category</option><option value="wristwatch">Wristwatches</option><option value="perfume">Perfumes</option><option value="sunglasses">Sunglasses</option><option value="bags-wallets">Bags & Wallets</option><option value="accessories">Accessories</option></select></div>
+
+<div id="subcategoryWrap" class="hidden">
+<label for="subcategory" id="subcategoryLabel">Product subcategory</label>
+<select id="subcategory"><option value="">Choose a category</option></select>
+</div>
 
 <div class="grid">
 <div><label for="stockQuantity">Stock quantity</label><input id="stockQuantity" type="number" min="0" step="1" value="1" required><p class="stock-note">Number of units currently available.</p></div>
@@ -197,7 +208,14 @@ a.muted{color:#526a7d;text-decoration:none}
 <h2>Your listings</h2>
 <div class="grid">
 <div><label for="listingSearch">Search listings</label><input id="listingSearch" type="search" placeholder="Search name, category or location"></div>
-<div><label for="listingFilter">Filter category</label><select id="listingFilter"><option value="">All categories</option><option value="car">Cars</option><option value="phone">Phones</option><option value="property">Real estate</option><option value="luxury">Luxury & Accessories</option></select></div>
+<div><label for="listingFilter">Filter category</label><select id="listingFilter">
+<option value="">All categories</option>
+<option value="car">Cars</option>
+<option value="phone">Phones</option>
+<option value="property">Real estate</option>
+<option value="luxury">Luxury & Accessories</option>
+<option value="fashion">Fashion</option>
+</select></div>
 </div>
 <div class="grid">
 <div><label for="stockFilter">Filter inventory</label><select id="stockFilter"><option value="">All stock levels</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div>
@@ -249,7 +267,38 @@ const $=id=>document.getElementById(id);
 let sb=null,user=null,existingImageUrls=[],allListings=[],allOrders=[],allSupportMessages=[];
 let customerProfiles=new Map(),redemptionProfiles=new Map(),allRedemptions=[];
 const MAX_PHOTOS=12;
-const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories'};
+
+const categoryNames={
+car:'Cars',
+phone:'Phones',
+property:'Real estate',
+luxury:'Luxury & Accessories',
+fashion:'Fashion'
+};
+
+const subcategoryOptions={
+luxury:[
+['wristwatch','Wristwatches'],
+['perfume','Perfumes'],
+['sunglasses','Sunglasses'],
+['bags-wallets','Bags & Wallets'],
+['accessories','Accessories']
+],
+fashion:[
+['jackets','Jackets'],
+['t-shirts','T-shirts'],
+['shirts','Shirts'],
+['trousers-jeans','Trousers & Jeans'],
+['sneakers','Sneakers'],
+['shoes-sandals','Shoes & Sandals'],
+['bags','Bags'],
+['caps','Caps'],
+['belts','Belts'],
+['wallets','Wallets'],
+['watches','Watches'],
+['accessories','Accessories']
+]
+};
 
 function esc(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function safeImage(url){return /^https?:\/\//i.test(String(url||''))?url:'';}
@@ -257,26 +306,45 @@ function showMessage(id,text,error=false){const el=$(id);el.textContent=text;el.
 function money(value){const n=Number(value);return Number.isFinite(n)?'₦'+n.toLocaleString('en-NG'):'To be confirmed';}
 function stockQuantity(item){const n=Number(item.stock_quantity);return Number.isInteger(n)&&n>=0?n:1;}
 function stockThreshold(item){const n=Number(item.low_stock_threshold);return Number.isInteger(n)&&n>=0?n:2;}
+
 function stockState(item){
 const quantity=stockQuantity(item),threshold=stockThreshold(item);
 if(quantity===0)return {key:'out',label:'Out of stock',className:'stock-out'};
 if(quantity<=threshold)return {key:'low',label:'Low stock',className:'stock-low'};
 return {key:'in',label:'In stock',className:'stock-good'};
 }
-function updateSubcategoryVisibility(){
-const yes=$('category').value==='luxury';
-$('subcategoryWrap').classList.toggle('hidden',!yes);
-$('subcategory').required=yes;
+
+function updateSubcategoryVisibility(selectedValue=''){
+const category=$('category').value;
+const choices=subcategoryOptions[category]||[];
+const wrap=$('subcategoryWrap');
+const select=$('subcategory');
+
+wrap.classList.toggle('hidden',choices.length===0);
+select.required=choices.length>0;
+$('subcategoryLabel').textContent=category==='fashion'?'Fashion subcategory':'Luxury subcategory';
+
+select.innerHTML='<option value="">Choose a category</option>'+
+choices.map(([value,name])=>`<option value="${value}">${name}</option>`).join('');
+
+if(selectedValue&&choices.some(([value])=>value===selectedValue)){
+select.value=selectedValue;
+}else{
+select.value='';
 }
+}
+
 function updatePhotoCount(){
 const added=$('images').files?.length||0;
 $('photoCount').textContent=`${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS}`;
 }
+
 function renderExistingPhotos(){
 const root=$('existingPhotos');
 root.innerHTML=existingImageUrls.length?existingImageUrls.map((url,i)=>`<div class="photo-item"><img src="${esc(safeImage(url))}" alt="Listing photo"><button type="button" class="danger" data-remove-photo="${i}">Remove photo</button></div>`).join(''):'<p class="muted small">No saved pictures on this listing.</p>';
 updatePhotoCount();
 }
+
 function clearForm(){
 $('listingForm').reset();
 $('listingId').value='';
@@ -305,7 +373,7 @@ const query=$('listingSearch').value.trim().toLowerCase();
 const category=$('listingFilter').value;
 const stock=$('stockFilter').value;
 const filtered=allListings.filter(x=>{
-const words=[x.title,x.category,x.location,x.condition,x.status].join(' ').toLowerCase();
+const words=[x.title,x.category,x.subcategory,x.location,x.condition,x.status].join(' ').toLowerCase();
 const state=stockState(x).key;
 return(!query||words.includes(query))&&(!category||x.category===category)&&(!stock||state===stock);
 });
@@ -316,10 +384,11 @@ return;
 $('listingItems').innerHTML=filtered.map(x=>{
 const image=safeImage(x.image_urls?.[0]);
 const state=stockState(x);
+const subcategory=x.subcategory?` · ${String(x.subcategory).replace(/-/g,' ')}`:'';
 return `<article class="item">
 ${image?`<img src="${esc(image)}" alt="${esc(x.title)}">`:''}
 <b>${esc(x.title)}</b>
-<div class="muted small">${esc(categoryNames[x.category]||x.category)} · ${money(x.price)} · ${esc(x.status)}</div>
+<div class="muted small">${esc(categoryNames[x.category]||x.category)}${esc(subcategory)} · ${money(x.price)} · ${esc(x.status)}</div>
 <div class="stock-line"><span class="tag ${state.className}">${state.label}</span><b style="margin:0">${stockQuantity(x)} unit(s)</b></div>
 <div class="stock-note">Low-stock threshold: ${stockThreshold(x)}</div>
 <p class="small">${esc(x.location||'')}</p>
@@ -328,6 +397,7 @@ ${image?`<img src="${esc(image)}" alt="${esc(x.title)}">`:''}
 </article>`;
 }).join('');
 }
+
 async function loadListings(){
 $('listingItems').textContent='Loading listings…';
 const {data,error}=await sb.from('listings').select('*').order('created_at',{ascending:false});
@@ -348,6 +418,7 @@ renderAnalytics();
 
 /* ADMIN ANALYTICS */
 function paidOrders(){return allOrders.filter(o=>String(o.payment_status||'').toLowerCase()==='paid');}
+
 function renderAnalytics(){
 const paid=paidOrders();
 const revenue=paid.reduce((sum,o)=>sum+(Number(o.total_amount)||0),0);
@@ -417,6 +488,7 @@ return `<article class="redemption-card"><h3>Redemption request #${esc(x.id)}</h
 <div class="redemption-actions">${status==='pending'?`<button type="button" data-redemption-id="${esc(x.id)}" data-redemption-decision="approved">Approve</button>`:''}${status==='pending'||status==='approved'?`<button type="button" class="danger" data-redemption-id="${esc(x.id)}" data-redemption-decision="rejected">Reject</button>`:''}${status==='approved'?`<button type="button" class="whatsapp" data-redemption-id="${esc(x.id)}" data-redemption-decision="completed">Mark completed</button>`:''}</div></article>`;
 }).join('');
 }
+
 async function loadRedemptions(){
 $('redemptionItems').textContent='Loading loyalty redemption requests…';
 $('redemptionsMsg').classList.add('hidden');
@@ -436,6 +508,7 @@ else(r.data||[]).forEach(p=>redemptionProfiles.set(p.id,p));
 }
 renderRedemptions();
 }
+
 async function processRedemption(id,decision,button){
 const questions={
 approved:'Approve this customer loyalty redemption request?',
@@ -482,6 +555,7 @@ root.innerHTML=filtered.map(o=>`<article class="order-card"><h3>${esc(o.product_
 <div class="order-controls"><div><label for="order-status-${esc(o.id)}">Delivery status</label><select id="order-status-${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${(o.order_status||'pending')===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div></div>
 <button type="button" data-save-order="${esc(o.id)}">Save order updates</button></article>`).join('');
 }
+
 async function loadOrders(){
 $('orderItems').textContent='Loading customer orders…';
 $('ordersMsg').classList.add('hidden');
@@ -505,6 +579,7 @@ else if(p.length===10)p='234'+p;
 return p.length<10||p.length>15?'':p;
 }
 function getCustomerPhone(id){return customerProfiles.get(id)?.phone||'';}
+
 function groupSupportTickets(messages){
 const groups=new Map();
 messages.forEach(m=>{
@@ -516,6 +591,7 @@ if(m.ticket_status)g.status=m.ticket_status;
 });
 return [...groups.values()].sort((a,b)=>new Date(b.messages.at(-1)?.created_at||0)-new Date(a.messages.at(-1)?.created_at||0));
 }
+
 function openCustomerWhatsApp(index){
 const ticket=groupSupportTickets(allSupportMessages)[index],textarea=$('reply-'+index);
 if(!ticket||!textarea)return;
@@ -525,6 +601,7 @@ const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
 if(!phone){showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);return;}
 window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 }
+
 function renderSupport(){
 const root=$('supportItems'),filter=$('supportFilter').value;
 const all=groupSupportTickets(allSupportMessages),tickets=all.filter(t=>!filter||t.status===filter);
@@ -547,6 +624,7 @@ ${unread?'<span class="tag support-unread">New customer message</span>':''}
 <form class="support-reply" data-reply-ticket="${i}"><label for="reply-${i}">Your reply</label><textarea id="reply-${i}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea><div class="support-actions"><button type="submit">Send reply</button><button type="button" class="whatsapp" data-whatsapp-ticket="${i}">Open WhatsApp</button><button type="button" class="secondary" data-close-ticket="${i}">Close conversation</button></div></form><div id="reply-msg-${i}" class="msg hidden"></div></div></article>`;
 }).join('');
 }
+
 async function loadSupportMessages(){
 $('supportItems').textContent='Loading customer support messages…';
 $('supportMsg').classList.add('hidden');
@@ -566,6 +644,7 @@ else(r.data||[]).forEach(p=>customerProfiles.set(p.id,p));
 }
 renderSupport();
 }
+
 async function updateSupportTicketStatus(ticket,newStatus,button){
 if(!ticket?.ticket_id||!['open','resolved'].includes(newStatus))return;
 if(!confirm(newStatus==='resolved'?'Mark this support ticket as resolved?':'Reopen this support ticket?'))return;
@@ -584,6 +663,7 @@ button.disabled=false;
 button.textContent=original;
 }
 }
+
 async function sendSupportReply(ticket,reply,button){
 const message=reply.trim();
 if(!message)return false;
@@ -633,6 +713,7 @@ return false;
 }
 return true;
 }
+
 async function showApp(){
 if(!user)return;
 $('loading').classList.add('hidden');
@@ -707,13 +788,14 @@ button.disabled=false;
 button.textContent='Sign in';
 }
 });
+
 $('logout').addEventListener('click',async()=>{
 const {error}=await sb.auth.signOut();
 if(error)alert(error.message);
 });
 
 /* EVENT LISTENERS */
-$('category').addEventListener('change',updateSubcategoryVisibility);
+$('category').addEventListener('change',()=>updateSubcategoryVisibility());
 $('cancelEdit').addEventListener('click',clearForm);
 $('listingSearch').addEventListener('input',renderListings);
 $('listingFilter').addEventListener('change',renderListings);
@@ -721,11 +803,13 @@ $('stockFilter').addEventListener('change',renderListings);
 $('orderSearch').addEventListener('input',renderOrders);
 $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
+
 $('refreshAnalytics').addEventListener('click',async()=>{
 $('analyticsMsg').classList.add('hidden');
 await Promise.all([loadOrders(),loadListings()]);
 showMessage('analyticsMsg','Analytics refreshed.');
 });
+
 $('refreshSupport').addEventListener('click',loadSupportMessages);
 $('supportFilter').addEventListener('change',renderSupport);
 $('redemptionFilter').addEventListener('change',renderRedemptions);
@@ -735,12 +819,14 @@ $('redemptionItems').addEventListener('click',async e=>{
 const b=e.target.closest('[data-redemption-id]');
 if(b)await processRedemption(b.dataset.redemptionId,b.dataset.redemptionDecision,b);
 });
+
 $('images').addEventListener('change',()=>{
 updatePhotoCount();
 const total=existingImageUrls.length+($('images').files?.length||0);
 if(total>MAX_PHOTOS)showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
 else $('formMsg').classList.add('hidden');
 });
+
 $('existingPhotos').addEventListener('click',e=>{
 const b=e.target.closest('[data-remove-photo]');
 if(!b)return;
@@ -754,6 +840,8 @@ e.preventDefault();
 const button=$('saveBtn'),id=$('listingId').value,files=[...$('images').files];
 const quantity=Number($('stockQuantity').value);
 const threshold=Number($('lowStockThreshold').value);
+const category=$('category').value;
+const subcategory=$('subcategory').value;
 
 if(!Number.isInteger(quantity)||quantity<0){
 showMessage('formMsg','Stock quantity must be a whole number of zero or more.',true);
@@ -767,9 +855,14 @@ if(existingImageUrls.length+files.length>MAX_PHOTOS){
 showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
 return;
 }
+if((category==='luxury'||category==='fashion')&&!subcategory){
+showMessage('formMsg','Please choose a product subcategory.',true);
+return;
+}
 
 button.disabled=true;
 button.textContent='Saving…';
+
 try{
 const urls=[...existingImageUrls];
 for(const file of files){
@@ -781,8 +874,9 @@ if(error)throw error;
 const {data}=sb.storage.from('listing-images').getPublicUrl(path);
 urls.push(data.publicUrl);
 }
+
 const row={
-category:$('category').value,
+category,
 title:$('title').value.trim(),
 price:$('price').value.trim(),
 location:$('location').value.trim(),
@@ -791,10 +885,9 @@ description:$('description').value.trim(),
 status:$('status').value,
 image_urls:urls,
 stock_quantity:quantity,
-low_stock_threshold:threshold
+low_stock_threshold:threshold,
+subcategory:(category==='luxury'||category==='fashion')?subcategory:null
 };
-if(row.category==='luxury')row.subcategory=$('subcategory').value;
-else row.subcategory=null;
 
 const result=id
 ?await sb.from('listings').update(row).eq('id',id)
@@ -824,8 +917,7 @@ if(error)throw error;
 
 $('listingId').value=data.id;
 $('category').value=data.category||'car';
-updateSubcategoryVisibility();
-$('subcategory').value=data.subcategory||'';
+updateSubcategoryVisibility(data.subcategory||'');
 $('status').value=data.status||'available';
 $('title').value=data.title||'';
 $('price').value=data.price||'';
@@ -948,6 +1040,7 @@ const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);
 if(btn)btn.textContent='Open conversation';
 }
 });
+
 $('supportItems').addEventListener('submit',async e=>{
 const form=e.target.closest('[data-reply-ticket]');
 if(!form)return;
