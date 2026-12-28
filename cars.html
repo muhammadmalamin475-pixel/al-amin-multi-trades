@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102638">
 <meta name="description" content="Discover premium cars and automobiles at AL-AMIN LUXE GROUP.">
 <title>Cars & Automobiles | AL-AMIN LUXE GROUP</title>
@@ -24,8 +24,14 @@
   --shadow:0 12px 35px rgba(16,38,56,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:white;color:var(--ink);font-family:'DM Sans',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  background:white;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  padding-bottom:0;
+}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 button{cursor:pointer}
@@ -271,7 +277,6 @@ h1{
 }
 .enquire:hover{background:var(--gold);color:var(--navy)}
 
-/* Wishlist */
 .wishlist-button{
   width:100%;
   display:flex;
@@ -288,19 +293,9 @@ h1{
   font-weight:800;
   transition:.2s;
 }
-.wishlist-button:hover{
-  background:#f4f1e9;
-  border-color:var(--gold);
-}
-.wishlist-button.saved{
-  background:#f5f1e8;
-  border-color:var(--gold);
-  color:#806332;
-}
-.wishlist-button:disabled{
-  opacity:.6;
-  cursor:wait;
-}
+.wishlist-button:hover{background:#f4f1e9;border-color:var(--gold)}
+.wishlist-button.saved{background:#f5f1e8;border-color:var(--gold);color:#806332}
+.wishlist-button:disabled{opacity:.6;cursor:wait}
 .wishlist-note{
   display:none;
   margin:0 0 12px;
@@ -419,12 +414,16 @@ footer{
   font-size:35px;
 }
 
+/* Mobile app navigation */
+.mobile-nav{display:none}
+
 @media(max-width:850px){
   .categories{grid-template-columns:repeat(2,1fr)}
   .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .collection-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
+  body{padding-bottom:76px}
   header{
     padding:12px 5%;
     align-items:flex-start;
@@ -450,7 +449,36 @@ footer{
   .search-box{min-width:100%}
   .sort-select{width:100%}
   .catalogue-meta{font-size:11px}
-  .whatsapp{right:13px;bottom:14px;padding:12px 15px}
+  .whatsapp{right:13px;bottom:88px;padding:12px 15px}
+  .mobile-nav{
+    display:flex;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:20;
+    min-height:66px;
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+    background:white;
+    border-top:1px solid var(--line);
+    box-shadow:0 -5px 20px #10263812;
+    justify-content:space-around;
+    align-items:center;
+  }
+  .mobile-nav a{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    color:#74808a;
+    font-size:10px;
+    font-weight:700;
+    min-height:48px;
+  }
+  .mobile-nav a span{font-size:19px;line-height:1}
+  .mobile-nav a.active{color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
@@ -560,6 +588,13 @@ footer{
 </footer>
 
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<nav class="mobile-nav" aria-label="Mobile app navigation">
+<a href="index.html"><span>⌂</span>Home</a>
+<a class="active" href="cars.html"><span>🚘</span>Cars</a>
+<a href="phones.html"><span>📱</span>Phones</a>
+<a href="account.html"><span>♙</span>Account</a>
+</nav>
 
 <div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Vehicle photo">
 <button class="photo-close" type="button" onclick="closePhotoViewer()" aria-label="Close photo">&times;</button>
@@ -693,6 +728,7 @@ function renderVehicles(items){
             alt="${escapeHTML(name)}"
             loading="lazy"
             onclick="openVehiclePhoto(${index})"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80';"
           >
           ${images.length>1?`
             <span class="image-count" id="image-count-${index}">1 / ${images.length} photos</span>
@@ -850,10 +886,12 @@ window.openVehiclePhoto=function(index){
   const current=window.photoIndexes?.[index]||0;
   document.getElementById('photo-viewer-image').src=images[current];
   document.getElementById('photo-viewer').classList.add('show');
+  document.body.style.overflow='hidden';
 };
 
 window.closePhotoViewer=function(){
   document.getElementById('photo-viewer').classList.remove('show');
+  document.body.style.overflow='';
 };
 
 document.getElementById('photo-viewer').addEventListener('click',function(event){
@@ -930,6 +968,18 @@ async function loadVehicles(){
     allVehicles=data||[];
     filterAndSortVehicles();
 
+    /* Keep the same Supabase client updated after login/logout. */
+    supabaseClient.auth.onAuthStateChange((event,session)=>{
+      customerSession=session||null;
+
+      if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='TOKEN_REFRESHED'){
+        setTimeout(async()=>{
+          await loadCustomerWishlist();
+          filterAndSortVehicles();
+        },0);
+      }
+    });
+
   }catch(error){
     console.error('Vehicle loading error:',error);
     vehicleCount.textContent='Collection temporarily unavailable';
@@ -940,23 +990,6 @@ async function loadVehicles(){
         Please refresh the page or contact us on WhatsApp.
       </div>`;
   }
-}
-
-/* Keep the page's customer session updated if authentication changes. */
-if(window.supabase&&window.ALAMIN_SUPABASE_URL&&window.ALAMIN_SUPABASE_ANON_KEY){
-  const authClient=window.supabase.createClient(
-    window.ALAMIN_SUPABASE_URL,
-    window.ALAMIN_SUPABASE_ANON_KEY
-  );
-
-  authClient.auth.onAuthStateChange(async(event,session)=>{
-    customerSession=session||null;
-    await loadCustomerWishlist();
-
-    if(allVehicles.length){
-      filterAndSortVehicles();
-    }
-  });
 }
 
 loadVehicles();
