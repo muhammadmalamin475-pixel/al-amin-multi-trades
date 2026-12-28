@@ -9,6 +9,7 @@
 <title>Real Estate | AL-AMIN LUXE GROUP</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -22,12 +23,14 @@
 --muted:#74808a;
 --line:#e8e5de;
 --green:#168b56;
+--shadow:0 12px 35px rgba(16,38,56,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
+button{cursor:pointer}
 
 header{
 background:var(--navy);
@@ -37,22 +40,22 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 gap:20px;
-flex-wrap:wrap;
 position:sticky;
 top:0;
 z-index:20;
 box-shadow:0 4px 18px #0002;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand img{width:45px;height:45px;object-fit:contain}
 .brand strong{
 font-family:'Playfair Display',serif;
 font-size:19px;
 letter-spacing:.7px;
+white-space:nowrap;
 }
 nav{display:flex;gap:19px;flex-wrap:wrap;font-size:13px}
 nav a{color:#e8edf0;transition:.2s}
-nav a:hover{color:var(--gold)}
+nav a:hover,nav a.active{color:var(--gold)}
 
 .hero{
 min-height:450px;
@@ -80,7 +83,9 @@ margin:18px 0;
 }
 .hero p{color:#e0e4e6;line-height:1.9;max-width:540px;font-size:15px}
 .gold-button{
-display:inline-block;
+display:inline-flex;
+align-items:center;
+justify-content:center;
 background:var(--gold);
 color:#172532;
 padding:15px 24px;
@@ -89,6 +94,7 @@ font-weight:800;
 font-size:12px;
 letter-spacing:.5px;
 transition:.2s;
+border:0;
 }
 .gold-button:hover{background:#d1b77e;transform:translateY(-2px)}
 
@@ -104,8 +110,10 @@ margin:10px 0;
 
 .categories{
 display:grid;
-grid-template-columns:repeat(4,1fr);
+grid-template-columns:repeat(4,minmax(0,1fr));
 gap:15px;
+max-width:1100px;
+margin:auto;
 }
 .category{
 background:#fff;
@@ -137,6 +145,7 @@ gap:12px;
 }
 .toolbar input,.toolbar select{
 width:100%;
+min-width:0;
 padding:13px;
 border:1px solid var(--line);
 border-radius:5px;
@@ -145,7 +154,10 @@ background:white;
 color:var(--ink);
 font-size:13px;
 }
-.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.toolbar input:focus,.toolbar select:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px #b99a621c;
+}
 .results-count{
 max-width:1100px;
 margin:0 auto 18px;
@@ -165,11 +177,11 @@ background:white;
 border:1px solid var(--line);
 border-radius:9px;
 overflow:hidden;
-transition:.25s;
+transition:transform .25s,box-shadow .25s;
 }
 .product:hover{
 transform:translateY(-5px);
-box-shadow:0 14px 35px #10263812;
+box-shadow:var(--shadow);
 }
 .product-image{
 position:relative;
@@ -205,13 +217,12 @@ gap:7px;
 }
 .gallery-controls button{
 border:0;
-width:35px;
-height:35px;
+width:38px;
+height:38px;
 border-radius:50%;
 background:white;
 color:var(--navy);
-cursor:pointer;
-font-size:20px;
+font-size:21px;
 box-shadow:0 2px 10px #0002;
 }
 .gallery-controls button:hover{background:var(--gold)}
@@ -239,11 +250,13 @@ color:var(--muted);
 font-size:13px;
 line-height:1.75;
 margin:0 0 12px;
+overflow-wrap:anywhere;
 }
 .location{
 font-size:12px;
 color:#63717b;
 margin:10px 0;
+overflow-wrap:anywhere;
 }
 .location span{margin-right:5px}
 .price{
@@ -253,7 +266,9 @@ font-size:18px;
 margin:15px 0;
 }
 .enquire{
-display:block;
+display:flex;
+align-items:center;
+justify-content:center;
 text-align:center;
 background:var(--navy);
 color:white;
@@ -274,12 +289,15 @@ background:white;
 border:1px solid var(--line);
 border-radius:8px;
 }
+.status strong{color:var(--navy)}
 
 .collections{background:#eeeae1}
 .collection-grid{
 display:grid;
-grid-template-columns:repeat(3,1fr);
+grid-template-columns:repeat(3,minmax(0,1fr));
 gap:20px;
+max-width:1100px;
+margin:auto;
 }
 .collection{
 min-height:230px;
@@ -317,7 +335,7 @@ padding:70px 20px;
 font-family:'Playfair Display',serif;
 font-size:clamp(28px,4vw,38px);
 }
-.contact p{color:#d2d9dd;line-height:1.8}
+.contact p{color:#d2d9dd;line-height:1.8;font-size:14px}
 footer{
 background:#0b1c29;
 color:#b9c1c7;
@@ -339,7 +357,12 @@ font-weight:800;
 z-index:25;
 box-shadow:0 5px 20px #0003;
 }
+.whatsapp:hover{background:#106d43}
 
+/* Mobile app navigation */
+.mobile-bottom-nav{display:none}
+
+/* Property photo viewer */
 .lightbox{
 display:none;
 position:fixed;
@@ -348,11 +371,11 @@ background:#07131eee;
 z-index:100;
 align-items:center;
 justify-content:center;
-padding:20px;
+padding:60px 65px;
 }
 .lightbox.open{display:flex}
 .lightbox img{
-max-width:95%;
+max-width:100%;
 max-height:85vh;
 object-fit:contain;
 }
@@ -361,32 +384,110 @@ position:absolute;
 border:0;
 background:#fff;
 color:var(--navy);
-width:42px;
-height:42px;
+width:44px;
+height:44px;
 border-radius:50%;
-font-size:23px;
-cursor:pointer;
+font-size:25px;
+display:flex;
+align-items:center;
+justify-content:center;
 }
-.lightbox-close{top:20px;right:20px}
+.lightbox-close{top:18px;right:18px}
 .lightbox-prev{left:15px}
 .lightbox-next{right:15px}
+.lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{
+background:var(--gold);
+}
+.lightbox-counter{
+position:absolute;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:12px;
+background:#0008;
+padding:8px 13px;
+border-radius:20px;
+}
 
 @media(max-width:900px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 .categories{grid-template-columns:repeat(2,1fr)}
+.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
 @media(max-width:600px){
-header{padding:13px 5%;gap:12px}
+html{scroll-padding-top:115px}
+body{padding-bottom:70px}
+header{
+padding:12px 5%;
+gap:11px;
+align-items:flex-start;
+flex-direction:column;
+}
+.brand{gap:9px}
 .brand strong{font-size:16px}
 .brand img{width:38px;height:38px}
-nav{gap:12px;font-size:12px}
+nav{
+width:100%;
+gap:0;
+justify-content:space-between;
+font-size:11px;
+}
+nav a{white-space:nowrap}
 .hero{min-height:370px;padding:55px 6%}
+.hero p{font-size:14px}
 .section{padding:48px 5%}
+.categories{gap:10px}
+.category{padding:20px 8px}
+.category strong{font-size:12px}
 .toolbar{grid-template-columns:1fr;padding:13px}
+.toolbar input,.toolbar select{padding:14px}
 .products{grid-template-columns:1fr;gap:18px}
-.product-image{height:260px}
+.product-image{height:270px}
 .collection-grid{grid-template-columns:1fr}
 .collection{min-height:210px}
+.results-count{font-size:12px}
+.whatsapp{right:12px;bottom:82px;padding:12px 15px;font-size:11px}
+.lightbox{padding:65px 12px}
+.lightbox img{max-width:100%;max-height:75vh}
+.lightbox-prev{left:8px}
+.lightbox-next{right:8px}
+.lightbox-close{top:12px;right:12px}
+.mobile-bottom-nav{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:66px;
+background:#fff;
+border-top:1px solid var(--line);
+z-index:50;
+padding:6px 3px max(6px,env(safe-area-inset-bottom));
+box-shadow:0 -5px 20px #1026380c;
+}
+.mobile-bottom-nav a{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:3px;
+color:#75818a;
+font-size:9px;
+font-weight:700;
+}
+.mobile-bottom-nav a span{font-size:19px;line-height:1}
+.mobile-bottom-nav a.active{color:var(--navy)}
+.mobile-bottom-nav a.active span{color:var(--gold)}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+scroll-behavior:auto!important;
+transition:none!important;
+}
 }
 </style>
 </head>
@@ -395,14 +496,14 @@ nav{gap:12px;font-size:12px}
 
 <header>
 <a class="brand" href="index.html">
-<img src="logo.png" alt="AL-AMIN Logo" onerror="this.style.display='none'">
+<img src="logo.png" alt="AL-AMIN LUXE GROUP logo" onerror="this.style.display='none'">
 <strong>AL-AMIN LUXE GROUP</strong>
 </a>
-<nav>
+<nav aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a href="cars.html">Cars</a>
 <a href="phones.html">Phones</a>
-<a href="real-estate.html">Real Estate</a>
+<a class="active" href="real-estate.html">Real Estate</a>
 <a href="luxury.html">Luxury</a>
 </nav>
 </header>
@@ -447,22 +548,22 @@ nav{gap:12px;font-size:12px}
 </div>
 
 <div class="toolbar">
-<input id="searchInput" type="search" placeholder="Search property, area or description...">
-<select id="categoryFilter">
+<input id="searchInput" type="search" placeholder="Search property, area or description..." aria-label="Search properties">
+<select id="categoryFilter" aria-label="Filter by property type">
 <option value="">All property types</option>
 <option value="home">Luxury homes</option>
 <option value="apartment">Apartments</option>
 <option value="land">Land & plots</option>
 <option value="commercial">Commercial</option>
 </select>
-<select id="sortFilter">
+<select id="sortFilter" aria-label="Sort properties">
 <option value="newest">Newest first</option>
 <option value="price-low">Price: Low to high</option>
 <option value="price-high">Price: High to low</option>
 </select>
 </div>
 
-<div class="results-count" id="resultsCount">Loading properties...</div>
+<div class="results-count" id="resultsCount" aria-live="polite">Loading properties...</div>
 <div class="products" id="product-list">
 <div class="status">Loading properties...</div>
 </div>
@@ -504,11 +605,20 @@ CONTACT US ON WHATSAPP
 
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
-<div class="lightbox" id="lightbox" aria-label="Property photo viewer">
-<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-<button class="lightbox-prev" onclick="moveLightbox(-1)" aria-label="Previous">‹</button>
-<img id="lightboxImage" src="" alt="Property photograph">
-<button class="lightbox-next" onclick="moveLightbox(1)" aria-label="Next">›</button>
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="cars.html"><span>🚘</span>Cars</a>
+<a href="phones.html"><span>📱</span>Phones</a>
+<a class="active" href="real-estate.html"><span>🏡</span>Property</a>
+<a href="account.html"><span>♙</span>Account</a>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Property photo viewer">
+<button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close photo viewer">×</button>
+<button class="lightbox-prev" type="button" onclick="moveLightbox(-1)" aria-label="Previous photo">‹</button>
+<img id="lightboxImage" src="" alt="Enlarged property photograph">
+<button class="lightbox-next" type="button" onclick="moveLightbox(1)" aria-label="Next photo">›</button>
+<div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -540,6 +650,15 @@ return String(value??'').replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
+function safeImageUrl(value){
+if(typeof value!=='string')return '';
+try{
+const url=new URL(value,window.location.href);
+if(url.protocol==='https:'||url.protocol==='http:')return url.href;
+}catch(error){}
+return '';
+}
+
 function getImages(item){
 let images=[];
 
@@ -564,13 +683,23 @@ images.unshift(item[key]);
 });
 
 return [...new Set(
-images.map(x=>typeof x==='string'?x:x?.url)
-.filter(x=>typeof x==='string'&&/^https?:\/\//i.test(x))
+images
+.map(x=>typeof x==='string'?x:x?.url)
+.map(safeImageUrl)
+.filter(Boolean)
 )];
 }
 
 function getPropertyType(item){
-const value=String(item.property_type||item.type||item.title||item.name||item.description||'').toLowerCase();
+const value=String(
+item.property_type||
+item.property_category||
+item.type||
+item.title||
+item.name||
+item.description||
+''
+).toLowerCase();
 
 if(/land|plot|acre|hectare/.test(value))return 'land';
 if(/apartment|flat|duplex unit/.test(value))return 'apartment';
@@ -587,7 +716,7 @@ return String(value);
 }
 
 function numericPrice(item){
-const raw=item.price??item.display_price??item.amount??0;
+const raw=item.price??item.display_price??item.amount??'';
 const number=Number(String(raw).replace(/[₦,\s]/g,''));
 return Number.isFinite(number)?number:0;
 }
@@ -596,7 +725,8 @@ function propertyCard(item,index){
 const images=getImages(item);
 const name=item.name||item.title||item.product_name||'Property Listing';
 const description=item.description||'Contact us for more information about this property.';
-const price=formatPrice(item.price||item.display_price||'');
+const rawPrice=item.price??item.display_price??'';
+const price=formatPrice(rawPrice);
 const location=item.location||item.address||'Location available on enquiry';
 const type=getPropertyType(item);
 const first=images[0]||'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80';
@@ -607,7 +737,7 @@ return `
 <article class="product">
 <div class="product-image" onclick="openLightbox(${index})">
 <img id="product-image-${index}" src="${escapeHTML(first)}" alt="${escapeHTML(name)}" loading="lazy">
-${images.length?`<span class="image-count">PHOTO 1 / ${images.length}</span>`:''}
+${images.length?`<span class="image-count" id="image-count-${index}">PHOTO 1 / ${images.length}</span>`:''}
 ${images.length>1?`
 <div class="gallery-controls" onclick="event.stopPropagation()">
 <button type="button" aria-label="Previous photo" onclick="changePhoto(${index},-1)">‹</button>
@@ -618,8 +748,8 @@ ${images.length>1?`
 <span class="product-type">${escapeHTML(type==='other'?'Property':type)}</span>
 <h3>${escapeHTML(name)}</h3>
 <p>${escapeHTML(description)}</p>
-<div class="location">📍 ${escapeHTML(location)}</div>
-${price?`<div class="price">${escapeHTML(price)}</div>`:''}
+<div class="location"><span>📍</span>${escapeHTML(location)}</div>
+${price!==''?`<div class="price">${escapeHTML(price)}</div>`:''}
 <a class="enquire" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}">ENQUIRE ON WHATSAPP</a>
 </div>
 </article>`;
@@ -632,7 +762,11 @@ photoIndexes=items.map(()=>0);
 resultsCount.textContent=`${items.length} ${items.length===1?'property':'properties'} found`;
 
 if(!items.length){
-productList.innerHTML='<div class="status">No matching properties found.<br>Try another search or contact us on WhatsApp.</div>';
+productList.innerHTML=`
+<div class="status">
+<strong>No matching properties found.</strong><br>
+Try another search or contact us on WhatsApp.
+</div>`;
 return;
 }
 
@@ -642,11 +776,19 @@ productList.innerHTML=items.map((item,index)=>propertyCard(item,index)).join('')
 function filterProperties(){
 const search=searchInput.value.trim().toLowerCase();
 const category=categoryFilter.value;
+
 let filtered=allProperties.filter(item=>{
 const searchable=[
-item.name,item.title,item.product_name,item.description,
-item.location,item.address,item.property_type,item.type
-].join(' ').toLowerCase();
+item.name,
+item.title,
+item.product_name,
+item.description,
+item.location,
+item.address,
+item.property_type,
+item.property_category,
+item.type
+].filter(Boolean).join(' ').toLowerCase();
 
 const matchesSearch=!search||searchable.includes(search);
 const matchesCategory=!category||getPropertyType(item)===category;
@@ -665,6 +807,10 @@ filtered.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 }
 
 renderProducts(filtered);
+
+document.querySelectorAll('.category').forEach(link=>{
+link.classList.toggle('active',link.dataset.category===category);
+});
 }
 
 window.changePhoto=function(index,direction){
@@ -676,7 +822,7 @@ photoIndexes[index]=(photoIndexes[index]+direction+images.length)%images.length;
 const img=document.getElementById(`product-image-${index}`);
 if(img)img.src=images[photoIndexes[index]];
 
-const count=img?.parentElement.querySelector('.image-count');
+const count=document.getElementById(`image-count-${index}`);
 if(count)count.textContent=`PHOTO ${photoIndexes[index]+1} / ${images.length}`;
 };
 
@@ -687,6 +833,7 @@ if(!images.length)return;
 lightboxPropertyIndex=index;
 lightboxPhotoIndex=photoIndexes[index]||0;
 updateLightbox();
+
 document.getElementById('lightbox').classList.add('open');
 document.body.style.overflow='hidden';
 };
@@ -694,11 +841,15 @@ document.body.style.overflow='hidden';
 function updateLightbox(){
 const images=getImages(displayedProperties[lightboxPropertyIndex]);
 if(!images.length)return;
+
 document.getElementById('lightboxImage').src=images[lightboxPhotoIndex];
+document.getElementById('lightboxCounter').textContent=
+`Photo ${lightboxPhotoIndex+1} of ${images.length}`;
 }
 
 window.closeLightbox=function(){
 document.getElementById('lightbox').classList.remove('open');
+document.getElementById('lightboxImage').src='';
 document.body.style.overflow='';
 };
 
@@ -713,7 +864,7 @@ updateLightbox();
 const img=document.getElementById(`product-image-${lightboxPropertyIndex}`);
 if(img)img.src=images[lightboxPhotoIndex];
 
-const count=img?.parentElement.querySelector('.image-count');
+const count=document.getElementById(`image-count-${lightboxPropertyIndex}`);
 if(count)count.textContent=`PHOTO ${lightboxPhotoIndex+1} / ${images.length}`;
 };
 
@@ -723,6 +874,7 @@ if(event.target.id==='lightbox')closeLightbox();
 
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape')closeLightbox();
+
 if(document.getElementById('lightbox').classList.contains('open')){
 if(event.key==='ArrowRight')moveLightbox(1);
 if(event.key==='ArrowLeft')moveLightbox(-1);
@@ -737,15 +889,17 @@ document.querySelectorAll('.category').forEach(link=>{
 link.addEventListener('click',()=>{
 const category=link.dataset.category;
 categoryFilter.value=category;
-document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
-link.classList.add('active');
 filterProperties();
 });
 });
 
 async function loadProperties(){
 try{
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
+if(
+!window.supabase||
+!window.ALAMIN_SUPABASE_URL||
+!window.ALAMIN_SUPABASE_ANON_KEY
+){
 throw new Error('Database configuration missing.');
 }
 
@@ -769,11 +923,16 @@ filterProperties();
 }catch(error){
 console.error('Property loading error:',error);
 resultsCount.textContent='Properties temporarily unavailable';
-productList.innerHTML='<div class="status">We could not load properties right now.<br>Please refresh the page or contact us on WhatsApp.</div>';
+productList.innerHTML=`
+<div class="status">
+<strong>We could not load properties right now.</strong><br>
+Please refresh the page or contact us on WhatsApp.
+</div>`;
 }
 }
 
 loadProperties();
 </script>
+
 </body>
 </html>
