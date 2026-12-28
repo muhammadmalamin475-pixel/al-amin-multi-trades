@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102638">
-<meta name="description" content="Discover premium cars and automobiles at AL-AMIN LUXE GROUP.">
-<title>Cars & Automobiles | AL-AMIN LUXE GROUP</title>
+<meta name="description" content="Explore premium cars, SUVs and automobiles at AL-AMIN LUXE GROUP. Where Excellence Meets Elegance.">
+<title>Premium Cars & Automobiles | AL-AMIN LUXE GROUP</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,23 @@
 <style>
 :root{
   --navy:#102638;
+  --navy2:#18394e;
   --gold:#b99a62;
+  --gold-light:#d5bd91;
   --cream:#f7f5f0;
   --ink:#202b32;
   --muted:#74808a;
   --line:#e8e5de;
   --green:#168b56;
-  --shadow:0 12px 35px rgba(16,38,56,.08);
+  --shadow:0 15px 40px rgba(16,38,56,.09);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
   margin:0;
-  background:white;
+  background:#fff;
   color:var(--ink);
   font-family:'DM Sans',sans-serif;
-  padding-bottom:0;
 }
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
@@ -39,41 +40,42 @@ button{cursor:pointer}
 header{
   background:var(--navy);
   color:white;
-  padding:15px 6%;
+  padding:14px 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:20px;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:15;
   box-shadow:0 4px 20px #07152122;
 }
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:46px;height:46px;object-fit:contain}
+.brand img{width:45px;height:45px;object-fit:contain}
 .brand strong{
   font-family:'Playfair Display',serif;
   font-size:19px;
   letter-spacing:.7px;
   white-space:nowrap;
 }
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-nav a{color:#eee;transition:.2s}
-nav a:hover,nav a.active{color:var(--gold)}
+nav.main-nav{display:flex;gap:21px;flex-wrap:wrap;font-size:13px}
+nav.main-nav a{color:#e7edf0;transition:.2s}
+nav.main-nav a:hover,
+nav.main-nav a.active{color:var(--gold-light)}
 
 .hero{
-  min-height:450px;
-  padding:75px 7%;
+  min-height:480px;
+  padding:78px 7%;
   color:white;
   display:flex;
   align-items:center;
   background:
-    linear-gradient(90deg,rgba(10,25,37,.95),rgba(10,25,37,.42)),
+    linear-gradient(90deg,rgba(8,24,36,.96),rgba(8,24,36,.62),rgba(8,24,36,.12)),
     url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;
 }
-.hero-content{max-width:650px}
+.hero-content{max-width:660px}
 .eyebrow{
-  color:var(--gold);
+  color:var(--gold-light);
   text-transform:uppercase;
   letter-spacing:3px;
   font-size:11px;
@@ -81,11 +83,17 @@ nav a:hover,nav a.active{color:var(--gold)}
 }
 h1{
   font-family:'Playfair Display',serif;
-  font-size:clamp(40px,6vw,68px);
-  line-height:1.1;
+  font-size:clamp(40px,6vw,70px);
+  line-height:1.08;
   margin:18px 0;
+  letter-spacing:-1px;
 }
-.hero p{color:#e0e4e6;line-height:1.9;max-width:530px;font-size:15px}
+.hero p{
+  color:#e0e6e9;
+  line-height:1.9;
+  max-width:540px;
+  font-size:15px;
+}
 .gold-button{
   display:inline-flex;
   align-items:center;
@@ -96,27 +104,50 @@ h1{
   margin-top:17px;
   font-weight:800;
   font-size:12px;
-  letter-spacing:.5px;
+  letter-spacing:.6px;
   transition:.2s;
+  border:0;
 }
-.gold-button:hover{background:#d0b47d;transform:translateY(-2px)}
+.gold-button:hover{background:var(--gold-light);transform:translateY(-2px)}
 
-.section{padding:68px 6%}
-.section-heading{text-align:center;margin-bottom:35px}
+.trust-strip{
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  max-width:1100px;
+  margin:auto;
+  padding:23px 15px;
+  text-align:center;
+}
+.trust-item{padding:5px 12px}
+.trust-item strong{
+  display:block;
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:5px;
+}
+.trust-item span{color:var(--muted);font-size:11px}
+
+.section{padding:70px 6%}
+.section-heading{text-align:center;margin-bottom:36px}
 .section-heading h2{
   font-family:'Playfair Display',serif;
-  font-size:clamp(29px,4vw,38px);
+  font-size:clamp(29px,4vw,39px);
   color:var(--navy);
   margin:10px 0;
 }
-.section-heading p{color:var(--muted);font-size:14px;line-height:1.7}
-
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
 .categories{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:15px;
   max-width:1100px;
-  margin:0 auto;
+  margin:auto;
 }
 .category{
   background:var(--cream);
@@ -133,10 +164,10 @@ h1{
 .category span{display:block;font-size:29px;margin-bottom:11px}
 .category strong{font-size:13px;color:var(--navy)}
 
-.products-section{background:#fbfaf7}
+.products-section{background:#faf9f6}
 .catalogue-tools{
   max-width:1100px;
-  margin:0 auto 25px;
+  margin:0 auto 24px;
   display:flex;
   gap:12px;
   align-items:center;
@@ -152,7 +183,8 @@ h1{
   border-radius:5px;
   outline:none;
 }
-.search-box input:focus,.sort-select:focus{
+.search-box input:focus,
+.sort-select:focus{
   border-color:var(--gold);
   box-shadow:0 0 0 3px #b99a621c;
 }
@@ -174,7 +206,7 @@ h1{
 }
 .catalogue-meta{
   max-width:1100px;
-  margin:0 auto 17px;
+  margin:0 auto 18px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -187,19 +219,22 @@ h1{
   margin:0 auto;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:23px;
+  gap:24px;
 }
 .product{
   background:white;
   border:1px solid var(--line);
   overflow:hidden;
-  border-radius:7px;
+  border-radius:6px;
   transition:transform .25s,box-shadow .25s;
 }
-.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+}
 .product-image{
   position:relative;
-  height:260px;
+  height:255px;
   background:#eeece7;
   overflow:hidden;
 }
@@ -216,10 +251,10 @@ h1{
   position:absolute;
   left:12px;
   bottom:12px;
-  background:#102638d9;
+  background:#102638e8;
   color:white;
   border-radius:20px;
-  padding:6px 10px;
+  padding:7px 11px;
   font-size:10px;
 }
 .gallery-controls{
@@ -231,16 +266,16 @@ h1{
 }
 .gallery-controls button{
   border:0;
-  width:35px;
-  height:35px;
+  width:36px;
+  height:36px;
   border-radius:50%;
   background:white;
   color:var(--navy);
   box-shadow:0 2px 10px #0002;
-  font-size:20px;
+  font-size:21px;
 }
 .gallery-controls button:hover{background:var(--gold)}
-.product-info{padding:20px}
+.product-info{padding:21px}
 .product-label{
   color:#987b49;
   text-transform:uppercase;
@@ -250,7 +285,7 @@ h1{
 }
 .product-info h3{
   font-family:'Playfair Display',serif;
-  font-size:21px;
+  font-size:22px;
   margin:9px 0;
   color:var(--navy);
 }
@@ -261,7 +296,12 @@ h1{
   min-height:45px;
   margin:8px 0;
 }
-.price{color:var(--navy);font-size:18px;font-weight:800;margin:16px 0}
+.price{
+  color:var(--navy);
+  font-size:19px;
+  font-weight:800;
+  margin:17px 0;
+}
 .enquire{
   display:flex;
   align-items:center;
@@ -294,7 +334,11 @@ h1{
   transition:.2s;
 }
 .wishlist-button:hover{background:#f4f1e9;border-color:var(--gold)}
-.wishlist-button.saved{background:#f5f1e8;border-color:var(--gold);color:#806332}
+.wishlist-button.saved{
+  background:#f5f1e8;
+  border-color:var(--gold);
+  color:#806332;
+}
 .wishlist-button:disabled{opacity:.6;cursor:wait}
 .wishlist-note{
   display:none;
@@ -311,7 +355,7 @@ h1{
 .status{
   text-align:center;
   color:var(--muted);
-  padding:45px 15px;
+  padding:48px 18px;
   grid-column:1/-1;
   line-height:1.9;
   background:white;
@@ -319,6 +363,7 @@ h1{
   border-radius:6px;
 }
 .status strong{color:var(--navy)}
+.status a{color:#987b49;text-decoration:underline;font-weight:700}
 
 .collections{background:#eeeae1}
 .collection-grid{
@@ -329,10 +374,10 @@ h1{
   margin:auto;
 }
 .collection{
-  min-height:230px;
+  min-height:235px;
   display:flex;
   align-items:end;
-  padding:24px;
+  padding:25px;
   color:white;
   background-size:cover;
   background-position:center;
@@ -344,12 +389,12 @@ h1{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(transparent,rgba(0,0,0,.78));
+  background:linear-gradient(transparent,rgba(0,0,0,.8));
 }
 .collection div{position:relative}
 .collection h3{
   font-family:'Playfair Display',serif;
-  font-size:25px;
+  font-size:26px;
   margin:0 0 6px;
 }
 .collection small{color:#e2e5e7}
@@ -358,13 +403,17 @@ h1{
   background:var(--navy);
   color:white;
   text-align:center;
-  padding:70px 20px;
+  padding:75px 20px;
 }
 .contact h2{
   font-family:'Playfair Display',serif;
-  font-size:clamp(29px,4vw,38px);
+  font-size:clamp(29px,4vw,39px);
 }
-.contact p{color:#d2d9dd;line-height:1.8;font-size:14px}
+.contact p{
+  color:#d2d9dd;
+  line-height:1.8;
+  font-size:14px;
+}
 footer{
   background:#0b1c29;
   color:#b9c1c7;
@@ -383,35 +432,59 @@ footer{
   border-radius:30px;
   font-size:12px;
   font-weight:800;
-  z-index:12;
+  z-index:18;
   box-shadow:0 5px 20px #0003;
 }
 .whatsapp:hover{background:#106d43}
 
+/* Full-screen photo gallery */
 .photo-viewer{
   display:none;
   position:fixed;
   inset:0;
-  z-index:30;
-  background:#06121ded;
+  z-index:40;
+  background:#06121df5;
   align-items:center;
   justify-content:center;
-  padding:20px;
+  padding:65px 65px 55px;
 }
 .photo-viewer.show{display:flex}
 .photo-viewer img{
-  max-width:95%;
-  max-height:85vh;
+  max-width:100%;
+  max-height:78vh;
   object-fit:contain;
 }
 .photo-close{
   position:absolute;
-  top:15px;
+  top:12px;
   right:20px;
   color:white;
   background:transparent;
   border:0;
-  font-size:35px;
+  font-size:38px;
+}
+.viewer-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:45px;
+  height:45px;
+  border:0;
+  border-radius:50%;
+  background:#ffffffed;
+  color:var(--navy);
+  font-size:26px;
+}
+.viewer-prev{left:15px}
+.viewer-next{right:15px}
+.viewer-counter{
+  position:absolute;
+  bottom:20px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:white;
+  font-size:12px;
 }
 
 /* Mobile app navigation */
@@ -432,31 +505,40 @@ footer{
   }
   .brand img{width:39px;height:39px}
   .brand strong{font-size:17px}
-  nav{
+  nav.main-nav{
     width:100%;
     gap:0;
     justify-content:space-between;
     font-size:11px;
   }
-  .hero{min-height:365px;padding:55px 6%}
+  .hero{min-height:390px;padding:55px 6%}
   .hero p{font-size:14px}
-  .section{padding:49px 5%}
-  .products{grid-template-columns:1fr;gap:17px}
-  .product-image{height:280px}
+  .trust-strip{padding:16px 5px}
+  .trust-item{padding:5px}
+  .trust-item strong{font-size:11px}
+  .trust-item span{font-size:9px}
+  .section{padding:50px 5%}
+  .products{grid-template-columns:1fr;gap:18px}
+  .product-image{height:265px}
   .collection-grid{grid-template-columns:1fr}
-  .collection{min-height:205px}
+  .collection{min-height:210px}
   .catalogue-tools{align-items:stretch}
   .search-box{min-width:100%}
   .sort-select{width:100%}
-  .catalogue-meta{font-size:11px}
+  .catalogue-meta{font-size:10px}
   .whatsapp{right:13px;bottom:88px;padding:12px 15px}
+  .photo-viewer{padding:60px 48px}
+  .photo-viewer img{max-height:72vh}
+  .viewer-prev{left:5px}
+  .viewer-next{right:5px}
+  .viewer-arrow{width:37px;height:37px;font-size:22px}
   .mobile-nav{
     display:flex;
     position:fixed;
     left:0;
     right:0;
     bottom:0;
-    z-index:20;
+    z-index:25;
     min-height:66px;
     padding:8px 5px calc(8px + env(safe-area-inset-bottom));
     background:white;
@@ -481,7 +563,10 @@ footer{
   .mobile-nav a.active{color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -493,7 +578,8 @@ footer{
 <img src="logo.png" alt="AL-AMIN LUXE GROUP logo" onerror="this.style.display='none'">
 <strong>AL-AMIN LUXE GROUP</strong>
 </a>
-<nav aria-label="Main navigation">
+
+<nav class="main-nav" aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a class="active" href="cars.html">Cars</a>
 <a href="phones.html">Phones</a>
@@ -504,19 +590,35 @@ footer{
 
 <section class="hero">
 <div class="hero-content">
-<span class="eyebrow">Automotive Collection</span>
+<span class="eyebrow">The Automotive Collection</span>
 <h1>Drive Beyond Ordinary.</h1>
-<p>Explore distinguished automobiles selected for performance, comfort, elegance and exceptional quality. Find a vehicle that matches your lifestyle.</p>
+<p>Discover distinguished automobiles selected for performance, comfort, elegance and exceptional quality. Find a vehicle that reflects your lifestyle.</p>
 <a href="#products" class="gold-button">EXPLORE OUR VEHICLES</a>
 </div>
 </section>
+
+<div class="trust-strip">
+<div class="trust-item">
+<strong>Quality Selection</strong>
+<span>Vehicles worth discovering</span>
+</div>
+<div class="trust-item">
+<strong>Personal Assistance</strong>
+<span>Speak directly with our team</span>
+</div>
+<div class="trust-item">
+<strong>Easy Enquiries</strong>
+<span>Find your next vehicle with confidence</span>
+</div>
+</div>
 
 <section class="section">
 <div class="section-heading">
 <span class="eyebrow">Explore Our Selection</span>
 <h2>Automobile Categories</h2>
-<p>Find a vehicle that matches your lifestyle.</p>
+<p>Explore different styles of vehicles to match your needs.</p>
 </div>
+
 <div class="categories">
 <a class="category" href="#products"><span>🚘</span><strong>Luxury Cars</strong></a>
 <a class="category" href="#products"><span>🚙</span><strong>SUVs</strong></a>
@@ -529,7 +631,7 @@ footer{
 <div class="section-heading">
 <span class="eyebrow">The AL-AMIN Selection</span>
 <h2>Available Automobiles</h2>
-<p>Browse our current vehicles and contact us for availability.</p>
+<p>Browse our current collection and contact us for availability and further details.</p>
 </div>
 
 <div class="catalogue-tools">
@@ -537,6 +639,7 @@ footer{
 <span class="search-icon">⌕</span>
 <input id="vehicle-search" type="search" placeholder="Search vehicles, brands or models..." aria-label="Search vehicles">
 </div>
+
 <select class="sort-select" id="vehicle-sort" aria-label="Sort vehicles">
 <option value="newest">Sort: Latest first</option>
 <option value="name">Name: A to Z</option>
@@ -566,9 +669,11 @@ footer{
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Performance</h3><small>Power and precision</small></div>
 </div>
+
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Luxury</h3><small>Comfort without compromise</small></div>
 </div>
+
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Versatility</h3><small>Ready for every journey</small></div>
 </div>
@@ -579,7 +684,7 @@ footer{
 <span class="eyebrow">AL-AMIN LUXE GROUP</span>
 <h2>Find Your Next Vehicle.</h2>
 <p>Contact our team for vehicle availability, details and enquiries.</p>
-<a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20cars.">CONTACT US ON WHATSAPP</a>
+<a class="gold-button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20am%20interested%20in%20your%20cars." target="_blank" rel="noopener">CONTACT US ON WHATSAPP</a>
 </section>
 
 <footer>
@@ -596,19 +701,25 @@ footer{
 <a href="account.html"><span>♙</span>Account</a>
 </nav>
 
-<div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Vehicle photo">
+<div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Vehicle photo gallery">
 <button class="photo-close" type="button" onclick="closePhotoViewer()" aria-label="Close photo">&times;</button>
+<button class="viewer-arrow viewer-prev" type="button" onclick="moveViewerPhoto(-1)" aria-label="Previous photo">‹</button>
 <img id="photo-viewer-image" src="" alt="Vehicle photo enlarged">
+<button class="viewer-arrow viewer-next" type="button" onclick="moveViewerPhoto(1)" aria-label="Next photo">›</button>
+<div class="viewer-counter" id="viewer-counter"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
+'use strict';
+
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const WHATSAPP='2349166606745';
 const API_BASE=window.location.origin;
+
 const productList=document.getElementById('product-list');
 const vehicleSearch=document.getElementById('vehicle-search');
 const vehicleSort=document.getElementById('vehicle-sort');
@@ -618,6 +729,11 @@ let allVehicles=[];
 let supabaseClient=null;
 let customerSession=null;
 let wishlistIds=new Set();
+let viewerVehicleIndex=0;
+
+window.vehicleListings=[];
+window.productImages=[];
+window.photoIndexes=[];
 
 function escapeHTML(value){
   return String(value??'').replace(/[&<>"']/g,c=>({
@@ -634,7 +750,7 @@ function safeImageUrl(value){
   try{
     const url=new URL(value,window.location.href);
     if(url.protocol==='https:'||url.protocol==='http:')return url.href;
-  }catch{}
+  }catch(error){}
   return '';
 }
 
@@ -649,7 +765,7 @@ function getImages(item){
         const parsed=JSON.parse(item[key]);
         if(Array.isArray(parsed))images.push(...parsed);
         else images.push(item[key]);
-      }catch{
+      }catch(error){
         images.push(item[key]);
       }
     }
@@ -682,7 +798,7 @@ function numericPrice(item){
   if(typeof raw==='number')return raw;
   const cleaned=String(raw).replace(/,/g,'').replace(/[^\d.]/g,'');
   const value=Number(cleaned);
-  return Number.isFinite(value)?value:null;
+  return Number.isFinite(value)&&cleaned!==''?value:null;
 }
 
 function showWishlistMessage(index,message){
@@ -693,6 +809,10 @@ function showWishlistMessage(index,message){
 }
 
 function renderVehicles(items){
+  window.vehicleListings=items;
+  window.productImages=items.map(getImages);
+  window.photoIndexes=items.map(()=>0);
+
   if(!items.length){
     productList.innerHTML=`
       <div class="status">
@@ -701,10 +821,6 @@ function renderVehicles(items){
       </div>`;
     return;
   }
-
-  window.vehicleListings=items;
-  window.productImages=items.map(getImages);
-  window.photoIndexes=items.map(()=>0);
 
   productList.innerHTML=items.map((item,index)=>{
     const name=getVehicleName(item);
@@ -730,6 +846,7 @@ function renderVehicles(items){
             onclick="openVehiclePhoto(${index})"
             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80';"
           >
+
           ${images.length>1?`
             <span class="image-count" id="image-count-${index}">1 / ${images.length} photos</span>
             <div class="gallery-controls">
@@ -742,6 +859,7 @@ function renderVehicles(items){
           <span class="product-label">AL-AMIN AUTOMOTIVE</span>
           <h3>${escapeHTML(name)}</h3>
           <p>${escapeHTML(description)}</p>
+
           ${price!==''?`<div class="price">${escapeHTML(price)}</div>`:''}
 
           <div id="wishlist-note-${index}" class="wishlist-note" aria-live="polite"></div>
@@ -883,10 +1001,28 @@ window.openVehiclePhoto=function(index){
   const images=window.productImages?.[index]||[];
   if(!images.length)return;
 
-  const current=window.photoIndexes?.[index]||0;
-  document.getElementById('photo-viewer-image').src=images[current];
+  viewerVehicleIndex=index;
+  updateViewerPhoto();
   document.getElementById('photo-viewer').classList.add('show');
   document.body.style.overflow='hidden';
+};
+
+function updateViewerPhoto(){
+  const images=window.productImages?.[viewerVehicleIndex]||[];
+  if(!images.length)return;
+
+  const current=window.photoIndexes[viewerVehicleIndex]||0;
+  document.getElementById('photo-viewer-image').src=images[current];
+  document.getElementById('viewer-counter').textContent=
+    `${current+1} of ${images.length} photos`;
+}
+
+window.moveViewerPhoto=function(direction){
+  const images=window.productImages?.[viewerVehicleIndex]||[];
+  if(images.length<2)return;
+
+  window.changePhoto(viewerVehicleIndex,direction);
+  updateViewerPhoto();
 };
 
 window.closePhotoViewer=function(){
@@ -899,7 +1035,12 @@ document.getElementById('photo-viewer').addEventListener('click',function(event)
 });
 
 document.addEventListener('keydown',function(event){
+  const viewer=document.getElementById('photo-viewer');
+  if(!viewer.classList.contains('show'))return;
+
   if(event.key==='Escape')closePhotoViewer();
+  if(event.key==='ArrowRight')moveViewerPhoto(1);
+  if(event.key==='ArrowLeft')moveViewerPhoto(-1);
 });
 
 async function loadCustomerWishlist(){
@@ -950,7 +1091,9 @@ async function loadVehicles(){
 
     const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
 
-    if(sessionError)console.warn('Customer session check:',sessionError.message);
+    if(sessionError){
+      console.warn('Customer session check:',sessionError.message);
+    }
 
     customerSession=sessionData?.session||null;
 
@@ -968,7 +1111,6 @@ async function loadVehicles(){
     allVehicles=data||[];
     filterAndSortVehicles();
 
-    /* Keep the same Supabase client updated after login/logout. */
     supabaseClient.auth.onAuthStateChange((event,session)=>{
       customerSession=session||null;
 
@@ -987,7 +1129,8 @@ async function loadVehicles(){
     productList.innerHTML=`
       <div class="status">
         <strong>We could not load vehicles right now.</strong><br>
-        Please refresh the page or contact us on WhatsApp.
+        Please refresh the page or contact us on
+        <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>.
       </div>`;
   }
 }
