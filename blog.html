@@ -8,20 +8,28 @@
 
 <title>AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle</title>
 
-<meta name="description" content="Explore useful guides on smartphones, cars, real estate and luxury products in Nigeria from AL-AMIN LUXE GROUP.">
+<meta name="description" content="Discover practical buying guides and helpful advice on smartphones, cars, real estate and luxury products in Nigeria from AL-AMIN LUXE GROUP.">
+
+<meta name="keywords" content="Nigeria smartphone buying guide, used cars Nigeria, buying land in Nigeria, luxury products, AL-AMIN LUXE GROUP">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle">
+<meta property="og:description" content="Knowledge and practical buying guides for smarter decisions about technology, automobiles, property and luxury.">
+<meta property="og:site_name" content="AL-AMIN LUXE GROUP">
 
 <link rel="icon" href="/logo.png">
 
 <style>
 :root {
   --navy:#172b3a;
-  --navy2:#243e50;
+  --navy2:#29465a;
   --gold:#c5aa78;
   --bg:#f5f7f8;
   --white:#fff;
   --text:#27343d;
   --muted:#687783;
   --border:#e5e9ec;
+  --shadow:0 12px 35px rgba(23,43,58,.07);
 }
 
 * {
@@ -30,7 +38,10 @@
   padding:0;
 }
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
 
 body {
   font-family:Arial,Helvetica,sans-serif;
@@ -39,14 +50,28 @@ body {
   line-height:1.7;
 }
 
-a { text-decoration:none; color:inherit; }
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button,input {
+  font:inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
 
 header {
-  background:var(--white);
+  background:rgba(255,255,255,.97);
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
 }
 
 .nav {
@@ -56,7 +81,7 @@ header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:15px;
+  gap:18px;
 }
 
 .brand {
@@ -64,9 +89,12 @@ header {
   font-weight:800;
   font-size:17px;
   letter-spacing:.5px;
+  white-space:nowrap;
 }
 
-.brand span { color:#a98b55; }
+.brand span {
+  color:#a98b55;
+}
 
 nav {
   display:flex;
@@ -81,12 +109,17 @@ nav a {
   font-weight:600;
 }
 
-nav a:hover { color:#a98b55; }
+nav a:hover,
+nav a.active {
+  color:#a98b55;
+}
 
 .hero {
-  background:linear-gradient(120deg,#172b3a,#304d60);
+  background:
+    radial-gradient(circle at 80% 20%,rgba(197,170,120,.17),transparent 30%),
+    linear-gradient(120deg,#172b3a,#304d60);
   color:white;
-  padding:75px 20px;
+  padding:85px 20px;
   text-align:center;
 }
 
@@ -99,55 +132,112 @@ nav a:hover { color:#a98b55; }
 }
 
 .hero h1 {
-  font-size:clamp(32px,6vw,52px);
+  font-size:clamp(34px,6vw,56px);
   line-height:1.15;
-  margin:16px 0;
+  margin:17px 0;
 }
 
 .hero p {
-  max-width:650px;
+  max-width:680px;
   margin:auto;
   color:#e1e8ed;
   font-size:16px;
 }
 
+.hero-tag {
+  margin-top:23px;
+  display:inline-block;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:30px;
+  padding:8px 17px;
+  color:#e9d6b2;
+  font-size:12px;
+}
+
 .container {
   max-width:1100px;
   margin:auto;
-  padding:45px 20px;
+  padding:48px 20px;
 }
 
 .section-title {
   color:var(--navy);
-  font-size:27px;
-  margin-bottom:10px;
+  font-size:28px;
+  line-height:1.3;
+  margin-bottom:9px;
 }
 
 .section-intro {
   color:var(--muted);
-  margin-bottom:28px;
+  margin-bottom:25px;
+}
+
+.journal-tools {
+  background:white;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:30px;
+}
+
+.search-box {
+  position:relative;
+  margin-bottom:18px;
+}
+
+.search-box input {
+  width:100%;
+  padding:15px 17px 15px 45px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#fbfcfd;
+  color:var(--text);
+  font-size:14px;
+}
+
+.search-box input:focus {
+  border-color:var(--navy2);
+  outline:none;
+  box-shadow:0 0 0 3px rgba(41,70,90,.1);
+}
+
+.search-icon {
+  position:absolute;
+  left:15px;
+  top:11px;
+  font-size:19px;
+  color:var(--muted);
 }
 
 .categories {
   display:flex;
-  gap:10px;
+  gap:9px;
   flex-wrap:wrap;
-  margin-bottom:32px;
 }
 
-.categories a {
+.filter-btn {
   background:white;
   border:1px solid var(--border);
   padding:9px 16px;
   border-radius:30px;
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
   color:var(--navy);
+  cursor:pointer;
+  transition:.2s;
 }
 
-.categories a:hover {
+.filter-btn:hover,
+.filter-btn.active {
   background:var(--navy);
   color:white;
+  border-color:var(--navy);
+}
+
+.results-info {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
 }
 
 .grid {
@@ -161,43 +251,79 @@ nav a:hover { color:#a98b55; }
   border:1px solid var(--border);
   border-radius:12px;
   overflow:hidden;
-  transition:.2s;
+  transition:transform .2s,box-shadow .2s;
 }
 
 .article-card:hover {
   transform:translateY(-4px);
-  box-shadow:0 10px 25px rgba(23,43,58,.08);
+  box-shadow:var(--shadow);
 }
 
 .article-image {
-  height:175px;
-  background:linear-gradient(135deg,#dce4e9,#b9c9d2);
+  height:190px;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:55px;
+  position:relative;
+  overflow:hidden;
 }
 
-.article-content { padding:22px; }
+.article-image span {
+  font-size:65px;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.12));
+}
+
+.image-tech {
+  background:linear-gradient(135deg,#dbe8ef,#a8c0cf);
+}
+
+.image-car {
+  background:linear-gradient(135deg,#d9e0e4,#a9b9c3);
+}
+
+.image-property {
+  background:linear-gradient(135deg,#e5e9df,#bdcbb5);
+}
+
+.image-luxury {
+  background:linear-gradient(135deg,#eee7d9,#cbb992);
+}
+
+.featured-label {
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:white;
+  color:var(--navy);
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.5px;
+}
+
+.article-content {
+  padding:22px;
+}
 
 .category {
   color:#a48754;
   text-transform:uppercase;
-  font-size:11px;
+  font-size:10px;
   font-weight:bold;
   letter-spacing:1px;
 }
 
 .article-card h3 {
   color:var(--navy);
-  font-size:19px;
+  font-size:18px;
   line-height:1.4;
   margin:10px 0;
 }
 
 .article-card p {
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
 }
 
 .read-link {
@@ -208,15 +334,37 @@ nav a:hover { color:#a98b55; }
   font-size:13px;
 }
 
-.read-link:hover { color:#a48754; }
+.read-link:hover {
+  color:#a48754;
+}
+
+.no-results {
+  display:none;
+  background:white;
+  padding:35px 20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:center;
+  margin-top:20px;
+}
+
+.no-results h3 {
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.no-results p {
+  color:var(--muted);
+  font-size:14px;
+}
 
 .article {
   background:white;
   border:1px solid var(--border);
   border-radius:12px;
-  padding:30px;
+  padding:32px;
   margin-top:30px;
-  scroll-margin-top:90px;
+  scroll-margin-top:100px;
 }
 
 .article h2 {
@@ -242,7 +390,9 @@ nav a:hover { color:#a98b55; }
   color:#46545e;
 }
 
-.article li { margin:8px 0; }
+.article li {
+  margin:8px 0;
+}
 
 .article .updated {
   color:var(--muted);
@@ -259,19 +409,40 @@ nav a:hover { color:#a98b55; }
   font-size:14px;
 }
 
+.article-cta {
+  background:#f5f7f8;
+  padding:18px;
+  border-radius:8px;
+  margin-top:22px;
+}
+
+.article-cta p {
+  margin:0 0 8px;
+  font-size:14px;
+}
+
+.article-cta a {
+  color:var(--navy);
+  font-weight:bold;
+  font-size:13px;
+}
+
 .cta {
   background:#eaf0f3;
   border-radius:12px;
-  padding:28px;
+  padding:35px 25px;
   text-align:center;
-  margin-top:35px;
+  margin-top:40px;
 }
 
-.cta h2 { color:var(--navy); }
+.cta h2 {
+  color:var(--navy);
+  font-size:25px;
+}
 
 .cta p {
   color:var(--muted);
-  margin:10px auto 18px;
+  margin:10px auto 20px;
   max-width:600px;
 }
 
@@ -279,16 +450,22 @@ nav a:hover { color:#a98b55; }
   display:inline-block;
   background:var(--navy);
   color:white;
-  padding:12px 22px;
+  padding:13px 23px;
   border-radius:6px;
   font-weight:bold;
-  font-size:14px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.btn:hover {
+  background:var(--navy2);
+  transform:translateY(-2px);
 }
 
 footer {
   background:var(--navy);
   color:white;
-  padding:35px 20px;
+  padding:38px 20px;
   text-align:center;
 }
 
@@ -303,7 +480,7 @@ footer p {
   justify-content:center;
   flex-wrap:wrap;
   gap:18px;
-  margin:18px 0;
+  margin:20px 0;
 }
 
 .footer-links a {
@@ -311,21 +488,72 @@ footer p {
   font-size:13px;
 }
 
-@media(max-width:750px) {
+.footer-links a:hover {
+  color:white;
+}
+
+.back-top {
+  display:inline-block;
+  margin-top:10px;
+  color:#e3cda4;
+  font-size:12px;
+}
+
+@media(max-width:850px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
   .nav {
     flex-direction:column;
     align-items:flex-start;
   }
 
-  nav { gap:12px; }
+  nav {
+    gap:13px;
+  }
+}
 
-  .grid { grid-template-columns:1fr; }
+@media(max-width:580px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
 
-  .hero { padding:55px 20px; }
+  .hero {
+    padding:60px 20px;
+  }
 
-  .article { padding:22px 18px; }
+  .container {
+    padding:35px 16px;
+  }
 
-  .article h2 { font-size:22px; }
+  .article {
+    padding:23px 18px;
+  }
+
+  .article h2 {
+    font-size:22px;
+  }
+
+  .journal-tools {
+    padding:17px;
+  }
+
+  .article-image {
+    height:180px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition:none !important;
+  }
 }
 </style>
 </head>
@@ -344,7 +572,7 @@ footer p {
       <a href="phones.html">Phones</a>
       <a href="real-estate.html">Property</a>
       <a href="luxury.html">Luxury</a>
-      <a href="blog.html">Journal</a>
+      <a class="active" href="blog.html">Journal</a>
     </nav>
   </div>
 </header>
@@ -357,6 +585,7 @@ footer p {
     better decisions about technology, automobiles, property
     and everyday luxury.
   </p>
+  <div class="hero-tag">Where Excellence Meets Elegance.</div>
 </section>
 
 <main class="container">
@@ -366,16 +595,37 @@ footer p {
     Practical information for smarter shopping and better decisions.
   </p>
 
-  <div class="categories">
-    <a href="#smartphones">Smartphones</a>
-    <a href="#cars-guide">Automobiles</a>
-    <a href="#property-guide">Real Estate</a>
-  </div>
+  <section class="journal-tools" aria-label="Journal search and filters">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        id="articleSearch"
+        placeholder="Search buying guides and articles..."
+        aria-label="Search journal articles"
+      >
+    </div>
 
-  <div class="grid">
+    <div class="categories" aria-label="Filter articles">
+      <button class="filter-btn active" type="button" data-filter="all">All Articles</button>
+      <button class="filter-btn" type="button" data-filter="smartphones">Smartphones</button>
+      <button class="filter-btn" type="button" data-filter="cars">Automobiles</button>
+      <button class="filter-btn" type="button" data-filter="property">Real Estate</button>
+      <button class="filter-btn" type="button" data-filter="luxury">Luxury</button>
+    </div>
 
-    <article class="article-card">
-      <div class="article-image" aria-hidden="true">📱</div>
+    <p class="results-info" id="resultsInfo" aria-live="polite">
+      Showing all articles.
+    </p>
+  </section>
+
+  <div class="grid" id="articleGrid">
+
+    <article class="article-card" data-category="smartphones">
+      <div class="article-image image-tech">
+        <span aria-hidden="true">📱</span>
+        <span class="featured-label">FEATURED GUIDE</span>
+      </div>
       <div class="article-content">
         <div class="category">Technology</div>
         <h3>How to Choose the Right Smartphone in Nigeria</h3>
@@ -387,8 +637,10 @@ footer p {
       </div>
     </article>
 
-    <article class="article-card">
-      <div class="article-image" aria-hidden="true">🚘</div>
+    <article class="article-card" data-category="cars">
+      <div class="article-image image-car">
+        <span aria-hidden="true">🚘</span>
+      </div>
       <div class="article-content">
         <div class="category">Automobiles</div>
         <h3>What to Check Before Buying a Used Car</h3>
@@ -400,8 +652,10 @@ footer p {
       </div>
     </article>
 
-    <article class="article-card">
-      <div class="article-image" aria-hidden="true">🏡</div>
+    <article class="article-card" data-category="property">
+      <div class="article-image image-property">
+        <span aria-hidden="true">🏡</span>
+      </div>
       <div class="article-content">
         <div class="category">Real Estate</div>
         <h3>Important Things to Check Before Buying Land</h3>
@@ -413,12 +667,32 @@ footer p {
       </div>
     </article>
 
+    <article class="article-card" data-category="luxury">
+      <div class="article-image image-luxury">
+        <span aria-hidden="true">⌚</span>
+      </div>
+      <div class="article-content">
+        <div class="category">Luxury & Lifestyle</div>
+        <h3>How to Choose Quality Perfumes and Watches</h3>
+        <p>
+          Learn how to assess fragrance, product quality,
+          authenticity and value before buying luxury accessories.
+        </p>
+        <a class="read-link" href="#luxury-guide">Read Article →</a>
+      </div>
+    </article>
+
   </div>
 
-  <section class="article" id="smartphones">
+  <div class="no-results" id="noResults">
+    <h3>No matching articles found</h3>
+    <p>Try another search word or select a different category.</p>
+  </div>
+
+  <section class="article" id="smartphones" data-category="smartphones">
     <div class="category">Technology & Smartphones</div>
     <h2>How to Choose the Right Smartphone in Nigeria</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Buying Guide</div>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Smartphone Buying Guide</div>
 
     <p>
       Choosing a smartphone is not just about selecting the newest
@@ -479,18 +753,16 @@ footer p {
       fits your budget.
     </p>
 
-    <p>
-      Explore available smartphones on AL-AMIN LUXE GROUP and
-      confirm the price, condition and specifications with the
-      seller before purchasing.
-    </p>
-    <a class="read-link" href="phones.html">Explore Smartphones →</a>
+    <div class="article-cta">
+      <p>Looking for a smartphone?</p>
+      <a href="phones.html">Explore Smartphones →</a>
+    </div>
   </section>
 
-  <section class="article" id="cars-guide">
+  <section class="article" id="cars-guide" data-category="cars">
     <div class="category">Automobiles & Buying Advice</div>
     <h2>What to Check Before Buying a Used Car</h2>
-    <div class="updated">AL-AMIN LUXE JOURNAL · Buying Guide</div>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Car Buying Guide</div>
 
     <p>
       Buying a used car can be a major financial decision.
@@ -548,10 +820,13 @@ footer p {
       checking their condition and documentation.
     </p>
 
-    <a class="read-link" href="cars.html">Explore Available Cars →</a>
+    <div class="article-cta">
+      <p>Searching for your next vehicle?</p>
+      <a href="cars.html">Explore Available Cars →</a>
+    </div>
   </section>
 
-  <section class="article" id="property-guide">
+  <section class="article" id="property-guide" data-category="property">
     <div class="category">Real Estate & Property</div>
     <h2>Important Things to Check Before Buying Land in Nigeria</h2>
     <div class="updated">AL-AMIN LUXE JOURNAL · Property Guide</div>
@@ -612,7 +887,79 @@ footer p {
       and make decisions based on reliable evidence.
     </p>
 
-    <a class="read-link" href="real-estate.html">Explore Real Estate →</a>
+    <div class="article-cta">
+      <p>Looking for property opportunities?</p>
+      <a href="real-estate.html">Explore Real Estate →</a>
+    </div>
+  </section>
+
+  <section class="article" id="luxury-guide" data-category="luxury">
+    <div class="category">Luxury & Lifestyle</div>
+    <h2>How to Choose Quality Perfumes and Watches</h2>
+    <div class="updated">AL-AMIN LUXE JOURNAL · Luxury Buying Guide</div>
+
+    <p>
+      Luxury accessories can add personality and style to everyday
+      life. However, choosing well means looking beyond attractive
+      packaging and popular brand names.
+    </p>
+
+    <h3>1. Understand the fragrance</h3>
+    <p>
+      Perfumes have different scent profiles. Some are fresh and
+      light, while others are warm, woody, sweet or spicy.
+      Choose a fragrance that suits your taste and the occasions
+      when you intend to wear it.
+    </p>
+
+    <h3>2. Test before choosing a perfume</h3>
+    <p>
+      If possible, test a fragrance on your skin and allow it
+      some time to develop. A scent can change after the first
+      few minutes. Consider how comfortable it feels throughout
+      the day.
+    </p>
+
+    <h3>3. Consider watch quality and design</h3>
+    <p>
+      Look at the watch movement, materials, readability,
+      water-resistance rating and overall construction.
+      Choose a design that fits your lifestyle rather than
+      purchasing only because it is fashionable.
+    </p>
+
+    <h3>4. Check authenticity</h3>
+    <p>
+      Buy from a trustworthy seller. Examine packaging,
+      product details, serial or identification information
+      where applicable, and proof of purchase. Be careful
+      with prices that seem unusually low.
+    </p>
+
+    <h3>5. Compare value, not just price</h3>
+    <p>
+      Consider quality, durability, comfort and after-sales
+      support. A product that suits your needs and lasts
+      is often better value than one chosen only for its
+      appearance.
+    </p>
+
+    <div class="note">
+      Good luxury shopping is about quality, authenticity,
+      personal taste and making an informed decision.
+    </div>
+
+    <h3>Final thoughts</h3>
+    <p>
+      Whether you are choosing a fragrance, watch or accessory,
+      take time to compare your options and confirm the product's
+      condition and authenticity before purchasing.
+    </p>
+
+    <div class="article-cta">
+      <p>Discover luxury products and accessories.</p>
+      <a href="luxury.html">Explore the Luxury Collection →</a>
+    </div>
   </section>
 
   <section class="cta">
@@ -621,7 +968,7 @@ footer p {
       Explore automobiles, smartphones, real estate and
       luxury products. Contact us to make an enquiry.
     </p>
-    <a class="btn" href="https://wa.me/2349166606745">
+    <a class="btn" href="https://wa.me/2349166606745" target="_blank" rel="noopener noreferrer">
       Contact Us on WhatsApp
     </a>
   </section>
@@ -635,16 +982,96 @@ footer p {
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="about.html">About Us</a>
+    <a href="cars.html">Cars</a>
+    <a href="phones.html">Phones</a>
+    <a href="real-estate.html">Property</a>
+    <a href="luxury.html">Luxury</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="blog.html">Journal</a>
   </div>
 
   <p>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
+  <a class="back-top" href="#">Back to top ↑</a>
 </footer>
 
 <script>
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+const searchInput = document.getElementById("articleSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".article-card");
+const articles = document.querySelectorAll(".article[data-category]");
+const noResults = document.getElementById("noResults");
+const resultsInfo = document.getElementById("resultsInfo");
+
+let selectedCategory = "all";
+
+function filterJournal() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const text = card.textContent.toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    const searchMatch =
+      !query || text.includes(query);
+
+    const show = categoryMatch && searchMatch;
+
+    card.style.display = show ? "" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  articles.forEach(article => {
+    const category = article.dataset.category;
+    const text = article.textContent.toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    const searchMatch =
+      !query || text.includes(query);
+
+    article.style.display =
+      categoryMatch && searchMatch ? "" : "none";
+  });
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+  if (visibleCount === 0) {
+    resultsInfo.textContent = "No matching articles.";
+  } else {
+    resultsInfo.textContent =
+      "Showing " + visibleCount +
+      (visibleCount === 1 ? " article." : " articles.");
+  }
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.filter;
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filterJournal();
+  });
+});
+
+searchInput.addEventListener("input", filterJournal);
+
+filterJournal();
 </script>
 
 </body>
