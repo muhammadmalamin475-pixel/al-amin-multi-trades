@@ -26,7 +26,7 @@
   --shadow:0 12px 35px rgba(16,38,56,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
   margin:0;
   background:#fff;
@@ -34,7 +34,7 @@ body{
   font-family:'DM Sans',sans-serif;
 }
 a{text-decoration:none;color:inherit}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
 header{
@@ -150,11 +150,7 @@ h1{
   justify-content:space-between;
   flex-wrap:wrap;
 }
-.search-box{
-  flex:1;
-  min-width:220px;
-  position:relative;
-}
+.search-box{flex:1;min-width:220px;position:relative}
 .search-box input{
   width:100%;
   border:1px solid var(--line);
@@ -304,7 +300,6 @@ h1{
 }
 .enquire:hover{background:#dcefe4}
 
-/* Customer wishlist */
 .wishlist-button{
   display:flex;
   align-items:center;
@@ -329,10 +324,7 @@ h1{
   border-color:#c9dfd1;
   background:#edf5f0;
 }
-.wishlist-button:disabled{
-  opacity:.6;
-  cursor:wait;
-}
+.wishlist-button:disabled{opacity:.6;cursor:wait}
 .wishlist-message{
   min-height:17px;
   margin:0 0 8px;
@@ -351,6 +343,7 @@ h1{
   border-radius:6px;
 }
 .status strong{color:var(--navy)}
+
 .collections{background:#eeeae1}
 .collection-grid{
   display:grid;
@@ -520,12 +513,16 @@ footer{
   font-size:35px;
 }
 
+/* Mobile app navigation */
+.mobile-bottom-nav{display:none}
+
 @media(max-width:850px){
   .categories{grid-template-columns:repeat(2,1fr)}
   .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .collection-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
+  body{padding-bottom:70px}
   header{
     padding:12px 5%;
     align-items:flex-start;
@@ -552,7 +549,35 @@ footer{
   .sort-select{width:100%}
   .catalogue-meta{font-size:11px}
   .modal-box{padding:25px 18px}
-  .whatsapp{right:13px;bottom:14px;padding:12px 15px}
+  .whatsapp{right:13px;bottom:84px;padding:12px 15px;z-index:15}
+
+  .mobile-bottom-nav{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:20;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#fff;
+    border-top:1px solid var(--line);
+    box-shadow:0 -5px 20px #10263812;
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+  }
+  .mobile-bottom-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    color:#71808a;
+    font-size:10px;
+    font-weight:700;
+    padding:3px 0;
+  }
+  .mobile-bottom-nav a span{font-size:19px;line-height:1}
+  .mobile-bottom-nav a.active{color:var(--navy)}
+  .mobile-bottom-nav a.active span{color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
@@ -666,6 +691,14 @@ footer{
 </footer>
 
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<!-- Mobile app navigation -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="cars.html"><span>🚘</span>Cars</a>
+<a class="active" href="phones.html" aria-current="page"><span>📱</span>Phones</a>
+<a href="account.html"><span>♙</span>Account</a>
+</nav>
 
 <!-- Checkout modal -->
 <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
@@ -880,6 +913,10 @@ function renderProductsFromCurrentView() {
 
 function renderProducts(items) {
   if (!items.length) {
+    window.phoneListings = [];
+    window.productImages = [];
+    window.photoIndexes = [];
+
     productList.innerHTML = `
       <div class="status">
         <strong>No matching products found.</strong><br>
@@ -1118,7 +1155,7 @@ window.buyPhone = async function(index) {
 
     if (!session) {
       alert('Please sign in to your customer account before placing an order.');
-      window.location.href = 'index.html?returnTo=' + encodeURIComponent('phones.html');
+      window.location.href = 'account.html?returnTo=' + encodeURIComponent('phones.html');
       return;
     }
 
