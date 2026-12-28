@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -17,710 +16,436 @@
 
 <style>
 :root{
-  --navy:#172b3a;
-  --navy2:#203d50;
-  --blue:#496779;
-  --champagne:#c5aa78;
-  --champagne-light:#e8dcc5;
-  --bg:#f7f6f2;
-  --white:#fff;
-  --text:#263943;
-  --muted:#78858c;
-  --border:#e9e6df;
-  --green:#176b50;
-  --shadow:0 18px 55px rgba(23,43,58,.09);
-  --radius:17px;
+--navy:#172b3a;--navy2:#203d50;--blue:#496779;
+--champagne:#c5aa78;--champagne-light:#e8dcc5;
+--bg:#f7f6f2;--white:#fff;--text:#263943;
+--muted:#78858c;--border:#e9e6df;--green:#176b50;
+--shadow:0 18px 55px rgba(23,43,58,.09);--radius:17px
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  line-height:1.7;font-size:15px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.7;font-size:15px}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
+button,input{font:inherit}
 img{max-width:100%}
 button,a{-webkit-tap-highlight-color:transparent}
 .container{width:min(1200px,90%);margin:auto}
-
-.topbar{
-  background:var(--navy);color:#e9eef0;padding:8px 5%;
-  font-size:11px;display:flex;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;letter-spacing:.45px;
-}
+.topbar{background:var(--navy);color:#e9eef0;padding:8px 5%;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.45px}
 .topbar strong{color:var(--champagne-light)}
-
-header{
-  position:sticky;top:0;z-index:1000;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
-}
-.header-inner{
-  width:min(1250px,92%);margin:auto;min-height:82px;
-  display:flex;align-items:center;justify-content:space-between;gap:22px;
-}
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.header-inner{width:min(1250px,92%);margin:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand img{width:49px;height:49px;object-fit:contain;border-radius:9px}
-.brand-text{
-  font-size:16px;font-weight:850;color:var(--navy);
-  line-height:1.15;letter-spacing:.45px
-}
-.brand-text small{
-  display:block;color:#a58a5d;font-size:9px;
-  letter-spacing:2.1px;margin-top:6px;font-weight:750
-}
+.brand-text{font-size:16px;font-weight:850;color:var(--navy);line-height:1.15;letter-spacing:.45px}
+.brand-text small{display:block;color:#a58a5d;font-size:9px;letter-spacing:2.1px;margin-top:6px;font-weight:750}
 .main-nav{display:flex;align-items:center;gap:17px;font-size:12px;font-weight:700;color:#465762}
-.main-nav a{transition:.2s}
 .main-nav a:hover{color:#a58a5d}
 .header-actions{display:flex;align-items:center;gap:8px}
-.header-account,.header-account-link,.install-button{
-  border:1px solid var(--border);background:#fff;color:var(--navy);
-  padding:10px 13px;border-radius:9px;font-size:11px;
-  font-weight:800;cursor:pointer;white-space:nowrap;
-  display:inline-flex;align-items:center;justify-content:center;transition:.2s;
-}
-.header-account:hover,.header-account-link:hover{
-  border-color:var(--champagne);background:#faf8f2
-}
+.header-account,.header-account-link,.install-button{border:1px solid var(--border);background:#fff;color:var(--navy);padding:10px 13px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .header-account-link{background:#f5f2eb;border-color:#f5f2eb}
 .install-button{background:var(--navy);color:#fff;border-color:var(--navy)}
-.install-button:hover{background:var(--navy2);color:#fff}
 .install-button[hidden]{display:none}
-.menu-toggle{
-  display:none;background:var(--navy);color:#fff;border:0;
-  border-radius:9px;padding:10px 13px;font-size:19px;cursor:pointer;
-}
-.install-message{
-  display:none;background:#fff;border-bottom:1px solid var(--border);
-  padding:13px 5%;text-align:center;font-size:13px;color:var(--navy);
-}
+.menu-toggle{display:none;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 13px;font-size:19px;cursor:pointer}
+.install-message{display:none;background:#fff;border-bottom:1px solid var(--border);padding:13px 5%;text-align:center;font-size:13px;color:var(--navy)}
 .install-message.show{display:block}
-.install-message button{
-  margin-left:8px;border:0;background:none;color:var(--blue);
-  font-weight:800;text-decoration:underline;cursor:pointer;
-}
-
-.hero{
-  position:relative;min-height:650px;display:flex;align-items:center;
-  overflow:hidden;
-  background:
-  linear-gradient(90deg,rgba(13,31,44,.95),rgba(13,31,44,.80) 48%,rgba(13,31,44,.28)),
-  url("assets/hero-concept.png") center/cover no-repeat;
-}
+.install-message button{margin-left:8px;border:0;background:none;color:var(--blue);font-weight:800;text-decoration:underline;cursor:pointer}
+.hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(13,31,44,.95),rgba(13,31,44,.80) 48%,rgba(13,31,44,.28)),url("assets/hero-concept.png") center/cover no-repeat}
 .hero-inner{width:min(1200px,90%);margin:auto;padding:100px 0;position:relative;z-index:1}
 .hero-copy{max-width:720px}
-.eyebrow{
-  color:#a58a5d;font-size:10px;letter-spacing:3px;
-  font-weight:850;text-transform:uppercase
-}
+.eyebrow{color:#a58a5d;font-size:10px;letter-spacing:3px;font-weight:850;text-transform:uppercase}
 .hero .eyebrow{color:var(--champagne-light)}
-.hero h1{
-  color:#fff;font-size:clamp(46px,7vw,82px);line-height:1.04;
-  letter-spacing:-2.8px;margin:21px 0 20px;font-weight:850;
-}
+.hero h1{color:#fff;font-size:clamp(46px,7vw,82px);line-height:1.04;letter-spacing:-2.8px;margin:21px 0 20px;font-weight:850}
 .hero h1 span{color:var(--champagne-light)}
 .hero p{color:#e2e9ed;font-size:16px;max-width:590px;line-height:1.9}
 .hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  background:var(--navy);color:#fff;border:1px solid var(--navy);
-  border-radius:9px;padding:14px 23px;font-size:12px;
-  font-weight:800;cursor:pointer;transition:.22s;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:9px;padding:14px 23px;font-size:12px;font-weight:800;cursor:pointer;transition:.22s}
 .btn:hover{background:var(--navy2);border-color:var(--navy2);transform:translateY(-2px)}
 .btn-gold{background:var(--champagne);border-color:var(--champagne);color:var(--navy)}
 .btn-gold:hover{background:#d5bd92;border-color:#d5bd92;color:var(--navy)}
 .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
 .btn-outline:hover{background:#fff;color:var(--navy)}
 .hero-caption{margin-top:30px;color:#d5dfe4;font-size:10px;letter-spacing:2.5px;font-weight:750}
-.hero-points{
-  display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;
-  color:#e2e9ed;font-size:11px;font-weight:650;
-}
+.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#e2e9ed;font-size:11px;font-weight:650}
 .hero-points span{display:flex;align-items:center;gap:7px}
-.hero-points i{
-  width:6px;height:6px;border-radius:50%;
-  display:inline-block;background:var(--champagne)
-}
-
+.hero-points i{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--champagne)}
 .trust-strip{background:#fff;border-bottom:1px solid var(--border)}
-.trust-inner{
-  width:min(1150px,90%);margin:auto;padding:27px 0;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
+.trust-inner{width:min(1150px,90%);margin:auto;padding:27px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .trust-item{text-align:center;color:var(--muted);font-size:11px}
 .trust-item strong{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
-
 section{padding:88px 0}
 .section-heading{text-align:center;max-width:700px;margin:0 auto 43px}
-.section-heading .eyebrow{letter-spacing:2.5px}
-.section-heading h2{
-  font-size:clamp(30px,4vw,43px);line-height:1.2;
-  color:var(--navy);margin:12px 0;font-weight:850;letter-spacing:-1.2px;
-}
+.section-heading h2{font-size:clamp(30px,4vw,43px);line-height:1.2;color:var(--navy);margin:12px 0;font-weight:850;letter-spacing:-1.2px}
 .section-heading p{color:var(--muted);font-size:13px;margin:0}
-.section-heading .heading-link{
-  display:inline-block;margin-top:16px;color:#987a4b;
-  font-size:11px;font-weight:850;letter-spacing:.5px;
-}
-
 .discovery-section{padding:35px 0;background:#fff;border-bottom:1px solid var(--border)}
-.discovery-inner{
-  width:min(1150px,90%);margin:auto;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;
-}
+.discovery-inner{width:min(1150px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .discovery-copy strong{display:block;color:var(--navy);font-size:15px}
 .discovery-copy span{display:block;color:var(--muted);font-size:11px}
 .discovery-links{display:flex;gap:9px;flex-wrap:wrap}
-.discovery-links a{
-  border:1px solid var(--border);border-radius:30px;
-  padding:9px 14px;color:var(--navy);font-size:10px;font-weight:800;
-  transition:.2s;background:#fff;
-}
+.discovery-links a{border:1px solid var(--border);border-radius:30px;padding:9px 14px;color:var(--navy);font-size:10px;font-weight:800;background:#fff}
 .discovery-links a:hover{border-color:var(--champagne);background:#faf8f2}
 
-/* CORRECTED COLLECTION LAYOUT */
-.categories{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-.category-card{
-  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
-  overflow:hidden;transition:.28s;box-shadow:0 5px 22px rgba(23,43,58,.035);
-}
+/* HOMEPAGE SEARCH */
+.home-search{background:#fff;padding:30px 0;border-bottom:1px solid var(--border)}
+.home-search-inner{width:min(850px,90%);margin:auto}
+.home-search h2{color:var(--navy);font-size:21px;text-align:center;margin:0 0 5px}
+.home-search p{text-align:center;color:var(--muted);font-size:12px;margin:0 0 17px}
+.home-search-form{display:flex;gap:9px}
+.home-search-form input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:9px;outline:none;background:#fbfaf7}
+.home-search-form input:focus{border-color:var(--champagne);box-shadow:0 0 0 3px rgba(197,170,120,.14)}
+.home-search-form button{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:13px 23px;font-weight:800;cursor:pointer}
+.search-hint{text-align:center;color:var(--muted);font-size:10px;margin-top:10px}
+.search-results{width:min(1050px,90%);margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.search-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff}
+.search-card img{width:100%;height:145px;object-fit:cover;display:block;background:#eee}
+.search-card-info{padding:13px}
+.search-card h3{font-size:14px;color:var(--navy);margin:0 0 4px}
+.search-card p{font-size:11px;color:var(--muted);text-align:left;margin:0 0 8px}
+.search-card a{font-size:10px;font-weight:850;color:#987a4b}
+.search-status{font-size:12px;color:var(--muted);text-align:center;padding:12px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.category-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.28s;box-shadow:0 5px 22px rgba(23,43,58,.035)}
 .category-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d8c6a4}
 .category-image{height:215px;overflow:hidden;background:#e9eef1}
 .category-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .category-card:hover .category-image img{transform:scale(1.055)}
 .category-info{padding:21px}
-.category-info h3{margin:0 0 8px;color:var(--navy);font-size:18px;letter-spacing:-.3px}
+.category-info h3{margin:0 0 8px;color:var(--navy);font-size:18px}
 .category-info p{font-size:12px;color:var(--muted);min-height:60px;margin:0 0 17px}
 .category-link{color:#987a4b;font-size:10px;font-weight:850;letter-spacing:.8px}
 .category-card a{display:block;height:100%}
-
+.featured-section{background:#f0efeb}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.featured-card{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.featured-card img{width:100%;height:190px;object-fit:cover;display:block;background:#e9eef1}
+.featured-info{padding:16px}
+.featured-info h3{margin:0 0 5px;color:var(--navy);font-size:15px}
+.featured-price{font-size:13px;color:#987a4b;font-weight:850;margin:5px 0}
+.featured-info p{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.featured-info a{font-size:10px;font-weight:850;color:var(--navy);text-decoration:underline}
 .showcase{background:#fff}
 .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .showcase-card{position:relative;overflow:hidden;border-radius:var(--radius);min-height:320px;background:#e9eef1}
 .showcase-card img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .55s}
 .showcase-card:hover img{transform:scale(1.06)}
-.showcase-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(13,31,44,.91),rgba(13,31,44,.02) 78%);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:25px;color:#fff;
-}
+.showcase-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,31,44,.91),rgba(13,31,44,.02) 78%);display:flex;flex-direction:column;justify-content:flex-end;padding:25px;color:#fff}
 .showcase-overlay h3{margin:0;font-size:21px}
 .showcase-overlay p{margin:5px 0 0;font-size:11px;color:#e1e8eb}
-.showcase-card:focus-visible{outline:3px solid var(--champagne);outline-offset:4px}
-
-.brand-statement{background:var(--bg);text-align:center}
-.statement-card{
-  width:min(850px,90%);margin:auto;background:#fff;border:1px solid var(--border);
-  border-radius:18px;padding:53px 32px;box-shadow:0 10px 35px rgba(23,43,58,.04);
-}
-.statement-card .eyebrow{color:#a58a5d}
+.brand-statement{text-align:center}
+.statement-card{width:min(850px,90%);margin:auto;background:#fff;border:1px solid var(--border);border-radius:18px;padding:53px 32px;box-shadow:0 10px 35px rgba(23,43,58,.04)}
 .statement-card h2{color:var(--navy);font-size:clamp(27px,4vw,39px);line-height:1.25;margin:14px 0}
 .statement-card p{color:var(--muted);max-width:650px;margin:0 auto;font-size:13px}
-
 .how-section{background:#f0efeb}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:27px 18px;text-align:center;transition:.2s}
-.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:27px 18px;text-align:center}
 .step-number{color:#b39460;font-size:25px;font-weight:850}
 .step h3{font-size:14px;color:var(--navy);margin:5px 0}
 .step p{font-size:11px;color:var(--muted);margin:0}
-
 .smart-assistant{background:#f5f2eb;padding:80px 0}
-.assistant-panel{
-  width:min(920px,90%);margin:auto;background:#fff;
-  border:1px solid var(--border);border-radius:19px;
-  padding:47px 32px;text-align:center;box-shadow:var(--shadow);
-}
-.assistant-panel h2{
-  color:var(--navy);font-size:clamp(27px,4vw,37px);
-  margin:13px 0;line-height:1.2;letter-spacing:-.8px
-}
+.assistant-panel{width:min(920px,90%);margin:auto;background:#fff;border:1px solid var(--border);border-radius:19px;padding:47px 32px;text-align:center;box-shadow:var(--shadow)}
+.assistant-panel h2{color:var(--navy);font-size:clamp(27px,4vw,37px);margin:13px 0;line-height:1.2}
 .assistant-intro{color:var(--muted);font-size:13px;margin:0 auto 26px;max-width:650px}
-.assistant-launch{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:10px;min-height:55px;padding:15px 30px;
-  background:var(--navy);border:1px solid var(--navy);
-  color:#fff;border-radius:9px;font-size:13px;font-weight:850;
-  transition:.22s;
-}
-.assistant-launch:hover{background:var(--navy2);transform:translateY(-2px)}
+.assistant-launch{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:55px;padding:15px 30px;background:var(--navy);border:1px solid var(--navy);color:#fff;border-radius:9px;font-size:13px;font-weight:850}
 .assistant-note{color:var(--muted);font-size:11px;margin:18px 0 0}
-
-.contact-section{
-  background:linear-gradient(120deg,#172b3a,#203d50);
-  text-align:center;padding:82px 5%
-}
+.contact-section{background:linear-gradient(120deg,#172b3a,#203d50);text-align:center;padding:82px 5%}
 .contact-section .eyebrow{color:var(--champagne-light)}
-.contact-section h2{font-size:clamp(30px,4vw,44px);color:#fff;margin:9px 0;letter-spacing:-1px}
+.contact-section h2{font-size:clamp(30px,4vw,44px);color:#fff;margin:9px 0}
 .contact-section p{max-width:590px;margin:13px auto 26px;color:#dce5e9;font-size:13px}
 .contact-section .btn{margin:5px}
 .contact-number{color:var(--champagne-light);font-size:12px;margin-top:14px}
-
 footer{background:#101f2b;color:#c9d3d9;padding:36px 5%}
-.footer-inner{
-  width:min(1200px,100%);margin:auto;display:flex;
-  justify-content:space-between;gap:20px;flex-wrap:wrap;
-}
+.footer-inner{width:min(1200px,100%);margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .footer-brand{font-size:16px;font-weight:850;color:#fff}
 .footer-brand small{display:block;font-size:9px;color:var(--champagne-light);letter-spacing:1.5px}
 .footer-links{display:flex;gap:17px;flex-wrap:wrap;font-size:11px}
 .footer-links a:hover{color:var(--champagne-light)}
-.footer-bottom{
-  width:min(1200px,100%);margin:24px auto 0;padding-top:16px;
-  border-top:1px solid #344550;font-size:10px;color:#9eabb3;
-  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-
-.wa-float{
-  position:fixed;right:17px;bottom:17px;z-index:200;
-  background:var(--green);color:#fff;padding:13px 18px;
-  border-radius:30px;font-weight:850;font-size:11px;
-  box-shadow:0 5px 20px rgba(16,43,36,.22);
-  transition:transform .2s,filter .2s;
-}
-.wa-float:hover{filter:brightness(1.1);transform:translateY(-2px)}
-
-#alamin-auth{
-  display:none;position:fixed;inset:0;z-index:9999;
-  background:rgba(8,20,29,.75);backdrop-filter:blur(7px);
-  align-items:center;justify-content:center;padding:18px;
-}
-#alamin-auth-box{
-  background:#fff;color:var(--navy);padding:29px;border-radius:17px;
-  width:100%;max-width:410px;position:relative;
-  box-shadow:0 25px 80px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto;
-}
+.footer-bottom{width:min(1200px,100%);margin:24px auto 0;padding-top:16px;border-top:1px solid #344550;font-size:10px;color:#9eabb3;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wa-float{position:fixed;right:17px;bottom:17px;z-index:200;background:var(--green);color:#fff;padding:13px 18px;border-radius:30px;font-weight:850;font-size:11px;box-shadow:0 5px 20px rgba(16,43,36,.22)}
+#alamin-auth{display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,20,29,.75);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+#alamin-auth-box{background:#fff;color:var(--navy);padding:29px;border-radius:17px;width:100%;max-width:410px;position:relative;box-shadow:0 25px 80px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
 .auth-brand{text-align:center;margin-bottom:20px}
 .auth-brand img{width:58px;height:58px;object-fit:contain}
 .auth-brand h2{font-size:20px;margin:7px 0 0}
 .auth-brand p{font-size:11px;color:var(--muted);margin:3px 0}
-#alamin-auth-box input{
-  width:100%;box-sizing:border-box;padding:13px;margin:7px 0;
-  border:1px solid var(--border);border-radius:9px;outline:none;
-}
-#alamin-auth-box input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #49677918}
-#alamin-auth-box button{
-  width:100%;padding:13px;margin-top:9px;border:0;
-  border-radius:9px;background:var(--navy);color:#fff;
-  font-weight:800;cursor:pointer;
-}
-#alamin-auth-box button:hover{filter:brightness(1.12)}
+#alamin-auth-box input{width:100%;padding:13px;margin:7px 0;border:1px solid var(--border);border-radius:9px;outline:none}
+#alamin-auth-box button{width:100%;padding:13px;margin-top:9px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}
 #alamin-auth-box .google{background:#f1ece2;color:var(--navy)}
 #alamin-auth-box .close{background:#edf0f1;color:var(--navy)}
 #alamin-auth-message{font-size:12px;margin-top:12px;color:var(--blue);text-align:center}
 a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3px}
 .app-bottom-nav{display:none}
-
-@media(max-width:1050px){
-  .main-nav{gap:11px;font-size:10px}
-  .header-inner{gap:12px}
-  .header-account,.header-account-link,.install-button{padding:9px 10px}
-}
-@media(max-width:950px){
-  .main-nav{gap:12px;font-size:11px}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:1050px){.main-nav{gap:11px;font-size:10px}.header-inner{gap:12px}}
+@media(max-width:950px){.main-nav{gap:12px;font-size:11px}.categories{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg)}
-  html{scroll-padding-top:85px}
-  .topbar{justify-content:center;text-align:center;padding:7px 10px;font-size:10px}
-  .header-inner{min-height:65px;flex-wrap:wrap;padding:9px 0;gap:10px}
-  .brand img{width:40px;height:40px}
-  .brand-text{font-size:13px}
-  .brand-text small{font-size:8px;letter-spacing:1.5px}
-  .menu-toggle{display:block;padding:9px 12px}
-  .header-actions{margin-left:auto;gap:5px}
-  .header-account,.header-account-link,.install-button{padding:9px 9px;font-size:9px}
-  .main-nav{display:none;width:100%;padding:8px 0 12px;flex-direction:column;align-items:stretch;gap:0}
-  .main-nav.open{display:flex}
-  .main-nav a{padding:11px 5px;border-top:1px solid var(--border);font-size:13px}
-  .hero{min-height:510px;border-radius:0 0 19px 19px;background-position:58% center}
-  .hero-inner{padding:54px 0}
-  .hero h1{font-size:41px;line-height:1.1;letter-spacing:-1.5px}
-  .hero p{font-size:13px;line-height:1.8}
-  .hero-buttons{gap:9px;margin-top:24px}
-  .hero-buttons .btn{width:100%;min-height:49px}
-  .hero-caption{font-size:9px;margin-top:20px}
-  .hero-points{gap:10px 17px;margin-top:21px;font-size:10px}
-  .trust-inner{padding:19px 0;gap:17px 8px;grid-template-columns:repeat(2,1fr)}
-  .trust-item{font-size:10px}
-  .trust-item strong{font-size:12px}
-  .discovery-section{padding:23px 0}
-  .discovery-inner{align-items:flex-start;gap:13px}
-  .discovery-copy strong{font-size:13px}
-  .discovery-copy span{font-size:10px}
-  .discovery-links{gap:7px}
-  .discovery-links a{padding:8px 11px;font-size:9px}
-  section{padding:49px 0}
-  .section-heading{margin-bottom:27px}
-  .section-heading h2{font-size:28px}
-  .section-heading p{font-size:12px}
-  .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .category-card{border-radius:12px}
-  .category-image{height:140px}
-  .category-info{padding:13px}
-  .category-info h3{font-size:15px}
-  .category-info p{font-size:10px;min-height:65px;margin-bottom:11px}
-  .category-link{font-size:9px}
-  .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-  .showcase-card{min-height:195px;border-radius:12px}
-  .showcase-overlay{padding:14px}
-  .showcase-overlay h3{font-size:14px}
-  .showcase-overlay p{font-size:9px}
-  .statement-card{padding:33px 19px;border-radius:14px}
-  .statement-card h2{font-size:26px}
-  .statement-card p{font-size:12px}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .step{padding:18px 11px}
-  .step-number{font-size:21px}
-  .step h3{font-size:13px}
-  .step p{font-size:10px}
-  .smart-assistant{padding:48px 0}
-  .assistant-panel{width:92%;padding:31px 18px;border-radius:15px}
-  .assistant-panel h2{font-size:25px}
-  .assistant-intro{font-size:12px}
-  .assistant-launch{width:100%;min-height:52px}
-  .contact-section{padding:51px 18px}
-  .contact-section h2{font-size:29px}
-  .contact-section p{font-size:12px}
-  footer{padding:27px 18px 19px}
-  .footer-inner{flex-direction:column;gap:16px}
-  .footer-links{gap:13px}
-  .footer-bottom{font-size:9px}
-  .wa-float{right:12px;bottom:calc(84px + env(safe-area-inset-bottom));padding:11px 14px;font-size:10px}
-  .app-bottom-nav{
-    position:fixed;left:0;right:0;bottom:0;z-index:3000;
-    height:calc(65px + env(safe-area-inset-bottom));
-    padding:5px 5px env(safe-area-inset-bottom);
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-    align-items:center;background:rgba(255,255,255,.97);
-    backdrop-filter:blur(16px);border-top:1px solid var(--border);
-    box-shadow:0 -5px 22px rgba(23,43,58,.07);
-  }
-  .app-bottom-nav a{
-    min-width:0;height:100%;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:3px;color:#77858e;
-    font-size:9px;font-weight:800;letter-spacing:.1px;transition:color .2s;
-  }
-  .app-bottom-nav a .nav-icon{font-size:20px;line-height:1.2;font-weight:500}
-  .app-bottom-nav a.active{color:var(--navy)}
-  .app-bottom-nav a.active .nav-icon{color:var(--champagne)}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html{scroll-padding-top:85px}
+.topbar{justify-content:center;text-align:center;padding:7px 10px;font-size:10px}
+.header-inner{min-height:65px;flex-wrap:wrap;padding:9px 0;gap:10px}
+.brand img{width:40px;height:40px}.brand-text{font-size:13px}.brand-text small{font-size:8px;letter-spacing:1.5px}
+.menu-toggle{display:block;padding:9px 12px}
+.header-actions{margin-left:auto;gap:5px}
+.header-account,.header-account-link,.install-button{padding:9px;font-size:9px}
+.main-nav{display:none;width:100%;padding:8px 0 12px;flex-direction:column;align-items:stretch;gap:0}
+.main-nav.open{display:flex}
+.main-nav a{padding:11px 5px;border-top:1px solid var(--border);font-size:13px}
+.hero{min-height:510px;border-radius:0 0 19px 19px;background-position:58% center}
+.hero-inner{padding:54px 0}
+.hero h1{font-size:41px;line-height:1.1;letter-spacing:-1.5px}
+.hero p{font-size:13px;line-height:1.8}
+.hero-buttons{gap:9px;margin-top:24px}
+.hero-buttons .btn{width:100%;min-height:49px}
+.hero-caption{font-size:9px;margin-top:20px}
+.hero-points{gap:10px 17px;margin-top:21px;font-size:10px}
+.trust-inner{padding:19px 0;gap:17px 8px;grid-template-columns:repeat(2,1fr)}
+.trust-item{font-size:10px}.trust-item strong{font-size:12px}
+.discovery-section{padding:23px 0}
+.discovery-inner{align-items:flex-start;gap:13px}
+.discovery-copy strong{font-size:13px}.discovery-copy span{font-size:10px}
+.discovery-links{gap:7px}.discovery-links a{padding:8px 11px;font-size:9px}
+.home-search{padding:25px 0}
+.home-search-form{flex-direction:column}
+.home-search-form button{min-height:47px}
+.search-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.search-card img{height:115px}.search-card-info{padding:10px}
+section{padding:49px 0}
+.section-heading{margin-bottom:27px}
+.section-heading h2{font-size:28px}.section-heading p{font-size:12px}
+.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.category-card{border-radius:12px}
+.category-image{height:140px}
+.category-info{padding:13px}
+.category-info h3{font-size:15px}
+.category-info p{font-size:10px;min-height:65px;margin-bottom:11px}
+.category-link{font-size:9px}
+.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.featured-card img{height:125px}.featured-info{padding:11px}
+.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.showcase-card{min-height:195px;border-radius:12px}
+.showcase-overlay{padding:14px}
+.showcase-overlay h3{font-size:14px}.showcase-overlay p{font-size:9px}
+.statement-card{padding:33px 19px;border-radius:14px}
+.statement-card h2{font-size:26px}.statement-card p{font-size:12px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.step{padding:18px 11px}.step-number{font-size:21px}
+.step h3{font-size:13px}.step p{font-size:10px}
+.smart-assistant{padding:48px 0}
+.assistant-panel{width:92%;padding:31px 18px;border-radius:15px}
+.assistant-panel h2{font-size:25px}
+.assistant-intro{font-size:12px}
+.assistant-launch{width:100%;min-height:52px}
+.contact-section{padding:51px 18px}
+.contact-section h2{font-size:29px}.contact-section p{font-size:12px}
+footer{padding:27px 18px 19px}
+.footer-inner{flex-direction:column;gap:16px}
+.footer-links{gap:13px}.footer-bottom{font-size:9px}
+.wa-float{right:12px;bottom:calc(84px + env(safe-area-inset-bottom));padding:11px 14px;font-size:10px}
+.app-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:3000;height:calc(65px + env(safe-area-inset-bottom));padding:5px 5px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:1px solid var(--border);box-shadow:0 -5px 22px rgba(23,43,58,.07)}
+.app-bottom-nav a{min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#77858e;font-size:9px;font-weight:800}
+.app-bottom-nav a .nav-icon{font-size:20px;line-height:1.2}
+.app-bottom-nav a.active{color:var(--navy)}
+.app-bottom-nav a.active .nav-icon{color:var(--champagne)}
 }
 @media(max-width:380px){
-  .header-account-link{display:none}
-  .brand-text{font-size:12px}
-  .hero h1{font-size:36px}
-  .categories{gap:8px}
-  .category-image{height:120px}
-  .category-info{padding:10px}
-  .category-info h3{font-size:14px}
-  .category-info p{font-size:10px}
-  .app-bottom-nav a{font-size:8px}
-  .app-bottom-nav a .nav-icon{font-size:18px}
+.header-account-link{display:none}.brand-text{font-size:12px}
+.hero h1{font-size:36px}
+.categories{gap:8px}.category-image{height:120px}
+.category-info{padding:10px}.category-info h3{font-size:14px}
+.category-info p{font-size:10px}
+.app-bottom-nav a{font-size:8px}.app-bottom-nav a .nav-icon{font-size:18px}
 }
 @media(min-width:761px){.app-bottom-nav{display:none}}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 
 <body>
 <div class="topbar">
-  <span>WELCOME TO <strong>AL-AMIN LUXE GROUP</strong></span>
-  <span>WhatsApp: <strong>+234 916 660 6745</strong></span>
+<span>WELCOME TO <strong>AL-AMIN LUXE GROUP</strong></span>
+<span>WhatsApp: <strong>+234 916 660 6745</strong></span>
 </div>
 
 <header>
-  <div class="header-inner">
-    <a class="brand" href="#home" aria-label="AL-AMIN LUXE GROUP home">
-      <img src="/logo.png" alt="AL-AMIN logo" onerror="this.style.display='none'">
-      <span class="brand-text">AL-AMIN LUXE GROUP<small>EXCELLENCE · ELEGANCE</small></span>
-    </a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
-    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="cars.html">Cars</a>
-      <a href="phones.html">Phones</a>
-      <a href="fashion.html">Fashion</a>
-      <a href="real-estate.html">Real Estate</a>
-      <a href="luxury.html">Luxury</a>
-      <a href="blog.html">Journal</a>
-      <a href="#categories">Collections</a>
-      <a href="assistant.html">AI Assistant</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <a class="header-account-link" href="account.html">My Account</a>
-      <button class="install-button" id="install-app-btn" type="button">Install App</button>
-      <button class="header-account" id="alamin-account-btn" type="button">Login</button>
-    </div>
-  </div>
+<div class="header-inner">
+<a class="brand" href="#home" aria-label="AL-AMIN LUXE GROUP home">
+<img src="/logo.png" alt="AL-AMIN logo" onerror="this.style.display='none'">
+<span class="brand-text">AL-AMIN LUXE GROUP<small>EXCELLENCE · ELEGANCE</small></span>
+</a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
+<nav class="main-nav" id="main-nav" aria-label="Main navigation">
+<a href="#home">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a>
+<a href="fashion.html">Fashion</a><a href="real-estate.html">Real Estate</a>
+<a href="luxury.html">Luxury</a><a href="blog.html">Journal</a>
+<a href="#categories">Collections</a><a href="assistant.html">AI Assistant</a><a href="#contact">Contact</a>
+</nav>
+<div class="header-actions">
+<a class="header-account-link" href="account.html">My Account</a>
+<button class="install-button" id="install-app-btn" type="button">Install App</button>
+<button class="header-account" id="alamin-account-btn" type="button">Login</button>
+</div>
+</div>
 </header>
 
 <div class="install-message" id="install-message" role="status" aria-live="polite">
-  <span id="install-message-text"></span>
-  <button type="button" id="install-message-close">Dismiss</button>
+<span id="install-message-text"></span>
+<button type="button" id="install-message-close">Dismiss</button>
 </div>
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow">WHERE EXCELLENCE MEETS ELEGANCE</div>
-      <h1>Discover More.<br>Choose <span>Excellence.</span></h1>
-      <p>Explore modern fashion, automobiles, smartphones, real estate and carefully selected luxury accessories. Find what interests you and connect directly with AL-AMIN LUXE GROUP.</p>
-      <div class="hero-buttons">
-        <a class="btn btn-gold" href="#categories">Explore Collections</a>
-        <a class="btn btn-outline" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Speak With Us</a>
-      </div>
-      <div class="hero-points">
-        <span><i></i> Fashion & Style</span>
-        <span><i></i> Phones & Technology</span>
-        <span><i></i> Cars & Property</span>
-      </div>
-      <div class="hero-caption">QUALITY · TRUST · EXCELLENCE</div>
-    </div>
-  </div>
+<div class="hero-inner"><div class="hero-copy">
+<div class="eyebrow">WHERE EXCELLENCE MEETS ELEGANCE</div>
+<h1>Discover More.<br>Choose <span>Excellence.</span></h1>
+<p>Explore modern fashion, automobiles, smartphones, real estate and carefully selected luxury accessories. Find what interests you and connect directly with AL-AMIN LUXE GROUP.</p>
+<div class="hero-buttons">
+<a class="btn btn-gold" href="#categories">Explore Collections</a>
+<a class="btn btn-outline" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Speak With Us</a>
+</div>
+<div class="hero-points">
+<span><i></i> Fashion & Style</span><span><i></i> Phones & Technology</span><span><i></i> Cars & Property</span>
+</div>
+<div class="hero-caption">QUALITY · TRUST · EXCELLENCE</div>
+</div></div>
 </section>
 
-<div class="trust-strip">
-  <div class="trust-inner">
-    <div class="trust-item"><strong>Quality Choices</strong>Explore our collections</div>
-    <div class="trust-item"><strong>Direct Enquiries</strong>Speak with our team</div>
-    <div class="trust-item"><strong>Customer Focus</strong>Service that matters</div>
-    <div class="trust-item"><strong>One Destination</strong>Multiple categories</div>
-  </div>
+<div class="trust-strip"><div class="trust-inner">
+<div class="trust-item"><strong>Quality Choices</strong>Explore our collections</div>
+<div class="trust-item"><strong>Direct Enquiries</strong>Speak with our team</div>
+<div class="trust-item"><strong>Customer Focus</strong>Service that matters</div>
+<div class="trust-item"><strong>One Destination</strong>Multiple categories</div>
+</div></div>
+
+<div class="discovery-section"><div class="discovery-inner">
+<div class="discovery-copy"><strong>What are you looking for?</strong><span>Go straight to the collection that interests you.</span></div>
+<div class="discovery-links">
+<a href="cars.html">Cars</a><a href="phones.html">Smartphones</a><a href="fashion.html">Fashion</a><a href="real-estate.html">Properties</a><a href="luxury.html">Luxury</a>
+</div>
+</div></div>
+
+<!-- NEW: SEARCH ALL AVAILABLE LISTINGS -->
+<div class="home-search">
+<div class="home-search-inner">
+<h2>Find What You Need</h2>
+<p>Search across cars, phones, fashion, property and luxury listings.</p>
+<form class="home-search-form" id="alg-home-search">
+<input id="alg-search-input" type="search" placeholder="Search products, cars, phones, properties..." aria-label="Search all listings">
+<button type="submit">Search Listings</button>
+</form>
+<div class="search-hint">Enter a product name, category or keyword.</div>
+</div>
+<div id="alg-search-results" class="search-results" aria-live="polite"></div>
 </div>
 
-<div class="discovery-section">
-  <div class="discovery-inner">
-    <div class="discovery-copy">
-      <strong>What are you looking for?</strong>
-      <span>Go straight to the collection that interests you.</span>
-    </div>
-    <div class="discovery-links">
-      <a href="cars.html">Cars</a>
-      <a href="phones.html">Smartphones</a>
-      <a href="fashion.html">Fashion</a>
-      <a href="real-estate.html">Properties</a>
-      <a href="luxury.html">Luxury</a>
-    </div>
-  </div>
+<section id="categories"><div class="container">
+<div class="section-heading">
+<div class="eyebrow">EXPLORE OUR WORLD</div>
+<h2>Discover Our Collections</h2>
+<p>Explore our five business categories and find what you are looking for.</p>
 </div>
+<div class="categories">
+<article class="category-card"><a href="cars.html">
+<div class="category-image"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Luxury vehicle" loading="lazy"></div>
+<div class="category-info"><h3>Automobiles</h3><p>Discover available vehicles and enquire about your preferred model.</p><span class="category-link">EXPLORE CARS →</span></div>
+</a></article>
+<article class="category-card"><a href="phones.html">
+<div class="category-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Smartphone" loading="lazy"></div>
+<div class="category-info"><h3>Smartphones</h3><p>Explore new and fairly used smartphones from different brands.</p><span class="category-link">EXPLORE PHONES →</span></div>
+</a></article>
+<article class="category-card"><a href="fashion.html">
+<div class="category-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Modern fashion clothing collection" loading="lazy"></div>
+<div class="category-info"><h3>Fashion & Clothing</h3><p>Discover stylish T-shirts, jackets, shirts, trousers, jeans, sneakers and everyday fashion.</p><span class="category-link">EXPLORE FASHION →</span></div>
+</a></article>
+<article class="category-card"><a href="real-estate.html">
+<div class="category-image"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56c0a?auto=format&fit=crop&w=900&q=85" alt="Modern property" loading="lazy"></div>
+<div class="category-info"><h3>Real Estate</h3><p>Explore houses and land available for sale or rent.</p><span class="category-link">EXPLORE PROPERTY →</span></div>
+</a></article>
+<article class="category-card"><a href="luxury.html">
+<div class="category-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Elegant luxury wristwatch" loading="lazy"></div>
+<div class="category-info"><h3>Luxury & Accessories</h3><p>Discover elegant accessories and selected lifestyle products.</p><span class="category-link">EXPLORE LUXURY →</span></div>
+</a></article>
+</div>
+</div></section>
 
-<section id="categories">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">EXPLORE OUR WORLD</div>
-      <h2>Discover Our Collections</h2>
-      <p>Explore our five business categories and find what you are looking for.</p>
-    </div>
-    <div class="categories">
-      <article class="category-card">
-        <a href="cars.html">
-          <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Luxury vehicle" loading="lazy">
-          </div>
-          <div class="category-info">
-            <h3>Automobiles</h3>
-            <p>Discover available vehicles and enquire about your preferred model.</p>
-            <span class="category-link">EXPLORE CARS →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="category-card">
-        <a href="phones.html">
-          <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Smartphone" loading="lazy">
-          </div>
-          <div class="category-info">
-            <h3>Smartphones</h3>
-            <p>Explore new and fairly used smartphones from different brands.</p>
-            <span class="category-link">EXPLORE PHONES →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="category-card">
-        <a href="fashion.html">
-          <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Modern fashion clothing collection" loading="lazy">
-          </div>
-          <div class="category-info">
-            <h3>Fashion & Clothing</h3>
-            <p>Discover stylish T-shirts, jackets, shirts, trousers, jeans, sneakers and everyday fashion.</p>
-            <span class="category-link">EXPLORE FASHION →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="category-card">
-        <a href="real-estate.html">
-          <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56c0a?auto=format&fit=crop&w=900&q=85" alt="Modern property" loading="lazy">
-          </div>
-          <div class="category-info">
-            <h3>Real Estate</h3>
-            <p>Explore houses and land available for sale or rent.</p>
-            <span class="category-link">EXPLORE PROPERTY →</span>
-          </div>
-        </a>
-      </article>
-
-      <article class="category-card">
-        <a href="luxury.html">
-          <div class="category-image">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Elegant luxury wristwatch" loading="lazy">
-          </div>
-          <div class="category-info">
-            <h3>Luxury & Accessories</h3>
-            <p>Discover elegant accessories and selected lifestyle products.</p>
-            <span class="category-link">EXPLORE LUXURY →</span>
-          </div>
-        </a>
-      </article>
-    </div>
-  </div>
+<!-- NEW: FEATURED AVAILABLE LISTINGS -->
+<section class="featured-section" id="featured">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">AVAILABLE NOW</div>
+<h2>Featured Collections</h2>
+<p>A selection of recently added listings from AL-AMIN LUXE GROUP.</p>
+</div>
+<div id="alg-featured-products" class="featured-grid">
+<div class="search-status">Loading available listings...</div>
+</div>
+</div>
 </section>
 
-<section class="smart-assistant">
-  <div class="assistant-panel">
-    <div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
-    <h2>A Smarter Way to Explore.</h2>
-    <p class="assistant-intro">
-      Ask about fashion, cars, smartphones, properties, luxury products,
-      prices and available collections. Your AI assistant is ready to help.
-    </p>
-    <a class="assistant-launch" href="assistant.html">
-      <span aria-hidden="true">✦</span>
-      Open AI Assistant
-    </a>
-    <p class="assistant-note">
-      Discover products, get recommendations and ask questions in one place.
-    </p>
-  </div>
-</section>
+<section class="smart-assistant"><div class="assistant-panel">
+<div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
+<h2>A Smarter Way to Explore.</h2>
+<p class="assistant-intro">Ask about fashion, cars, smartphones, properties, luxury products, prices and available collections. Your AI assistant is ready to help.</p>
+<a class="assistant-launch" href="assistant.html"><span aria-hidden="true">✦</span> Open AI Assistant</a>
+<p class="assistant-note">Discover products, get recommendations and ask questions in one place.</p>
+</div></section>
 
-<section class="showcase">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">THE AL-AMIN EXPERIENCE</div>
-      <h2>Explore a Lifestyle of Possibilities</h2>
-      <p>A growing destination for products, property and lifestyle services.</p>
-    </div>
-    <div class="showcase-grid">
-      <a class="showcase-card" href="fashion.html">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Modern fashion and clothing" loading="lazy">
-        <div class="showcase-overlay">
-          <h3>Fashion & Style</h3>
-          <p>Discover modern clothing and accessories.</p>
-        </div>
-      </a>
+<section class="showcase"><div class="container">
+<div class="section-heading">
+<div class="eyebrow">THE AL-AMIN EXPERIENCE</div>
+<h2>Explore a Lifestyle of Possibilities</h2>
+<p>A growing destination for products, property and lifestyle services.</p>
+</div>
+<div class="showcase-grid">
+<a class="showcase-card" href="fashion.html"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Modern fashion and clothing" loading="lazy"><div class="showcase-overlay"><h3>Fashion & Style</h3><p>Discover modern clothing and accessories.</p></div></a>
+<a class="showcase-card" href="cars.html"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Premium automobile" loading="lazy"><div class="showcase-overlay"><h3>Automotive Lifestyle</h3><p>Find your next vehicle.</p></div></a>
+<a class="showcase-card" href="real-estate.html"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Beautiful residential interior" loading="lazy"><div class="showcase-overlay"><h3>Property & Living</h3><p>Explore property opportunities.</p></div></a>
+</div>
+</div></section>
 
-      <a class="showcase-card" href="cars.html">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Premium automobile" loading="lazy">
-        <div class="showcase-overlay"><h3>Automotive Lifestyle</h3><p>Find your next vehicle.</p></div>
-      </a>
+<section class="brand-statement"><div class="statement-card">
+<div class="eyebrow">OUR PROMISE</div>
+<h2>Where Excellence Meets Elegance.</h2>
+<p>At AL-AMIN LUXE GROUP, our vision is to bring different lifestyle opportunities together in one destination. From fashion and smartphones to automobiles, real estate and luxury accessories, we are building a convenient place to discover, enquire and connect.</p>
+</div></section>
 
-      <a class="showcase-card" href="real-estate.html">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Beautiful residential interior" loading="lazy">
-        <div class="showcase-overlay"><h3>Property & Living</h3><p>Explore property opportunities.</p></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="brand-statement">
-  <div class="statement-card">
-    <div class="eyebrow">OUR PROMISE</div>
-    <h2>Where Excellence Meets Elegance.</h2>
-    <p>At AL-AMIN LUXE GROUP, our vision is to bring different lifestyle opportunities together in one destination. From fashion and smartphones to automobiles, real estate and luxury accessories, we are building a convenient place to discover, enquire and connect.</p>
-  </div>
-</section>
-
-<section class="how-section">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">SIMPLE. DIRECT. CONVENIENT.</div>
-      <h2>Your Journey Starts Here</h2>
-      <p>Four simple steps to get started with us.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-number">01</div><h3>Discover</h3><p>Explore our different collections.</p></div>
-      <div class="step"><div class="step-number">02</div><h3>Choose</h3><p>Find a product or property you like.</p></div>
-      <div class="step"><div class="step-number">03</div><h3>Enquire</h3><p>Ask us about availability and details.</p></div>
-      <div class="step"><div class="step-number">04</div><h3>Connect</h3><p>Continue directly with our team.</p></div>
-    </div>
-  </div>
-</section>
+<section class="how-section"><div class="container">
+<div class="section-heading"><div class="eyebrow">SIMPLE. DIRECT. CONVENIENT.</div><h2>Your Journey Starts Here</h2><p>Four simple steps to get started with us.</p></div>
+<div class="steps">
+<div class="step"><div class="step-number">01</div><h3>Discover</h3><p>Explore our different collections.</p></div>
+<div class="step"><div class="step-number">02</div><h3>Choose</h3><p>Find a product or property you like.</p></div>
+<div class="step"><div class="step-number">03</div><h3>Enquire</h3><p>Ask us about availability and details.</p></div>
+<div class="step"><div class="step-number">04</div><h3>Connect</h3><p>Continue directly with our team.</p></div>
+</div>
+</div></section>
 
 <section class="contact-section" id="contact">
-  <div class="eyebrow">WE ARE READY TO HELP</div>
-  <h2>Let's Find What You Need.</h2>
-  <p>Tell us what you are looking for. Our team is ready to receive your enquiry.</p>
-  <a class="btn btn-gold" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat With Us on WhatsApp</a>
-  <div class="contact-number">WhatsApp Business: +234 916 660 6745</div>
+<div class="eyebrow">WE ARE READY TO HELP</div>
+<h2>Let's Find What You Need.</h2>
+<p>Tell us what you are looking for. Our team is ready to receive your enquiry.</p>
+<a class="btn btn-gold" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat With Us on WhatsApp</a>
+<div class="contact-number">WhatsApp Business: +234 916 660 6745</div>
 </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">AL-AMIN LUXE GROUP<small>WHERE EXCELLENCE MEETS ELEGANCE</small></div>
-    <div class="footer-links">
-      <a href="cars.html">Cars</a>
-      <a href="phones.html">Phones</a>
-      <a href="fashion.html">Fashion</a>
-      <a href="real-estate.html">Real Estate</a>
-      <a href="luxury.html">Luxury</a>
-      <a href="blog.html">Journal</a>
-      <a href="assistant.html">AI Assistant</a>
-      <a href="account.html">My Account</a>
-      <a href="#categories">Collections</a>
-      <a href="#contact">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</span>
-    <span>Built with excellence.</span>
-  </div>
+<footer><div class="footer-inner">
+<div class="footer-brand">AL-AMIN LUXE GROUP<small>WHERE EXCELLENCE MEETS ELEGANCE</small></div>
+<div class="footer-links">
+<a href="cars.html">Cars</a><a href="phones.html">Phones</a><a href="fashion.html">Fashion</a><a href="real-estate.html">Real Estate</a><a href="luxury.html">Luxury</a><a href="blog.html">Journal</a><a href="assistant.html">AI Assistant</a><a href="account.html">My Account</a><a href="#categories">Collections</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</span>
+<span>Built with excellence.</span>
+</div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP">WhatsApp Us</a>
 
 <nav class="app-bottom-nav" aria-label="App navigation">
-  <a href="/" class="active" aria-label="Home">
-    <span class="nav-icon">⌂</span><span>Home</span>
-  </a>
-  <a href="/#categories" aria-label="Collections">
-    <span class="nav-icon">▦</span><span>Explore</span>
-  </a>
-  <a href="/fashion.html" aria-label="Fashion">
-    <span class="nav-icon">♧</span><span>Fashion</span>
-  </a>
-  <a href="/blog.html" aria-label="Journal">
-    <span class="nav-icon">✎</span><span>Journal</span>
-  </a>
-  <a href="/assistant.html" aria-label="AI Assistant">
-    <span class="nav-icon">✦</span><span>AI</span>
-  </a>
-  <a href="https://wa.me/2349166606745" aria-label="WhatsApp">
-    <span class="nav-icon">◉</span><span>Enquiry</span>
-  </a>
-  <a href="/account.html" aria-label="Account">
-    <span class="nav-icon">♙</span><span>Account</span>
-  </a>
+<a href="/" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="/#categories" aria-label="Collections"><span class="nav-icon">▦</span><span>Explore</span></a>
+<a href="/fashion.html" aria-label="Fashion"><span class="nav-icon">♧</span><span>Fashion</span></a>
+<a href="/blog.html" aria-label="Journal"><span class="nav-icon">✎</span><span>Journal</span></a>
+<a href="/assistant.html" aria-label="AI Assistant"><span class="nav-icon">✦</span><span>AI</span></a>
+<a href="https://wa.me/2349166606745" aria-label="WhatsApp"><span class="nav-icon">◉</span><span>Enquiry</span></a>
+<a href="/account.html" aria-label="Account"><span class="nav-icon">♙</span><span>Account</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -729,346 +454,393 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const menuToggle = document.getElementById("menu-toggle");
-const mainNav = document.getElementById("main-nav");
+const menuToggle=document.getElementById("menu-toggle");
+const mainNav=document.getElementById("main-nav");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(isOpen));
-  menuToggle.setAttribute("aria-label",isOpen ? "Close navigation" : "Open navigation");
-  menuToggle.textContent = isOpen ? "✕" : "☰";
+menuToggle.addEventListener("click",()=>{
+const isOpen=mainNav.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(isOpen));
+menuToggle.setAttribute("aria-label",isOpen?"Close navigation":"Open navigation");
+menuToggle.textContent=isOpen?"✕":"☰";
 });
 
-mainNav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click",() => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded","false");
-    menuToggle.setAttribute("aria-label","Open navigation");
-    menuToggle.textContent = "☰";
-  });
+mainNav.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+mainNav.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.setAttribute("aria-label","Open navigation");
+menuToggle.textContent="☰";
+});
 });
 
 /* PWA INSTALLATION */
-let deferredInstallPrompt = null;
-const installButton = document.getElementById("install-app-btn");
-const installMessage = document.getElementById("install-message");
-const installMessageText = document.getElementById("install-message-text");
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("install-app-btn");
+const installMessage=document.getElementById("install-message");
+const installMessageText=document.getElementById("install-message-text");
 
-function showInstallMessage(message) {
-  installMessageText.textContent = message;
-  installMessage.classList.add("show");
+function showInstallMessage(message){
+installMessageText.textContent=message;
+installMessage.classList.add("show");
 }
+document.getElementById("install-message-close").addEventListener("click",()=>installMessage.classList.remove("show"));
 
-document.getElementById("install-message-close").addEventListener("click",() => {
-  installMessage.classList.remove("show");
-});
-
-function isAppInstalled() {
-  return window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+function isAppInstalled(){
+return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 }
-
-function updateInstallButton() {
-  if (isAppInstalled()) {
-    installButton.textContent = "App Installed";
-    installButton.disabled = true;
-    installButton.hidden = false;
-  }
+function updateInstallButton(){
+if(isAppInstalled()){
+installButton.textContent="App Installed";
+installButton.disabled=true;
 }
-
-window.addEventListener("beforeinstallprompt",event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  installButton.hidden = false;
-  installButton.disabled = false;
-  installButton.textContent = "Install App";
+}
+window.addEventListener("beforeinstallprompt",event=>{
+event.preventDefault();
+deferredInstallPrompt=event;
+installButton.hidden=false;
+installButton.disabled=false;
+installButton.textContent="Install App";
 });
-
-installButton.addEventListener("click",async () => {
-  if (isAppInstalled()) {
-    showInstallMessage("AL-AMIN LUXE GROUP is already installed on this device.");
-    return;
-  }
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    showInstallMessage(choice && choice.outcome === "accepted"
-      ? "Installation accepted. Your app is being added to your device."
-      : "Installation was cancelled. You can install the app later.");
-    installButton.textContent = "Install App";
-    return;
-  }
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  showInstallMessage(isIOS
-    ? "On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen."
-    : "If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS.");
+installButton.addEventListener("click",async()=>{
+if(isAppInstalled()){
+showInstallMessage("AL-AMIN LUXE GROUP is already installed on this device.");
+return;
+}
+if(deferredInstallPrompt){
+deferredInstallPrompt.prompt();
+const choice=await deferredInstallPrompt.userChoice;
+deferredInstallPrompt=null;
+showInstallMessage(choice&&choice.outcome==="accepted"?"Installation accepted. Your app is being added to your device.":"Installation was cancelled. You can install the app later.");
+return;
+}
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+showInstallMessage(isIOS?"On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen.":"If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS.");
 });
-
-window.addEventListener("appinstalled",() => {
-  deferredInstallPrompt = null;
-  installButton.textContent = "App Installed";
-  installButton.disabled = true;
-  showInstallMessage("AL-AMIN LUXE GROUP has been installed successfully.");
+window.addEventListener("appinstalled",()=>{
+deferredInstallPrompt=null;
+installButton.textContent="App Installed";
+installButton.disabled=true;
+showInstallMessage("AL-AMIN LUXE GROUP has been installed successfully.");
 });
-
 updateInstallButton();
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load",() => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .catch(error => console.error("Service worker registration failed:",error));
-  });
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("/service-worker.js").catch(error=>console.error("Service worker registration failed:",error));
+});
 }
+
+/* HOMEPAGE SEARCH AND FEATURED LISTINGS */
+(function(){
+const resultsBox=document.getElementById("alg-search-results");
+const featuredBox=document.getElementById("alg-featured-products");
+const searchForm=document.getElementById("alg-home-search");
+const searchInput=document.getElementById("alg-search-input");
+
+const categoryPages={
+car:"cars.html",
+cars:"cars.html",
+phone:"phones.html",
+phones:"phones.html",
+fashion:"fashion.html",
+property:"real-estate.html",
+real_estate:"real-estate.html",
+luxury:"luxury.html"
+};
+
+function pageForCategory(category){
+const key=String(category||"").toLowerCase().replace(/[\s-]+/g,"_");
+return categoryPages[key]||"luxury.html";
+}
+
+function safeText(value){
+return String(value??"");
+}
+
+function getImage(item){
+const images=item.image_urls;
+if(Array.isArray(images)&&images.length&&typeof images[0]==="string")return images[0];
+return "https://placehold.co/700x450/f0efeb/172b3a?text=AL-AMIN+LUXE+GROUP";
+}
+
+function formatPrice(value){
+if(value===null||value===undefined||value==="")return "Contact for price";
+const raw=String(value).trim();
+if(/[₦$€£]/.test(raw))return raw;
+const numeric=Number(raw.replace(/[,\s]/g,""));
+if(Number.isFinite(numeric))return "₦"+numeric.toLocaleString("en-NG");
+return raw;
+}
+
+function makeCard(item,featured=false){
+const article=document.createElement("article");
+article.className=featured?"featured-card":"search-card";
+
+const image=document.createElement("img");
+image.src=getImage(item);
+image.alt=safeText(item.title)||"AL-AMIN LUXE GROUP listing";
+image.loading="lazy";
+image.onerror=()=>{image.src="https://placehold.co/700x450/f0efeb/172b3a?text=AL-AMIN+LUXE+GROUP";};
+
+const info=document.createElement("div");
+info.className=featured?"featured-info":"search-card-info";
+
+const title=document.createElement("h3");
+title.textContent=safeText(item.title)||"Available listing";
+
+const price=document.createElement("div");
+price.className=featured?"featured-price":"";
+price.textContent=formatPrice(item.price);
+
+const description=document.createElement("p");
+description.textContent=safeText(item.description).slice(0,105);
+
+const link=document.createElement("a");
+link.href=pageForCategory(item.category);
+link.textContent="VIEW COLLECTION →";
+
+info.append(title,price);
+if(description.textContent)info.append(description);
+info.append(link);
+article.append(image,info);
+return article;
+}
+
+function getSupabaseClient(){
+if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY)return null;
+return window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
+}
+
+const client=getSupabaseClient();
+
+async function loadFeatured(){
+if(!client){
+featuredBox.innerHTML='<div class="search-status">Our collections are being updated. Please check back soon.</div>';
+return;
+}
+try{
+const {data,error}=await client.from("listings")
+.select("id,category,title,price,description,image_urls")
+.eq("status","available")
+.order("created_at",{ascending:false})
+.limit(6);
+if(error)throw error;
+featuredBox.replaceChildren();
+if(!data||!data.length){
+featuredBox.innerHTML='<div class="search-status">New listings will appear here as they become available.</div>';
+return;
+}
+data.forEach(item=>featuredBox.appendChild(makeCard(item,true)));
+}catch(error){
+console.error("Featured listings could not load:",error);
+featuredBox.innerHTML='<div class="search-status">Featured listings are temporarily unavailable. Please explore our collections.</div>';
+}
+}
+
+searchForm.addEventListener("submit",async event=>{
+event.preventDefault();
+const term=searchInput.value.trim();
+if(!term){
+resultsBox.innerHTML='<div class="search-status">Please enter something to search for.</div>';
+searchInput.focus();
+return;
+}
+if(!client){
+resultsBox.innerHTML='<div class="search-status">Search is temporarily unavailable. Please open one of our collections.</div>';
+return;
+}
+resultsBox.innerHTML='<div class="search-status">Searching available listings...</div>';
+try{
+const {data,error}=await client.from("listings")
+.select("id,category,title,price,description,image_urls")
+.eq("status","available")
+.or("title.ilike.%"+term.replace(/[,%()]/g," ")+"%,description.ilike.%"+term.replace(/[,%()]/g," ")+"%")
+.order("created_at",{ascending:false})
+.limit(18);
+if(error)throw error;
+resultsBox.replaceChildren();
+if(!data||!data.length){
+resultsBox.innerHTML='<div class="search-status">No matching available listings were found. Try another keyword or explore our collections.</div>';
+return;
+}
+data.forEach(item=>resultsBox.appendChild(makeCard(item,false)));
+}catch(error){
+console.error("Listing search failed:",error);
+resultsBox.innerHTML='<div class="search-status">We could not complete your search. Please try again.</div>';
+}
+});
+
+loadFeatured();
+})();
 </script>
 
 <!-- CUSTOMER ACCOUNT AND AUTHENTICATION -->
 <div id="alamin-auth">
-  <div id="alamin-auth-box">
-    <div class="auth-brand">
-      <img src="/logo.png" alt="AL-AMIN LUXE GROUP">
-      <h2>Welcome</h2>
-      <p>AL-AMIN LUXE GROUP customer account</p>
-    </div>
-    <input id="alamin-email" type="email" placeholder="Email address" autocomplete="email">
-    <input id="alamin-password" type="password" placeholder="Password" autocomplete="current-password">
-    <input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off">
-    <button id="alamin-signup" type="button">Create Account</button>
-    <button id="alamin-login" type="button">Login</button>
-    <button id="alamin-google" class="google" type="button">Continue with Google</button>
-    <button id="alamin-close" class="close" type="button">Close</button>
-    <p id="alamin-auth-message" aria-live="polite"></p>
-  </div>
+<div id="alamin-auth-box">
+<div class="auth-brand">
+<img src="/logo.png" alt="AL-AMIN LUXE GROUP">
+<h2>Welcome</h2>
+<p>AL-AMIN LUXE GROUP customer account</p>
+</div>
+<input id="alamin-email" type="email" placeholder="Email address" autocomplete="email">
+<input id="alamin-password" type="password" placeholder="Password" autocomplete="current-password">
+<input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off">
+<button id="alamin-signup" type="button">Create Account</button>
+<button id="alamin-login" type="button">Login</button>
+<button id="alamin-google" class="google" type="button">Continue with Google</button>
+<button id="alamin-close" class="close" type="button">Close</button>
+<p id="alamin-auth-message" aria-live="polite"></p>
+</div>
 </div>
 
 <script>
-(function () {
-  const box = document.getElementById("alamin-auth");
-  const message = document.getElementById("alamin-auth-message");
-  const accountButton = document.getElementById("alamin-account-btn");
-  const closeButton = document.getElementById("alamin-close");
+(function(){
+const box=document.getElementById("alamin-auth");
+const message=document.getElementById("alamin-auth-message");
+const accountButton=document.getElementById("alamin-account-btn");
+const closeButton=document.getElementById("alamin-close");
 
-  accountButton.onclick = () => {
-    box.style.display = "flex";
-    document.getElementById("alamin-email").focus();
-  };
+accountButton.onclick=()=>{
+box.style.display="flex";
+document.getElementById("alamin-email").focus();
+};
+closeButton.onclick=()=>{box.style.display="none";};
+box.addEventListener("click",event=>{if(event.target===box)box.style.display="none";});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"&&box.style.display==="flex")box.style.display="none";
+});
 
-  closeButton.onclick = () => {
-    box.style.display = "none";
-  };
+if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
+message.textContent="Supabase configuration is missing. Please try again later.";
+return;
+}
 
-  box.addEventListener("click",event => {
-    if (event.target === box) box.style.display = "none";
-  });
+const authClient=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
+const params=new URLSearchParams(window.location.search);
+const requestedReturn=params.get("returnTo");
+const referralInput=document.getElementById("alamin-referral-code");
 
-  document.addEventListener("keydown",event => {
-    if (event.key === "Escape" && box.style.display === "flex") {
-      box.style.display = "none";
-    }
-  });
+const incomingReferral=(params.get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
+if(incomingReferral){
+referralInput.value=incomingReferral;
+sessionStorage.setItem("alamin_referral_code",incomingReferral);
+}
+referralInput.addEventListener("input",()=>{
+const code=referralInput.value.trim().toUpperCase();
+referralInput.value=code;
+if(code)sessionStorage.setItem("alamin_referral_code",code);
+else sessionStorage.removeItem("alamin_referral_code");
+});
 
-  if (!window.supabase ||
-      !window.ALAMIN_SUPABASE_URL ||
-      !window.ALAMIN_SUPABASE_ANON_KEY) {
-    message.textContent = "Supabase configuration is missing. Please try again later.";
-    return;
-  }
+function getReturnTo(){
+if(requestedReturn&&requestedReturn.startsWith("/")&&!requestedReturn.startsWith("//"))return requestedReturn;
+return "/account.html";
+}
+function homeUrl(referralCode=""){
+const url=new URL("/",window.location.origin);
+if(referralCode)url.searchParams.set("ref",referralCode);
+return url.toString();
+}
+function clearReferralFromAddress(){
+const url=new URL(window.location.href);
+url.searchParams.delete("ref");
+window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
+}
+async function claimReferralAfterLogin(){
+const code=(new URLSearchParams(window.location.search).get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
+if(!code)return;
+const {data,error}=await authClient.auth.getSession();
+if(error||!data.session)return;
+try{
+const response=await fetch("/api/referrals/claim",{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},
+body:JSON.stringify({referralCode:code})
+});
+let result={};
+try{result=await response.json();}catch(_){}
+if(response.ok&&result.success===true){
+sessionStorage.removeItem("alamin_referral_code");
+clearReferralFromAddress();
+console.log("Referral successfully recorded.");
+return;
+}
+if(response.status===409){
+sessionStorage.removeItem("alamin_referral_code");
+clearReferralFromAddress();
+console.log("Referral already recorded for this account.");
+return;
+}
+console.error("Referral claim failed:",result.message||result.database_error||"Unknown error");
+}catch(error){
+console.error("Referral claim request failed:",error);
+}
+}
 
-  const authClient = window.supabase.createClient(
-    window.ALAMIN_SUPABASE_URL,
-    window.ALAMIN_SUPABASE_ANON_KEY
-  );
+authClient.auth.onAuthStateChange((event,session)=>{
+if(session&&(event==="SIGNED_IN"||event==="INITIAL_SESSION")){
+setTimeout(()=>{claimReferralAfterLogin().catch(error=>console.error("Referral processing error:",error));},0);
+}
+});
+if(requestedReturn)box.style.display="flex";
 
-  const params = new URLSearchParams(window.location.search);
-  const requestedReturn = params.get("returnTo");
-  const referralInput = document.getElementById("alamin-referral-code");
+document.getElementById("alamin-signup").onclick=async()=>{
+const email=document.getElementById("alamin-email").value.trim();
+const password=document.getElementById("alamin-password").value;
+const referralCode=(referralInput.value||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
+message.textContent="Creating your account...";
+if(!email||password.length<6){
+message.textContent="Enter your email and a password of at least 6 characters.";
+return;
+}
+try{
+const {data,error}=await authClient.auth.signUp({
+email,password,
+options:{emailRedirectTo:homeUrl(referralCode),data:{referral_code:referralCode||null}}
+});
+if(error){message.textContent=error.message;return;}
+if(data.session){
+message.textContent="Account created! Taking you to your account...";
+window.location.replace(getReturnTo());
+return;
+}
+message.textContent="Account created! Please check your email and confirm your account. You will return after confirmation.";
+}catch(error){
+message.textContent=error.message||"Account creation failed. Please try again.";
+}
+};
 
-  const incomingReferral = (
-    params.get("ref") ||
-    sessionStorage.getItem("alamin_referral_code") ||
-    ""
-  ).trim().toUpperCase();
+document.getElementById("alamin-login").onclick=async()=>{
+const email=document.getElementById("alamin-email").value.trim();
+const password=document.getElementById("alamin-password").value;
+message.textContent="Signing you in...";
+if(!email||!password){message.textContent="Enter your email and password.";return;}
+try{
+const {error}=await authClient.auth.signInWithPassword({email,password});
+if(error){message.textContent=error.message;return;}
+const code=(params.get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
+if(code)await claimReferralAfterLogin();
+window.location.replace(getReturnTo());
+}catch(error){
+message.textContent=error.message||"Login failed. Please try again.";
+}
+};
 
-  if (incomingReferral) {
-    referralInput.value = incomingReferral;
-    sessionStorage.setItem("alamin_referral_code",incomingReferral);
-  }
-
-  referralInput.addEventListener("input",() => {
-    const code = referralInput.value.trim().toUpperCase();
-    referralInput.value = code;
-    if (code) sessionStorage.setItem("alamin_referral_code",code);
-    else sessionStorage.removeItem("alamin_referral_code");
-  });
-
-  function getReturnTo() {
-    if (requestedReturn && requestedReturn.startsWith("/") && !requestedReturn.startsWith("//")) {
-      return requestedReturn;
-    }
-    return "/account.html";
-  }
-
-  function homeUrl(referralCode = "") {
-    const url = new URL("/",window.location.origin);
-    if (referralCode) url.searchParams.set("ref",referralCode);
-    return url.toString();
-  }
-
-  function clearReferralFromAddress() {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("ref");
-    window.history.replaceState({},document.title,url.pathname + url.search + url.hash);
-  }
-
-  async function claimReferralAfterLogin() {
-    const code = (
-      new URLSearchParams(window.location.search).get("ref") ||
-      sessionStorage.getItem("alamin_referral_code") ||
-      ""
-    ).trim().toUpperCase();
-
-    if (!code) return;
-
-    const {data,error} = await authClient.auth.getSession();
-    if (error || !data.session) return;
-
-    try {
-      const response = await fetch("/api/referrals/claim",{
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "Authorization":"Bearer " + data.session.access_token
-        },
-        body:JSON.stringify({referralCode:code})
-      });
-
-      let result = {};
-      try { result = await response.json(); } catch (_) {}
-
-      if (response.ok && result.success === true) {
-        sessionStorage.removeItem("alamin_referral_code");
-        clearReferralFromAddress();
-        console.log("Referral successfully recorded.");
-        return;
-      }
-
-      if (response.status === 409) {
-        sessionStorage.removeItem("alamin_referral_code");
-        clearReferralFromAddress();
-        console.log("Referral already recorded for this account.");
-        return;
-      }
-
-      console.error("Referral claim failed:",result.message || result.database_error || "Unknown error");
-    } catch (error) {
-      console.error("Referral claim request failed:",error);
-    }
-  }
-
-  authClient.auth.onAuthStateChange((event,session) => {
-    if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
-      setTimeout(() => {
-        claimReferralAfterLogin().catch(error => console.error("Referral processing error:",error));
-      },0);
-    }
-  });
-
-  if (requestedReturn) box.style.display = "flex";
-
-  document.getElementById("alamin-signup").onclick = async () => {
-    const email = document.getElementById("alamin-email").value.trim();
-    const password = document.getElementById("alamin-password").value;
-    const referralCode = (
-      referralInput.value ||
-      sessionStorage.getItem("alamin_referral_code") ||
-      ""
-    ).trim().toUpperCase();
-
-    message.textContent = "Creating your account...";
-
-    if (!email || password.length < 6) {
-      message.textContent = "Enter your email and a password of at least 6 characters.";
-      return;
-    }
-
-    try {
-      const {data,error} = await authClient.auth.signUp({
-        email,password,
-        options:{
-          emailRedirectTo:homeUrl(referralCode),
-          data:{referral_code:referralCode || null}
-        }
-      });
-
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      if (data.session) {
-        message.textContent = "Account created! Taking you to your account...";
-        window.location.replace(getReturnTo());
-        return;
-      }
-
-      message.textContent = "Account created! Please check your email and confirm your account. You will return after confirmation.";
-    } catch (error) {
-      message.textContent = error.message || "Account creation failed. Please try again.";
-    }
-  };
-
-  document.getElementById("alamin-login").onclick = async () => {
-    const email = document.getElementById("alamin-email").value.trim();
-    const password = document.getElementById("alamin-password").value;
-    message.textContent = "Signing you in...";
-
-    if (!email || !password) {
-      message.textContent = "Enter your email and password.";
-      return;
-    }
-
-    try {
-      const {error} = await authClient.auth.signInWithPassword({email,password});
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      const code = (
-        params.get("ref") ||
-        sessionStorage.getItem("alamin_referral_code") ||
-        ""
-      ).trim().toUpperCase();
-
-      if (code) await claimReferralAfterLogin();
-      window.location.replace(getReturnTo());
-    } catch (error) {
-      message.textContent = error.message || "Login failed. Please try again.";
-    }
-  };
-
-  document.getElementById("alamin-google").onclick = async () => {
-    message.textContent = "Connecting to Google...";
-    const referralCode = (
-      referralInput.value ||
-      sessionStorage.getItem("alamin_referral_code") ||
-      ""
-    ).trim().toUpperCase();
-
-    if (referralCode) sessionStorage.setItem("alamin_referral_code",referralCode);
-
-    try {
-      const {error} = await authClient.auth.signInWithOAuth({
-        provider:"google",
-        options:{redirectTo:homeUrl(referralCode)}
-      });
-      if (error) message.textContent = error.message;
-    } catch (error) {
-      message.textContent = error.message || "Google sign-in failed. Please try again.";
-    }
-  };
+document.getElementById("alamin-google").onclick=async()=>{
+message.textContent="Connecting to Google...";
+const referralCode=(referralInput.value||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
+if(referralCode)sessionStorage.setItem("alamin_referral_code",referralCode);
+try{
+const {error}=await authClient.auth.signInWithOAuth({
+provider:"google",
+options:{redirectTo:homeUrl(referralCode)}
+});
+if(error)message.textContent=error.message;
+}catch(error){
+message.textContent=error.message||"Google sign-in failed. Please try again.";
+}
+};
 })();
 </script>
-
 </body>
 </html>
