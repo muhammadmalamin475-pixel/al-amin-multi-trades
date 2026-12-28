@@ -29,7 +29,7 @@
   --border:#e9e6df;
   --green:#176b50;
   --shadow:0 18px 55px rgba(23,43,58,.09);
-  --radius:16px;
+  --radius:17px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -55,7 +55,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* HEADER */
 header{
   position:sticky;top:0;z-index:1000;
-  background:rgba(255,255,255,.96);
+  background:rgba(255,255,255,.97);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--border);
 }
@@ -73,7 +73,7 @@ header{
   display:block;color:#a58a5d;font-size:9px;
   letter-spacing:2.1px;margin-top:6px;font-weight:750
 }
-.main-nav{display:flex;align-items:center;gap:19px;font-size:12px;font-weight:700;color:#465762}
+.main-nav{display:flex;align-items:center;gap:17px;font-size:12px;font-weight:700;color:#465762}
 .main-nav a{transition:.2s}
 .main-nav a:hover{color:#a58a5d}
 .header-actions{display:flex;align-items:center;gap:8px}
@@ -106,14 +106,14 @@ header{
 
 /* HERO */
 .hero{
-  position:relative;min-height:630px;display:flex;align-items:center;
+  position:relative;min-height:650px;display:flex;align-items:center;
   overflow:hidden;
   background:
-  linear-gradient(90deg,rgba(13,31,44,.94),rgba(13,31,44,.78) 48%,rgba(13,31,44,.22)),
+  linear-gradient(90deg,rgba(13,31,44,.95),rgba(13,31,44,.80) 48%,rgba(13,31,44,.28)),
   url("assets/hero-concept.png") center/cover no-repeat;
 }
 .hero-inner{width:min(1200px,90%);margin:auto;padding:100px 0;position:relative;z-index:1}
-.hero-copy{max-width:710px}
+.hero-copy{max-width:720px}
 .eyebrow{
   color:#a58a5d;font-size:10px;letter-spacing:3px;
   font-weight:850;text-transform:uppercase
@@ -124,7 +124,7 @@ header{
   letter-spacing:-2.8px;margin:21px 0 20px;font-weight:850;
 }
 .hero h1 span{color:var(--champagne-light)}
-.hero p{color:#e2e9ed;font-size:16px;max-width:580px;line-height:1.9}
+.hero p{color:#e2e9ed;font-size:16px;max-width:590px;line-height:1.9}
 .hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
@@ -138,6 +138,15 @@ header{
 .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
 .btn-outline:hover{background:#fff;color:var(--navy)}
 .hero-caption{margin-top:30px;color:#d5dfe4;font-size:10px;letter-spacing:2.5px;font-weight:750}
+.hero-points{
+  display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;
+  color:#e2e9ed;font-size:11px;font-weight:650;
+}
+.hero-points span{display:flex;align-items:center;gap:7px}
+.hero-points i{
+  width:6px;height:6px;border-radius:50%;
+  display:inline-block;background:var(--champagne)
+}
 
 /* TRUST */
 .trust-strip{background:#fff;border-bottom:1px solid var(--border)}
@@ -157,6 +166,27 @@ section{padding:88px 0}
   color:var(--navy);margin:12px 0;font-weight:850;letter-spacing:-1.2px;
 }
 .section-heading p{color:var(--muted);font-size:13px;margin:0}
+.section-heading .heading-link{
+  display:inline-block;margin-top:16px;color:#987a4b;
+  font-size:11px;font-weight:850;letter-spacing:.5px;
+}
+
+/* QUICK DISCOVERY */
+.discovery-section{padding:35px 0;background:#fff;border-bottom:1px solid var(--border)}
+.discovery-inner{
+  width:min(1150px,90%);margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+.discovery-copy strong{display:block;color:var(--navy);font-size:15px}
+.discovery-copy span{display:block;color:var(--muted);font-size:11px}
+.discovery-links{display:flex;gap:9px;flex-wrap:wrap}
+.discovery-links a{
+  border:1px solid var(--border);border-radius:30px;
+  padding:9px 14px;color:var(--navy);font-size:10px;font-weight:800;
+  transition:.2s;background:#fff;
+}
+.discovery-links a:hover{border-color:var(--champagne);background:#faf8f2}
 
 /* CATEGORIES */
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -165,13 +195,14 @@ section{padding:88px 0}
   overflow:hidden;transition:.28s;box-shadow:0 5px 22px rgba(23,43,58,.035);
 }
 .category-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d8c6a4}
-.category-image{height:205px;overflow:hidden;background:#e9eef1}
+.category-image{height:215px;overflow:hidden;background:#e9eef1}
 .category-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .category-card:hover .category-image img{transform:scale(1.055)}
 .category-info{padding:21px}
 .category-info h3{margin:0 0 8px;color:var(--navy);font-size:18px;letter-spacing:-.3px}
 .category-info p{font-size:12px;color:var(--muted);min-height:60px;margin:0 0 17px}
 .category-link{color:#987a4b;font-size:10px;font-weight:850;letter-spacing:.8px}
+.category-card a{display:block;height:100%}
 
 /* SHOWCASE */
 .showcase{background:#fff}
@@ -186,6 +217,7 @@ section{padding:88px 0}
 }
 .showcase-overlay h3{margin:0;font-size:21px}
 .showcase-overlay p{margin:5px 0 0;font-size:11px;color:#e1e8eb}
+.showcase-card:focus-visible{outline:3px solid var(--champagne);outline-offset:4px}
 
 /* BRAND */
 .brand-statement{background:var(--bg);text-align:center}
@@ -261,8 +293,9 @@ footer{background:#101f2b;color:#c9d3d9;padding:36px 5%}
   background:var(--green);color:#fff;padding:13px 18px;
   border-radius:30px;font-weight:850;font-size:11px;
   box-shadow:0 5px 20px rgba(16,43,36,.22);
+  transition:transform .2s,filter .2s;
 }
-.wa-float:hover{filter:brightness(1.1)}
+.wa-float:hover{filter:brightness(1.1);transform:translateY(-2px)}
 
 /* AUTHENTICATION */
 #alamin-auth{
@@ -297,6 +330,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 .app-bottom-nav{display:none}
 
 /* TABLET */
+@media(max-width:1050px){
+  .main-nav{gap:11px;font-size:10px}
+  .header-inner{gap:12px}
+  .header-account,.header-account-link,.install-button{padding:9px 10px}
+}
 @media(max-width:950px){
   .main-nav{gap:12px;font-size:11px}
   .categories{grid-template-columns:repeat(2,1fr)}
@@ -316,16 +354,23 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   .main-nav{display:none;width:100%;padding:8px 0 12px;flex-direction:column;align-items:stretch;gap:0}
   .main-nav.open{display:flex}
   .main-nav a{padding:11px 5px;border-top:1px solid var(--border);font-size:13px}
-  .hero{min-height:490px;border-radius:0 0 19px 19px;background-position:58% center}
+  .hero{min-height:510px;border-radius:0 0 19px 19px;background-position:58% center}
   .hero-inner{padding:54px 0}
   .hero h1{font-size:41px;line-height:1.1;letter-spacing:-1.5px}
   .hero p{font-size:13px;line-height:1.8}
   .hero-buttons{gap:9px;margin-top:24px}
   .hero-buttons .btn{width:100%;min-height:49px}
   .hero-caption{font-size:9px;margin-top:20px}
+  .hero-points{gap:10px 17px;margin-top:21px;font-size:10px}
   .trust-inner{padding:19px 0;gap:17px 8px;grid-template-columns:repeat(2,1fr)}
   .trust-item{font-size:10px}
   .trust-item strong{font-size:12px}
+  .discovery-section{padding:23px 0}
+  .discovery-inner{align-items:flex-start;gap:13px}
+  .discovery-copy strong{font-size:13px}
+  .discovery-copy span{font-size:10px}
+  .discovery-links{gap:7px}
+  .discovery-links a{padding:8px 11px;font-size:9px}
   section{padding:49px 0}
   .section-heading{margin-bottom:27px}
   .section-heading h2{font-size:28px}
@@ -411,7 +456,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
       <img src="/logo.png" alt="AL-AMIN logo" onerror="this.style.display='none'">
       <span class="brand-text">AL-AMIN LUXE GROUP<small>EXCELLENCE · ELEGANCE</small></span>
     </a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="cars.html">Cars</a>
@@ -440,11 +485,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="eyebrow">WHERE EXCELLENCE MEETS ELEGANCE</div>
-      <h1>Discover a World of <span>Possibilities.</span></h1>
-      <p>Explore quality cars, smartphones, real estate and luxury accessories. Discover what you need and connect directly with AL-AMIN LUXE GROUP.</p>
+      <h1>Discover More.<br>Choose <span>Excellence.</span></h1>
+      <p>Explore automobiles, smartphones, real estate and carefully selected luxury accessories. Find what interests you and connect directly with AL-AMIN LUXE GROUP.</p>
       <div class="hero-buttons">
         <a class="btn btn-gold" href="#categories">Explore Collections</a>
         <a class="btn btn-outline" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Speak With Us</a>
+      </div>
+      <div class="hero-points">
+        <span><i></i> Cars & Automobiles</span>
+        <span><i></i> Phones & Technology</span>
+        <span><i></i> Property & Lifestyle</span>
       </div>
       <div class="hero-caption">QUALITY · TRUST · EXCELLENCE</div>
     </div>
@@ -460,23 +510,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </div>
 
-<section class="smart-assistant">
-  <div class="assistant-panel">
-    <div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
-    <h2>Meet Your Personal Shopping Assistant.</h2>
-    <p class="assistant-intro">
-      Ask about cars, smartphones, properties, luxury products,
-      prices and available collections. Your AI assistant is ready to help.
-    </p>
-    <a class="assistant-launch" href="assistant.html">
-      <span aria-hidden="true">✦</span>
-      Open AI Assistant
-    </a>
-    <p class="assistant-note">
-      Discover products, get recommendations and ask questions in one place.
-    </p>
+<div class="discovery-section">
+  <div class="discovery-inner">
+    <div class="discovery-copy">
+      <strong>What are you looking for?</strong>
+      <span>Go straight to the collection that interests you.</span>
+    </div>
+    <div class="discovery-links">
+      <a href="cars.html">Cars</a>
+      <a href="phones.html">Smartphones</a>
+      <a href="real-estate.html">Properties</a>
+      <a href="luxury.html">Luxury</a>
+    </div>
   </div>
-</section>
+</div>
 
 <section id="categories">
   <div class="container">
@@ -538,11 +585,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </section>
 
+<section class="smart-assistant">
+  <div class="assistant-panel">
+    <div class="eyebrow">AL-AMIN AI SHOPPING ASSISTANT</div>
+    <h2>A Smarter Way to Explore.</h2>
+    <p class="assistant-intro">
+      Ask about cars, smartphones, properties, luxury products,
+      prices and available collections. Your AI assistant is ready to help.
+    </p>
+    <a class="assistant-launch" href="assistant.html">
+      <span aria-hidden="true">✦</span>
+      Open AI Assistant
+    </a>
+    <p class="assistant-note">
+      Discover products, get recommendations and ask questions in one place.
+    </p>
+  </div>
+</section>
+
 <section class="showcase">
   <div class="container">
     <div class="section-heading">
       <div class="eyebrow">THE AL-AMIN EXPERIENCE</div>
-      <h2>More Than Just Shopping</h2>
+      <h2>Explore a Lifestyle of Possibilities</h2>
       <p>A growing destination for products, property and lifestyle services.</p>
     </div>
     <div class="showcase-grid">
@@ -588,7 +653,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
 
 <section class="contact-section" id="contact">
   <div class="eyebrow">WE ARE READY TO HELP</div>
-  <h2>Let's Make Something Happen.</h2>
+  <h2>Let's Find What You Need.</h2>
   <p>Tell us what you are looking for. Our team is ready to receive your enquiry.</p>
   <a class="btn btn-gold" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Chat With Us on WhatsApp</a>
   <div class="contact-number">WhatsApp Business: +234 916 660 6745</div>
@@ -650,7 +715,7 @@ mainNav.querySelectorAll("a").forEach(link => {
   });
 });
 
-/* PWA installation */
+/* PWA INSTALLATION */
 let deferredInstallPrompt = null;
 const installButton = document.getElementById("install-app-btn");
 const installMessage = document.getElementById("install-message");
@@ -747,11 +812,33 @@ if ("serviceWorker" in navigator) {
 (function () {
   const box = document.getElementById("alamin-auth");
   const message = document.getElementById("alamin-auth-message");
+  const accountButton = document.getElementById("alamin-account-btn");
+  const closeButton = document.getElementById("alamin-close");
+
+  /* Keep the authentication window usable even if configuration is missing. */
+  accountButton.onclick = () => {
+    box.style.display = "flex";
+    document.getElementById("alamin-email").focus();
+  };
+
+  closeButton.onclick = () => {
+    box.style.display = "none";
+  };
+
+  box.addEventListener("click",event => {
+    if (event.target === box) box.style.display = "none";
+  });
+
+  document.addEventListener("keydown",event => {
+    if (event.key === "Escape" && box.style.display === "flex") {
+      box.style.display = "none";
+    }
+  });
 
   if (!window.supabase ||
       !window.ALAMIN_SUPABASE_URL ||
       !window.ALAMIN_SUPABASE_ANON_KEY) {
-    message.textContent = "Supabase configuration is missing.";
+    message.textContent = "Supabase configuration is missing. Please try again later.";
     return;
   }
 
@@ -800,18 +887,6 @@ if ("serviceWorker" in navigator) {
     url.searchParams.delete("ref");
     window.history.replaceState({},document.title,url.pathname + url.search + url.hash);
   }
-
-  document.getElementById("alamin-account-btn").onclick = () => {
-    box.style.display = "flex";
-  };
-
-  document.getElementById("alamin-close").onclick = () => {
-    box.style.display = "none";
-  };
-
-  box.addEventListener("click",event => {
-    if (event.target === box) box.style.display = "none";
-  });
 
   async function claimReferralAfterLogin() {
     const code = (
