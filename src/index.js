@@ -32,17 +32,44 @@ function dbHeaders(env, extra = {}) {
   };
 }
 
-// Generate a numeric bigint ID for tables that have no ID default.
-// The timestamp and random component are sent as a string to avoid
-// JavaScript number precision loss.
+// Generate a positive bigint ID within JavaScript's safe integer range.
 function newBigintId() {
-  const random = new Uint32Array(1);
-  crypto.getRandomValues(random);
+  const bytes = new Uint8Array(7);
+  crypto.getRandomValues(bytes);
 
-  return (
-    BigInt(Date.now()) * 1000000n +
-    BigInt(random[0])
-  ).toString();
+  let value = 0n;
+
+  for (const byte of bytes) {
+    value = (value << 8n) | BigInt(byte);
+  }
+
+  value = (value & ((1n << 53n) - 1n)) || 1n;
+
+  return value.toString();
+}
+
+// Validate bigint IDs without unsafe Number conversion.
+// Supports existing large PostgreSQL bigint IDs.
+function readBigintId(value) {
+  if (typeof value === "number" && !Number.isSafeInteger(value)) {
+    return null;
+  }
+
+  const id = String(value ?? "").trim();
+
+  if (!/^\d{1,19}$/.test(id)) return null;
+
+  try {
+    const parsed = BigInt(id);
+
+    if (parsed <= 0n || parsed > 9223372036854775807n) {
+      return null;
+    }
+
+    return id;
+  } catch {
+    return null;
+  }
 }
 
 async function getCustomer(request, env) {
@@ -291,7 +318,7 @@ async function getWishlist(request, env) {
   const { customer } = await getCustomer(request, env);
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${encodeURIComponent(customer.id)}&select=id,listing_id,created_at,listing:listings!customer_wishlist_listing_fkey(id,title,price,category,status,description,location,condition,image_urls)&order=created_at.desc`,
+    `${SUPABASE_URL}/rest/v1/customer_wishlist?user_id=eq.${encodeURIComponent(customer.id)}&select=id::text,listing_id,created_at,listing:listings!customer_wishlist_listing_fkey(id,title,price,category,status,description,location,condition,image_urls)&order=created_at.desc`,
     { headers: dbHeaders(env) }
   );
 
@@ -400,7 +427,7 @@ async function getCustomerPriceAlerts(request, env) {
   const { customer } = await getCustomer(request, env);
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&select=id,user_id,listing_id,target_price,is_active,created_at,last_notified_at&order=created_at.desc`,
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&select=id::text,user_id,listing_id,target_price,is_active,created_at,last_notified_at&order=created_at.desc`,
     { headers: dbHeaders(env) }
   );
 
@@ -488,7 +515,7 @@ async function createCustomerPriceAlert(request, env) {
   }
 
   const existingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}&is_active=eq.true&select=id,target_price`,
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?user_id=eq.${encodeURIComponent(customer.id)}&listing_id=eq.${encodeURIComponent(listingId)}&is_active=eq.true&select=id::text,target_price`,
     { headers: dbHeaders(env) }
   );
 
@@ -504,7 +531,7 @@ async function createCustomerPriceAlert(request, env) {
   }
 
   const insertResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_price_alerts`,
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?select=id::text,user_id,listing_id,target_price,is_active,created_at,last_notified_at`,
     {
       method: "POST",
       headers: dbHeaders(env, { Prefer: "return=representation" }),
@@ -520,6 +547,20 @@ async function createCustomerPriceAlert(request, env) {
 
   if (!insertResponse.ok) {
     const errorText = await insertResponse.text();
+    let databaseError = {};
+
+    try {
+      databaseError = JSON.parse(errorText);
+    } catch {
+      databaseError = { message: errorText };
+    }
+
+    if (databaseError.code === "23505") {
+      return reply({
+        success: false,
+        message: "You already have an active price alert for this product."
+      }, 409);
+    }
 
     return reply({
       success: false,
@@ -541,10 +582,14 @@ async function createCustomerPriceAlert(request, env) {
 async function removeCustomerPriceAlert(request, env) {
   const { customer } = await getCustomer(request, env);
   const body = await request.json();
-  const alertId = Number(body.alertId);
 
-  if (!Number.isSafeInteger(alertId) || alertId <= 0) {
-    return reply({ success: false, message: "A valid price alert ID is required." }, 400);
+  const alertId = readBigintId(body.alertId);
+
+  if (!alertId) {
+    return reply({
+      success: false,
+      message: "A valid price alert ID is required."
+    }, 400);
   }
 
   const response = await fetch(
@@ -575,7 +620,7 @@ async function processPriceAlerts(request, env) {
   }
 
   const alertsResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_price_alerts?is_active=eq.true&select=id,user_id,listing_id,target_price,last_notified_at`,
+    `${SUPABASE_URL}/rest/v1/customer_price_alerts?is_active=eq.true&select=id::text,user_id,listing_id,target_price,last_notified_at`,
     { headers: dbHeaders(env) }
   );
 
@@ -820,7 +865,6 @@ async function awardLoyalty(env, userId, transactionId, points, description) {
 
   const orderKey = String(transactionId);
 
-  // Check for an existing transaction before inserting.
   const existingResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(userId)}&order_id=eq.${encodeURIComponent(orderKey)}&select=id`,
     { headers: dbHeaders(env) }
@@ -1009,6 +1053,7 @@ async function getOrCreateReferral(request, env) {
 
     if (retryResponse.ok) {
       const retry = await retryResponse.json();
+
       if (retry.length > 0) {
         return reply({ success: true, referral_code: retry[0].referral_code });
       }
@@ -1048,6 +1093,7 @@ async function claimReferral(request, env) {
   const referral = referrals[0];
 
   if (!referral) return reply({ error: "Invalid referral code." }, 404);
+
   if (referral.user_id === customer.id) {
     return reply({ error: "You cannot use your own referral code." }, 400);
   }
@@ -1105,7 +1151,7 @@ async function getLoyaltyBalance(request, env) {
   const { customer } = await getCustomer(request, env);
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(customer.id)}&select=id,points,description,created_at&order=created_at.desc`,
+    `${SUPABASE_URL}/rest/v1/loyalty_transactions?user_id=eq.${encodeURIComponent(customer.id)}&select=id::text,points,description,created_at&order=created_at.desc`,
     { headers: dbHeaders(env) }
   );
 
@@ -1134,7 +1180,9 @@ async function sendSupportReplyEmail(request, env) {
 
   const authorization = request.headers.get("Authorization") || "";
 
-  if (!authorization) return reply({ error: "Authentication required." }, 401);
+  if (!authorization) {
+    return reply({ error: "Authentication required." }, 401);
+  }
 
   const token = authorization.replace(/^Bearer\s+/i, "").trim();
 
@@ -1155,16 +1203,17 @@ async function sendSupportReplyEmail(request, env) {
   }
 
   const body = await request.json();
-  const messageId = Number(body.message_id);
+  const messageId = readBigintId(body.message_id);
   const message = String(body.message || "").trim();
 
-  if (!Number.isInteger(messageId) || messageId <= 0 || !message) {
-    return reply({ error: "Valid message ID and reply are required." }, 400);
+  if (!messageId || !message) {
+    return reply({
+      error: "Valid message ID and reply are required."
+    }, 400);
   }
 
-  // Live database uses "sender", not "sender_type".
   const messageResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${messageId}&select=id,user_id,sender`,
+    `${SUPABASE_URL}/rest/v1/customer_support_messages?id=eq.${encodeURIComponent(messageId)}&select=id::text,user_id,sender`,
     { headers: dbHeaders(env) }
   );
 
@@ -1180,7 +1229,9 @@ async function sendSupportReplyEmail(request, env) {
   }
 
   if (!supportMessage.user_id) {
-    return reply({ error: "The support message has no customer account." }, 400);
+    return reply({
+      error: "The support message has no customer account."
+    }, 400);
   }
 
   const customerEmail = await getAccountEmail(env, supportMessage.user_id);
@@ -1199,7 +1250,10 @@ async function sendSupportReplyEmail(request, env) {
     `
   );
 
-  return reply({ success: true, message: "Support reply email sent successfully." });
+  return reply({
+    success: true,
+    message: "Support reply email sent successfully."
+  });
 }
 
 // ==================================================
@@ -1482,7 +1536,6 @@ async function conversationalAssistant(request, env) {
       detectAssistantBudget(previousContext);
   }
 
-  // Search the actual catalogue before AI recommendations.
   let catalogue = [];
   let catalogueMessage = "No matching catalogue information was returned.";
 
@@ -1511,7 +1564,6 @@ async function conversationalAssistant(request, env) {
     catalogueMessage = "The product catalogue could not be reached.";
   }
 
-  // Catalogue fallback if AI is unavailable.
   if (!env.AI || typeof env.AI.run !== "function") {
     return reply({
       success: true,
