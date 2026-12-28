@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b38">
+<meta name="description" content="Chat with the AL-AMIN LUXE GROUP AI Shopping Assistant. Discover cars, smartphones, properties and luxury accessories.">
+<title>AI Shopping Assistant | AL-AMIN LUXE GROUP</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/logo.png">
+<style>
+:root{
+  --navy:#172b38;
+  --navy2:#203d50;
+  --gold:#b99a59;
+  --gold-light:#e5d4ad;
+  --bg:#f3f6f8;
+  --white:#fff;
+  --text:#253640;
+  --muted:#78858e;
+  --border:#e4e9ed;
+  --green:#176b50;
+  --shadow:0 12px 35px rgba(23,43,56,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  background:var(--navy);
+  color:#e8edf0;
+  text-align:center;
+  padding:8px 12px;
+  font-size:11px;
+  letter-spacing:.4px;
+}
+.topbar strong{color:var(--gold-light)}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-inner{
+  max-width:1100px;
+  width:92%;
+  margin:auto;
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand img{
+  width:43px;
+  height:43px;
+  object-fit:contain;
+}
+.brand-name{
+  font-size:14px;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.2;
+}
+.brand-name small{
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+.back-link{
+  font-size:12px;
+  font-weight:800;
+  color:var(--navy);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:9px 13px;
+}
+.back-link:hover{border-color:var(--gold)}
+main{
+  max-width:1000px;
+  width:94%;
+  margin:30px auto;
+}
+.intro{text-align:center;margin:0 auto 23px}
+.intro .eyebrow{
+  color:var(--gold);
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:10px;
+}
+.intro h1{
+  color:var(--navy);
+  font-size:clamp(27px,5vw,39px);
+  line-height:1.2;
+  margin:8px 0;
+}
+.intro p{
+  color:var(--muted);
+  max-width:600px;
+  margin:0 auto;
+  font-size:13px;
+}
+.chat-shell{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.chat-header{
+  background:var(--navy);
+  color:#fff;
+  padding:17px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.ai-identity{display:flex;align-items:center;gap:11px}
+.ai-symbol{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold);
+  color:var(--navy);
+  display:grid;place-items:center;
+  font-size:22px;font-weight:900;
+}
+.ai-name{font-size:14px;font-weight:900}
+.ai-status{font-size:10px;color:#d7e3e8}
+.status-dot{
+  display:inline-block;width:7px;height:7px;
+  background:#64d4a4;border-radius:50%;margin-right:5px;
+}
+.clear-button{
+  background:transparent;
+  color:#fff;
+  border:1px solid #607583;
+  padding:8px 11px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+}
+.clear-button:hover{background:#ffffff15}
+.chat-body{
+  height:min(490px,55vh);
+  min-height:330px;
+  overflow-y:auto;
+  padding:20px;
+  background:#fbfcfd;
+  scroll-behavior:smooth;
+}
+.message{
+  display:flex;
+  margin:0 0 17px;
+  gap:9px;
+  align-items:flex-start;
+}
+.message.user{justify-content:flex-end}
+.message-avatar{
+  width:29px;height:29px;flex-shrink:0;
+  border-radius:50%;display:grid;place-items:center;
+  background:#e8edf1;color:var(--navy);
+  font-size:13px;font-weight:900;
+}
+.message.user .message-avatar{
+  background:var(--navy);color:#fff;order:2;
+}
+.message-content{max-width:min(78%,650px)}
+.message-bubble{
+  padding:12px 15px;
+  border-radius:12px;
+  background:#edf2f5;
+  color:var(--text);
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.message.user .message-bubble{
+  background:var(--navy);
+  color:#fff;
+  border-bottom-right-radius:3px;
+}
+.message.assistant .message-bubble{border-bottom-left-radius:3px}
+.message-time{
+  font-size:9px;color:#98a3aa;margin:4px 3px 0;
+}
+.message.user .message-time{text-align:right}
+.typing{
+  display:inline-flex;gap:4px;align-items:center;
+}
+.typing span{
+  width:6px;height:6px;border-radius:50%;
+  background:#71838e;animation:bounce 1s infinite;
+}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.welcome{
+  max-width:620px;
+  margin:5px auto 20px;
+  text-align:center;
+}
+.welcome-icon{
+  width:55px;height:55px;
+  margin:0 auto 12px;
+  display:grid;place-items:center;
+  background:#f1e8d6;color:var(--navy);
+  border-radius:50%;font-size:26px;
+}
+.welcome h2{font-size:18px;color:var(--navy);margin:5px 0}
+.welcome p{font-size:12px;color:var(--muted);margin:0 auto}
+.suggestions{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:8px;margin:18px auto 0;
+}
+.suggestion{
+  background:#fff;border:1px solid #dce4e9;
+  color:var(--navy);border-radius:20px;
+  padding:8px 12px;font-size:11px;font-weight:700;
+}
+.suggestion:hover{border-color:var(--gold);background:#fbf8f1}
+.chat-controls{
+  border-top:1px solid var(--border);
+  padding:14px 17px 16px;
+  background:#fff;
+}
+.filters{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:12px;
+}
+.field label{
+  display:block;font-size:10px;
+  color:var(--muted);font-weight:800;
+  margin:0 0 5px 2px;
+}
+.field select,.field input{
+  width:100%;height:40px;
+  border:1px solid var(--border);
+  border-radius:7px;background:#fff;
+  color:var(--text);padding:0 10px;
+  outline:none;font-size:12px;
+}
+.field select:focus,.field input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #b99a5918;
+}
+.composer{
+  display:flex;align-items:flex-end;gap:9px;
+}
+#message-input{
+  min-height:48px;max-height:120px;
+  flex:1;resize:vertical;
+  border:1px solid var(--border);
+  border-radius:9px;padding:12px;
+  outline:none;font-size:13px;
+  color:var(--text);
+}
+#message-input:focus{border-color:var(--gold)}
+#send-button{
+  min-width:83px;height:48px;
+  border:0;border-radius:8px;
+  background:var(--gold);color:var(--navy);
+  font-weight:900;font-size:12px;
+}
+#send-button:hover{background:#d0b477}
+#send-button:disabled{opacity:.55;cursor:not-allowed}
+.input-hint{
+  font-size:10px;color:#96a1a8;
+  margin:8px 2px 0;
+}
+.results-section{
+  padding:20px;
+  border-top:1px solid var(--border);
+  display:none;
+}
+.results-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:13px;
+}
+.results-heading h3{
+  margin:0;color:var(--navy);font-size:15px;
+}
+.results-heading span{font-size:10px;color:var(--muted)}
+.results-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.product-card{
+  border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;background:#fff;
+}
+.product-image{
+  width:100%;height:155px;
+  object-fit:cover;background:#edf1f3;display:block;
+}
+.product-info{padding:12px}
+.product-info h4{
+  color:var(--navy);font-size:13px;
+  margin:0 0 5px;line-height:1.4;
+}
+.product-price{
+  color:var(--green);font-size:13px;
+  font-weight:900;margin:5px 0;
+}
+.product-detail{
+  color:var(--muted);font-size:10px;margin:3px 0;
+}
+.product-action{
+  display:block;text-align:center;
+  background:var(--navy);color:#fff;
+  border-radius:6px;padding:9px;
+  margin-top:10px;font-size:10px;font-weight:800;
+}
+.product-action:hover{background:var(--navy2)}
+.no-results{
+  padding:15px;background:#f5f7f9;
+  border-radius:8px;color:var(--muted);
+  font-size:12px;
+}
+.handoff{
+  padding:18px;text-align:center;
+  border-top:1px solid var(--border);
+  background:#fff;
+}
+.handoff p{font-size:11px;color:var(--muted);margin:0 0 10px}
+.whatsapp-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;background:var(--green);color:#fff;
+  border-radius:7px;padding:11px 17px;
+  font-size:12px;font-weight:900;
+}
+.disclaimer{
+  text-align:center;color:#98a3aa;
+  font-size:10px;padding:15px 8px 0;
+}
+footer{
+  text-align:center;padding:25px 15px 35px;
+  color:var(--muted);font-size:11px;
+}
+footer strong{color:var(--navy)}
+@media(max-width:600px){
+  main{width:94%;margin:20px auto}
+  .header-inner{min-height:64px}
+  .brand img{width:37px;height:37px}
+  .brand-name{font-size:12px}
+  .back-link{font-size:10px;padding:8px 10px}
+  .intro{margin-bottom:17px}
+  .intro h1{font-size:28px}
+  .chat-shell{border-radius:12px}
+  .chat-header{padding:13px}
+  .chat-body{height:52vh;min-height:310px;padding:13px}
+  .message-content{max-width:84%}
+  .message-bubble{font-size:12px;padding:10px 12px}
+  .chat-controls{padding:12px}
+  .filters{gap:7px}
+  .field select,.field input{font-size:11px;padding:0 7px}
+  #send-button{min-width:70px}
+  .results-section{padding:13px}
+  .results-grid{gap:8px}
+  .product-image{height:120px}
+  .product-info{padding:9px}
+  .product-info h4{font-size:12px}
+  .product-price{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">
+  <strong>AL-AMIN LUXE GROUP</strong> · WHERE EXCELLENCE MEETS ELEGANCE
+</div>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/logo.png" alt="AL-AMIN logo">
+      <span class="brand-name">
+        AL-AMIN LUXE GROUP
+        <small>EXCELLENCE · ELEGANCE</small>
+      </span>
+    </a>
+    <a class="back-link" href="/">← Back to Home</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="eyebrow">YOUR PERSONAL SHOPPING COMPANION</div>
+    <h1>Meet Your AI Assistant.</h1>
+    <p>Tell me what you are looking for. I can help you explore our cars, smartphones, properties and luxury collections.</p>
+  </div>
+
+  <div class="chat-shell">
+    <div class="chat-header">
+      <div class="ai-identity">
+        <div class="ai-symbol">✦</div>
+        <div>
+          <div class="ai-name">AL-AMIN AI Assistant</div>
+          <div class="ai-status"><span class="status-dot"></span>Shopping assistant</div>
+        </div>
+      </div>
+      <button class="clear-button" id="clear-chat" type="button">New Chat ↻</button>
+    </div>
+
+    <div class="chat-body" id="chat-body" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">✦</div>
+        <h2>Hello! Welcome to AL-AMIN LUXE GROUP.</h2>
+        <p>I'm your shopping assistant. Ask me about our products, prices, available listings or recommendations. How can I help you today?</p>
+        <div class="suggestions">
+          <button class="suggestion" type="button" data-prompt="Show me the cars available.">🚘 Find a car</button>
+          <button class="suggestion" type="button" data-prompt="I'm looking for a good smartphone. What do you have?">📱 Find a phone</button>
+          <button class="suggestion" type="button" data-prompt="Show me properties available for sale or rent.">🏡 Find property</button>
+          <button class="suggestion" type="button" data-prompt="Show me your luxury products and accessories.">⌚ Explore luxury</button>
+          <button class="suggestion" type="button" data-prompt="How can I contact AL-AMIN LUXE GROUP?">💬 Contact the team</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-controls">
+      <div class="filters">
+        <div class="field">
+          <label for="category">WHAT ARE YOU LOOKING FOR?</label>
+          <select id="category">
+            <option value="all">Everything</option>
+            <option value="car">Cars</option>
+            <option value="phone">Smartphones</option>
+            <option value="property">Real Estate</option>
+            <option value="luxury">Luxury & Accessories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget">YOUR BUDGET (₦) — OPTIONAL</label>
+          <input id="budget" type="number" min="0" placeholder="e.g. 5000000">
+        </div>
+      </div>
+
+      <form class="composer" id="chat-form">
+        <textarea id="message-input" rows="1" maxlength="1500"
+          placeholder="Ask me anything about our collections..." required></textarea>
+        <button id="send-button" type="submit">Send ➤</button>
+      </form>
+      <div class="input-hint">Please don't share passwords, payment PINs or sensitive personal information.</div>
+    </div>
+
+    <section class="results-section" id="results-section">
+      <div class="results-heading">
+        <h3>Products you may like</h3>
+        <span id="results-count"></span>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+    </section>
+
+    <div class="handoff">
+      <p>Would you prefer to speak directly with our team?</p>
+      <a class="whatsapp-button"
+         href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20need%20assistance."
+         target="_blank" rel="noopener">
+        WhatsApp Our Team
+      </a>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    AI responses are provided for assistance. Product availability and prices should be confirmed with our team.
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> <strong>AL-AMIN LUXE GROUP</strong><br>
+  Where Excellence Meets Elegance.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const API_URL = "/api/assistant/chat";
+  const WHATSAPP_NUMBER = "2349166606745";
+
+  const chatBody = document.getElementById("chat-body");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("message-input");
+  const sendButton = document.getElementById("send-button");
+  const categorySelect = document.getElementById("category");
+  const budgetInput = document.getElementById("budget");
+  const resultsSection = document.getElementById("results-section");
+  const resultsGrid = document.getElementById("results-grid");
+  const resultsCount = document.getElementById("results-count");
+  const welcome = document.getElementById("welcome");
+
+  let conversationHistory = [];
+  let busy = false;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function scrollToBottom(){
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function addMessage(role,text){
+    if(welcome) welcome.style.display = "none";
+
+    const row = document.createElement("div");
+    row.className = "message " + (role === "user" ? "user" : "assistant");
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = role === "user" ? "Y" : "✦";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    bubble.textContent = text;
+
+    const time = document.createElement("div");
+    time.className = "message-time";
+    time.textContent = new Date().toLocaleTimeString([],{
+      hour:"2-digit",minute:"2-digit"
+    });
+
+    content.appendChild(bubble);
+    content.appendChild(time);
+    row.appendChild(avatar);
+    row.appendChild(content);
+    chatBody.appendChild(row);
+    scrollToBottom();
+    return row;
+  }
+
+  function addTyping(){
+    const row = document.createElement("div");
+    row.className = "message assistant";
+    row.id = "typing-indicator";
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = "✦";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.innerHTML = "<span></span><span></span><span></span>";
+
+    bubble.appendChild(typing);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chatBody.appendChild(row);
+    scrollToBottom();
+  }
+
+  function removeTyping(){
+    const indicator = document.getElementById("typing-indicator");
+    if(indicator) indicator.remove();
+  }
+
+  function safeText(value){
+    if(value === null || value === undefined) return "";
+    return String(value);
+  }
+
+  function formatPrice(value){
+    if(value === null || value === undefined || value === "") {
+      return "Contact us for price";
+    }
+
+    if(typeof value === "number" || /^\d+(\.\d+)?$/.test(String(value).replace(/,/g,""))) {
+      const amount = Number(String(value).replace(/,/g,""));
+      return "₦" + amount.toLocaleString("en-NG");
+    }
+
+    return String(value);
+  }
+
+  function getImage(listing){
+    const images = listing.image_urls || listing.images || [];
+    if(Array.isArray(images) && images.length) return images[0];
+    if(typeof images === "string" && images) return images;
+    return "";
+  }
+
+  function renderListings(listings){
+    resultsGrid.replaceChildren();
+
+    if(!Array.isArray(listings) || listings.length === 0){
+      resultsSection.style.display = "none";
+      return;
+    }
+
+    const safeListings = listings.slice(0,8);
+    resultsSection.style.display = "block";
+    resultsCount.textContent = safeListings.length + " matching listing(s)";
+
+    safeListings.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const image = document.createElement("img");
+      image.className = "product-image";
+      image.alt = safeText(item.title || "AL-AMIN listing");
+      image.loading = "lazy";
+
+      const imageUrl = getImage(item);
+      if(imageUrl && /^https?:\/\//i.test(imageUrl)){
+        image.src = imageUrl;
+      }else{
+        image.src = "https://placehold.co/600x400/f0f3f5/172b38?text=AL-AMIN+LUXE";
+      }
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      const title = document.createElement("h4");
+      title.textContent = safeText(item.title || "Available listing");
+
+      const price = document.createElement("div");
+      price.className = "product-price";
+      price.textContent = formatPrice(item.price);
+
+      const location = document.createElement("div");
+      location.className = "product-detail";
+      location.textContent = item.location
+        ? "Location: " + safeText(item.location)
+        : "";
+
+      const condition = document.createElement("div");
+      condition.className = "product-detail";
+      condition.textContent = item.condition
+        ? "Condition: " + safeText(item.condition)
+        : "";
+
+      const link = document.createElement("a");
+      link.className = "product-action";
+      const enquiry = "Hello AL-AMIN LUXE GROUP, I am interested in " +
+        safeText(item.title || "a listing") + ". Please share more details.";
+      link.href = "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(enquiry);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Enquire on WhatsApp";
+
+      info.appendChild(title);
+      info.appendChild(price);
+      if(location.textContent) info.appendChild(location);
+      if(condition.textContent) info.appendChild(condition);
+      info.appendChild(link);
+
+      card.appendChild(image);
+      card.appendChild(info);
+      resultsGrid.appendChild(card);
+    });
+
+    scrollToBottom();
+  }
+
+  function extractReply(data){
+    if(!data || typeof data !== "object") return "";
+    return safeText(
+      data.reply ||
+      data.assistant ||
+      data.message ||
+      data.response ||
+      ""
+    );
+  }
+
+  function extractListings(data){
+    if(!data || typeof data !== "object") return [];
+    const candidates = [
+      data.listings,
+      data.results,
+      data.items,
+      data.matches
+    ];
+
+    for(const candidate of candidates){
+      if(Array.isArray(candidate)) return candidate;
+    }
+    return [];
+  }
+
+  async function sendMessage(message){
+    if(busy) return;
+
+    const category = categorySelect.value || "all";
+    const budgetValue = budgetInput.value.trim();
+    const maxBudget = budgetValue && Number(budgetValue) > 0
+      ? Number(budgetValue)
+      : null;
+
+    busy = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking…";
+
+    addMessage("user",message);
+    addTyping();
+
+    const previousHistory = conversationHistory.slice(-8);
+
+    try{
+      const response = await fetch(API_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          message:message,
+          history:previousHistory,
+          category:category,
+          maxBudget:maxBudget
+        })
+      });
+
+      let data = {};
+      try{
+        data = await response.json();
+      }catch(_){
+        throw new Error("The server returned an unreadable response.");
+      }
+
+      if(!response.ok || data.success === false){
+        throw new Error(
+          data.message ||
+          data.error ||
+          "The AI service could not process your request."
+        );
+      }
+
+      const reply = extractReply(data) ||
+        "I received your message, but I couldn't prepare a reply. Please try again.";
+
+      removeTyping();
+      addMessage("assistant",reply);
+
+      conversationHistory.push(
+        {role:"user",content:message},
+        {role:"assistant",content:reply}
+      );
+      conversationHistory = conversationHistory.slice(-8);
+
+      const listings = extractListings(data);
+      renderListings(listings);
+
+    }catch(error){
+      removeTyping();
+      console.error("AI assistant error:",error);
+      addMessage(
+        "assistant",
+        "I'm sorry, boss. I'm having trouble connecting to the AI service right now. Please try again in a moment, or contact our team directly on WhatsApp."
+      );
+    }finally{
+      busy = false;
+      sendButton.disabled = false;
+      sendButton.textContent = "Send ➤";
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit",event => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if(!message || busy) return;
+    input.value = "";
+    sendMessage(message);
+  });
+
+  document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click",() => {
+      if(busy) return;
+      const prompt = button.dataset.prompt;
+      if(prompt) sendMessage(prompt);
+    });
+  });
+
+  document.getElementById("clear-chat").addEventListener("click",() => {
+    if(busy) return;
+
+    conversationHistory = [];
+    chatBody.replaceChildren();
+
+    if(welcome){
+      welcome.style.display = "block";
+      chatBody.appendChild(welcome);
+    }
+
+    resultsSection.style.display = "none";
+    resultsGrid.replaceChildren();
+    input.value = "";
+    input.focus();
+  });
+
+  input.addEventListener("keydown",event => {
+    if(event.key === "Enter" && !event.shiftKey){
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
