@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AL-AMIN LUXE GROUP | Where Excellence Meets Elegance</title>
 <meta name="theme-color" content="#172b38">
 <meta name="description" content="Discover cars, smartphones, real estate and luxury accessories at AL-AMIN LUXE GROUP. Where Excellence Meets Elegance.">
@@ -62,9 +62,9 @@ header{
   display:block;color:var(--gold);font-size:9px;
   letter-spacing:2px;margin-top:5px
 }
-nav{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:700;color:#40525e}
-nav a{transition:.2s}
-nav a:hover{color:var(--gold)}
+.main-nav{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:700;color:#40525e}
+.main-nav a{transition:.2s}
+.main-nav a:hover{color:var(--gold)}
 .header-actions{display:flex;align-items:center;gap:9px}
 
 .header-account,
@@ -216,7 +216,7 @@ section{padding:76px 0}
 .step h3{font-size:15px;color:var(--navy);margin:5px 0}
 .step p{font-size:12px;color:var(--muted);margin:0}
 
-/* P3.7 SMART SHOPPING ASSISTANT */
+/* SMART SHOPPING ASSISTANT */
 .smart-assistant{background:#edf2f5;padding:70px 0}
 .assistant-panel{
   width:min(900px,90%);margin:auto;background:#fff;
@@ -336,56 +336,179 @@ footer{background:#101f29;color:#c9d3d9;padding:30px 5%}
 #alamin-auth-message{font-size:12px;margin-top:12px;color:var(--blue);text-align:center}
 a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3px}
 
+/* PREMIUM MOBILE APP NAVIGATION */
+.app-bottom-nav{display:none}
+
 @media(max-width:950px){
-  nav{gap:13px;font-size:12px}
+  .main-nav{gap:13px;font-size:12px}
   .categories{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
 }
+
 @media(max-width:760px){
-  .header-inner{min-height:70px;flex-wrap:wrap;padding:10px 0}
-  .menu-toggle{display:block}
-  .header-actions{margin-left:auto}
-  nav{
-    display:none;width:100%;padding:8px 0 15px;
+  body{
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+    background:#f5f7f9;
+  }
+
+  html{scroll-padding-top:85px}
+
+  .topbar{
+    justify-content:center;text-align:center;
+    padding:7px 10px;font-size:10px;
+  }
+
+  .header-inner{
+    min-height:65px;flex-wrap:wrap;padding:9px 0;gap:10px;
+  }
+
+  .brand img{width:40px;height:40px}
+  .brand-text{font-size:13px}
+  .brand-text small{font-size:8px;letter-spacing:1.5px}
+
+  .menu-toggle{display:block;padding:9px 12px}
+  .header-actions{margin-left:auto;gap:5px}
+  .header-account,.header-account-link,.install-button{
+    padding:9px 10px;font-size:10px;
+  }
+
+  .main-nav{
+    display:none;width:100%;padding:8px 0 12px;
     flex-direction:column;align-items:stretch;gap:0;
   }
-  nav.open{display:flex}
-  nav a{padding:11px 5px;border-top:1px solid var(--border)}
-  .hero{min-height:490px;background-position:58% center}
-  .hero-inner{padding:65px 0}
-  .trust-inner{grid-template-columns:repeat(2,1fr)}
-  .showcase-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .topbar{font-size:10px}
-  .brand img{width:41px;height:41px}
-  .brand-text{font-size:14px}
-  .header-account,.header-account-link,.install-button{padding:9px 10px;font-size:10px}
-  .header-actions{gap:5px}
-  .hero{min-height:480px}
-  .hero h1{font-size:43px;letter-spacing:-1.5px}
-  .hero p{font-size:14px}
-  .hero-buttons .btn{width:100%}
-  section{padding:57px 0}
-  .categories{grid-template-columns:1fr}
-  .category-image{height:210px}
-  .showcase-grid{grid-template-columns:1fr}
-  .showcase-card{min-height:230px}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .trust-item{font-size:11px}
-  .wa-float{right:12px;bottom:12px;padding:11px 14px}
-  .footer-inner{flex-direction:column}
-  .statement-card{padding:32px 20px}
-  .assistant-panel{padding:21px 16px}
-  .assistant-form{grid-template-columns:1fr}
+  .main-nav.open{display:flex}
+  .main-nav a{
+    padding:11px 5px;border-top:1px solid var(--border);
+    font-size:13px;
+  }
+
+  .hero{
+    min-height:460px;
+    border-radius:0 0 20px 20px;
+    background-position:58% center;
+  }
+  .hero-inner{padding:48px 0}
+  .hero h1{font-size:40px;line-height:1.1;letter-spacing:-1.3px}
+  .hero p{font-size:14px;line-height:1.75}
+  .hero-buttons{gap:9px;margin-top:23px}
+  .hero-buttons .btn{width:100%;min-height:48px}
+  .hero-caption{font-size:10px;margin-top:20px}
+
+  .trust-inner{
+    padding:17px 0;gap:16px 8px;
+    grid-template-columns:repeat(2,1fr);
+  }
+  .trust-item{font-size:10px}
+  .trust-item strong{font-size:12px}
+
+  section{padding:43px 0}
+  .section-heading{margin-bottom:24px}
+  .section-heading h2{font-size:28px}
+  .section-heading p{font-size:13px}
+
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .category-card{border-radius:12px}
+  .category-image{height:135px}
+  .category-info{padding:12px}
+  .category-info h3{font-size:15px}
+  .category-info p{font-size:11px;min-height:65px;margin-bottom:10px}
+  .category-link{font-size:10px}
+
+  .showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .showcase-card{min-height:190px;border-radius:11px}
+  .showcase-overlay{padding:13px}
+  .showcase-overlay h3{font-size:15px}
+  .showcase-overlay p{font-size:10px}
+
+  .statement-card{padding:30px 19px;border-radius:13px}
+  .statement-card h2{font-size:27px}
+  .statement-card p{font-size:13px}
+
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .step{padding:17px 11px}
+  .step-number{font-size:21px}
+  .step h3{font-size:13px}
+  .step p{font-size:11px}
+
+  .smart-assistant{padding:42px 0}
+  .assistant-panel{
+    width:92%;padding:20px 15px;border-radius:14px;
+  }
+  .assistant-panel h2{font-size:26px}
+  .assistant-intro{font-size:13px}
+  .assistant-form{grid-template-columns:1fr;gap:10px}
   .assistant-query,.assistant-submit{grid-column:1}
-  .assistant-results{grid-template-columns:1fr}
-  .assistant-result img{height:210px}
+  .assistant-form input,.assistant-form select{
+    min-height:48px;border-radius:9px;font-size:13px;
+  }
+  .assistant-submit{min-height:49px}
+  .assistant-results{grid-template-columns:1fr;gap:12px}
+  .assistant-result img{height:190px}
+
+  .contact-section{padding:48px 18px}
+  .contact-section h2{font-size:29px}
+  .contact-section p{font-size:13px}
+
+  footer{padding:25px 18px 18px}
+  .footer-inner{flex-direction:column;gap:15px}
+  .footer-links{gap:12px}
+  .footer-bottom{font-size:10px}
+
+  .wa-float{
+    right:12px;
+    bottom:calc(84px + env(safe-area-inset-bottom));
+    padding:11px 14px;font-size:11px;
+  }
+
+  /* Fixed app navigation */
+  .app-bottom-nav{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:3000;
+    height:calc(65px + env(safe-area-inset-bottom));
+    padding:5px 5px env(safe-area-inset-bottom);
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:center;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);
+    border-top:1px solid #e4e9ed;
+    box-shadow:0 -5px 22px rgba(23,43,56,.09);
+  }
+
+  .app-bottom-nav a{
+    min-width:0;height:100%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:3px;color:#77858e;
+    font-size:9px;font-weight:800;
+    letter-spacing:.1px;
+    transition:color .2s;
+  }
+
+  .app-bottom-nav a .nav-icon{
+    font-size:20px;line-height:1.2;
+    font-weight:500;
+  }
+
+  .app-bottom-nav a.active{color:var(--navy)}
+  .app-bottom-nav a.active .nav-icon{color:var(--gold)}
 }
-@media(max-width:350px){
-  .steps{grid-template-columns:1fr}
+
+@media(max-width:380px){
+  .header-account-link{display:none}
   .brand-text{font-size:12px}
-  .header-account,.header-account-link,.install-button{padding:8px;font-size:9px}
+  .hero h1{font-size:36px}
+  .categories{gap:8px}
+  .category-image{height:120px}
+  .category-info{padding:10px}
+  .category-info h3{font-size:14px}
+  .category-info p{font-size:10px}
+  .app-bottom-nav a{font-size:8px}
+}
+
+@media(min-width:761px){
+  .app-bottom-nav{display:none}
 }
 </style>
 </head>
@@ -410,7 +533,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
     <button class="menu-toggle" id="menu-toggle"
       aria-label="Open navigation" aria-expanded="false">☰</button>
 
-    <nav id="main-nav" aria-label="Main navigation">
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="cars.html">Cars</a>
       <a href="phones.html">Phones</a>
@@ -466,7 +589,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   </div>
 </div>
 
-<!-- P3.7 SMART SHOPPING ASSISTANT -->
 <section class="smart-assistant" id="smart-assistant">
   <div class="assistant-panel">
     <div class="eyebrow">YOUR PERSONAL SHOPPING HELPER</div>
@@ -678,6 +800,30 @@ a:focus-visible,button:focus-visible{outline:3px solid #4b8b9f;outline-offset:3p
   WhatsApp Us
 </a>
 
+<!-- MOBILE APP NAVIGATION -->
+<nav class="app-bottom-nav" aria-label="App navigation">
+  <a href="/" class="active" aria-label="Home">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+  <a href="/#categories" aria-label="Collections">
+    <span class="nav-icon">▦</span>
+    <span>Explore</span>
+  </a>
+  <a href="/#smart-assistant" aria-label="Search">
+    <span class="nav-icon">⌕</span>
+    <span>Search</span>
+  </a>
+  <a href="https://wa.me/2349166606745" aria-label="WhatsApp">
+    <span class="nav-icon">◉</span>
+    <span>Enquiry</span>
+  </a>
+  <a href="/account.html" aria-label="Account">
+    <span class="nav-icon">♙</span>
+    <span>Account</span>
+  </a>
+</nav>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
@@ -792,7 +938,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-<!-- Customer account and authentication -->
+<!-- CUSTOMER ACCOUNT AND AUTHENTICATION -->
 <div id="alamin-auth">
   <div id="alamin-auth-box">
     <div class="auth-brand">
@@ -1067,7 +1213,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<!-- P3.7 SMART SHOPPING ASSISTANT FUNCTION -->
+<!-- SMART SHOPPING ASSISTANT -->
 <script>
 (function(){
   "use strict";
@@ -1213,7 +1359,6 @@ if ("serviceWorker" in navigator) {
       content.className = "assistant-result-content";
 
       addText(content,"h3","",listing.title || "Available listing");
-
       addText(content,"p","assistant-price",formatPrice(listing));
 
       if(listing.location){
