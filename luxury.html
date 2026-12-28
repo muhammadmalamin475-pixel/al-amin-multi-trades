@@ -23,12 +23,22 @@
 --white:#fff;
 --line:#e8e5de;
 --green:#168b56;
+--shadow:0 12px 35px rgba(16,38,56,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+margin:0;
+background:#fff;
+color:var(--ink);
+font-family:'DM Sans',sans-serif;
+padding-bottom:0;
+}
+body.modal-open{overflow:hidden}
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+img{max-width:100%}
 
 header{
 background:var(--navy);
@@ -44,16 +54,33 @@ top:0;
 z-index:20;
 box-shadow:0 4px 18px #0002;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:45px;height:45px;object-fit:contain}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:0;
+}
+.brand img{
+width:45px;
+height:45px;
+object-fit:contain;
+}
 .brand strong{
 font-family:'Playfair Display',serif;
 font-size:19px;
 letter-spacing:.7px;
 }
-nav{display:flex;gap:19px;flex-wrap:wrap;font-size:13px}
-nav a{color:#e8edf0;transition:.2s}
-nav a:hover{color:var(--gold)}
+nav{
+display:flex;
+gap:19px;
+flex-wrap:wrap;
+font-size:13px;
+}
+nav a{
+color:#e8edf0;
+transition:.2s;
+}
+nav a:hover,nav a.active{color:var(--gold)}
 
 .hero{
 min-height:440px;
@@ -79,7 +106,12 @@ font-size:clamp(39px,6vw,66px);
 line-height:1.12;
 margin:18px 0;
 }
-.hero p{color:#e0e4e6;line-height:1.9;max-width:550px;font-size:15px}
+.hero p{
+color:#e0e4e6;
+line-height:1.9;
+max-width:550px;
+font-size:15px;
+}
 .gold-button{
 display:inline-block;
 background:var(--gold);
@@ -93,17 +125,27 @@ border:0;
 cursor:pointer;
 transition:.2s;
 }
-.gold-button:hover{background:#d1b77e;transform:translateY(-2px)}
+.gold-button:hover{
+background:#d1b77e;
+transform:translateY(-2px);
+}
 
 .section{padding:65px 6%}
-.section-heading{text-align:center;margin-bottom:35px}
+.section-heading{
+text-align:center;
+margin-bottom:35px;
+}
 .section-heading h2{
 font-family:'Playfair Display',serif;
 font-size:clamp(29px,4vw,38px);
 color:var(--navy);
 margin:10px 0;
 }
-.section-heading p{color:var(--muted);font-size:14px;line-height:1.7}
+.section-heading p{
+color:var(--muted);
+font-size:14px;
+line-height:1.7;
+}
 
 .categories{
 display:grid;
@@ -126,8 +168,15 @@ border-color:var(--gold);
 background:#faf7f0;
 transform:translateY(-3px);
 }
-.category span{display:block;font-size:27px;margin-bottom:10px}
-.category strong{font-size:13px;color:var(--navy)}
+.category span{
+display:block;
+font-size:27px;
+margin-bottom:10px;
+}
+.category strong{
+font-size:13px;
+color:var(--navy);
+}
 
 .shop-area{background:#fafafa}
 .toolbar{
@@ -150,9 +199,12 @@ outline:none;
 background:white;
 color:var(--ink);
 font-size:13px;
+min-width:0;
 }
-.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
-
+.toolbar input:focus,.toolbar select:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px rgba(185,154,98,.12);
+}
 .results-count{
 max-width:1150px;
 margin:0 auto 18px;
@@ -173,10 +225,11 @@ border:1px solid var(--line);
 border-radius:9px;
 overflow:hidden;
 transition:.25s;
+min-width:0;
 }
 .product:hover{
 transform:translateY(-5px);
-box-shadow:0 14px 35px #10263812;
+box-shadow:var(--shadow);
 }
 .product-image{
 position:relative;
@@ -197,7 +250,7 @@ transition:transform .35s;
 position:absolute;
 top:12px;
 left:12px;
-background:#102638d9;
+background:#102638e8;
 color:white;
 padding:7px 10px;
 font-size:10px;
@@ -212,13 +265,13 @@ gap:7px;
 }
 .gallery-controls button{
 border:0;
-width:35px;
-height:35px;
+width:38px;
+height:38px;
 border-radius:50%;
 background:white;
 color:var(--navy);
 cursor:pointer;
-font-size:20px;
+font-size:22px;
 box-shadow:0 2px 10px #0002;
 }
 .gallery-controls button:hover{background:var(--gold)}
@@ -238,14 +291,17 @@ margin-bottom:12px;
 .product-info h3{
 font-family:'Playfair Display',serif;
 font-size:21px;
+line-height:1.35;
 margin:0 0 9px;
 color:var(--navy);
+overflow-wrap:anywhere;
 }
 .product-info p{
 color:var(--muted);
 font-size:13px;
 line-height:1.75;
 margin:0;
+overflow-wrap:anywhere;
 }
 .price{
 color:var(--navy);
@@ -253,7 +309,11 @@ font-weight:800;
 font-size:18px;
 margin:15px 0;
 }
-.product-actions{display:grid;gap:9px;margin-top:15px}
+.product-actions{
+display:grid;
+gap:9px;
+margin-top:15px;
+}
 .enquire,.order-button{
 display:block;
 width:100%;
@@ -266,11 +326,20 @@ cursor:pointer;
 border-radius:4px;
 transition:.2s;
 }
-.enquire{background:var(--navy);color:white}
+.enquire{
+background:var(--navy);
+color:white;
+}
 .enquire:hover{background:var(--navy2)}
-.order-button{background:var(--gold);color:var(--navy)}
+.order-button{
+background:var(--gold);
+color:var(--navy);
+}
 .order-button:hover{background:#a98950}
-.order-button:disabled{opacity:.6;cursor:not-allowed}
+.order-button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
 
 .status{
 text-align:center;
@@ -325,7 +394,11 @@ padding:70px 20px;
 font-family:'Playfair Display',serif;
 font-size:clamp(28px,4vw,38px);
 }
-.contact p{color:#d2d9dd;line-height:1.8}
+.contact p{
+color:#d2d9dd;
+line-height:1.8;
+}
+
 footer{
 background:#0b1c29;
 color:#b9c1c7;
@@ -334,6 +407,7 @@ padding:27px 15px;
 font-size:12px;
 line-height:1.7;
 }
+
 .whatsapp{
 position:fixed;
 right:18px;
@@ -347,6 +421,9 @@ font-weight:800;
 z-index:25;
 box-shadow:0 5px 20px #0003;
 }
+
+/* Mobile website navigation */
+.mobile-nav{display:none}
 
 /* Checkout modal */
 .modal{
@@ -375,7 +452,11 @@ font-family:'Playfair Display',serif;
 color:var(--navy);
 margin:0 0 8px;
 }
-.modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
+.modal-box p{
+font-size:13px;
+color:var(--muted);
+line-height:1.6;
+}
 .modal-box label{
 display:block;
 font-size:13px;
@@ -390,7 +471,14 @@ border-radius:4px;
 font:inherit;
 font-size:14px;
 }
-.modal-box textarea{min-height:85px;resize:vertical}
+.modal-box input:focus,.modal-box textarea:focus{
+outline:none;
+border-color:var(--gold);
+}
+.modal-box textarea{
+min-height:85px;
+resize:vertical;
+}
 .modal-buttons{
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -403,10 +491,23 @@ border:0;
 cursor:pointer;
 font-weight:800;
 }
-.submit-order{background:var(--navy);color:white}
-.submit-order:disabled{opacity:.6;cursor:not-allowed}
-.cancel-order{background:#eee;color:var(--ink)}
-#order-message{font-size:13px;margin-top:12px;line-height:1.6}
+.submit-order{
+background:var(--navy);
+color:white;
+}
+.submit-order:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+.cancel-order{
+background:#eee;
+color:var(--ink);
+}
+#order-message{
+font-size:13px;
+margin-top:12px;
+line-height:1.6;
+}
 .login-link{
 display:inline-block;
 color:var(--navy);
@@ -424,12 +525,14 @@ background:#07131eee;
 z-index:100;
 align-items:center;
 justify-content:center;
-padding:20px;
+padding:65px 55px;
 }
 .lightbox.open{display:flex}
 .lightbox img{
 max-width:95%;
-max-height:85vh;
+max-height:78vh;
+width:auto;
+height:auto;
 object-fit:contain;
 }
 .lightbox-close,.lightbox-prev,.lightbox-next{
@@ -442,27 +545,128 @@ height:43px;
 border-radius:50%;
 font-size:23px;
 cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 .lightbox-close{top:20px;right:20px}
 .lightbox-prev{left:15px}
 .lightbox-next{right:15px}
+.lightbox-counter{
+position:absolute;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+color:white;
+font-size:13px;
+background:#0008;
+padding:8px 13px;
+border-radius:20px;
+}
+
+/* Keyboard focus */
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+outline:3px solid rgba(185,154,98,.65);
+outline-offset:3px;
+}
 
 @media(max-width:900px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
 @media(max-width:600px){
-header{padding:13px 5%;gap:12px}
-.brand strong{font-size:16px}
-.brand img{width:38px;height:38px}
-nav{gap:12px;font-size:12px}
-.hero{min-height:370px;padding:55px 6%}
+body{padding-bottom:68px}
+header{
+padding:12px 5%;
+gap:12px;
+}
+.brand{gap:9px}
+.brand strong{font-size:15px}
+.brand img{
+width:36px;
+height:36px;
+}
+header nav{
+gap:11px;
+font-size:11px;
+}
+.hero{
+min-height:370px;
+padding:55px 6%;
+background-position:60% center;
+}
+.hero p{font-size:14px}
 .section{padding:48px 5%}
-.categories{grid-template-columns:repeat(2,1fr)}
-.toolbar{grid-template-columns:1fr;padding:13px}
-.products{grid-template-columns:1fr;gap:18px}
+.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category{padding:18px 8px}
+.category strong{font-size:12px}
+.toolbar{
+grid-template-columns:1fr;
+padding:13px;
+}
+.products{
+grid-template-columns:1fr;
+gap:18px;
+}
 .product-image{height:280px}
+.product-info{padding:18px}
 .collection-grid{grid-template-columns:1fr}
 .collection{min-height:210px}
+.contact{padding:55px 18px}
+.whatsapp{
+right:12px;
+bottom:82px;
+padding:12px 15px;
+font-size:12px;
+}
+.mobile-nav{
+position:fixed;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+align-items:center;
+left:0;
+right:0;
+bottom:0;
+height:66px;
+padding:5px 4px calc(5px + env(safe-area-inset-bottom));
+background:#fff;
+border-top:1px solid var(--line);
+box-shadow:0 -4px 18px #10263812;
+z-index:30;
+}
+.mobile-nav a{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+color:#687580;
+font-size:9px;
+font-weight:700;
+min-width:0;
+}
+.mobile-nav a span{
+font-size:19px;
+line-height:1;
+}
+.mobile-nav a.active{color:var(--navy)}
+.mobile-nav a.active span{color:var(--gold)}
+.lightbox{padding:65px 12px}
+.lightbox img{
+max-width:100%;
+max-height:72vh;
+}
+.lightbox-prev{left:8px}
+.lightbox-next{right:8px}
+.lightbox-close{top:12px;right:12px}
+.modal-box{padding:20px}
+}
+
+@media(max-width:360px){
+.brand strong{font-size:13px}
+header nav{gap:8px;font-size:10px}
+.product-image{height:245px}
 }
 </style>
 </head>
@@ -474,12 +678,13 @@ nav{gap:12px;font-size:12px}
 <img src="logo.png" alt="AL-AMIN LUXE GROUP" onerror="this.style.display='none'">
 <strong>AL-AMIN LUXE GROUP</strong>
 </a>
-<nav>
+
+<nav aria-label="Main navigation">
 <a href="index.html">Home</a>
 <a href="cars.html">Cars</a>
 <a href="phones.html">Phones</a>
 <a href="real-estate.html">Real Estate</a>
-<a href="luxury.html">Luxury</a>
+<a href="luxury.html" class="active">Luxury</a>
 </nav>
 </header>
 
@@ -529,15 +734,15 @@ nav{gap:12px;font-size:12px}
 </div>
 
 <div class="toolbar">
-<input id="search-input" type="search" placeholder="Search perfumes, watches, bags and more...">
-<select id="sort-filter">
+<input id="search-input" type="search" placeholder="Search perfumes, watches, bags and more..." aria-label="Search luxury products">
+<select id="sort-filter" aria-label="Sort products">
 <option value="newest">Newest first</option>
 <option value="price-low">Price: Low to high</option>
 <option value="price-high">Price: High to low</option>
 </select>
 </div>
 
-<div class="results-count" id="results-count">Loading luxury products...</div>
+<div class="results-count" id="results-count" aria-live="polite">Loading luxury products...</div>
 
 <div class="products" id="product-list">
 <div class="status">Loading luxury collection...</div>
@@ -555,9 +760,11 @@ nav{gap:12px;font-size:12px}
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Timeless Watches</h3><small>Refined craftsmanship</small></div>
 </div>
+
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Fine Fragrances</h3><small>Leave a lasting impression</small></div>
 </div>
+
 <div class="collection" style="background-image:url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85')">
 <div><h3>Premium Accessories</h3><small>Style in every detail</small></div>
 </div>
@@ -576,24 +783,33 @@ nav{gap:12px;font-size:12px}
 <br><br>Where Excellence Meets Elegance.
 </footer>
 
+<!-- Mobile navigation -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+<a href="index.html"><span>⌂</span>Home</a>
+<a href="cars.html"><span>🚘</span>Cars</a>
+<a href="phones.html"><span>▣</span>Phones</a>
+<a href="real-estate.html"><span>⌂</span>Property</a>
+<a href="luxury.html" class="active"><span>✦</span>Luxury</a>
+</nav>
+
 <a class="whatsapp" href="https://wa.me/2349166606745" target="_blank" rel="noopener">WhatsApp Us</a>
 
 <!-- Order form -->
-<div class="modal" id="order-modal">
+<div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-heading">
 <div class="modal-box">
-<h2>Place Your Order</h2>
+<h2 id="order-heading">Place Your Order</h2>
 <p id="order-product-name">Complete your delivery details below.</p>
 
 <div id="order-form-area">
 <form id="order-form">
 <label for="customer-name">Full Name</label>
-<input id="customer-name" type="text" required placeholder="Enter your full name">
+<input id="customer-name" type="text" required autocomplete="name" placeholder="Enter your full name">
 
 <label for="customer-phone">Phone Number</label>
-<input id="customer-phone" type="tel" required placeholder="e.g. 08012345678">
+<input id="customer-phone" type="tel" required autocomplete="tel" placeholder="e.g. 08012345678">
 
 <label for="delivery-address">Delivery Address</label>
-<textarea id="delivery-address" required placeholder="Enter your complete delivery address"></textarea>
+<textarea id="delivery-address" required autocomplete="street-address" placeholder="Enter your complete delivery address"></textarea>
 
 <label for="order-quantity">Quantity</label>
 <input id="order-quantity" type="number" min="1" max="50" value="1" required>
@@ -607,16 +823,17 @@ nav{gap:12px;font-size:12px}
 </form>
 </div>
 
-<div id="order-message" role="status"></div>
+<div id="order-message" role="status" aria-live="polite"></div>
 </div>
 </div>
 
 <!-- Photo viewer -->
-<div class="lightbox" id="lightbox" aria-label="Product photo viewer">
-<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-<button class="lightbox-prev" onclick="moveLightbox(-1)" aria-label="Previous">‹</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product photo viewer">
+<button class="lightbox-close" onclick="closeLightbox()" aria-label="Close photo viewer">×</button>
+<button class="lightbox-prev" onclick="moveLightbox(-1)" aria-label="Previous photo">‹</button>
 <img id="lightbox-image" src="" alt="Luxury product photograph">
-<button class="lightbox-next" onclick="moveLightbox(1)" aria-label="Next">›</button>
+<button class="lightbox-next" onclick="moveLightbox(1)" aria-label="Next photo">›</button>
+<div class="lightbox-counter" id="lightbox-counter"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -632,6 +849,7 @@ const orderForm=document.getElementById('order-form');
 const searchInput=document.getElementById('search-input');
 const sortFilter=document.getElementById('sort-filter');
 const resultsCount=document.getElementById('results-count');
+const lightbox=document.getElementById('lightbox');
 
 let db;
 let allLuxuryProducts=[];
@@ -642,6 +860,7 @@ let currentUser=null;
 let photoIndexes=[];
 let lightboxProductIndex=0;
 let lightboxPhotoIndex=0;
+let previousFocus=null;
 
 function escapeHTML(value){
 return String(value??'').replace(/[&<>"']/g,char=>({
@@ -689,7 +908,7 @@ return item.name||item.title||item.product_name||'Luxury Item';
 }
 
 function getProductPrice(item){
-return item.price||item.display_price||'';
+return item.price??item.display_price??'';
 }
 
 function getNumericPrice(price){
@@ -785,7 +1004,7 @@ ${images.length>1?`
 <h3>${escapeHTML(name)}</h3>
 <p>${escapeHTML(description)}</p>
 
-${price?`<div class="price">${escapeHTML(price)}</div>`:''}
+${price!==''?`<div class="price">${escapeHTML(price)}</div>`:''}
 
 <div class="product-actions">
 <button class="order-button" type="button" onclick="openOrder(${index})">
@@ -826,13 +1045,21 @@ return matchesSearch&&matchesCategory;
 const sort=sortFilter.value;
 
 if(sort==='price-low'){
-filtered.sort((a,b)=>
-getNumericPrice(getProductPrice(a))-getNumericPrice(getProductPrice(b))
-);
+filtered.sort((a,b)=>{
+const priceA=getNumericPrice(getProductPrice(a));
+const priceB=getNumericPrice(getProductPrice(b));
+if(!priceA)return 1;
+if(!priceB)return -1;
+return priceA-priceB;
+});
 }else if(sort==='price-high'){
-filtered.sort((a,b)=>
-getNumericPrice(getProductPrice(b))-getNumericPrice(getProductPrice(a))
-);
+filtered.sort((a,b)=>{
+const priceA=getNumericPrice(getProductPrice(a));
+const priceB=getNumericPrice(getProductPrice(b));
+if(!priceA)return 1;
+if(!priceB)return -1;
+return priceB-priceA;
+});
 }else{
 filtered.sort((a,b)=>
 new Date(b.created_at||0)-new Date(a.created_at||0)
@@ -876,12 +1103,14 @@ window.openLightbox=function(index){
 const images=getImages(displayedProducts[index]);
 if(!images.length)return;
 
+previousFocus=document.activeElement;
 lightboxProductIndex=index;
 lightboxPhotoIndex=photoIndexes[index]||0;
 
 updateLightbox();
-document.getElementById('lightbox').classList.add('open');
+lightbox.classList.add('open');
 document.body.style.overflow='hidden';
+document.querySelector('.lightbox-close').focus();
 };
 
 function updateLightbox(){
@@ -889,11 +1118,17 @@ const images=getImages(displayedProducts[lightboxProductIndex]);
 if(!images.length)return;
 
 document.getElementById('lightbox-image').src=images[lightboxPhotoIndex];
+document.getElementById('lightbox-counter').textContent=
+`Photo ${lightboxPhotoIndex+1} of ${images.length}`;
 }
 
 window.closeLightbox=function(){
-document.getElementById('lightbox').classList.remove('open');
+lightbox.classList.remove('open');
 document.body.style.overflow='';
+
+if(previousFocus&&typeof previousFocus.focus==='function'){
+previousFocus.focus();
+}
 };
 
 window.moveLightbox=function(direction){
@@ -913,9 +1148,25 @@ const count=document.getElementById(`image-count-${lightboxProductIndex}`);
 if(count)count.textContent=`PHOTO ${lightboxPhotoIndex+1} / ${images.length}`;
 };
 
-document.getElementById('lightbox').addEventListener('click',event=>{
-if(event.target.id==='lightbox')closeLightbox();
+lightbox.addEventListener('click',event=>{
+if(event.target===lightbox)closeLightbox();
 });
+
+/* Mobile swipe support for product photos */
+let touchStartX=0;
+
+lightbox.addEventListener('touchstart',event=>{
+touchStartX=event.changedTouches[0].clientX;
+},{passive:true});
+
+lightbox.addEventListener('touchend',event=>{
+if(!lightbox.classList.contains('open'))return;
+
+const difference=event.changedTouches[0].clientX-touchStartX;
+if(Math.abs(difference)<45)return;
+
+moveLightbox(difference<0?1:-1);
+},{passive:true});
 
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape'){
@@ -923,7 +1174,7 @@ closeLightbox();
 closeOrder();
 }
 
-if(document.getElementById('lightbox').classList.contains('open')){
+if(lightbox.classList.contains('open')){
 if(event.key==='ArrowRight')moveLightbox(1);
 if(event.key==='ArrowLeft')moveLightbox(-1);
 }
@@ -953,6 +1204,7 @@ return;
 
 selectedOrderProduct=product;
 currentUser=data.session.user;
+previousFocus=document.activeElement;
 
 document.getElementById('order-product-name').textContent=
 getProductName(product)+' — Complete your order details.';
@@ -973,6 +1225,7 @@ document.getElementById('submit-order').textContent='CONTINUE TO PAYSTACK';
 
 updateOrderTotal();
 orderModal.classList.add('show');
+document.body.classList.add('modal-open');
 
 const {data:profile}=await db
 .from('customer_profiles')
@@ -988,6 +1241,8 @@ if(profile.phone){
 document.getElementById('customer-phone').value=profile.phone;
 }
 }
+
+document.getElementById('customer-name').focus();
 
 }catch(error){
 console.error('Checkout error:',error);
@@ -1017,6 +1272,7 @@ document.getElementById('order-quantity')
 /* Close checkout */
 window.closeOrder=function(){
 orderModal.classList.remove('show');
+document.body.classList.remove('modal-open');
 orderForm.reset();
 
 document.getElementById('order-message').textContent='';
@@ -1027,6 +1283,10 @@ document.getElementById('submit-order').textContent='CONTINUE TO PAYSTACK';
 
 selectedOrderProduct=null;
 currentUser=null;
+
+if(previousFocus&&typeof previousFocus.focus==='function'){
+previousFocus.focus();
+}
 };
 
 orderModal.addEventListener('click',event=>{
@@ -1054,6 +1314,11 @@ return;
 
 if(!Number.isInteger(quantity)||quantity<1||quantity>50){
 messageBox.textContent='Quantity must be between 1 and 50.';
+return;
+}
+
+if(getNumericPrice(getProductPrice(selectedOrderProduct))<=0){
+messageBox.textContent='This product needs a valid fixed price before online payment. Please contact us on WhatsApp.';
 return;
 }
 
@@ -1086,7 +1351,12 @@ deliveryAddress
 })
 });
 
-const result=await response.json();
+let result={};
+try{
+result=await response.json();
+}catch{
+throw new Error('The payment service returned an invalid response. Please try again.');
+}
 
 if(!response.ok||!result.success||!result.authorization_url){
 throw new Error(result.message||'Could not start payment.');
