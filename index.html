@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -46,6 +45,7 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backd
 .header-account-link{background:#f5f2eb;border-color:#f5f2eb}
 .install-button{background:var(--navy);color:#fff;border-color:var(--navy)}
 .install-button[hidden]{display:none}
+.install-button:disabled{opacity:.7;cursor:not-allowed}
 .menu-toggle{display:none;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 13px;font-size:19px;cursor:pointer}
 .install-message{display:none;background:#fff;border-bottom:1px solid var(--border);padding:13px 5%;text-align:center;font-size:13px;color:var(--navy)}
 .install-message.show{display:block}
@@ -268,7 +268,7 @@ footer{padding:27px 18px 19px}
 <img src="/logo.png" alt="AL-AMIN logo" onerror="this.style.display='none'">
 <span class="brand-text">AL-AMIN LUXE GROUP<small>EXCELLENCE · ELEGANCE</small></span>
 </a>
-<button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
+<button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav" type="button">☰</button>
 <nav class="main-nav" id="main-nav" aria-label="Main navigation">
 <a href="#home">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a>
 <a href="fashion.html">Fashion</a><a href="real-estate.html">Real Estate</a>
@@ -497,475 +497,7 @@ deferredInstallPrompt=event;
 installButton.hidden=false;
 installButton.disabled=false;
 installButton.textContent="Install App";
-});
-installButton.addEventListener("click",async()=>{
-if(isAppInstalled()){
-showInstallMessage("AL-AMIN LUXE GROUP is already installed on this device.");
-return;
-}
-if(deferredInstallPrompt){
-deferredInstallPrompt.prompt();
-const choice=await deferredInstallPrompt.userChoice;
-deferredInstallPrompt=null;
-showInstallMessage(choice&&choice.outcome==="accepted"?"Installation accepted. Your app is being added to your device.":"Installation was cancelled. You can install the app later.");
-return;
-}
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-showInstallMessage(isIOS?"On your iPhone or iPad, open this website in Safari, tap Share, then choose Add to Home Screen.":"If your browser supports installation, open its menu and choose Install app or Add to Home screen. Make sure you are using HTTPS.");
-});
-window.addEventListener("appinstalled",()=>{
-deferredInstallPrompt=null;
-installButton.textContent="App Installed";
-installButton.disabled=true;
-showInstallMessage("AL-AMIN LUXE GROUP has been installed successfully.");
-});
-updateInstallButton();
-
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("/service-worker.js").catch(error=>console.error("Service worker registration failed:",error));
-});
-}
-
-/* HOMEPAGE SEARCH AND FEATURED LISTINGS */
-(function(){
-const resultsBox=document.getElementById("alg-search-results");
-const featuredBox=document.getElementById("alg-featured-products");
-const searchForm=document.getElementById("alg-home-search");
-const searchInput=document.getElementById("alg-search-input");
-
-const categoryPages={
-car:"cars.html",
-cars:"cars.html",
-phone:"phones.html",
-phones:"phones.html",
-fashion:"fashion.html",
-property:"real-estate.html",
-real_estate:"real-estate.html",
-luxury:"luxury.html"
-};
-
-function pageForCategory(category){
-const key=String(category||"").toLowerCase().replace(/[\s-]+/g,"_");
-return categoryPages[key]||"luxury.html";
-}
-
-function safeText(value){
-return String(value??"");
-}
-
-function getImage(item){
-const images=item.image_urls;
-if(Array.isArray(images)&&images.length&&typeof images[0]==="string")return images[0];
-return "https://placehold.co/700x450/f0efeb/172b3a?text=AL-AMIN+LUXE+GROUP";
-}
-
-function formatPrice(value){
-if(value===null||value===undefined||value==="")return "Contact for price";
-const raw=String(value).trim();
-if(/[₦$€£]/.test(raw))return raw;
-const numeric=Number(raw.replace(/[,\s]/g,""));
-if(Number.isFinite(numeric))return "₦"+numeric.toLocaleString("en-NG");
-return raw;
-}
-
-function makeCard(item,featured=false){
-const article=document.createElement("article");
-article.className=featured?"featured-card":"search-card";
-
-const image=document.createElement("img");
-image.src=getImage(item);
-image.alt=safeText(item.title)||"AL-AMIN LUXE GROUP listing";
-image.loading="lazy";
-image.onerror=()=>{image.src="https://placehold.co/700x450/f0efeb/172b3a?text=AL-AMIN+LUXE+GROUP";};
-
-const info=document.createElement("div");
-info.className=featured?"featured-info":"search-card-info";
-
-const title=document.createElement("h3");
-title.textContent=safeText(item.title)||"Available listing";
-
-const price=document.createElement("div");
-price.className=featured?"featured-price":"";
-price.textContent=formatPrice(item.price);
-
-const description=document.createElement("p");
-description.textContent=safeText(item.description).slice(0,105);
-
-const link=document.createElement("a");
-link.href=pageForCategory(item.category);
-link.textContent="VIEW COLLECTION →";
-
-info.append(title,price);
-if(description.textContent)info.append(description);
-info.append(link);
-article.append(image,info);
-return article;
-}
-
-function getSupabaseClient(){
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY)return null;
-return window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-}
-
-const client=getSupabaseClient();
-
-async function loadFeatured(){
-if(!client){
-featuredBox.innerHTML='<div class="search-status">Our collections are being updated. Please check back soon.</div>';
-return;
-}
-try{
-const {data,error}=await client.from("listings")
-.select("id,category,title,price,description,image_urls")
-.eq("status","available")
-.order("created_at",{ascending:false})
-.limit(6);
-if(error)throw error;
-featuredBox.replaceChildren();
-if(!data||!data.length){
-featuredBox.innerHTML='<div class="search-status">New listings will appear here as they become available.</div>';
-return;
-}
-data.forEach(item=>featuredBox.appendChild(makeCard(item,true)));
-}catch(error){
-console.error("Featured listings could not load:",error);
-featuredBox.innerHTML='<div class="search-status">Featured listings are temporarily unavailable. Please explore our collections.</div>';
-}
-}
-
-searchForm.addEventListener("submit",async event=>{
-event.preventDefault();
-const term=searchInput.value.trim();
-if(!term){
-resultsBox.innerHTML='<div class="search-status">Please enter something to search for.</div>';
-searchInput.focus();
-return;
-}
-if(!client){
-resultsBox.innerHTML='<div class="search-status">Search is temporarily unavailable. Please open one of our collections.</div>';
-return;
-}
-resultsBox.innerHTML='<div class="search-status">Searching available listings...</div>';
-try{
-const {data,error}=await client.from("listings")
-.select("id,category,title,price,description,image_urls")
-.eq("status","available")
-.or("title.ilike.%"+term.replace(/[,%()]/g," ")+"%,description.ilike.%"+term.replace(/[,%()]/g," ")+"%")
-.order("created_at",{ascending:false})
-.limit(18);
-if(error)throw error;
-resultsBox.replaceChildren();
-if(!data||!data.length){
-resultsBox.innerHTML='<div class="search-status">No matching available listings were found. Try another keyword or explore our collections.</div>';
-return;
-}
-data.forEach(item=>resultsBox.appendChild(makeCard(item,false)));
-}catch(error){
-console.error("Listing search failed:",error);
-resultsBox.innerHTML='<div class="search-status">We could not complete your search. Please try again.</div>';
-}
-});
-
-loadFeatured();
-})();
-</script>
-
-<!-- CUSTOMER ACCOUNT AND AUTHENTICATION -->
-<div id="alamin-auth">
-<div id="alamin-auth-box">
-<div class="auth-brand">
-<img src="/logo.png" alt="AL-AMIN LUXE GROUP">
-<h2>Welcome</h2>
-<p>AL-AMIN LUXE GROUP customer account</p>
-</div>
-<input id="alamin-email" type="email" placeholder="Email address" autocomplete="email">
-<input id="alamin-password" type="password" placeholder="Password" autocomplete="current-password">
-<input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off">
-<button id="alamin-signup" type="button">Create Account</button>
-<button id="alamin-login" type="button">Login</button>
-<button id="alamin-google" class="google" type="button">Continue with Google</button>
-<button id="alamin-close" class="close" type="button">Close</button>
-<p id="alamin-auth-message" aria-live="polite"></p>
-</div>
-</div>
-
-<script>
-(function(){
-const box=document.getElementById("alamin-auth");
-const message=document.getElementById("alamin-auth-message");
-const accountButton=document.getElementById("alamin-account-btn");
-const closeButton=document.getElementById("alamin-close");
-
-accountButton.onclick=()=>{
-box.style.display="flex";
-document.getElementById("alamin-email").focus();
-};
-closeButton.onclick=()=>{box.style.display="none";};
-box.addEventListener("click",event=>{if(event.target===box)box.style.display="none";});
-document.addEventListener("keydown",event=>{
-if(event.key==="Escape"&&box.style.display==="flex")box.style.display="none";
-});
-
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
-message.textContent="Supabase configuration is missing. Please try again later.";
-return;
-}
-
-const authClient=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-const params=new URLSearchParams(window.location.search);
-const requestedReturn=params.get("returnTo");
-const referralInput=document.getElementById("alamin-referral-code");
-
-const incomingReferral=(params.get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
-if(incomingReferral){
-referralInput.value=incomingReferral;
-sessionStorage.setItem("alamin_referral_code",incomingReferral);
-}
-referralInput.addEventListener("input",()=>{
-const code=referralInput.value.trim().toUpperCase();
-referralInput.value=code;
-if(code)sessionStorage.setItem("alamin_referral_code",code);
-else sessionStorage.removeItem("alamin_referral_code");
-});
-
-function getReturnTo(){
-if(requestedReturn&&requestedReturn.startsWith("/")&&!requestedReturn.startsWith("//"))return requestedReturn;
-return "/account.html";
-}
-function homeUrl(referralCode=""){
-const url=new URL("/",window.location.origin);
-if(referralCode)url.searchParams.set("ref",referralCode);
-return url.toString();
-}
-function clearReferralFromAddress(){
-const url=new URL(window.location.href);
-url.searchParams.delete("ref");
-window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
-}
-async function claimReferralAfterLogin(){
-const code=(new URLSearchParams(window.location.search).get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
-if(!code)return;
-const {data,error}=await authClient.auth.getSession();
-if(error||!data.session)return;
-try{
-const response=await fetch("/api/referrals/claim",{
-method:"POST",
-headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},
-body:JSON.stringify({referralCode:code})
-});
-let result={};
-try{result=await response.json();}catch(_){}
-if(response.ok&&result.success===true){
-sessionStorage.removeItem("alamin_referral_code");
-clearReferralFromAddress();
-console.log("Referral successfully recorded.");
-return;
-}
-if(response.status===409){
-sessionStorage.removeItem("alamin_referral_code");
-clearReferralFromAddress();
-console.log("Referral already recorded for this account.");
-return;
-}
-console.error("Referral claim failed:",result.message||result.database_error||"Unknown error");
-}catch(error){
-console.error("Referral claim request failed:",error);
-}
-}
-
-authClient.auth.onAuthStateChange((event,session)=>{
-if(session&&(event==="SIGNED_IN"||event==="INITIAL_SESSION")){
-setTimeout(()=>{claimReferralAfterLogin().catch(error=>console.error("Referral processing error:",error));},0);
-}
-});
-if(requestedReturn)box.style.display="flex";
-
-document.getElementById("alamin-signup").onclick=async()=>{
-const email=document.getElementById("alamin-email").value.trim();
-const password=document.getElementById("alamin-password").value;
-const referralCode=(referralInput.value||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
-message.textContent="Creating your account...";
-if(!email||password.length<6){
-message.textContent="Enter your email and a password of at least 6 characters.";
-return;
-}
-try{
-const {data,error}=await authClient.auth.signUp({
-email,password,
-options:{emailRedirectTo:homeUrl(referralCode),data:{referral_code:referralCode||null}}
-});
-if(error){message.textContent=error.message;return;}
-if(data.session){
-message.textContent="Account created! Taking you to your account...";
-window.location.replace(getReturnTo());
-return;
-}
-message.textContent="Account created! Please check your email and confirm your account. You will return after confirmation.";
-}catch(error){
-message.textContent=error.message||"Account creation failed. Please try again.";
-}
-};
-
-document.getElementById("alamin-login").onclick=async()=>{
-const email=document.getElementById("alamin-email").value.trim();
-const password=document.getElementById("alamin-password").value;
-message.textContent="Signing you in...";
-if(!email||!password){message.textContent="Enter your email and password.";return;}
-try{
-const {error}=await authClient.auth.signInWithPassword({email,password});
-if(error){message.textContent=error.message;return;}
-const code=(params.get("ref")||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
-if(code)await claimReferralAfterLogin();
-window.location.replace(getReturnTo());
-}catch(error){
-message.textContent=error.message||"Login failed. Please try again.";
-}
-};
-
-document.getElementById("alamin-google").onclick=async()=>{
-message.textContent="Connecting to Google...";
-const referralCode=(referralInput.value||sessionStorage.getItem("alamin_referral_code")||"").trim().toUpperCase();
-if(referralCode)sessionStorage.setItem("alamin_referral_code",referralCode);
-try{
-const {error}=await authClient.auth.signInWithOAuth({
-provider:"google",
-options:{redirectTo:homeUrl(referralCode)}
-});
-if(error)message.textContent=error.message;
-}catch(error){
-message.textContent=error.message||"Google sign-in failed. Please try again.";
-}
-};
-})();
-</script>
-</body>
-
-<style>
-/* ALG MARKETPLACE UPGRADE */
-.alg-market{background:#fff;padding:65px 0}
-.alg-market .alg-wrap{width:min(1200px,92%);margin:auto}
-.alg-market-head{text-align:center;margin-bottom:27px}
-.alg-market-head .eyebrow{color:#a58a5d;font-size:10px;letter-spacing:3px;font-weight:850}
-.alg-market-head h2{color:#172b3a;font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.2}
-.alg-market-head p{color:#78858c;font-size:13px;margin:0}
-.alg-shop-tools{display:grid;grid-template-columns:1fr auto;gap:12px;margin:25px 0 15px}
-.alg-shop-search{display:flex;gap:8px}
-.alg-shop-search input,.alg-shop-sort{border:1px solid #e9e6df;background:#faf9f6;border-radius:10px;padding:13px;color:#172b3a;min-width:0}
-.alg-shop-search input{width:100%;outline:none}
-.alg-shop-search input:focus,.alg-shop-sort:focus{border-color:#c5aa78}
-.alg-shop-search button,.alg-shop-action{border:0;background:#172b3a;color:white;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer}
-.alg-shop-categories{display:flex;gap:8px;overflow-x:auto;padding:8px 0 17px;scrollbar-width:thin}
-.alg-shop-categories button{white-space:nowrap;border:1px solid #e9e6df;background:#fff;color:#172b3a;border-radius:30px;padding:9px 15px;font-size:11px;font-weight:800;cursor:pointer}
-.alg-shop-categories button.active{background:#172b3a;color:#fff;border-color:#172b3a}
-.alg-shop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
-.alg-shop-count{font-size:12px;color:#78858c}
-.alg-shop-shortcuts{display:flex;gap:8px}
-.alg-shop-shortcuts button{background:#f5f2eb;color:#172b3a;border:1px solid #e9e6df;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer}
-.alg-shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.alg-product{position:relative;border:1px solid #e9e6df;border-radius:13px;overflow:hidden;background:#fff;min-width:0;transition:.2s}
-.alg-product:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(23,43,58,.09)}
-.alg-product-image{height:190px;background:#f0efeb;position:relative;overflow:hidden}
-.alg-product-image img{width:100%;height:100%;object-fit:cover;display:block}
-.alg-product-category{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:#172b3a;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:850}
-.alg-product-body{padding:13px}
-.alg-product-body h3{font-size:13px;line-height:1.45;color:#172b3a;margin:0 0 5px;min-height:37px}
-.alg-product-price{color:#987a4b;font-size:14px;font-weight:900;margin:5px 0}
-.alg-product-description{font-size:10px;color:#78858c;line-height:1.5;min-height:30px;margin:5px 0 12px}
-.alg-product-actions{display:grid;grid-template-columns:1fr auto;gap:7px}
-.alg-product-actions button{border:1px solid #172b3a;background:#172b3a;color:#fff;border-radius:8px;padding:10px 7px;font-size:10px;font-weight:850;cursor:pointer}
-.alg-product-actions .alg-save{background:#fff;color:#172b3a;border-color:#e9e6df;font-size:16px}
-.alg-product-actions .alg-save.saved{background:#f5f2eb;color:#987a4b;border-color:#c5aa78}
-.alg-product-enquire{display:block;text-align:center;margin-top:9px;padding:8px;border:1px solid #e9e6df;border-radius:8px;color:#172b3a;font-size:10px;font-weight:850}
-.alg-shop-empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:#78858c;background:#faf9f6;border-radius:12px;font-size:13px}
-.alg-shop-loading{grid-column:1/-1;text-align:center;padding:30px;color:#78858c}
-.alg-shop-drawer{position:fixed;inset:0;z-index:9998;background:rgba(8,20,29,.62);display:none;justify-content:flex-end}
-.alg-shop-drawer.open{display:flex}
-.alg-shop-drawer-panel{background:#fff;width:min(440px,100%);height:100%;overflow-y:auto;padding:23px;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
-.alg-shop-drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9e6df;padding-bottom:14px}
-.alg-shop-drawer-head h2{font-size:20px;color:#172b3a;margin:0}
-.alg-shop-close{border:0;background:#f0efeb;color:#172b3a;border-radius:8px;padding:9px 12px;font-weight:900;cursor:pointer}
-.alg-shop-line{display:grid;grid-template-columns:68px 1fr auto;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid #e9e6df}
-.alg-shop-line img{width:68px;height:68px;object-fit:cover;border-radius:8px;background:#f0efeb}
-.alg-shop-line strong{display:block;font-size:12px;color:#172b3a;line-height:1.4}
-.alg-shop-line small{display:block;color:#987a4b;font-weight:800;margin-top:4px}
-.alg-shop-line button{border:0;background:#f5f2eb;color:#172b3a;border-radius:7px;padding:7px;font-size:10px;font-weight:800;cursor:pointer}
-.alg-shop-drawer-note{font-size:11px;color:#78858c;line-height:1.6;margin:17px 0}
-.alg-shop-wa{display:block;background:#176b50;color:#fff;text-align:center;padding:13px;border-radius:9px;font-size:12px;font-weight:850}
-.alg-shop-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#c5aa78;color:#172b3a;font-size:9px;margin-left:4px}
-@media(max-width:850px){.alg-shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.alg-product-image{height:165px}}
-@media(max-width:600px){
-.alg-market{padding:45px 0}
-.alg-shop-tools{grid-template-columns:1fr}
-.alg-shop-sort{width:100%}
-.alg-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.alg-product-image{height:135px}
-.alg-product-body{padding:10px}
-.alg-product-body h3{font-size:12px;min-height:34px}
-.alg-product-price{font-size:12px}
-.alg-product-description{font-size:9px}
-.alg-product-actions button{font-size:9px;padding:9px 4px}
-.alg-shop-toolbar{align-items:flex-start}
-}
-</style>
-
-<section class="alg-market" id="alg-marketplace">
- <div class="alg-wrap">
-  <div class="alg-market-head">
-   <div class="eyebrow">THE ALG SHOPPING EXPERIENCE</div>
-   <h2>Discover. Save. Shop.</h2>
-   <p>Explore available collections and build your personal shopping bag.</p>
-  </div>
-
-  <div class="alg-shop-tools">
-   <form class="alg-shop-search" id="alg-market-search">
-    <input id="alg-market-query" type="search" placeholder="Search products, brands or keywords..." aria-label="Search marketplace">
-    <button type="submit">Search</button>
-   </form>
-   <select class="alg-shop-sort" id="alg-market-sort" aria-label="Sort products">
-    <option value="newest">Sort: Newest first</option>
-    <option value="price-low">Price: Low to high</option>
-    <option value="price-high">Price: High to low</option>
-    <option value="az">Name: A to Z</option>
-   </select>
-  </div>
-
-  <div class="alg-shop-categories" id="alg-market-categories">
-   <button class="active" data-category="all">All collections</button>
-   <button data-category="car">Cars</button>
-   <button data-category="phone">Smartphones</button>
-   <button data-category="fashion">Fashion</button>
-   <button data-category="property">Real Estate</button>
-   <button data-category="luxury">Luxury</button>
-  </div>
-
-  <div class="alg-shop-toolbar">
-   <span class="alg-shop-count" id="alg-market-count">Loading products...</span>
-   <div class="alg-shop-shortcuts">
-    <button type="button" id="alg-open-wishlist">♡ Saved <span class="alg-shop-badge" id="alg-wish-count">0</span></button>
-    <button type="button" id="alg-open-bag">Bag <span class="alg-shop-badge" id="alg-bag-count">0</span></button>
-   </div>
-  </div>
-
-  <div class="alg-shop-grid" id="alg-market-grid">
-   <div class="alg-shop-loading">Loading the ALG marketplace...</div>
-  </div>
- </div>
-</section>
-
-<div class="alg-shop-drawer" id="alg-shop-drawer" aria-hidden="true">
- <div class="alg-shop-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="alg-drawer-title">
-  <div class="alg-shop-drawer-head">
-   <h2 id="alg-drawer-title">Your shopping bag</h2>
-   <button type="button" class="alg-shop-close" id="alg-drawer-close">Close ✕</button>
-  </div>
-  <div id="alg-drawer-items"></div>
-  <p class="alg-shop-drawer-note" id="alg-drawer-note">Your saved selections are stored on this device. This is not an order or payment confirmation.</p>
-  <a class="alg-shop-wa" id="alg-drawer-enquire" href="https://wa.me/2349166606745" target="_blank" rel="noopener">Enquire about selected items on WhatsApp</a>
- </div>
-</div>
-
-<script>
+});<script>
 (function(){
 "use strict";
 
@@ -985,95 +517,158 @@ const drawerEnquire=document.getElementById("alg-drawer-enquire");
 
 const FALLBACK="https://placehold.co/700x450/f0efeb/172b3a?text=AL-AMIN+LUXE+GROUP";
 const WA="https://wa.me/2349166606745";
-const categoryPages={
-car:"cars.html",cars:"cars.html",
-phone:"phones.html",phones:"phones.html",
-fashion:"fashion.html",
-property:"real-estate.html",real_estate:"real-estate.html",
-luxury:"luxury.html"
-};
 
 let products=[];
 let activeCategory="all";
 let searchTerm="";
 
-function readStore(key){
-try{
+function readStore(key){try{
 const value=JSON.parse(localStorage.getItem(key)||"[]");
 return Array.isArray(value)?value:[];
-}catch(_){return [];}
+}catch(_){
+return [];
 }
+}
+
 function writeStore(key,value){
-try{localStorage.setItem(key,JSON.stringify(value));}
-catch(error){console.warn("Could not save shopping data:",error);}
+try{
+localStorage.setItem(key,JSON.stringify(value));
+}catch(error){
+console.warn("Could not save shopping data:",error);
 }
+}
+
 let bag=readStore("alg_shopping_bag_v1");
 let wishlist=readStore("alg_wishlist_v1");
 
 function categoryKey(value){
 const key=String(value||"").toLowerCase().trim().replace(/[\s-]+/g,"_");
+
 if(key==="cars"||key==="car")return "car";
 if(key==="phones"||key==="phone"||key==="smartphones")return "phone";
 if(key==="real_estate"||key==="realestate"||key==="property"||key==="properties")return "property";
 if(key==="fashion"||key==="clothing")return "fashion";
 if(key==="luxury"||key==="accessories")return "luxury";
+
 return key;
 }
+
 function categoryName(value){
 const key=categoryKey(value);
-return ({car:"Automobiles",phone:"Smartphones",fashion:"Fashion",property:"Real Estate",luxury:"Luxury"})[key]||"Collection";
+
+return ({
+car:"Automobiles",
+phone:"Smartphones",
+fashion:"Fashion",
+property:"Real Estate",
+luxury:"Luxury"
+})[key]||"Collection";
 }
+
 function pageFor(item){
 return categoryPages[categoryKey(item.category)]||"luxury.html";
 }
+
 function priceText(value){
 if(value===null||value===undefined||value==="")return "Contact for price";
+
 const raw=String(value).trim();
+
 if(/[₦$€£]/.test(raw))return raw;
+
 const number=Number(raw.replace(/[,\s]/g,""));
-return Number.isFinite(number)?"₦"+number.toLocaleString("en-NG"):raw;
+
+return Number.isFinite(number)
+?"₦"+number.toLocaleString("en-NG")
+:raw;
 }
+
 function numericPrice(value){
 if(value===null||value===undefined)return null;
+
 const n=Number(String(value).replace(/[^\d.]/g,""));
+
 return Number.isFinite(n)?n:null;
 }
+
 function imageFor(item){
-return Array.isArray(item.image_urls)&&item.image_urls.length&&typeof item.image_urls[0]==="string"?item.image_urls[0]:FALLBACK;
+return Array.isArray(item.image_urls)&&
+item.image_urls.length&&
+typeof item.image_urls[0]==="string"
+?item.image_urls[0]
+:FALLBACK;
 }
+
 function safeProduct(id){
 return products.find(item=>String(item.id)===String(id));
 }
+
 function updateCounts(){
 document.getElementById("alg-bag-count").textContent=bag.length;
 document.getElementById("alg-wish-count").textContent=wishlist.length;
 }
+
 function makeElement(tag,className,text){
 const el=document.createElement(tag);
+
 if(className)el.className=className;
 if(text!==undefined)el.textContent=text;
+
 return el;
 }
+
 function productCard(item){
 const card=makeElement("article","alg-product");
 const imageWrap=makeElement("div","alg-product-image");
+
 const img=document.createElement("img");
 img.src=imageFor(item);
 img.alt=String(item.title||"ALG listing");
 img.loading="lazy";
-img.onerror=()=>{img.onerror=null;img.src=FALLBACK;};
-const category=makeElement("span","alg-product-category",categoryName(item.category));
+
+img.onerror=()=>{
+img.onerror=null;
+img.src=FALLBACK;
+};
+
+const category=makeElement(
+"span",
+"alg-product-category",
+categoryName(item.category)
+);
+
 imageWrap.append(img,category);
 
 const body=makeElement("div","alg-product-body");
-body.append(makeElement("h3","",item.title||"Available listing"));
-body.append(makeElement("div","alg-product-price",priceText(item.price)));
-const description=makeElement("p","alg-product-description",String(item.description||"Explore this listing and contact our team for more information.").slice(0,90));
+
+body.append(
+makeElement("h3","",item.title||"Available listing")
+);
+
+body.append(
+makeElement("div","alg-product-price",priceText(item.price))
+);
+
+const description=makeElement(
+"p",
+"alg-product-description",
+String(item.description||"Explore this listing and contact our team for more information.").slice(0,90)
+);
+
 body.append(description);
 
 const actions=makeElement("div","alg-product-actions");
-const add=makeElement("button","",bag.some(x=>String(x.id)===String(item.id))?"In your bag ✓":"Add to bag");
+
+const add=makeElement(
+"button",
+"",
+bag.some(x=>String(x.id)===String(item.id))
+?"In your bag ✓"
+:"Add to bag"
+);
+
 add.type="button";
+
 add.addEventListener("click",()=>{
 if(!bag.some(x=>String(x.id)===String(item.id))){
 bag.push({id:item.id});
@@ -1084,148 +679,801 @@ add.textContent="Added ✓";
 openDrawer("bag");
 }
 });
-const save=makeElement("button","alg-save",wishlist.some(x=>String(x.id)===String(item.id))?"♥":"♡");
+
+const save=makeElement(
+"button",
+"alg-save",
+wishlist.some(x=>String(x.id)===String(item.id))?"♥":"♡"
+);
+
 save.type="button";
-if(wishlist.some(x=>String(x.id)===String(item.id)))save.classList.add("saved");
+
+if(wishlist.some(x=>String(x.id)===String(item.id))){
+save.classList.add("saved");
+}
+
 save.setAttribute("aria-label","Save to wishlist");
+
 save.addEventListener("click",()=>{
 const exists=wishlist.some(x=>String(x.id)===String(item.id));
-wishlist=exists?wishlist.filter(x=>String(x.id)!==String(item.id)):[...wishlist,{id:item.id}];
+
+wishlist=exists
+?wishlist.filter(x=>String(x.id)!==String(item.id))
+:[...wishlist,{id:item.id}];
+
 writeStore("alg_wishlist_v1",wishlist);
+
 save.textContent=exists?"♡":"♥";
 save.classList.toggle("saved",!exists);
+
 updateCounts();
 });
+
 actions.append(add,save);
 
-const enquire=makeElement("a","alg-product-enquire","Enquire about this item");
-const message="Hello AL-AMIN LUXE GROUP, I am interested in: "+String(item.title||"a listing")+". Please share more details and availability.";
+const enquire=makeElement(
+"a",
+"alg-product-enquire",
+"Enquire about this item"
+);
+
+const message=
+"Hello AL-AMIN LUXE GROUP, I am interested in: "+
+String(item.title||"a listing")+
+". Please share more details and availability.";
+
 enquire.href=WA+"?text="+encodeURIComponent(message);
 enquire.target="_blank";
 enquire.rel="noopener";
+
 body.append(actions,enquire);
 card.append(imageWrap,body);
+
 return card;
 }
 
 function render(){
 let list=products.filter(item=>{
-const matchesCategory=activeCategory==="all"||categoryKey(item.category)===activeCategory;
-const haystack=[item.title,item.description,item.category,item.location].join(" ").toLowerCase();
+const matchesCategory=
+activeCategory==="all"||
+categoryKey(item.category)===activeCategory;
+
+const haystack=[
+item.title,
+item.description,
+item.category,
+item.location
+].join(" ").toLowerCase();
+
 return matchesCategory&&haystack.includes(searchTerm);
 });
-const sort=sortSelect.value;
-if(sort==="az")list.sort((a,b)=>String(a.title||"").localeCompare(String(b.title||"")));
-if(sort==="price-low")list.sort((a,b)=>(numericPrice(a.price)??Infinity)-(numericPrice(b.price)??Infinity));
-if(sort==="price-high")list.sort((a,b)=>(numericPrice(b.price)??-Infinity)-(numericPrice(a.price)??-Infinity));
-if(sort==="newest")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
 
-countLabel.textContent=list.length+" listing"+(list.length===1?"":"s")+" shown";
+const sort=sortSelect.value;
+
+if(sort==="az"){
+list.sort((a,b)=>
+String(a.title||"").localeCompare(String(b.title||""))
+);
+}
+
+if(sort==="price-low"){
+list.sort((a,b)=>
+(numericPrice(a.price)??Infinity)-
+(numericPrice(b.price)??Infinity)
+);
+}
+
+if(sort==="price-high"){
+list.sort((a,b)=>
+(numericPrice(b.price)??-Infinity)-
+(numericPrice(a.price)??-Infinity)
+);
+}
+
+if(sort==="newest"){
+list.sort((a,b)=>
+new Date(b.created_at||0)-new Date(a.created_at||0)
+);
+}
+
+countLabel.textContent=
+list.length+" listing"+(list.length===1?"":"s")+" shown";
+
 grid.replaceChildren();
+
 if(!list.length){
-grid.append(makeElement("div","alg-shop-empty","No matching available listings. Try another search or category."));
+grid.append(
+makeElement(
+"div",
+"alg-shop-empty",
+"No matching available listings. Try another search or category."
+)
+);
 return;
 }
-list.forEach(item=>grid.append(productCard(item)));
+
+list.forEach(item=>{
+grid.append(productCard(item));
+});
 }
 
 function openDrawer(mode){
 const isWish=mode==="wishlist";
-drawerTitle.textContent=isWish?"Your saved items":"Your shopping bag";
+
+drawerTitle.textContent=isWish
+?"Your saved items"
+:"Your shopping bag";
+
 drawerNote.textContent=isWish
 ?"Your saved items are stored on this device. Save products here while you compare them."
 :"Your shopping bag is a saved selection list on this device. It is not an order or payment confirmation.";
-const selected=(isWish?wishlist:bag).map(entry=>safeProduct(entry.id)).filter(Boolean);
+
+const selected=(isWish?wishlist:bag)
+.map(entry=>safeProduct(entry.id))
+.filter(Boolean);
+
 drawerItems.replaceChildren();
+
 if(!selected.length){
-drawerItems.append(makeElement("div","alg-shop-empty",isWish?"You have not saved any products yet.":"Your shopping bag is empty."));
+drawerItems.append(
+makeElement(
+"div",
+"alg-shop-empty",
+isWish
+?"You have not saved any products yet."
+:"Your shopping bag is empty."
+)
+);
 }else{
 selected.forEach(item=>{
 const line=makeElement("div","alg-shop-line");
+
 const img=document.createElement("img");
 img.src=imageFor(item);
 img.alt=String(item.title||"");
-img.onerror=()=>{img.onerror=null;img.src=FALLBACK;};
+
+img.onerror=()=>{
+img.onerror=null;
+img.src=FALLBACK;
+};
+
 const details=makeElement("div","");
-details.append(makeElement("strong","",item.title||"Listing"));
-details.append(makeElement("small","",priceText(item.price)));
+
+details.append(
+makeElement("strong","",item.title||"Listing")
+);
+
+details.append(
+makeElement("small","",priceText(item.price))
+);
+
 const remove=makeElement("button","","Remove");
 remove.type="button";
+
 remove.addEventListener("click",()=>{
 if(isWish){
-wishlist=wishlist.filter(x=>String(x.id)!==String(item.id));
+wishlist=wishlist.filter(
+x=>String(x.id)!==String(item.id)
+);
+
 writeStore("alg_wishlist_v1",wishlist);
 }else{
-bag=bag.filter(x=>String(x.id)!==String(item.id));
+bag=bag.filter(
+x=>String(x.id)!==String(item.id)
+);
+
 writeStore("alg_shopping_bag_v1",bag);
 }
+
 updateCounts();
 openDrawer(mode);
 });
+
 line.append(img,details,remove);
 drawerItems.append(line);
 });
 }
+
 const message=selected.length
-?"Hello AL-AMIN LUXE GROUP, I would like to enquire about these items: "+selected.map(x=>x.title).join(", ")+". Please confirm availability and details."
+?"Hello AL-AMIN LUXE GROUP, I would like to enquire about these items: "+
+selected.map(x=>x.title).join(", ")+
+". Please confirm availability and details."
 :"Hello AL-AMIN LUXE GROUP, I would like to make an enquiry.";
+
 drawerEnquire.href=WA+"?text="+encodeURIComponent(message);
+
 drawer.classList.add("open");
 drawer.setAttribute("aria-hidden","false");
 }
+
 function closeDrawer(){
 drawer.classList.remove("open");
 drawer.setAttribute("aria-hidden","true");
 }
 
-document.getElementById("alg-open-bag").addEventListener("click",()=>openDrawer("bag"));
-document.getElementById("alg-open-wishlist").addEventListener("click",()=>openDrawer("wishlist"));
-document.getElementById("alg-drawer-close").addEventListener("click",closeDrawer);
-drawer.addEventListener("click",event=>{if(event.target===drawer)closeDrawer();});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDrawer();});
+document.getElementById("alg-open-bag").addEventListener(
+"click",
+()=>openDrawer("bag")
+);
+
+document.getElementById("alg-open-wishlist").addEventListener(
+"click",
+()=>openDrawer("wishlist")
+);
+
+document.getElementById("alg-drawer-close").addEventListener(
+"click",
+closeDrawer
+);
+
+drawer.addEventListener("click",event=>{
+if(event.target===drawer)closeDrawer();
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeDrawer();
+});
 
 searchForm.addEventListener("submit",event=>{
 event.preventDefault();
 searchTerm=queryInput.value.trim().toLowerCase();
 render();
 });
+
 queryInput.addEventListener("input",()=>{
 searchTerm=queryInput.value.trim().toLowerCase();
 render();
 });
+
 sortSelect.addEventListener("change",render);
+
 categoryBox.querySelectorAll("button").forEach(button=>{
 button.addEventListener("click",()=>{
 activeCategory=button.dataset.category;
-categoryBox.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));
+
+categoryBox.querySelectorAll("button").forEach(b=>{
+b.classList.toggle("active",b===button);
+});
+
 render();
 });
 });
 
 async function loadMarketplace(){
-if(!window.supabase||!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
-grid.replaceChildren(makeElement("div","alg-shop-empty","Marketplace connection is not available right now."));
+if(
+!window.supabase||
+!window.ALAMIN_SUPABASE_URL||
+!window.ALAMIN_SUPABASE_ANON_KEY
+){
+grid.replaceChildren(
+makeElement(
+"div",
+"alg-shop-empty",
+"Marketplace connection is not available right now."
+)
+);
+
 countLabel.textContent="Marketplace unavailable";
 return;
 }
+
 try{
-const client=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-const {data,error}=await client.from("listings")
+const client=window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
+
+const {data,error}=await client
+.from("listings")
 .select("id,category,title,price,description,image_urls,location,created_at")
 .eq("status","available")
 .order("created_at",{ascending:false})
 .limit(100);
+
 if(error)throw error;
+
 products=Array.isArray(data)?data:[];
+
 render();
+
 }catch(error){
 console.error("ALG marketplace could not load:",error);
-grid.replaceChildren(makeElement("div","alg-shop-empty","We could not load the marketplace right now. Please try again later."));
+
+grid.replaceChildren(
+makeElement(
+"div",
+"alg-shop-empty",
+"We could not load the marketplace right now. Please try again later."
+)
+);
+
 countLabel.textContent="Unable to load listings";
 }
 }
+
 updateCounts();
 loadMarketplace();
+
 })();
 </script>
+
+</body>
+</html>
+try{
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(error){
+return [];
+}
+}
+
+function writeStore(key,value){
+try{
+localStorage.setItem(key,JSON.stringify(value));
+}catch(error){
+console.warn("Could not save shopping data:",error);
+}
+}
+
+let bag=readStore("alg_shopping_bag_v1");
+let wishlist=readStore("alg_wishlist_v1");
+
+function categoryKey(value){
+const key=String(value||"").toLowerCase().trim().replace(/[\s-]+/g,"_");
+
+if(key==="cars"||key==="car")return "car";
+if(key==="phones"||key==="phone"||key==="smartphones")return "phone";
+if(key==="real_estate"||key==="realestate"||key==="property"||key==="properties")return "property";
+if(key==="fashion"||key==="clothing")return "fashion";
+if(key==="luxury"||key==="accessories")return "luxury";
+
+return key;
+}
+
+function categoryName(value){
+const key=categoryKey(value);
+
+return ({
+car:"Automobiles",
+phone:"Smartphones",
+fashion:"Fashion",
+property:"Real Estate",
+luxury:"Luxury"
+})[key]||"Collection";
+}
+
+function priceText(value){
+if(value===null||value===undefined||value==="")return "Contact for price";
+
+const raw=String(value).trim();
+
+if(/[₦$€£]/.test(raw))return raw;
+
+const number=Number(raw.replace(/[,\s]/g,""));
+
+return Number.isFinite(number)
+?"₦"+number.toLocaleString("en-NG")
+:raw;
+}
+
+function numericPrice(value){
+if(value===null||value===undefined)return null;
+
+const number=Number(String(value).replace(/[^\d.]/g,""));
+
+return Number.isFinite(number)?number:null;
+}
+
+function imageFor(item){
+return Array.isArray(item.image_urls)&&
+item.image_urls.length&&
+typeof item.image_urls[0]==="string"
+?item.image_urls[0]
+:FALLBACK;
+}
+
+function safeProduct(id){
+return products.find(item=>String(item.id)===String(id));
+}
+
+function updateCounts(){
+document.getElementById("alg-bag-count").textContent=bag.length;
+document.getElementById("alg-wish-count").textContent=wishlist.length;
+}
+
+function makeElement(tag,className,text){
+const element=document.createElement(tag);
+
+if(className)element.className=className;
+if(text!==undefined)element.textContent=text;
+
+return element;
+}
+
+function productCard(item){
+const card=makeElement("article","alg-product");
+
+const imageWrap=makeElement("div","alg-product-image");
+const img=document.createElement("img");
+
+img.src=imageFor(item);
+img.alt=String(item.title||"ALG listing");
+img.loading="lazy";
+
+img.onerror=()=>{
+img.onerror=null;
+img.src=FALLBACK;
+};
+
+const category=makeElement(
+"span",
+"alg-product-category",
+categoryName(item.category)
+);
+
+imageWrap.append(img,category);
+
+const body=makeElement("div","alg-product-body");
+
+body.append(
+makeElement("h3","",item.title||"Available listing")
+);
+
+body.append(
+makeElement("div","alg-product-price",priceText(item.price))
+);
+
+const description=makeElement(
+"p",
+"alg-product-description",
+String(item.description||"Explore this listing and contact our team for more information.").slice(0,90)
+);
+
+body.append(description);
+
+const actions=makeElement("div","alg-product-actions");
+
+const alreadyInBag=bag.some(x=>String(x.id)===String(item.id));
+
+const add=makeElement(
+"button",
+"",
+alreadyInBag?"In your bag ✓":"Add to bag"
+);
+
+add.type="button";
+
+add.addEventListener("click",()=>{
+if(!bag.some(x=>String(x.id)===String(item.id))){
+bag.push({id:item.id});
+
+writeStore("alg_shopping_bag_v1",bag);
+updateCounts();
+
+add.textContent="Added ✓";
+}else{
+openDrawer("bag");
+}
+});
+
+const alreadySaved=wishlist.some(x=>String(x.id)===String(item.id));
+
+const save=makeElement(
+"button",
+"alg-save",
+alreadySaved?"♥":"♡"
+);
+
+save.type="button";
+save.setAttribute("aria-label","Save to wishlist");
+
+if(alreadySaved)save.classList.add("saved");
+
+save.addEventListener("click",()=>{
+const exists=wishlist.some(x=>String(x.id)===String(item.id));
+
+wishlist=exists
+?wishlist.filter(x=>String(x.id)!==String(item.id))
+:[...wishlist,{id:item.id}];
+
+writeStore("alg_wishlist_v1",wishlist);
+
+save.textContent=exists?"♡":"♥";
+save.classList.toggle("saved",!exists);
+
+updateCounts();
+});
+
+actions.append(add,save);
+
+const enquire=makeElement(
+"a",
+"alg-product-enquire",
+"Enquire about this item"
+);
+
+const message=
+"Hello AL-AMIN LUXE GROUP, I am interested in: "+
+String(item.title||"a listing")+
+". Please share more details and availability.";
+
+enquire.href=WA+"?text="+encodeURIComponent(message);
+enquire.target="_blank";
+enquire.rel="noopener";
+
+body.append(actions,enquire);
+card.append(imageWrap,body);
+
+return card;
+}
+
+function render(){
+let list=products.filter(item=>{
+const matchesCategory=
+activeCategory==="all"||
+categoryKey(item.category)===activeCategory;
+
+const haystack=[
+item.title,
+item.description,
+item.category,
+item.location
+].join(" ").toLowerCase();
+
+return matchesCategory&&haystack.includes(searchTerm);
+});
+
+const sort=sortSelect.value;
+
+if(sort==="az"){
+list.sort((a,b)=>
+String(a.title||"").localeCompare(String(b.title||""))
+);
+}
+
+if(sort==="price-low"){
+list.sort((a,b)=>
+(numericPrice(a.price)??Infinity)-
+(numericPrice(b.price)??Infinity)
+);
+}
+
+if(sort==="price-high"){
+list.sort((a,b)=>
+(numericPrice(b.price)??-Infinity)-
+(numericPrice(a.price)??-Infinity)
+);
+}
+
+if(sort==="newest"){
+list.sort((a,b)=>
+new Date(b.created_at||0)-new Date(a.created_at||0)
+);
+}
+
+countLabel.textContent=
+list.length+" listing"+(list.length===1?"":"s")+" shown";
+
+grid.replaceChildren();
+
+if(!list.length){
+grid.append(
+makeElement(
+"div",
+"alg-shop-empty",
+"No matching available listings. Try another search or category."
+)
+);
+return;
+}
+
+list.forEach(item=>{
+grid.append(productCard(item));
+});
+}
+
+function openDrawer(mode){
+const isWish=mode==="wishlist";
+
+drawerTitle.textContent=isWish
+?"Your saved items"
+:"Your shopping bag";
+
+drawerNote.textContent=isWish
+?"Your saved items are stored on this device. Save products here while you compare them."
+:"Your shopping bag is a saved selection list on this device. It is not an order or payment confirmation.";
+
+const selected=(isWish?wishlist:bag)
+.map(entry=>safeProduct(entry.id))
+.filter(Boolean);
+
+drawerItems.replaceChildren();
+
+if(!selected.length){
+drawerItems.append(
+makeElement(
+"div",
+"alg-shop-empty",
+isWish
+?"You have not saved any products yet."
+:"Your shopping bag is empty."
+)
+);
+}else{
+selected.forEach(item=>{
+const line=makeElement("div","alg-shop-line");
+
+const img=document.createElement("img");
+img.src=imageFor(item);
+img.alt=String(item.title||"");
+
+img.onerror=()=>{
+img.onerror=null;
+img.src=FALLBACK;
+};
+
+const details=makeElement("div","");
+
+details.append(
+makeElement("strong","",item.title||"Listing")
+);
+
+details.append(
+makeElement("small","",priceText(item.price))
+);
+
+const remove=makeElement("button","","Remove");
+remove.type="button";
+
+remove.addEventListener("click",()=>{
+if(isWish){
+wishlist=wishlist.filter(
+x=>String(x.id)!==String(item.id)
+);
+
+writeStore("alg_wishlist_v1",wishlist);
+}else{
+bag=bag.filter(
+x=>String(x.id)!==String(item.id)
+);
+
+writeStore("alg_shopping_bag_v1",bag);
+}
+
+updateCounts();
+openDrawer(mode);
+});
+
+line.append(img,details,remove);
+drawerItems.append(line);
+});
+}
+
+const message=selected.length
+?"Hello AL-AMIN LUXE GROUP, I would like to enquire about these items: "+
+selected.map(item=>item.title).join(", ")+
+". Please confirm availability and details."
+:"Hello AL-AMIN LUXE GROUP, I would like to make an enquiry.";
+
+drawerEnquire.href=WA+"?text="+encodeURIComponent(message);
+
+drawer.classList.add("open");
+drawer.setAttribute("aria-hidden","false");
+}
+
+function closeDrawer(){
+drawer.classList.remove("open");
+drawer.setAttribute("aria-hidden","true");
+}
+
+document.getElementById("alg-open-bag").addEventListener(
+"click",
+()=>openDrawer("bag")
+);
+
+document.getElementById("alg-open-wishlist").addEventListener(
+"click",
+()=>openDrawer("wishlist")
+);
+
+document.getElementById("alg-drawer-close").addEventListener(
+"click",
+closeDrawer
+);
+
+drawer.addEventListener("click",event=>{
+if(event.target===drawer)closeDrawer();
+});
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeDrawer();
+});
+
+searchForm.addEventListener("submit",event=>{
+event.preventDefault();
+
+searchTerm=queryInput.value.trim().toLowerCase();
+
+render();
+});
+
+queryInput.addEventListener("input",()=>{
+searchTerm=queryInput.value.trim().toLowerCase();
+
+render();
+});
+
+sortSelect.addEventListener("change",render);
+
+categoryBox.querySelectorAll("button").forEach(button=>{
+button.addEventListener("click",()=>{
+activeCategory=button.dataset.category;
+
+categoryBox.querySelectorAll("button").forEach(item=>{
+item.classList.toggle("active",item===button);
+});
+
+render();
+});
+});
+
+async function loadMarketplace(){
+if(
+!window.supabase||
+!window.ALAMIN_SUPABASE_URL||
+!window.ALAMIN_SUPABASE_ANON_KEY
+){
+grid.replaceChildren(
+makeElement(
+"div",
+"alg-shop-empty",
+"Marketplace connection is not available right now."
+)
+);
+
+countLabel.textContent="Marketplace unavailable";
+return;
+}
+
+try{
+const client=window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
+
+const {data,error}=await client
+.from("listings")
+.select("id,category,title,price,description,image_urls,location,created_at")
+.eq("status","available")
+.order("created_at",{ascending:false})
+.limit(100);
+
+if(error)throw error;
+
+products=Array.isArray(data)?data:[];
+
+render();
+
+}catch(error){
+console.error("ALG marketplace could not load:",error);
+
+grid.replaceChildren(
+makeElement(
+"div",
+"alg-shop-empty",
+"We could not load the marketplace right now. Please try again later."
+)
+);
+
+countLabel.textContent="Unable to load listings";
+}
+}
+
+updateCounts();
+loadMarketplace();
+
+})();
+</script>
+
+</body>
 </html>
