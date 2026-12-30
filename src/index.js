@@ -1071,23 +1071,168 @@ async function getOrCreateReferral(request, env) {
   });
 }
 
+
 async function claimReferral(request, env) {
   const { customer } = await getCustomer(request, env);
-  const body = await request.json();
 
-  const referralCode = String(body.referralCode || body.referral_code || "")
-    .trim().toUpperCase();
+  let body;
 
-  if (!referralCode) return reply({ error: "Enter a referral code." }, 400);
+  try {
+    body = await request.json();
+  } catch {
+    return reply({ error: "Please provide valid referral information." }, 400);
+  }
 
+  const referralCode = String(
+    body.referralCode || body.referral_code || ""
+  ).trim().toUpperCase();
+
+  if (!referralCode) {
+    return reply({ error: "Enter a referral code." }, 400);
+  }
+
+  // Verify that the referral code exists.
   const referralResponse = await fetch(
     `${SUPABASE_URL}/rest/v1/customer_referrals?referral_code=eq.${encodeURIComponent(referralCode)}&select=user_id,referral_code`,
     { headers: dbHeaders(env) }
   );
 
   if (!referralResponse.ok) {
-    return reply({ error: "Could not verify referral code." }, 500);
+    const details = await referralResponse.text();
+    console.error("Referral lookup error:", details);
+
+    return reply({
+      error: "Could not verify referral code."
+    }, 500);
   }
+
+  const referrals = await referralResponse.json();
+  const referral = referrals[0];
+
+  if (!referral) {
+    return reply({ error: "Invalid referral code." }, 404);
+  }
+
+  // Prevent customers from using their own referral code.
+  if (referral.user_id === customer.id) {
+    return reply({
+      error: "You cannot use your own referral code."
+    }, 400);
+  }
+
+  // Check whether this customer has already claimed a referral.
+  const existingResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
+    { headers: dbHeaders(env) }
+  );
+
+  if (!existingResponse.ok) {
+    const details = await existingResponse.text();
+    console.error("Referral status lookup error:", details);
+
+    return reply({
+      error: "Could not check your referral status. Please try again."
+    }, 500);
+  }
+
+  const existing = await existingResponse.json();
+
+  if (existing.length > 0) {
+    return reply({
+      error: "You have already claimed a referral."
+    }, 409);
+  }
+
+  // Insert the claim.
+  // The database unique index protects against simultaneous duplicate claims.
+  const insertResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/referral_rewards`,
+    {
+      method: "POST",
+      headers: dbHeaders(env, {
+        Prefer: "return=representation"
+      }),
+      body: JSON.stringify({
+        id: newBigintId(),
+        referrer_id: referral.user_id,
+        referred_user_id: customer.id,
+        referral_code: referralCode,
+        reward_points: 0,
+        reward_status: "pending"
+      })
+    }
+  );
+
+  if (!insertResponse.ok) {
+    const errorText = await insertResponse.text();
+
+    let databaseError = {};
+
+    try {
+      databaseError = JSON.parse(errorText);
+    } catch {
+      databaseError = { message: errorText };
+    }
+
+    console.error("Referral claim database error:", {
+      status: insertResponse.status,
+      code: databaseError.code || null,
+      message: databaseError.message || errorText,
+      details: databaseError.details || null,
+      hint: databaseError.hint || null
+    });
+
+    // Only identify genuine duplicate conflicts as already claimed.
+    if (
+      databaseError.code === "23505" ||
+      insertResponse.status === 409
+    ) {
+      return reply({
+        success: false,
+        error: "You have already claimed a referral."
+      }, 409);
+    }
+
+    // Other database failures must not be disguised as duplicate claims.
+    return reply({
+      success: false,
+      error: "Your referral could not be saved. Please try again later.",
+      database_code: databaseError.code || null
+    }, 500);
+  }
+
+  let savedReferral;
+
+  try {
+    savedReferral = await insertResponse.json();
+  } catch {
+    console.error("Referral insert returned an unreadable response.");
+
+    return reply({
+      success: false,
+      error: "Your referral was submitted, but its confirmation could not be read. Please check your account before trying again."
+    }, 500);
+  }
+
+  if (!Array.isArray(savedReferral) || savedReferral.length === 0) {
+    console.error("Referral insert returned no saved record.");
+
+    return reply({
+      success: false,
+      error: "Your referral was submitted, but confirmation is unavailable. Please check your account."
+    }, 500);
+  }
+
+  return reply({
+    success: true,
+    message: "Referral claimed successfully. Rewards are pending.",
+    referral: {
+      referral_code: referralCode,
+      reward_status: "pending",
+      reward_points: 0
+    }
+  });
+}
 
   const referrals = await referralResponse.json();
   const referral = referrals[0];
