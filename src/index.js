@@ -1006,7 +1006,6 @@ async function verifyPayment(reference, env) {
 
   return true;
 }
-
 // --------------------------------------------------
 // REFERRALS
 // --------------------------------------------------
@@ -1070,7 +1069,6 @@ async function getOrCreateReferral(request, env) {
     referral_code: created[0]?.referral_code || referralCode
   });
 }
-
 
 async function claimReferral(request, env) {
   const { customer } = await getCustomer(request, env);
@@ -1182,7 +1180,6 @@ async function claimReferral(request, env) {
       hint: databaseError.hint || null
     });
 
-    // Only identify genuine duplicate conflicts as already claimed.
     if (
       databaseError.code === "23505" ||
       insertResponse.status === 409
@@ -1193,7 +1190,6 @@ async function claimReferral(request, env) {
       }, 409);
     }
 
-    // Other database failures must not be disguised as duplicate claims.
     return reply({
       success: false,
       error: "Your referral could not be saved. Please try again later.",
@@ -1234,59 +1230,10 @@ async function claimReferral(request, env) {
   });
 }
 
-  const referrals = await referralResponse.json();
-  const referral = referrals[0];
+// --------------------------------------------------
+// CUSTOMER LOYALTY BALANCE
+// --------------------------------------------------
 
-  if (!referral) return reply({ error: "Invalid referral code." }, 404);
-
-  if (referral.user_id === customer.id) {
-    return reply({ error: "You cannot use your own referral code." }, 400);
-  }
-
-  const existingResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/referral_rewards?referred_user_id=eq.${encodeURIComponent(customer.id)}&select=id`,
-    { headers: dbHeaders(env) }
-  );
-
-  if (!existingResponse.ok) {
-    return reply({ error: "Could not check referral status." }, 500);
-  }
-
-  const existing = await existingResponse.json();
-
-  if (existing.length > 0) {
-    return reply({ error: "You have already claimed a referral." }, 409);
-  }
-
-  const insertResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/referral_rewards`,
-    {
-      method: "POST",
-      headers: dbHeaders(env, { Prefer: "return=representation" }),
-      body: JSON.stringify({
-        id: newBigintId(),
-        referrer_id: referral.user_id,
-        referred_user_id: customer.id,
-        referral_code: referralCode,
-        reward_points: 0,
-        reward_status: "pending"
-      })
-    }
-  );
-
-  if (!insertResponse.ok) {
-    console.error("Referral claim error:", await insertResponse.text());
-
-    return reply({
-      error: "Referral could not be claimed. It may already have been used."
-    }, 409);
-  }
-
-  return reply({
-    success: true,
-    message: "Referral claimed successfully. Rewards are pending."
-  });
-}
 
 // --------------------------------------------------
 // CUSTOMER LOYALTY BALANCE
