@@ -1,221 +1,269 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172b3a">
-<title>Trust & Safety | AL-AMIN LUXE GROUP</title>
 <meta name="description" content="Learn how to stay safe when browsing listings and making enquiries with AL-AMIN LUXE GROUP.">
-<link rel="icon" href="/logo.png">
+<meta name="robots" content="index,follow">
+<title>Trust &amp; Safety | AL-AMIN LUXE GROUP</title>
+<link rel="icon" href="/logo.png" type="image/png">
 <style>
 :root{
---navy:#172b3a;
---navy2:#203d50;
---champagne:#c5aa78;
---bg:#f7f6f2;
---white:#fff;
---text:#263943;
---muted:#78858c;
---border:#e9e6df;
---green:#176b50;
+  color-scheme:light;
+  --navy:#172b3a;
+  --navy2:#203d50;
+  --champagne:#c5aa78;
+  --bg:#f7f6f2;
+  --white:#fff;
+  --text:#263943;
+  --muted:#65747d;
+  --border:#e9e6df;
+  --green:#176b50;
+  --focus:#176b50;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;line-height:1.75;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.75;
 }
 a{text-decoration:none;color:inherit}
-.container{width:min(1050px,90%);margin:auto}
+a:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:4px;
+  border-radius:4px;
+}
+.container{width:min(1050px,90%);margin-inline:auto}
+.skip-link{
+  position:absolute;left:12px;top:-60px;z-index:100;
+  background:#fff;color:var(--navy);padding:10px 14px;
+  border:2px solid var(--navy);border-radius:7px;font-weight:bold;
+}
+.skip-link:focus{top:10px}
 header{
-background:#fff;border-bottom:1px solid var(--border);
-position:sticky;top:0;z-index:10;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
 }
 .header{
-min-height:75px;display:flex;align-items:center;
-justify-content:space-between;gap:15px;
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
 }
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:43px;height:43px;object-fit:contain}
-.brand strong{color:var(--navy);font-size:14px}
-.brand small{display:block;color:#a58a5d;font-size:9px;letter-spacing:1.5px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:43px;height:43px;object-fit:contain;flex:none}
+.brand strong{color:var(--navy);font-size:14px;display:block}
+.brand small{
+  display:block;color:#92784e;font-size:9px;
+  letter-spacing:1.5px;line-height:1.5;
+}
 .back{
-background:var(--navy);color:#fff;padding:10px 15px;
-border-radius:8px;font-size:12px;font-weight:bold;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#fff;padding:10px 15px;
+  border-radius:8px;font-size:12px;font-weight:bold;
+  white-space:nowrap;
 }
+.back:hover{background:var(--navy2)}
 .hero{
-background:linear-gradient(120deg,#172b3a,#29495d);
-color:#fff;padding:75px 0;text-align:center;
+  background:linear-gradient(120deg,#172b3a,#29495d);
+  color:#fff;padding:75px 0;text-align:center;
 }
 .eyebrow{
-color:var(--champagne);font-size:10px;
-font-weight:bold;letter-spacing:3px;
+  color:var(--champagne);font-size:10px;
+  font-weight:bold;letter-spacing:3px;
 }
 .hero h1{font-size:clamp(32px,6vw,53px);line-height:1.15;margin:15px 0}
-.hero p{max-width:680px;margin:auto;color:#e0e7eb;font-size:14px}
+.hero p{max-width:680px;margin:0 auto;color:#e0e7eb;font-size:14px}
 main{padding:45px 0 70px}
 .intro{
-background:#fff;border:1px solid var(--border);
-border-radius:14px;padding:25px;margin-bottom:20px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:25px;margin-bottom:20px;
 }
-h2{color:var(--navy);font-size:22px;margin:0 0 10px}
+h2{color:var(--navy);font-size:22px;line-height:1.35;margin:0 0 10px}
 p{font-size:13px;color:var(--muted);margin:7px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{
-background:#fff;border:1px solid var(--border);
-border-radius:13px;padding:23px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:13px;padding:23px;
 }
-.card-number{color:#b39460;font-size:12px;font-weight:bold}
-.card h3{color:var(--navy);font-size:16px;margin:7px 0}
+.card-number{color:#92784e;font-size:12px;font-weight:bold;letter-spacing:.3px}
+.card h3{color:var(--navy);font-size:16px;line-height:1.4;margin:7px 0}
 ul{padding-left:19px;margin:10px 0}
 li{font-size:12px;color:var(--muted);margin:7px 0}
 .warning{
-background:#fff8e9;border:1px solid #ead8ad;
-border-radius:13px;padding:22px;margin-top:20px;
+  background:#fff8e9;border:1px solid #ead8ad;
+  border-radius:13px;padding:22px;margin-top:20px;
 }
 .warning h2{color:#755a2c}
 .contact{
-background:var(--navy);color:#fff;text-align:center;
-padding:35px 22px;border-radius:15px;margin-top:25px;
+  background:var(--navy);color:#fff;text-align:center;
+  padding:35px 22px;border-radius:15px;margin-top:25px;
 }
 .contact h2{color:#fff}
 .contact p{color:#dce5e9}
 .button{
-display:inline-block;background:var(--champagne);
-color:var(--navy);padding:13px 20px;border-radius:8px;
-font-size:12px;font-weight:bold;margin-top:12px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--champagne);color:var(--navy);
+  padding:13px 20px;border-radius:8px;
+  font-size:12px;font-weight:bold;margin-top:12px;
+  transition:background .2s ease,transform .2s ease;
 }
+.button:hover{background:#d6bd8e;transform:translateY(-1px)}
 footer{
-background:#101f2b;color:#c9d3d9;
-padding:25px 5%;text-align:center;font-size:10px;
+  background:#101f2b;color:#c9d3d9;
+  padding:25px 5%;text-align:center;font-size:10px;
 }
-footer a{color:#e8dcc5}
+footer p{color:#c9d3d9}
+footer a{color:#e8dcc5;text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:#fff}
 @media(max-width:650px){
-.header{min-height:65px}
-.grid{grid-template-columns:1fr}
-.hero{padding:55px 0}
-.card{padding:19px}
+  .header{min-height:65px}
+  .brand strong{font-size:12px}
+  .brand small{font-size:8px;letter-spacing:1px}
+  .brand img{width:37px;height:37px}
+  .back{padding:9px 11px;font-size:11px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:55px 0}
+  .intro{padding:20px}
+  .card{padding:19px}
+  main{padding:30px 0 50px}
+}
+@media(max-width:390px){
+  .header{gap:8px}
+  .brand{gap:7px}
+  .brand strong{font-size:10px}
+  .brand small{font-size:7px}
+  .back{font-size:10px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <header>
-<div class="container header">
-<a class="brand" href="/">
-<img src="/logo.png" alt="ALG logo">
-<span><strong>AL-AMIN LUXE GROUP</strong>
-<small>EXCELLENCE · ELEGANCE</small></span>
-</a>
-<a class="back" href="/">← Back to Home</a>
-</div>
+  <div class="container header">
+    <a class="brand" href="/" aria-label="AL-AMIN LUXE GROUP home">
+      <img src="/logo.png" alt="AL-AMIN LUXE GROUP logo" width="43" height="43">
+      <span>
+        <strong>AL-AMIN LUXE GROUP</strong>
+        <small>EXCELLENCE · ELEGANCE</small>
+      </span>
+    </a>
+    <a class="back" href="/">&#8592; Back to Home</a>
+  </div>
 </header>
 
-<section class="hero">
-<div class="container">
-<div class="eyebrow">CUSTOMER CONFIDENCE MATTERS</div>
-<h1>Trust & Safety</h1>
-<p>Our commitment is to promote responsible enquiries, transparent communication and safer connections between customers and sellers.</p>
-</div>
+<section class="hero" aria-labelledby="page-title">
+  <div class="container">
+    <div class="eyebrow">CUSTOMER CONFIDENCE MATTERS</div>
+    <h1 id="page-title">Trust &amp; Safety</h1>
+    <p>Our commitment is to promote responsible enquiries, transparent communication and safer connections between customers and sellers.</p>
+  </div>
 </section>
 
-<main class="container">
+<main class="container" id="main-content">
+  <section class="intro" aria-labelledby="approach-title">
+    <h2 id="approach-title">Our approach to trust</h2>
+    <p>AL-AMIN LUXE GROUP aims to make discovering products, properties and lifestyle opportunities more convenient and transparent.</p>
+    <p>However, customers should always carry out appropriate checks before making payments, signing agreements or completing transactions. A listing on our website should not automatically be treated as proof of ownership, authenticity or availability.</p>
+  </section>
 
-<section class="intro">
-<h2>Our approach to trust</h2>
-<p>AL-AMIN LUXE GROUP aims to make discovering products, properties and lifestyle opportunities more convenient and transparent.</p>
-<p>However, customers should always carry out appropriate checks before making payments, signing agreements or completing transactions. A listing on our website should not automatically be treated as proof of ownership, authenticity or availability.</p>
-</section>
+  <div class="grid">
+    <article class="card">
+      <div class="card-number">01 · BEFORE YOU BUY</div>
+      <h3>Check the seller</h3>
+      <p>Before committing to a transaction:</p>
+      <ul>
+        <li>Confirm the seller's full name and contact details.</li>
+        <li>Ask whether the person owns the item or is authorized to sell it.</li>
+        <li>Request additional genuine pictures or videos.</li>
+        <li>Compare the asking price and product details.</li>
+        <li>Keep records of your conversations and agreements.</li>
+      </ul>
+    </article>
 
-<div class="grid">
+    <article class="card">
+      <div class="card-number">02 · PROPERTY ENQUIRIES</div>
+      <h3>Be careful with real estate</h3>
+      <ul>
+        <li>Arrange a physical inspection before making a commitment.</li>
+        <li>Confirm the seller's authority to sell or let the property.</li>
+        <li>Have relevant title documents checked by a qualified property professional or lawyer.</li>
+        <li>Confirm the location, condition, price and agreed fees.</li>
+        <li>Do not pay a deposit based only on photographs or promises.</li>
+      </ul>
+    </article>
 
-<article class="card">
-<div class="card-number">01 · BEFORE YOU BUY</div>
-<h3>Check the seller</h3>
-<p>Before committing to a transaction:</p>
-<ul>
-<li>Confirm the seller's full name and contact details.</li>
-<li>Ask whether the person owns the item or is authorized to sell it.</li>
-<li>Request additional genuine pictures or videos.</li>
-<li>Compare the asking price and product details.</li>
-<li>Keep records of your conversations and agreements.</li>
-</ul>
-</article>
+    <article class="card">
+      <div class="card-number">03 · PRODUCT PURCHASES</div>
+      <h3>Cars, phones and accessories</h3>
+      <ul>
+        <li>Inspect the actual product before payment whenever possible.</li>
+        <li>For vehicles, check ownership documents and arrange an independent mechanical inspection.</li>
+        <li>For phones, check the device condition, specifications and IMEI where appropriate.</li>
+        <li>Ask for a written record of the agreed price and condition.</li>
+        <li>Confirm return or warranty terms before purchasing.</li>
+      </ul>
+    </article>
 
-<article class="card">
-<div class="card-number">02 · PROPERTY ENQUIRIES</div>
-<h3>Be careful with real estate</h3>
-<ul>
-<li>Arrange a physical inspection before making a commitment.</li>
-<li>Confirm the seller's authority to sell or let the property.</li>
-<li>Have relevant title documents checked by a qualified property professional or lawyer.</li>
-<li>Confirm the location, condition, price and agreed fees.</li>
-<li>Do not pay a deposit based only on photographs or promises.</li>
-</ul>
-</article>
+    <article class="card">
+      <div class="card-number">04 · SAFE PAYMENTS</div>
+      <h3>Protect your money</h3>
+      <ul>
+        <li>Never send money to an unknown person simply because they claim to represent ALG.</li>
+        <li>Confirm payment instructions independently before transferring money.</li>
+        <li>Do not share your bank PIN, OTP, password or card security details.</li>
+        <li>Keep transaction receipts and written agreements.</li>
+        <li>Do not mistake a screenshot of a transfer for confirmed payment.</li>
+      </ul>
+    </article>
 
-<article class="card">
-<div class="card-number">03 · PRODUCT PURCHASES</div>
-<h3>Cars, phones and accessories</h3>
-<ul>
-<li>Inspect the actual product before payment whenever possible.</li>
-<li>For vehicles, check ownership documents and arrange an independent mechanical inspection.</li>
-<li>For phones, check the device condition, specifications and IMEI where appropriate.</li>
-<li>Ask for a written record of the agreed price and condition.</li>
-<li>Confirm return or warranty terms before purchasing.</li>
-</ul>
-</article>
+    <article class="card">
+      <div class="card-number">05 · OUR LISTINGS</div>
+      <h3>What a listing means</h3>
+      <p>Listings may be supplied by ALG, business partners, owners or authorized representatives.</p>
+      <p>Availability, prices, descriptions and ownership information should be reconfirmed before a transaction. We will identify listings as verified only after the relevant checks have actually been completed.</p>
+    </article>
 
-<article class="card">
-<div class="card-number">04 · SAFE PAYMENTS</div>
-<h3>Protect your money</h3>
-<ul>
-<li>Never send money to an unknown person simply because they claim to represent ALG.</li>
-<li>Confirm payment instructions independently before transferring money.</li>
-<li>Do not share your bank PIN, OTP, password or card security details.</li>
-<li>Keep transaction receipts and written agreements.</li>
-<li>Do not mistake a screenshot of a transfer for confirmed payment.</li>
-</ul>
-</article>
+    <article class="card">
+      <div class="card-number">06 · REPORT A PROBLEM</div>
+      <h3>Help us protect customers</h3>
+      <p>If someone claims to represent AL-AMIN LUXE GROUP suspiciously, requests unusual payments or provides misleading information, contact us.</p>
+      <p>Include the person's contact details, listing link and relevant screenshots where safe to do so. Do not send passwords, PINs or OTPs.</p>
+    </article>
+  </div>
 
-<article class="card">
-<div class="card-number">05 · OUR LISTINGS</div>
-<h3>What a listing means</h3>
-<p>Listings may be supplied by ALG, business partners, owners or authorized representatives.</p>
-<p>Availability, prices, descriptions and ownership information should be reconfirmed before a transaction. We will identify listings as verified only after the relevant checks have actually been completed.</p>
-</article>
+  <section class="warning" aria-labelledby="notice-title">
+    <h2 id="notice-title">Important safety notice</h2>
+    <p>AL-AMIN LUXE GROUP does not guarantee a transaction simply because a product or property appears on this website. Customers and sellers must independently confirm relevant details and agree on clear transaction terms.</p>
+    <p>Never rush a transaction because someone claims an offer will disappear immediately.</p>
+  </section>
 
-<article class="card">
-<div class="card-number">06 · REPORT A PROBLEM</div>
-<h3>Help us protect customers</h3>
-<p>If someone claims to represent AL-AMIN LUXE GROUP suspiciously, requests unusual payments or provides misleading information, contact us.</p>
-<p>Include the person's contact details, listing link and relevant screenshots where safe to do so. Do not send passwords, PINs or OTPs.</p>
-</article>
-
-</div>
-
-<section class="warning">
-<h2>Important safety notice</h2>
-<p>AL-AMIN LUXE GROUP does not guarantee a transaction simply because a product or property appears on this website. Customers and sellers must independently confirm relevant details and agree on clear transaction terms.</p>
-<p>Never rush a transaction because someone claims an offer will disappear immediately.</p>
-</section>
-
-<section class="contact">
-<h2>Need to report something?</h2>
-<p>Contact our official business WhatsApp number for enquiries or to report suspicious activity.</p>
-<a class="button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20report%20a%20safety%20concern.">Contact ALG Support</a>
-</section>
-
+  <section class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Need to report something?</h2>
+    <p>Contact our official business WhatsApp number for enquiries or to report suspicious activity.</p>
+    <a class="button" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20report%20a%20safety%20concern." target="_blank" rel="noopener noreferrer" aria-label="Contact AL-AMIN LUXE GROUP support on WhatsApp (opens in a new tab)">Contact ALG Support</a>
+  </section>
 </main>
 
 <footer>
-<p>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="/">Home</a></p>
-<p>Where Excellence Meets Elegance.</p>
+  <p>&copy; <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="/">Home</a></p>
+  <p>Where Excellence Meets Elegance.</p>
 </footer>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+(() => {
+  const yearElement = document.getElementById("year");
+  if (yearElement) yearElement.textContent = String(new Date().getFullYear());
+})();
 </script>
 </body>
 </html>
