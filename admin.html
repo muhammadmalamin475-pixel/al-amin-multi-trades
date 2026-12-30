@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -266,469 +265,200 @@ a.muted{color:#526a7d;text-decoration:none}
 const $=id=>document.getElementById(id);
 let sb=null,user=null,existingImageUrls=[],allListings=[],allOrders=[],allSupportMessages=[];
 let customerProfiles=new Map(),redemptionProfiles=new Map(),allRedemptions=[];
+let appLoadPromise=null,authGeneration=0;
 const MAX_PHOTOS=12;
 
-const categoryNames={
-car:'Cars',
-phone:'Phones',
-property:'Real estate',
-luxury:'Luxury & Accessories',
-fashion:'Fashion'
-};
-
+const categoryNames={car:'Cars',phone:'Phones',property:'Real estate',luxury:'Luxury & Accessories',fashion:'Fashion'};
 const subcategoryOptions={
-luxury:[
-['wristwatch','Wristwatches'],
-['perfume','Perfumes'],
-['sunglasses','Sunglasses'],
-['bags-wallets','Bags & Wallets'],
-['accessories','Accessories']
-],
-fashion:[
-['jackets','Jackets'],
-['t-shirts','T-shirts'],
-['shirts','Shirts'],
-['trousers-jeans','Trousers & Jeans'],
-['sneakers','Sneakers'],
-['shoes-sandals','Shoes & Sandals'],
-['bags','Bags'],
-['caps','Caps'],
-['belts','Belts'],
-['wallets','Wallets'],
-['watches','Watches'],
-['accessories','Accessories']
-]
+luxury:[['wristwatch','Wristwatches'],['perfume','Perfumes'],['sunglasses','Sunglasses'],['bags-wallets','Bags & Wallets'],['accessories','Accessories']],
+fashion:[['jackets','Jackets'],['t-shirts','T-shirts'],['shirts','Shirts'],['trousers-jeans','Trousers & Jeans'],['sneakers','Sneakers'],['shoes-sandals','Shoes & Sandals'],['bags','Bags'],['caps','Caps'],['belts','Belts'],['wallets','Wallets'],['watches','Watches'],['accessories','Accessories']]
 };
 
 function esc(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function safeImage(url){return /^https?:\/\//i.test(String(url||''))?url:'';}
-function showMessage(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove('hidden','ok','err');el.classList.add(error?'err':'ok');}
+function safeImage(url){return /^https?:\/\//i.test(String(url||''))?String(url):'';}
+function showMessage(id,text,error=false){const el=$(id);if(!el)return;el.textContent=text;el.classList.remove('hidden','ok','err');el.classList.add(error?'err':'ok');}
 function money(value){const n=Number(value);return Number.isFinite(n)?'₦'+n.toLocaleString('en-NG'):'To be confirmed';}
 function stockQuantity(item){const n=Number(item.stock_quantity);return Number.isInteger(n)&&n>=0?n:1;}
 function stockThreshold(item){const n=Number(item.low_stock_threshold);return Number.isInteger(n)&&n>=0?n:2;}
-
-function stockState(item){
-const quantity=stockQuantity(item),threshold=stockThreshold(item);
-if(quantity===0)return {key:'out',label:'Out of stock',className:'stock-out'};
-if(quantity<=threshold)return {key:'low',label:'Low stock',className:'stock-low'};
-return {key:'in',label:'In stock',className:'stock-good'};
-}
+function stockState(item){const quantity=stockQuantity(item),threshold=stockThreshold(item);if(quantity===0)return {key:'out',label:'Out of stock',className:'stock-out'};if(quantity<=threshold)return {key:'low',label:'Low stock',className:'stock-low'};return {key:'in',label:'In stock',className:'stock-good'};}
 
 function updateSubcategoryVisibility(selectedValue=''){
-const category=$('category').value;
-const choices=subcategoryOptions[category]||[];
-const wrap=$('subcategoryWrap');
-const select=$('subcategory');
-
-wrap.classList.toggle('hidden',choices.length===0);
-select.required=choices.length>0;
+const category=$('category').value,choices=subcategoryOptions[category]||[],wrap=$('subcategoryWrap'),select=$('subcategory');
+wrap.classList.toggle('hidden',choices.length===0);select.required=choices.length>0;
 $('subcategoryLabel').textContent=category==='fashion'?'Fashion subcategory':'Luxury subcategory';
-
-select.innerHTML='<option value="">Choose a category</option>'+
-choices.map(([value,name])=>`<option value="${value}">${name}</option>`).join('');
-
-if(selectedValue&&choices.some(([value])=>value===selectedValue)){
-select.value=selectedValue;
-}else{
-select.value='';
+select.innerHTML='<option value="">Choose a category</option>'+choices.map(([value,name])=>`<option value="${value}">${name}</option>`).join('');
+select.value=selectedValue&&choices.some(([value])=>value===selectedValue)?selectedValue:'';
 }
-}
-
-function updatePhotoCount(){
-const added=$('images').files?.length||0;
-$('photoCount').textContent=`${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS}`;
-}
-
-function renderExistingPhotos(){
-const root=$('existingPhotos');
-root.innerHTML=existingImageUrls.length?existingImageUrls.map((url,i)=>`<div class="photo-item"><img src="${esc(safeImage(url))}" alt="Listing photo"><button type="button" class="danger" data-remove-photo="${i}">Remove photo</button></div>`).join(''):'<p class="muted small">No saved pictures on this listing.</p>';
-updatePhotoCount();
-}
-
+function updatePhotoCount(){const added=$('images').files?.length||0;$('photoCount').textContent=`${existingImageUrls.length} existing + ${added} selected = ${existingImageUrls.length+added} of ${MAX_PHOTOS}`;}
+function renderExistingPhotos(){const root=$('existingPhotos');root.innerHTML=existingImageUrls.length?existingImageUrls.map((url,i)=>`<div class="photo-item"><img src="${esc(safeImage(url))}" alt="Listing photo"><button type="button" class="danger" data-remove-photo="${i}">Remove photo</button></div>`).join(''):'<p class="muted small">No saved pictures on this listing.</p>';updatePhotoCount();}
 function clearForm(){
-$('listingForm').reset();
-$('listingId').value='';
-$('stockQuantity').value='1';
-$('lowStockThreshold').value='2';
-existingImageUrls=[];
-updateSubcategoryVisibility();
-renderExistingPhotos();
-$('formTitle').textContent='Add a product';
-$('saveBtn').textContent='Save product';
-$('cancelEdit').classList.add('hidden');
-$('formMsg').classList.add('hidden');
+$('listingForm').reset();$('listingId').value='';$('stockQuantity').value='1';$('lowStockThreshold').value='2';existingImageUrls=[];
+updateSubcategoryVisibility();renderExistingPhotos();$('formTitle').textContent='Add a product';$('saveBtn').textContent='Save product';$('cancelEdit').classList.add('hidden');$('formMsg').classList.add('hidden');
 }
-
 function renderInventory(){
-const total=allListings.reduce((sum,x)=>sum+stockQuantity(x),0);
-const low=allListings.filter(x=>stockState(x).key==='low').length;
-const out=allListings.filter(x=>stockState(x).key==='out').length;
-$('inventoryTotal').textContent=total.toLocaleString('en-NG');
-$('inventoryLow').textContent=low.toLocaleString('en-NG');
-$('inventoryOut').textContent=out.toLocaleString('en-NG');
+const total=allListings.reduce((sum,x)=>sum+stockQuantity(x),0),low=allListings.filter(x=>stockState(x).key==='low').length,out=allListings.filter(x=>stockState(x).key==='out').length;
+$('inventoryTotal').textContent=total.toLocaleString('en-NG');$('inventoryLow').textContent=low.toLocaleString('en-NG');$('inventoryOut').textContent=out.toLocaleString('en-NG');
 }
-
 function renderListings(){
-const query=$('listingSearch').value.trim().toLowerCase();
-const category=$('listingFilter').value;
-const stock=$('stockFilter').value;
-const filtered=allListings.filter(x=>{
-const words=[x.title,x.category,x.subcategory,x.location,x.condition,x.status].join(' ').toLowerCase();
-const state=stockState(x).key;
-return(!query||words.includes(query))&&(!category||x.category===category)&&(!stock||state===stock);
-});
-if(!filtered.length){
-$('listingItems').textContent=allListings.length?'No matching listings.':'No listings yet.';
-return;
-}
+const query=$('listingSearch').value.trim().toLowerCase(),category=$('listingFilter').value,stock=$('stockFilter').value;
+const filtered=allListings.filter(x=>{const words=[x.title,x.category,x.subcategory,x.location,x.condition,x.status].join(' ').toLowerCase(),state=stockState(x).key;return(!query||words.includes(query))&&(!category||x.category===category)&&(!stock||state===stock);});
+if(!filtered.length){$('listingItems').textContent=allListings.length?'No matching listings.':'No listings yet.';return;}
 $('listingItems').innerHTML=filtered.map(x=>{
-const image=safeImage(x.image_urls?.[0]);
-const state=stockState(x);
-const subcategory=x.subcategory?` · ${String(x.subcategory).replace(/-/g,' ')}`:'';
-return `<article class="item">
-${image?`<img src="${esc(image)}" alt="${esc(x.title)}">`:''}
-<b>${esc(x.title)}</b>
-<div class="muted small">${esc(categoryNames[x.category]||x.category)}${esc(subcategory)} · ${money(x.price)} · ${esc(x.status)}</div>
-<div class="stock-line"><span class="tag ${state.className}">${state.label}</span><b style="margin:0">${stockQuantity(x)} unit(s)</b></div>
-<div class="stock-note">Low-stock threshold: ${stockThreshold(x)}</div>
-<p class="small">${esc(x.location||'')}</p>
-<button type="button" data-edit="${esc(x.id)}">Edit</button>
-<button type="button" class="danger" data-delete="${esc(x.id)}">Delete</button>
-</article>`;
+const image=safeImage(x.image_urls?.[0]),state=stockState(x),subcategory=x.subcategory?` · ${String(x.subcategory).replace(/-/g,' ')}`:'';
+return `<article class="item">${image?`<img src="${esc(image)}" alt="${esc(x.title)}">`:''}<b>${esc(x.title)}</b><div class="muted small">${esc(categoryNames[x.category]||x.category)}${esc(subcategory)} · ${money(x.price)} · ${esc(x.status)}</div><div class="stock-line"><span class="tag ${state.className}">${state.label}</span><b style="margin:0">${stockQuantity(x)} unit(s)</b></div><div class="stock-note">Low-stock threshold: ${stockThreshold(x)}</div><p class="small">${esc(x.location||'')}</p><button type="button" data-edit="${esc(x.id)}">Edit</button><button type="button" class="danger" data-delete="${esc(x.id)}">Delete</button></article>`;
 }).join('');
 }
-
 async function loadListings(){
 $('listingItems').textContent='Loading listings…';
 const {data,error}=await sb.from('listings').select('*').order('created_at',{ascending:false});
-if(error){
-$('listingItems').textContent='Listings error: '+error.message;
-showMessage('inventoryMessage','Could not load inventory: '+error.message,true);
-return;
-}
-allListings=data||[];
-$('totalCount').textContent=allListings.length;
-$('availableCount').textContent=allListings.filter(x=>x.status==='available').length;
-$('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;
-$('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
-renderInventory();
-renderListings();
-renderAnalytics();
+if(error){allListings=[];renderInventory();renderListings();$('listingItems').textContent='Listings error: '+error.message;showMessage('inventoryMessage','Could not load inventory: '+error.message,true);return false;}
+allListings=data||[];$('totalCount').textContent=allListings.length;$('availableCount').textContent=allListings.filter(x=>x.status==='available').length;$('soldCount').textContent=allListings.filter(x=>x.status==='sold').length;$('rentedCount').textContent=allListings.filter(x=>x.status==='rented').length;
+renderInventory();renderListings();renderAnalytics();$('inventoryMessage').classList.add('hidden');return true;
 }
 
 /* ADMIN ANALYTICS */
 function paidOrders(){return allOrders.filter(o=>String(o.payment_status||'').toLowerCase()==='paid');}
-
 function renderAnalytics(){
-const paid=paidOrders();
-const revenue=paid.reduce((sum,o)=>sum+(Number(o.total_amount)||0),0);
-$('analyticsRevenue').textContent=money(revenue);
-$('analyticsPaidOrders').textContent=paid.length;
-$('analyticsTotalOrders').textContent=allOrders.length;
-$('analyticsAverage').textContent=money(paid.length?revenue/paid.length:0);
-
+const paid=paidOrders(),revenue=paid.reduce((sum,o)=>sum+(Number(o.total_amount)||0),0);
+$('analyticsRevenue').textContent=money(revenue);$('analyticsPaidOrders').textContent=paid.length;$('analyticsTotalOrders').textContent=allOrders.length;$('analyticsAverage').textContent=money(paid.length?revenue/paid.length:0);
 const statuses=['pending','processing','shipped','delivered','cancelled'];
-$('analyticsStatuses').innerHTML=statuses.map(s=>{
-const count=allOrders.filter(o=>(o.order_status||'pending')===s).length;
-const pct=allOrders.length?Math.round(count/allOrders.length*100):0;
-return `<div class="bar-row"><span>${esc(s)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><b>${count}</b></div>`;
-}).join('')||'No order data yet.';
-
-const monthly=new Map();
-paid.forEach(o=>{
-if(!o.created_at)return;
-const d=new Date(o.created_at);
-if(Number.isNaN(d.getTime()))return;
-const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-monthly.set(key,(monthly.get(key)||0)+(Number(o.total_amount)||0));
-});
-const months=[...monthly.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);
-const maxMonth=Math.max(1,...months.map(x=>x[1]));
-$('analyticsMonths').innerHTML=months.length?months.map(([key,value])=>{
-const [year,month]=key.split('-');
-const label=new Date(Number(year),Number(month)-1,1).toLocaleDateString('en-NG',{month:'short',year:'2-digit'});
-return `<div class="bar-row"><span>${esc(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,value/maxMonth*100)}%"></div></div><b>${esc(money(value))}</b></div>`;
-}).join(''):'No paid orders recorded by month yet.';
-
-const products=new Map();
-paid.forEach(o=>{
-const name=String(o.product_name||'Unspecified product');
-const qty=Math.max(1,Number(o.quantity)||1);
-products.set(name,(products.get(name)||0)+qty);
-});
+$('analyticsStatuses').innerHTML=statuses.map(s=>{const count=allOrders.filter(o=>(o.order_status||'pending')===s).length,pct=allOrders.length?Math.round(count/allOrders.length*100):0;return `<div class="bar-row"><span>${esc(s)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><b>${count}</b></div>`;}).join('')||'No order data yet.';
+const monthly=new Map();paid.forEach(o=>{if(!o.created_at)return;const d=new Date(o.created_at);if(Number.isNaN(d.getTime()))return;const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');monthly.set(key,(monthly.get(key)||0)+(Number(o.total_amount)||0));});
+const months=[...monthly.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6),maxMonth=Math.max(1,...months.map(x=>x[1]));
+$('analyticsMonths').innerHTML=months.length?months.map(([key,value])=>{const [year,month]=key.split('-'),label=new Date(Number(year),Number(month)-1,1).toLocaleDateString('en-NG',{month:'short',year:'2-digit'});return `<div class="bar-row"><span>${esc(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,value/maxMonth*100)}%"></div></div><b>${esc(money(value))}</b></div>`;}).join(''):'No paid orders recorded by month yet.';
+const products=new Map();paid.forEach(o=>{const name=String(o.product_name||'Unspecified product'),qty=Math.max(1,Number(o.quantity)||1);products.set(name,(products.get(name)||0)+qty);});
 const top=[...products.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
 $('analyticsProducts').innerHTML=top.length?'<ul class="analytics-list">'+top.map(([name,qty])=>`<li><span>${esc(name)}</span><b>${qty}</b></li>`).join('')+'</ul>':'No paid product sales recorded yet.';
-
-const categories={};
-allListings.forEach(x=>{
-const name=categoryNames[x.category]||x.category||'Other';
-categories[name]=(categories[name]||0)+1;
-});
+const categories={};allListings.forEach(x=>{const name=categoryNames[x.category]||x.category||'Other';categories[name]=(categories[name]||0)+1;});
 const categoryRows=Object.entries(categories).sort((a,b)=>b[1]-a[1]);
 $('analyticsCategories').innerHTML=categoryRows.length?'<ul class="analytics-list">'+categoryRows.map(([name,count])=>`<li><span>${esc(name)}</span><b>${count}</b></li>`).join('')+'</ul>':'No listings available.';
 }
 
 /* LOYALTY REDEMPTIONS */
 function renderRedemptions(){
-const filter=$('redemptionFilter').value;
-const filtered=allRedemptions.filter(x=>!filter||x.redemption_status===filter);
-const root=$('redemptionItems');
+const filter=$('redemptionFilter').value,filtered=allRedemptions.filter(x=>!filter||x.redemption_status===filter),root=$('redemptionItems');
 if(!filtered.length){root.innerHTML='<p class="muted">No matching loyalty redemption requests.</p>';return;}
 root.innerHTML=filtered.map(x=>{
 const p=redemptionProfiles.get(x.user_id),status=x.redemption_status||'pending';
-return `<article class="redemption-card"><h3>Redemption request #${esc(x.id)}</h3><div class="redemption-details">
-<p><b>Customer:</b> ${esc(p?.full_name||'Customer')}</p>
-<p><b>Phone:</b> ${esc(p?.phone||'Not provided')}</p>
-<p><b>Customer account:</b> ${esc(x.user_id)}</p>
-<p><b>Points requested:</b> ${Number(x.points_requested||0).toLocaleString('en-NG')}</p>
-<p><b>Discount value:</b> ${money(x.discount_amount)}</p>
-<p><b>Status:</b> <span class="tag">${esc(status)}</span></p>
-<p><b>Request date:</b> ${x.created_at?esc(new Date(x.created_at).toLocaleString('en-NG')):'—'}</p>
-<p><b>Processed date:</b> ${x.processed_at?esc(new Date(x.processed_at).toLocaleString('en-NG')):'Not processed'}</p></div>
-<div class="redemption-actions">${status==='pending'?`<button type="button" data-redemption-id="${esc(x.id)}" data-redemption-decision="approved">Approve</button>`:''}${status==='pending'||status==='approved'?`<button type="button" class="danger" data-redemption-id="${esc(x.id)}" data-redemption-decision="rejected">Reject</button>`:''}${status==='approved'?`<button type="button" class="whatsapp" data-redemption-id="${esc(x.id)}" data-redemption-decision="completed">Mark completed</button>`:''}</div></article>`;
+return `<article class="redemption-card"><h3>Redemption request #${esc(x.id)}</h3><div class="redemption-details"><p><b>Customer:</b> ${esc(p?.full_name||'Customer')}</p><p><b>Phone:</b> ${esc(p?.phone||'Not provided')}</p><p><b>Customer account:</b> ${esc(x.user_id)}</p><p><b>Points requested:</b> ${Number(x.points_requested||0).toLocaleString('en-NG')}</p><p><b>Discount value:</b> ${money(x.discount_amount)}</p><p><b>Status:</b> <span class="tag">${esc(status)}</span></p><p><b>Request date:</b> ${x.created_at?esc(new Date(x.created_at).toLocaleString('en-NG')):'—'}</p><p><b>Processed date:</b> ${x.processed_at?esc(new Date(x.processed_at).toLocaleString('en-NG')):'Not processed'}</p></div><div class="redemption-actions">${status==='pending'?`<button type="button" data-redemption-id="${esc(x.id)}" data-redemption-decision="approved">Approve</button>`:''}${status==='pending'||status==='approved'?`<button type="button" class="danger" data-redemption-id="${esc(x.id)}" data-redemption-decision="rejected">Reject</button>`:''}${status==='approved'?`<button type="button" class="whatsapp" data-redemption-id="${esc(x.id)}" data-redemption-decision="completed">Mark completed</button>`:''}</div></article>`;
 }).join('');
 }
-
 async function loadRedemptions(){
-$('redemptionItems').textContent='Loading loyalty redemption requests…';
-$('redemptionsMsg').classList.add('hidden');
+$('redemptionItems').textContent='Loading loyalty redemption requests…';$('redemptionsMsg').classList.add('hidden');
 const {data,error}=await sb.from('loyalty_redemptions').select('*').order('created_at',{ascending:false});
-if(error){
-$('redemptionItems').textContent='Could not load redemption requests: '+error.message;
-showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);
-return;
-}
-allRedemptions=data||[];
-redemptionProfiles=new Map();
+if(error){allRedemptions=[];redemptionProfiles=new Map();$('redemptionItems').textContent='Could not load redemption requests: '+error.message;showMessage('redemptionsMsg','Check loyalty_redemptions table permissions: '+error.message,true);return false;}
+allRedemptions=data||[];redemptionProfiles=new Map();
 const ids=[...new Set(allRedemptions.map(x=>x.user_id).filter(Boolean))];
-if(ids.length){
-const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);
-if(r.error)console.warn(r.error.message);
-else(r.data||[]).forEach(p=>redemptionProfiles.set(p.id,p));
+if(ids.length){const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);if(r.error)console.warn('Customer profile lookup failed:',r.error.message);else(r.data||[]).forEach(p=>redemptionProfiles.set(p.id,p));}
+renderRedemptions();return true;
 }
-renderRedemptions();
-}
-
 async function processRedemption(id,decision,button){
-const questions={
-approved:'Approve this customer loyalty redemption request?',
-rejected:'Reject this customer loyalty redemption request?',
-completed:'Confirm the customer has received the agreed discount?'
-};
-if(!questions[decision]||!confirm(questions[decision]))return;
-button.disabled=true;
-button.textContent='Processing…';
+const questions={approved:'Approve this customer loyalty redemption request?',rejected:'Reject this customer loyalty redemption request?',completed:'Confirm the customer has received the agreed discount?'};
+if(!/^\d+$/.test(String(id))||!questions[decision]||!confirm(questions[decision]))return;
+button.disabled=true;const original=button.textContent;button.textContent='Processing…';
 try{
-const {data,error}=await sb.rpc('admin_process_loyalty_redemption',{p_redemption_id:Number(id),p_decision:decision});
+const {data,error}=await sb.rpc('admin_process_loyalty_redemption',{p_redemption_id:String(id),p_decision:decision});
 if(error)throw error;
-if(data&&data.success===false)throw new Error(data.message||'Could not process redemption.');
-await loadRedemptions();
+if(!data||data.success!==true)throw new Error(data?.message||'The database did not confirm that the redemption was processed.');
+const refreshed=await loadRedemptions();
+if(!refreshed)throw new Error('The action may have succeeded, but the redemption list could not be refreshed. Please refresh the list before trying again.');
 showMessage('redemptionsMsg',`Redemption #${id} successfully ${decision}.`);
-}catch(e){
-showMessage('redemptionsMsg','Could not process redemption: '+e.message,true);
-}finally{
-button.disabled=false;
-button.textContent=decision==='approved'?'Approve':decision==='rejected'?'Reject':'Mark completed';
-}
+}catch(e){showMessage('redemptionsMsg','Could not confirm redemption processing: '+(e.message||'Unknown error'),true);}
+finally{button.disabled=false;button.textContent=original;}
 }
 
 /* ORDERS */
 function renderOrders(){
 const query=$('orderSearch').value.trim().toLowerCase(),filter=$('orderFilter').value;
-const filtered=allOrders.filter(o=>{
-const text=[o.order_number,o.product_name,o.customer_name,o.customer_phone,o.delivery_address,o.email].join(' ').toLowerCase();
-return(!query||text.includes(query))&&(!filter||(o.order_status||'pending')===filter);
-});
-const root=$('orderItems');
-if(!filtered.length){root.innerHTML='<p class="muted">No matching customer orders.</p>';return;}
-root.innerHTML=filtered.map(o=>`<article class="order-card"><h3>${esc(o.product_name||'Customer order')}</h3><div class="order-info">
-<p><b>Order number:</b> ${esc(o.order_number||'Not assigned')}</p>
-<p><b>Customer:</b> ${esc(o.customer_name||'Not provided')}</p>
-<p><b>Phone:</b> ${esc(o.customer_phone||'Not provided')}</p>
-<p><b>Delivery address:</b> ${esc(o.delivery_address||'Not provided')}</p>
-<p><b>Customer account ID:</b> ${esc(o.user_id||'—')}</p>
-<p><b>Quantity:</b> ${esc(o.quantity??1)}</p>
-<p><b>Total:</b> ${money(o.total_amount)}</p>
-<p><b>Date:</b> ${o.created_at?esc(new Date(o.created_at).toLocaleString('en-NG')):'—'}</p>
-<p><b>Current order status:</b> <span class="tag">${esc(o.order_status||'pending')}</span></p>
-<p><b>Payment status:</b> <span class="tag ${esc(o.payment_status||'pending')}">${esc(o.payment_status||'pending')}</span></p></div>
-<div class="order-controls"><div><label for="order-status-${esc(o.id)}">Delivery status</label><select id="order-status-${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${(o.order_status||'pending')===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div></div>
-<button type="button" data-save-order="${esc(o.id)}">Save order updates</button></article>`).join('');
+const filtered=allOrders.filter(o=>{const text=[o.order_number,o.product_name,o.customer_name,o.customer_phone,o.delivery_address,o.email].join(' ').toLowerCase();return(!query||text.includes(query))&&(!filter||(o.order_status||'pending')===filter);});
+const root=$('orderItems');if(!filtered.length){root.innerHTML='<p class="muted">No matching customer orders.</p>';return;}
+root.innerHTML=filtered.map(o=>`<article class="order-card"><h3>${esc(o.product_name||'Customer order')}</h3><div class="order-info"><p><b>Order number:</b> ${esc(o.order_number||'Not assigned')}</p><p><b>Customer:</b> ${esc(o.customer_name||'Not provided')}</p><p><b>Phone:</b> ${esc(o.customer_phone||'Not provided')}</p><p><b>Delivery address:</b> ${esc(o.delivery_address||'Not provided')}</p><p><b>Customer account ID:</b> ${esc(o.user_id||'—')}</p><p><b>Quantity:</b> ${esc(o.quantity??1)}</p><p><b>Total:</b> ${money(o.total_amount)}</p><p><b>Date:</b> ${o.created_at?esc(new Date(o.created_at).toLocaleString('en-NG')):'—'}</p><p><b>Current order status:</b> <span class="tag">${esc(o.order_status||'pending')}</span></p><p><b>Payment status:</b> <span class="tag ${esc(o.payment_status||'pending')}">${esc(o.payment_status||'pending')}</span></p></div><div class="order-controls"><div><label for="order-status-${esc(o.id)}">Delivery status</label><select id="order-status-${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${(o.order_status||'pending')===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div></div><button type="button" data-save-order="${esc(o.id)}">Save order updates</button></article>`).join('');
 }
-
 async function loadOrders(){
-$('orderItems').textContent='Loading customer orders…';
-$('ordersMsg').classList.add('hidden');
+$('orderItems').textContent='Loading customer orders…';$('ordersMsg').classList.add('hidden');
 const {data,error}=await sb.from('customer_orders').select('*').order('created_at',{ascending:false});
-if(error){
-$('orderItems').textContent='Could not load orders: '+error.message;
-showMessage('analyticsMsg','Orders could not be loaded, so analytics may be incomplete: '+error.message,true);
-return;
-}
-allOrders=data||[];
-renderOrders();
-renderAnalytics();
+if(error){allOrders=[];renderOrders();renderAnalytics();showMessage('analyticsMsg','Orders could not be loaded, so analytics may be incomplete: '+error.message,true);return false;}
+allOrders=data||[];renderOrders();renderAnalytics();return true;
 }
 
 /* CUSTOMER SUPPORT */
-function formatWhatsAppNumber(value){
-let p=String(value||'').replace(/\D/g,'');
-if(p.startsWith('00'))p=p.slice(2);
-if(p.startsWith('0')&&p.length===11)p='234'+p.slice(1);
-else if(p.length===10)p='234'+p;
-return p.length<10||p.length>15?'':p;
-}
+function formatWhatsAppNumber(value){let p=String(value||'').replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('0')&&p.length===11)p='234'+p.slice(1);else if(p.length===10)p='234'+p;return p.length<10||p.length>15?'':p;}
 function getCustomerPhone(id){return customerProfiles.get(id)?.phone||'';}
-
 function groupSupportTickets(messages){
-const groups=new Map();
-messages.forEach(m=>{
-const key=m.ticket_id||('message-'+m.id);
-if(!groups.has(key))groups.set(key,{ticket_id:m.ticket_id,user_id:m.user_id,subject:m.subject||'Customer support request',status:m.ticket_status||'open',messages:[]});
-const g=groups.get(key);
-g.messages.push(m);
-if(m.ticket_status)g.status=m.ticket_status;
-});
+const groups=new Map();messages.forEach(m=>{const key=m.ticket_id||('message-'+m.id);if(!groups.has(key))groups.set(key,{ticket_id:m.ticket_id,user_id:m.user_id,subject:m.subject||'Customer support request',status:m.ticket_status||'open',messages:[]});const g=groups.get(key);g.messages.push(m);if(m.ticket_status)g.status=m.ticket_status;});
 return [...groups.values()].sort((a,b)=>new Date(b.messages.at(-1)?.created_at||0)-new Date(a.messages.at(-1)?.created_at||0));
 }
-
 function openCustomerWhatsApp(index){
-const ticket=groupSupportTickets(allSupportMessages)[index],textarea=$('reply-'+index);
-if(!ticket||!textarea)return;
-const message=textarea.value.trim();
+const ticket=groupSupportTickets(allSupportMessages)[index],textarea=$('reply-'+index);if(!ticket||!textarea)return;const message=textarea.value.trim();
 if(!message){showMessage('reply-msg-'+index,'Write your reply before opening WhatsApp.',true);return;}
-const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));
-if(!phone){showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);return;}
+const phone=formatWhatsAppNumber(getCustomerPhone(ticket.user_id));if(!phone){showMessage('reply-msg-'+index,'This customer has no valid phone number in their customer profile.',true);return;}
 window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 }
-
 function renderSupport(){
-const root=$('supportItems'),filter=$('supportFilter').value;
-const all=groupSupportTickets(allSupportMessages),tickets=all.filter(t=>!filter||t.status===filter);
-if(!tickets.length){
-root.innerHTML=all.length?'<p class="muted">No tickets match this status filter.</p>':'<p class="muted">No customer support messages yet.</p>';
-return;
-}
+const root=$('supportItems'),filter=$('supportFilter').value,all=groupSupportTickets(allSupportMessages),tickets=all.filter(t=>!filter||t.status===filter);
+if(!tickets.length){root.innerHTML=all.length?'<p class="muted">No tickets match this status filter.</p>':'<p class="muted">No customer support messages yet.</p>';return;}
 root.innerHTML=tickets.map(t=>{
 const i=all.indexOf(t),latest=t.messages.at(-1),unread=t.messages.some(m=>m.sender==='customer'&&!m.is_read),phone=getCustomerPhone(t.user_id),status=t.status==='resolved'?'resolved':'open';
-return `<article class="support-ticket"><h3>${esc(t.subject)}</h3>
-<div class="support-meta">Ticket: ${esc(t.ticket_id||'—')}</div>
-<div class="support-meta">Customer account: ${esc(t.user_id||'—')}</div>
-<div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div>
-<div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div>
-<div class="support-meta">Ticket status: <span class="tag ${status}">${status}</span></div>
-${unread?'<span class="tag support-unread">New customer message</span>':''}
-<p class="small muted">${esc((latest?.message||'').slice(0,140))}</p>
-<div class="support-status-actions">${status==='open'?`<button type="button" class="whatsapp" data-ticket-status="${i}" data-new-status="resolved">Mark resolved</button>`:`<button type="button" data-ticket-status="${i}" data-new-status="open">Reopen ticket</button>`}<button type="button" class="secondary" data-open-ticket="${i}">Open conversation</button></div>
-<div id="support-thread-${i}" class="hidden"><div class="support-conversation">${t.messages.map(m=>`<div class="support-message ${m.sender==='admin'?'admin':'customer'}"><strong>${m.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>${esc(m.message||'')}<time>${m.created_at?esc(new Date(m.created_at).toLocaleString('en-NG')):''}</time></div>`).join('')}</div>
-<form class="support-reply" data-reply-ticket="${i}"><label for="reply-${i}">Your reply</label><textarea id="reply-${i}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea><div class="support-actions"><button type="submit">Send reply</button><button type="button" class="whatsapp" data-whatsapp-ticket="${i}">Open WhatsApp</button><button type="button" class="secondary" data-close-ticket="${i}">Close conversation</button></div></form><div id="reply-msg-${i}" class="msg hidden"></div></div></article>`;
+return `<article class="support-ticket"><h3>${esc(t.subject)}</h3><div class="support-meta">Ticket: ${esc(t.ticket_id||'—')}</div><div class="support-meta">Customer account: ${esc(t.user_id||'—')}</div><div class="support-meta">Customer phone: <b>${esc(phone||'Not provided')}</b></div><div class="support-meta">Last message: ${latest?.created_at?esc(new Date(latest.created_at).toLocaleString('en-NG')):'—'}</div><div class="support-meta">Ticket status: <span class="tag ${status}">${status}</span></div>${unread?'<span class="tag support-unread">New customer message</span>':''}<p class="small muted">${esc((latest?.message||'').slice(0,140))}</p><div class="support-status-actions">${status==='open'?`<button type="button" class="whatsapp" data-ticket-status="${i}" data-new-status="resolved">Mark resolved</button>`:`<button type="button" data-ticket-status="${i}" data-new-status="open">Reopen ticket</button>`}<button type="button" class="secondary" data-open-ticket="${i}">Open conversation</button></div><div id="support-thread-${i}" class="hidden"><div class="support-conversation">${t.messages.map(m=>`<div class="support-message ${m.sender==='admin'?'admin':'customer'}"><strong>${m.sender==='admin'?'AL-AMIN LUXE GROUP':'Customer'}</strong>${esc(m.message||'')}<time>${m.created_at?esc(new Date(m.created_at).toLocaleString('en-NG')):''}</time></div>`).join('')}</div><form class="support-reply" data-reply-ticket="${i}"><label for="reply-${i}">Your reply</label><textarea id="reply-${i}" required maxlength="5000" placeholder="Write your reply to this customer…"></textarea><div class="support-actions"><button type="submit">Send reply</button><button type="button" class="whatsapp" data-whatsapp-ticket="${i}">Open WhatsApp</button><button type="button" class="secondary" data-close-ticket="${i}">Close conversation</button></div></form><div id="reply-msg-${i}" class="msg hidden"></div></div></article>`;
 }).join('');
 }
-
 async function loadSupportMessages(){
-$('supportItems').textContent='Loading customer support messages…';
-$('supportMsg').classList.add('hidden');
+$('supportItems').textContent='Loading customer support messages…';$('supportMsg').classList.add('hidden');
 const {data,error}=await sb.from('customer_support_messages').select('*').order('created_at',{ascending:true});
-if(error){
-$('supportItems').textContent='Could not load support messages: '+error.message;
-showMessage('supportMsg','Check customer_support_messages permissions: '+error.message,true);
-return;
+if(error){allSupportMessages=[];customerProfiles=new Map();$('supportItems').textContent='Could not load support messages: '+error.message;showMessage('supportMsg','Check customer_support_messages permissions: '+error.message,true);return false;}
+allSupportMessages=data||[];customerProfiles=new Map();const ids=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
+if(ids.length){const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);if(r.error)console.warn('Customer phone lookup failed:',r.error.message);else(r.data||[]).forEach(p=>customerProfiles.set(p.id,p));}
+renderSupport();return true;
 }
-allSupportMessages=data||[];
-customerProfiles=new Map();
-const ids=[...new Set(allSupportMessages.map(m=>m.user_id).filter(Boolean))];
-if(ids.length){
-const r=await sb.from('customer_profiles').select('id,phone,full_name').in('id',ids);
-if(r.error)console.warn(r.error.message);
-else(r.data||[]).forEach(p=>customerProfiles.set(p.id,p));
-}
-renderSupport();
-}
-
 async function updateSupportTicketStatus(ticket,newStatus,button){
 if(!ticket?.ticket_id||!['open','resolved'].includes(newStatus))return;
 if(!confirm(newStatus==='resolved'?'Mark this support ticket as resolved?':'Reopen this support ticket?'))return;
-button.disabled=true;
-const original=button.textContent;
-button.textContent='Updating…';
+button.disabled=true;const original=button.textContent;button.textContent='Updating…';
 try{
-const {error}=await sb.from('customer_support_messages').update({ticket_status:newStatus}).eq('ticket_id',ticket.ticket_id);
-if(error)throw error;
-allSupportMessages=allSupportMessages.map(m=>m.ticket_id===ticket.ticket_id?{...m,ticket_status:newStatus}:m);
-renderSupport();
+const {error}=await sb.from('customer_support_messages').update({ticket_status:newStatus}).eq('ticket_id',ticket.ticket_id);if(error)throw error;
+allSupportMessages=allSupportMessages.map(m=>m.ticket_id===ticket.ticket_id?{...m,ticket_status:newStatus}:m);renderSupport();
 showMessage('supportMsg',newStatus==='resolved'?'Support ticket marked as resolved.':'Support ticket reopened successfully.');
-}catch(e){
-showMessage('supportMsg','Could not update ticket status: '+e.message,true);
-button.disabled=false;
-button.textContent=original;
+}catch(e){showMessage('supportMsg','Could not update ticket status: '+e.message,true);button.disabled=false;button.textContent=original;}
 }
-}
-
 async function sendSupportReply(ticket,reply,button){
-const message=reply.trim();
-if(!message)return false;
-button.disabled=true;
-button.textContent='Sending…';
-let saved=false;
+const message=reply.trim();if(!message)return false;button.disabled=true;button.textContent='Sending…';let saved=false;
 try{
-const {data:inserted,error}=await sb.from('customer_support_messages').insert({ticket_id:ticket.ticket_id,user_id:ticket.user_id,subject:ticket.subject,message,sender:'admin',is_read:false,ticket_status:'open'}).select('id').single();
-if(error)throw error;
-saved=true;
-const {error:statusError}=await sb.from('customer_support_messages').update({ticket_status:'open'}).eq('ticket_id',ticket.ticket_id);
-await loadSupportMessages();
+const {data:inserted,error}=await sb.from('customer_support_messages').insert({ticket_id:ticket.ticket_id,user_id:ticket.user_id,subject:ticket.subject,message,sender:'admin',is_read:false,ticket_status:'open'}).select('id').single();if(error)throw error;saved=true;
+const {error:statusError}=await sb.from('customer_support_messages').update({ticket_status:'open'}).eq('ticket_id',ticket.ticket_id);await loadSupportMessages();
 if(statusError)showMessage('supportMsg','Reply saved, but ticket status could not be reopened: '+statusError.message,true);
 const {data:{session},error:sessionError}=await sb.auth.getSession();
-if(sessionError||!session?.access_token){
-showMessage('supportMsg','Reply saved. Email notification could not be requested. WhatsApp is available as an alternative.',true);
-return true;
-}
+if(sessionError||!session?.access_token){showMessage('supportMsg','Reply saved. Email notification could not be requested. WhatsApp is available as an alternative.',true);return true;}
 const response=await fetch('/api/support/reply-email',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({messageId:inserted.id})});
 const result=await response.json().catch(()=>({}));
-if(!response.ok){
-showMessage('supportMsg','Reply saved, but email notification failed: '+(result.error||result.message||'Check email configuration.'),true);
-return true;
-}
-showMessage('supportMsg','Reply saved successfully. Email notification request accepted by the server.');
-return true;
-}catch(e){
-showMessage('supportMsg','Could not save your reply: '+e.message,true);
-return saved;
-}finally{
-button.disabled=false;
-button.textContent='Send reply';
-}
+if(!response.ok){showMessage('supportMsg','Reply saved, but email notification failed: '+(result.error||result.message||'Check email configuration.'),true);return true;}
+showMessage('supportMsg','Reply saved successfully. Email notification request accepted by the server.');return true;
+}catch(e){showMessage('supportMsg','Could not save your reply: '+e.message,true);return saved;}
+finally{button.disabled=false;button.textContent='Send reply';}
 }
 
 /* ADMIN VERIFICATION */
 async function verifyAdmin(){
-const {data,error}=await sb.rpc('is_alamin_admin');
-if(error)throw new Error('Administrator verification failed: '+error.message);
-if(data!==true){
-await sb.auth.signOut();
-user=null;
-$('app').classList.add('hidden');
-$('login').classList.remove('hidden');
-showMessage('loginMsg','This account is not authorised to access the admin dashboard.',true);
-return false;
-}
+const {data,error}=await sb.rpc('is_alamin_admin');if(error)throw new Error('Administrator verification failed: '+error.message);
+if(data!==true){await sb.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');showMessage('loginMsg','This account is not authorised to access the admin dashboard.',true);return false;}
 return true;
 }
-
 async function showApp(){
-if(!user)return;
-$('loading').classList.add('hidden');
-$('login').classList.add('hidden');
-$('app').classList.add('hidden');
+if(!user)return false;if(appLoadPromise)return appLoadPromise;
+const currentUser=user,runGeneration=authGeneration;
+appLoadPromise=(async()=>{
+$('loading').classList.add('hidden');$('login').classList.add('hidden');$('app').classList.add('hidden');
 try{
-if(!await verifyAdmin())return;
-$('who').textContent=user.email||'Administrator';
-$('app').classList.remove('hidden');
-await Promise.all([loadListings(),loadRedemptions(),loadOrders(),loadSupportMessages()]);
+if(!await verifyAdmin())return false;
+if(runGeneration!==authGeneration||!user||user.id!==currentUser.id)return false;
+$('who').textContent=currentUser.email||'Administrator';$('app').classList.remove('hidden');
+const results=await Promise.all([loadListings(),loadRedemptions(),loadOrders(),loadSupportMessages()]);
+return results.every(Boolean);
 }catch(e){
-$('app').classList.add('hidden');
-$('login').classList.remove('hidden');
-showMessage('loginMsg',e.message,true);
+if(runGeneration===authGeneration){$('app').classList.add('hidden');$('login').classList.remove('hidden');showMessage('loginMsg',e.message||'Could not load the admin dashboard.',true);}
+return false;
 }
+})();
+try{return await appLoadPromise;}finally{appLoadPromise=null;}
 }
 
 /* STARTUP */
@@ -736,63 +466,28 @@ async function start(){
 const loading=$('loading');
 try{
 const url=window.ALAMIN_SUPABASE_URL,key=window.ALAMIN_SUPABASE_ANON_KEY;
-if(!url||!key||url.includes('PASTE_')||key.includes('PASTE_')){
-loading.classList.add('hidden');
-$('setup').classList.remove('hidden');
-return;
-}
+if(!url||!key||String(url).includes('PASTE_')||String(key).includes('PASTE_')){loading.classList.add('hidden');$('setup').classList.remove('hidden');return;}
 if(!window.supabase?.createClient)throw new Error('Supabase library did not load. Refresh the page and try again.');
 sb=window.supabase.createClient(url,key);
 sb.auth.onAuthStateChange((event,session)=>{
-if(event==='SIGNED_IN'&&session){
-user=session.user;
-setTimeout(()=>showApp(),0);
-}
-if(event==='SIGNED_OUT'){
-user=null;
-$('app').classList.add('hidden');
-$('login').classList.remove('hidden');
-}
+if(event==='SIGNED_IN'&&session){user=session.user;authGeneration++;queueMicrotask(()=>showApp());}
+if(event==='SIGNED_OUT'){authGeneration++;user=null;appLoadPromise=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');}
 });
-const result=await Promise.race([
-sb.auth.getSession(),
-new Promise((_,reject)=>setTimeout(()=>reject(new Error('Connection timed out. Please refresh the page and try again.')),15000))
-]);
+const result=await Promise.race([sb.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Connection timed out. Please refresh the page and try again.')),15000))]);
 if(result.error)throw result.error;
 loading.classList.add('hidden');
-if(result.data.session){
-user=result.data.session.user;
-await showApp();
-}else $('login').classList.remove('hidden');
-}catch(e){
-loading.textContent='Dashboard connection error: '+(e.message||'Unknown error')+' Please refresh the page and try again.';
-loading.classList.remove('hidden');
-$('login').classList.add('hidden');
-console.error(e);
-}
+if(result.data.session){user=result.data.session.user;authGeneration++;await showApp();}else $('login').classList.remove('hidden');
+}catch(e){loading.textContent='Dashboard connection error: '+(e.message||'Unknown error')+' Please refresh the page and try again.';loading.classList.remove('hidden');$('login').classList.add('hidden');console.error(e);}
 }
 
 /* LOGIN AND LOGOUT */
 $('loginForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const button=$('loginBtn');
-button.disabled=true;
-button.textContent='Signing in…';
-try{
-const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-if(error)throw error;
-}catch(err){
-showMessage('loginMsg',err.message,true);
-}finally{
-button.disabled=false;
-button.textContent='Sign in';
-}
+e.preventDefault();const button=$('loginBtn');button.disabled=true;button.textContent='Signing in…';$('loginMsg').classList.add('hidden');
+try{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;}
+catch(err){showMessage('loginMsg',err.message||'Sign-in failed.',true);}
+finally{button.disabled=false;button.textContent='Sign in';}
 });
-
-$('logout').addEventListener('click',async()=>{
-const {error}=await sb.auth.signOut();
-if(error)alert(error.message);
-});
+$('logout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)alert(error.message);});
 
 /* EVENT LISTENERS */
 $('category').addEventListener('change',()=>updateSubcategoryVisibility());
@@ -803,260 +498,107 @@ $('stockFilter').addEventListener('change',renderListings);
 $('orderSearch').addEventListener('input',renderOrders);
 $('orderFilter').addEventListener('change',renderOrders);
 $('refreshOrders').addEventListener('click',loadOrders);
-
 $('refreshAnalytics').addEventListener('click',async()=>{
 $('analyticsMsg').classList.add('hidden');
-await Promise.all([loadOrders(),loadListings()]);
-showMessage('analyticsMsg','Analytics refreshed.');
+const results=await Promise.all([loadOrders(),loadListings()]);
+if(results.every(Boolean))showMessage('analyticsMsg','Analytics refreshed.');
+else showMessage('analyticsMsg','Analytics refresh was incomplete. Check the order and inventory messages above.',true);
 });
-
 $('refreshSupport').addEventListener('click',loadSupportMessages);
 $('supportFilter').addEventListener('change',renderSupport);
 $('redemptionFilter').addEventListener('change',renderRedemptions);
 $('refreshRedemptions').addEventListener('click',loadRedemptions);
-
-$('redemptionItems').addEventListener('click',async e=>{
-const b=e.target.closest('[data-redemption-id]');
-if(b)await processRedemption(b.dataset.redemptionId,b.dataset.redemptionDecision,b);
-});
-
+$('redemptionItems').addEventListener('click',async e=>{const b=e.target.closest('[data-redemption-id]');if(b)await processRedemption(b.dataset.redemptionId,b.dataset.redemptionDecision,b);});
 $('images').addEventListener('change',()=>{
-updatePhotoCount();
-const total=existingImageUrls.length+($('images').files?.length||0);
-if(total>MAX_PHOTOS)showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
-else $('formMsg').classList.add('hidden');
+updatePhotoCount();const total=existingImageUrls.length+($('images').files?.length||0);
+if(total>MAX_PHOTOS)showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);else $('formMsg').classList.add('hidden');
 });
-
-$('existingPhotos').addEventListener('click',e=>{
-const b=e.target.closest('[data-remove-photo]');
-if(!b)return;
-existingImageUrls.splice(Number(b.dataset.removePhoto),1);
-renderExistingPhotos();
-});
+$('existingPhotos').addEventListener('click',e=>{const b=e.target.closest('[data-remove-photo]');if(!b)return;existingImageUrls.splice(Number(b.dataset.removePhoto),1);renderExistingPhotos();});
 
 /* SAVE PRODUCT */
 $('listingForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const button=$('saveBtn'),id=$('listingId').value,files=[...$('images').files];
-const quantity=Number($('stockQuantity').value);
-const threshold=Number($('lowStockThreshold').value);
-const category=$('category').value;
-const subcategory=$('subcategory').value;
-
-if(!Number.isInteger(quantity)||quantity<0){
-showMessage('formMsg','Stock quantity must be a whole number of zero or more.',true);
-return;
-}
-if(!Number.isInteger(threshold)||threshold<0){
-showMessage('formMsg','Low-stock threshold must be a whole number of zero or more.',true);
-return;
-}
-if(existingImageUrls.length+files.length>MAX_PHOTOS){
-showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);
-return;
-}
-if((category==='luxury'||category==='fashion')&&!subcategory){
-showMessage('formMsg','Please choose a product subcategory.',true);
-return;
-}
-
-button.disabled=true;
-button.textContent='Saving…';
-
+e.preventDefault();const button=$('saveBtn'),id=$('listingId').value,files=[...$('images').files],quantity=Number($('stockQuantity').value),threshold=Number($('lowStockThreshold').value),category=$('category').value,subcategory=$('subcategory').value;
+if(!Number.isInteger(quantity)||quantity<0){showMessage('formMsg','Stock quantity must be a whole number of zero or more.',true);return;}
+if(!Number.isInteger(threshold)||threshold<0){showMessage('formMsg','Low-stock threshold must be a whole number of zero or more.',true);return;}
+if(existingImageUrls.length+files.length>MAX_PHOTOS){showMessage('formMsg',`Maximum ${MAX_PHOTOS} pictures per listing.`,true);return;}
+if((category==='luxury'||category==='fashion')&&!subcategory){showMessage('formMsg','Please choose a product subcategory.',true);return;}
+button.disabled=true;button.textContent='Saving…';
 try{
 const urls=[...existingImageUrls];
 for(const file of files){
 if(!file.type.startsWith('image/'))throw new Error('Select image files only.');
-const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';
-const path=crypto.randomUUID()+'.'+extension;
-const {error}=await sb.storage.from('listing-images').upload(path,file,{upsert:false,contentType:file.type});
-if(error)throw error;
-const {data}=sb.storage.from('listing-images').getPublicUrl(path);
-urls.push(data.publicUrl);
+const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg',path=crypto.randomUUID()+'.'+extension;
+const {error}=await sb.storage.from('listing-images').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;
+const {data}=sb.storage.from('listing-images').getPublicUrl(path);urls.push(data.publicUrl);
 }
-
-const row={
-category,
-title:$('title').value.trim(),
-price:$('price').value.trim(),
-location:$('location').value.trim(),
-condition:$('condition').value.trim(),
-description:$('description').value.trim(),
-status:$('status').value,
-image_urls:urls,
-stock_quantity:quantity,
-low_stock_threshold:threshold,
-subcategory:(category==='luxury'||category==='fashion')?subcategory:null
-};
-
-const result=id
-?await sb.from('listings').update(row).eq('id',id)
-:await sb.from('listings').insert(row);
-
+const row={category,title:$('title').value.trim(),price:$('price').value.trim(),location:$('location').value.trim(),condition:$('condition').value.trim(),description:$('description').value.trim(),status:$('status').value,image_urls:urls,stock_quantity:quantity,low_stock_threshold:threshold,subcategory:(category==='luxury'||category==='fashion')?subcategory:null};
+const result=id?await sb.from('listings').update(row).eq('id',id):await sb.from('listings').insert(row);
 if(result.error)throw result.error;
-clearForm();
-await loadListings();
+clearForm();const loaded=await loadListings();if(!loaded)throw new Error('Product was saved, but the listings could not be refreshed. Refresh the page to confirm it.');
 showMessage('formMsg','Product and inventory saved successfully.');
-}catch(err){
-showMessage('formMsg',err.message,true);
-}finally{
-button.disabled=false;
-button.textContent=$('listingId').value?'Update product':'Save product';
-}
+}catch(err){showMessage('formMsg',err.message||'Could not save product.',true);}
+finally{button.disabled=false;button.textContent=$('listingId').value?'Update product':'Save product';}
 });
 
 /* EDIT AND DELETE LISTINGS */
 $('listingItems').addEventListener('click',async e=>{
-const b=e.target.closest('button');
-if(!b)return;
-
+const b=e.target.closest('button');if(!b)return;
 if(b.dataset.edit){
 try{
-const {data,error}=await sb.from('listings').select('*').eq('id',b.dataset.edit).single();
-if(error)throw error;
-
-$('listingId').value=data.id;
-$('category').value=data.category||'car';
-updateSubcategoryVisibility(data.subcategory||'');
-$('status').value=data.status||'available';
-$('title').value=data.title||'';
-$('price').value=data.price||'';
-$('location').value=data.location||'';
-$('condition').value=data.condition||'';
-$('description').value=data.description||'';
-$('stockQuantity').value=stockQuantity(data);
-$('lowStockThreshold').value=stockThreshold(data);
-
-existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];
-$('images').value='';
-renderExistingPhotos();
-$('formTitle').textContent='Edit listing';
-$('saveBtn').textContent='Update product';
-$('cancelEdit').classList.remove('hidden');
-window.scrollTo({top:0,behavior:'smooth'});
-}catch(err){
-alert('Could not open product: '+err.message);
+const {data,error}=await sb.from('listings').select('*').eq('id',b.dataset.edit).single();if(error)throw error;
+$('listingId').value=data.id;$('category').value=data.category||'car';updateSubcategoryVisibility(data.subcategory||'');$('status').value=data.status||'available';$('title').value=data.title||'';$('price').value=data.price||'';$('location').value=data.location||'';$('condition').value=data.condition||'';$('description').value=data.description||'';$('stockQuantity').value=stockQuantity(data);$('lowStockThreshold').value=stockThreshold(data);
+existingImageUrls=Array.isArray(data.image_urls)?[...data.image_urls]:[];$('images').value='';renderExistingPhotos();$('formTitle').textContent='Edit listing';$('saveBtn').textContent='Update product';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}catch(err){alert('Could not open product: '+err.message);}
 }
-}
-
 if(b.dataset.delete&&confirm('Delete this listing?')){
-try{
-const {error}=await sb.from('listings').delete().eq('id',b.dataset.delete);
-if(error)throw error;
-await loadListings();
-}catch(err){
-alert('Could not delete listing: '+err.message);
-}
+try{const {error}=await sb.from('listings').delete().eq('id',b.dataset.delete);if(error)throw error;await loadListings();}
+catch(err){alert('Could not delete listing: '+err.message);}
 }
 });
 
 /* UPDATE ORDERS AND NOTIFY CUSTOMERS */
 $('orderItems').addEventListener('click',async e=>{
-const button=e.target.closest('[data-save-order]');
-if(!button)return;
+const button=e.target.closest('[data-save-order]');if(!button)return;
 const id=button.dataset.saveOrder,select=$('order-status-'+id),previous=allOrders.find(o=>String(o.id)===String(id));
-if(!select||!previous){
-showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);
-return;
-}
-const oldStatus=previous.order_status||'pending',newStatus=select.value;
-button.disabled=true;
-button.textContent='Saving…';
+if(!select||!previous){showMessage('ordersMsg','Could not find this order. Refresh and try again.',true);return;}
+const oldStatus=previous.order_status||'pending',newStatus=select.value;button.disabled=true;button.textContent='Saving…';
 try{
-const {error}=await sb.from('customer_orders').update({order_status:newStatus}).eq('id',id);
-if(error)throw error;
+const {error}=await sb.from('customer_orders').update({order_status:newStatus}).eq('id',id);if(error)throw error;
 if(oldStatus!==newStatus){
-if(!previous.user_id){
-await loadOrders();
-showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);
-return;
-}
-const ref=previous.order_number?'Order '+previous.order_number:'Your order';
-const product=previous.product_name||'your purchase';
-const {error:notificationError}=await sb.from('customer_notifications').insert({
-user_id:previous.user_id,
-title:'Your order status has been updated',
-message:`${ref} for ${product} has been updated to ${newStatus.toUpperCase()}.`,
-is_read:false
-});
-await loadOrders();
-if(notificationError){
-showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);
-return;
-}
+if(!previous.user_id){await loadOrders();showMessage('ordersMsg','Order updated, but no linked customer account was found for the notification.',true);return;}
+const ref=previous.order_number?'Order '+previous.order_number:'Your order',product=previous.product_name||'your purchase';
+const {error:notificationError}=await sb.from('customer_notifications').insert({user_id:previous.user_id,title:'Your order status has been updated',message:`${ref} for ${product} has been updated to ${newStatus.toUpperCase()}.`,is_read:false});
+await loadOrders();if(notificationError){showMessage('ordersMsg','Order updated, but notification failed: '+notificationError.message,true);return;}
 showMessage('ordersMsg','Order updated successfully! Customer notification saved.');
-}else{
-await loadOrders();
-showMessage('ordersMsg','Order delivery information updated successfully.');
-}
-}catch(err){
-showMessage('ordersMsg','Could not update order: '+err.message,true);
-}finally{
-button.disabled=false;
-button.textContent='Save order updates';
-}
+}else{await loadOrders();showMessage('ordersMsg','Order delivery information updated successfully.');}
+}catch(err){showMessage('ordersMsg','Could not update order: '+err.message,true);}
+finally{button.disabled=false;button.textContent='Save order updates';}
 });
 
 /* SUPPORT CONVERSATIONS */
 $('supportItems').addEventListener('click',async e=>{
 const statusButton=e.target.closest('[data-ticket-status]');
-if(statusButton){
-const ticket=groupSupportTickets(allSupportMessages)[Number(statusButton.dataset.ticketStatus)];
-await updateSupportTicketStatus(ticket,statusButton.dataset.newStatus,statusButton);
-return;
-}
-const wa=e.target.closest('[data-whatsapp-ticket]');
-if(wa){
-openCustomerWhatsApp(Number(wa.dataset.whatsappTicket));
-return;
-}
+if(statusButton){const ticket=groupSupportTickets(allSupportMessages)[Number(statusButton.dataset.ticketStatus)];await updateSupportTicketStatus(ticket,statusButton.dataset.newStatus,statusButton);return;}
+const wa=e.target.closest('[data-whatsapp-ticket]');if(wa){openCustomerWhatsApp(Number(wa.dataset.whatsappTicket));return;}
 const open=e.target.closest('[data-open-ticket]'),close=e.target.closest('[data-close-ticket]');
 if(open){
-const i=Number(open.dataset.openTicket),thread=$('support-thread-'+i);
-if(thread){
-thread.classList.toggle('hidden');
-open.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';
-}
+const i=Number(open.dataset.openTicket),thread=$('support-thread-'+i);if(thread){thread.classList.toggle('hidden');open.textContent=thread.classList.contains('hidden')?'Open conversation':'Hide conversation';}
 const ticket=groupSupportTickets(allSupportMessages)[i];
-if(ticket){
-const ids=ticket.messages.filter(m=>m.sender==='customer'&&!m.is_read).map(m=>m.id);
-if(ids.length){
+if(ticket){const ids=ticket.messages.filter(m=>m.sender==='customer'&&!m.is_read).map(m=>m.id);if(ids.length){
 const {error}=await sb.from('customer_support_messages').update({is_read:true}).in('id',ids);
-if(!error){
-allSupportMessages=allSupportMessages.map(m=>ids.includes(m.id)?{...m,is_read:true}:m);
-renderSupport();
-const t=$('support-thread-'+i);
-if(t)t.classList.remove('hidden');
-const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);
-if(btn)btn.textContent='Hide conversation';
+if(!error){allSupportMessages=allSupportMessages.map(m=>ids.includes(m.id)?{...m,is_read:true}:m);renderSupport();const t=$('support-thread-'+i);if(t)t.classList.remove('hidden');const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);if(btn)btn.textContent='Hide conversation';}
+}}
 }
-}
-}
-}
-if(close){
-const i=Number(close.dataset.closeTicket),thread=$('support-thread-'+i);
-if(thread)thread.classList.add('hidden');
-const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);
-if(btn)btn.textContent='Open conversation';
-}
+if(close){const i=Number(close.dataset.closeTicket),thread=$('support-thread-'+i);if(thread)thread.classList.add('hidden');const btn=$('supportItems').querySelector(`[data-open-ticket="${i}"]`);if(btn)btn.textContent='Open conversation';}
 });
-
 $('supportItems').addEventListener('submit',async e=>{
-const form=e.target.closest('[data-reply-ticket]');
-if(!form)return;
-e.preventDefault();
+const form=e.target.closest('[data-reply-ticket]');if(!form)return;e.preventDefault();
 const i=Number(form.dataset.replyTicket),ticket=groupSupportTickets(allSupportMessages)[i],textarea=$('reply-'+i),button=form.querySelector('button[type="submit"]');
 if(!ticket||!textarea||!textarea.value.trim())return;
-const saved=await sendSupportReply(ticket,textarea.value,button);
-if(saved){
-const fresh=$('reply-'+i);
-if(fresh)fresh.value='';
-}
+const saved=await sendSupportReply(ticket,textarea.value,button);if(saved){const fresh=$('reply-'+i);if(fresh)fresh.value='';}
 });
 
-renderExistingPhotos();
-updateSubcategoryVisibility();
-start();
+renderExistingPhotos();updateSubcategoryVisibility();start();
 </script>
 </body>
 </html>
