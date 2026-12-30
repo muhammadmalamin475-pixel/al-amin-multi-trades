@@ -1,108 +1,160 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b3a">
-<meta name="description" content="Manage your AL-AMIN LUXE GROUP account, orders, rewards and referrals.">
-<title>My Account | AL-AMIN LUXE GROUP</title>
+<meta name="theme-color" content="#19382F">
+<meta name="description" content="Manage your AL-AMIN GLOBAL LUXE GROUP account, orders, rewards, referrals and saved products.">
+<title>My Account | AL-AMIN GLOBAL LUXE GROUP</title>
 
 <style>
-:root{--navy:#142b3a;--navy-light:#203e50;--gold:#c5a45b;--gold-light:#f8f1df;--bg:#f3f6f8;--white:#fff;--muted:#73818c;--text:#263b49;--line:#e5eaee;--green:#16834a;--red:#c0392b;--shadow:0 8px 28px rgba(20,43,58,.065)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{
+--navy:#19382F;
+--navy-light:#285044;
+--gold:#B49A70;
+--gold-light:#F5F0E6;
+--bg:#F3F5F2;
+--white:#fff;
+--muted:#738078;
+--text:#263B32;
+--line:#E5EAE5;
+--green:#16834A;
+--red:#C0392B;
+--shadow:0 8px 28px rgba(25,56,47,.065)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
-button{transition:background .2s,transform .2s,opacity .2s;background:var(--navy);color:white;border:0;border-radius:9px;padding:13px 18px;cursor:pointer;font-size:13px;font-weight:bold}
-button:hover{background:var(--navy-light)}button:active{transform:scale(.98)}button:disabled{opacity:.55;cursor:not-allowed}
-.gold{background:var(--gold);color:#172b38}.gold:hover{background:#b4934b}.secondary{background:#edf1f4;color:var(--navy)}.secondary:hover{background:#dfe7ec}
-header{background:linear-gradient(125deg,#102634,#203e50);color:white;padding:22px 18px 42px}
+button{
+transition:background .2s,transform .2s,opacity .2s;
+background:var(--navy);color:white;border:0;border-radius:9px;
+padding:13px 18px;cursor:pointer;font-size:13px;font-weight:bold
+}
+button:hover{background:var(--navy-light)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.gold{background:var(--gold);color:#19382F}
+.gold:hover{background:#A58A60}
+.secondary{background:#edf1ee;color:var(--navy)}
+.secondary:hover{background:#dfe7e1}
+header{background:linear-gradient(125deg,#142B23,#285044);color:white;padding:22px 18px 42px}
 .header-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-size:17px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--gold)}
-.header-links{display:flex;gap:10px;flex-wrap:wrap}.header-links a{color:white;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid #ffffff38;border-radius:30px}
+.brand{font-size:17px;font-weight:800;letter-spacing:1.5px}
+.brand span{color:var(--gold)}
+.header-links{display:flex;gap:10px;flex-wrap:wrap}
+.header-links a{color:white;text-decoration:none;font-size:12px;padding:10px 14px;border:1px solid #ffffff38;border-radius:30px}
 .header-links a:hover{background:#ffffff18}
-.hero{max-width:1120px;margin:35px auto 0}.hero-label{color:#d9c58f;font-size:11px;letter-spacing:2px;font-weight:bold}
-.hero h1{font-size:34px;margin:10px 0}.hero p{color:#d4dfe5;margin:0;font-size:14px;line-height:1.7;max-width:550px}
-.hero-note{margin-top:18px;color:#fff;font-size:12px;opacity:.85}.hero-line{height:3px;width:48px;background:var(--gold);border-radius:10px;margin-top:20px}
+.hero{max-width:1120px;margin:35px auto 0}
+.hero-label{color:#D9C58F;font-size:11px;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:34px;margin:10px 0}
+.hero p{color:#D4DFD9;margin:0;font-size:14px;line-height:1.7;max-width:550px}
+.hero-note{margin-top:18px;color:#fff;font-size:12px;opacity:.85}
+.hero-line{height:3px;width:48px;background:var(--gold);border-radius:10px;margin-top:20px}
 .quick-nav{max-width:1120px;margin:-1px auto 25px;padding:13px 16px;display:flex;gap:9px;overflow-x:auto;background:white;border-radius:0 0 15px 15px;box-shadow:var(--shadow);scrollbar-width:none;position:sticky;top:0;z-index:10}
-.quick-nav::-webkit-scrollbar{display:none}.quick-nav a{flex-shrink:0;text-decoration:none;color:var(--navy);font-size:12px;font-weight:bold;background:#f3f6f8;padding:10px 15px;border-radius:25px;border:1px solid transparent}
+.quick-nav::-webkit-scrollbar{display:none}
+.quick-nav a{flex-shrink:0;text-decoration:none;color:var(--navy);font-size:12px;font-weight:bold;background:#f3f6f3;padding:10px 15px;border-radius:25px;border:1px solid transparent}
 .quick-nav a:hover{background:var(--gold-light);border-color:#ead9ae}
-.dashboard-shortcuts{max-width:1120px;margin:0 auto 22px;padding:0 16px}.shortcut-heading{font-size:17px;color:var(--navy);font-weight:bold;margin:0 0 12px}
+.dashboard-shortcuts{max-width:1120px;margin:0 auto 22px;padding:0 16px}
+.shortcut-heading{font-size:17px;color:var(--navy);font-weight:bold;margin:0 0 12px}
 .shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shortcut-card{display:flex;align-items:center;gap:13px;min-height:105px;padding:17px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--navy);text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,background .2s}
 .shortcut-card:hover{background:#fffdf8;color:var(--navy);border-color:var(--gold);transform:translateY(-2px)}
 .shortcut-icon{width:45px;height:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--gold-light);font-size:23px}
-.shortcut-info{min-width:0;flex:1}.shortcut-info strong{display:block;font-size:14px;color:var(--navy)}
-.shortcut-info small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}.shortcut-arrow{color:var(--gold);font-size:19px;font-weight:bold;flex-shrink:0}
+.shortcut-info{min-width:0;flex:1}
+.shortcut-info strong{display:block;font-size:14px;color:var(--navy)}
+.shortcut-info small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
+.shortcut-arrow{color:var(--gold);font-size:19px;font-weight:bold;flex-shrink:0}
 main{max-width:1120px;margin:0 auto;padding:0 16px 35px}
-.card{background:white;padding:26px;border:1px solid #edf0f2;border-radius:16px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:85px}
+.card{background:white;padding:26px;border:1px solid #edf0ed;border-radius:16px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:85px}
 .card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
-h2{margin:0;font-size:19px;color:var(--navy)}h3{color:var(--navy);font-size:15px;margin:22px 0 12px}
+h2{margin:0;font-size:19px;color:var(--navy)}
+h3{color:var(--navy);font-size:15px;margin:22px 0 12px}
 .small{font-size:13px;color:var(--muted);line-height:1.7}
 label{display:block;color:var(--navy);font-size:13px;font-weight:bold;margin:14px 0 6px}
 input,textarea,select{width:100%;padding:14px;margin:5px 0 12px;border:1px solid #dce3e8;border-radius:10px;background:#fff;color:var(--text);font-size:15px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a45b20}
-input[readonly]{background:#f5f7f8}textarea{min-height:115px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b49a7020}
+input[readonly]{background:#f5f7f5}
+textarea{min-height:115px;resize:vertical}
 #message,#redemption-message,#referral-message,#support-status,#price-alert-message,#wishlist-message{font-size:13px;line-height:1.7}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.empty{padding:25px 10px;text-align:center;color:var(--muted);line-height:1.8;font-size:14px;background:#f8fafb;border-radius:11px}
-.profile-email{background:#f3f6f8;border-radius:10px;padding:13px 15px;margin:0 0 16px}
-.loyalty-card{position:relative;overflow:hidden;background:linear-gradient(125deg,#142b3a,#294b60);color:white;padding:28px;border-radius:16px;margin:18px 0}
+.empty{padding:25px 10px;text-align:center;color:var(--muted);line-height:1.8;font-size:14px;background:#f8faf8;border-radius:11px}
+.profile-email{background:#f3f6f3;border-radius:10px;padding:13px 15px;margin:0 0 16px}
+.loyalty-card{position:relative;overflow:hidden;background:linear-gradient(125deg,#19382F,#355A4C);color:white;padding:28px;border-radius:16px;margin:18px 0}
 .loyalty-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff18;border-radius:50%;right:-60px;top:-75px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05;pointer-events:none}
-.loyalty-label{color:#e4d3a6;font-size:11px;letter-spacing:2px;font-weight:bold}.loyalty-balance{font-size:45px;font-weight:bold;margin:13px 0}.loyalty-subtitle{color:#d6e0e6;font-size:12px;letter-spacing:1px}
+.loyalty-label{color:#e4d3a6;font-size:11px;letter-spacing:2px;font-weight:bold}
+.loyalty-balance{font-size:45px;font-weight:bold;margin:13px 0}
+.loyalty-subtitle{color:#d6e0d9;font-size:12px;letter-spacing:1px}
 .loyalty-stats,.referral-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
-.loyalty-stat,.referral-stat{background:#f7f9fa;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.loyalty-stat,.referral-stat{background:#f7f9f7;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
 .loyalty-stat strong,.referral-stat strong{display:block;font-size:24px;color:var(--navy);margin-top:9px;overflow-wrap:anywhere}
-.loyalty-entry{padding:15px 0;border-bottom:1px solid var(--line)}.loyalty-entry:last-child{border-bottom:0}
-.loyalty-entry-title{font-weight:bold;font-size:14px;color:var(--navy)}.loyalty-points{font-weight:bold;margin:7px 0;font-size:14px}
-.points-earned{color:var(--green)}.points-redeemed{color:var(--red)}
-.redemption-box{background:#f7f8f9;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
-.redemption-box label{margin-top:0}.redemption-estimate{font-size:14px;color:#526270;margin:8px 0 16px}.redemption-estimate strong{color:var(--green);font-size:18px}
-.redemption-entry{border-bottom:1px solid var(--line);padding:15px 0;font-size:13px;line-height:1.8}.redemption-entry:last-child{border-bottom:0}.redemption-entry strong{display:block;color:var(--navy)}
-.redemption-status,.referral-status{display:inline-block;padding:6px 11px;border-radius:20px;background:#edf1f4;font-size:11px;font-weight:bold;text-transform:capitalize;margin:5px 0}
+.loyalty-entry{padding:15px 0;border-bottom:1px solid var(--line)}
+.loyalty-entry:last-child{border-bottom:0}
+.loyalty-entry-title{font-weight:bold;font-size:14px;color:var(--navy)}
+.loyalty-points{font-weight:bold;margin:7px 0;font-size:14px}
+.points-earned{color:var(--green)}
+.points-redeemed{color:var(--red)}
+.redemption-box{background:#f7f8f7;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
+.redemption-box label{margin-top:0}
+.redemption-estimate{font-size:14px;color:#526270;margin:8px 0 16px}
+.redemption-estimate strong{color:var(--green);font-size:18px}
+.redemption-entry{border-bottom:1px solid var(--line);padding:15px 0;font-size:13px;line-height:1.8}
+.redemption-entry:last-child{border-bottom:0}
+.redemption-entry strong{display:block;color:var(--navy)}
+.redemption-status,.referral-status{display:inline-block;padding:6px 11px;border-radius:20px;background:#edf1ee;font-size:11px;font-weight:bold;text-transform:capitalize;margin:5px 0}
 .redemption-status.approved,.redemption-status.completed,.referral-status.qualified,.referral-status.approved,.referral-status.completed{background:#e2f5e9;color:#167442}
-.redemption-status.rejected{background:#fde9e7;color:#a52b22}.redemption-status.pending,.referral-status.pending{background:#fff4d9;color:#805b12}
-.referral-intro{background:#f5f7f8;border-radius:12px;padding:18px;line-height:1.8;font-size:13px;color:#526270;margin:15px 0 18px}
+.redemption-status.rejected{background:#fde9e7;color:#a52b22}
+.redemption-status.pending,.referral-status.pending{background:#fff4d9;color:#805b12}
+.referral-intro{background:#f5f7f5;border-radius:12px;padding:18px;line-height:1.8;font-size:13px;color:#526270;margin:15px 0 18px}
 .referral-code-box{background:linear-gradient(120deg,#fbf8ef,#fff);border:1px dashed var(--gold);border-radius:13px;padding:21px;margin:16px 0}
 .referral-code{font-size:28px;font-weight:bold;letter-spacing:2px;color:var(--navy);margin:13px 0;overflow-wrap:anywhere}
 .referral-link{font-size:13px;color:#526270;overflow-wrap:anywhere;line-height:1.6}
-.referral-entry{border-bottom:1px solid var(--line);padding:15px 0;font-size:13px;line-height:1.8}.referral-entry:last-child{border-bottom:0}.referral-entry strong{display:block;color:var(--navy)}
+.referral-entry{border-bottom:1px solid var(--line);padding:15px 0;font-size:13px;line-height:1.8}
+.referral-entry:last-child{border-bottom:0}
+.referral-entry strong{display:block;color:var(--navy)}
 .unread-count{display:inline-block;background:var(--gold-light);color:#765c22;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:bold}
 .notification{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:11px;padding:16px;margin:13px 0;background:white}
-.notification.unread{background:#f5f8fa;border-left-color:var(--navy)}.notification h3{margin:0 0 7px;font-size:15px}
-.notification p{margin:5px 0;font-size:13px;line-height:1.7;color:#526270}.notification .small{font-size:11px}.notification-actions{margin-top:10px}
+.notification.unread{background:#f5f8f6;border-left-color:var(--navy)}
+.notification h3{margin:0 0 7px;font-size:15px}
+.notification p{margin:5px 0;font-size:13px;line-height:1.7;color:#526270}
+.notification .small{font-size:11px}
+.notification-actions{margin-top:10px}
 .support-message{padding:14px 16px;border-radius:13px;margin:12px 0;max-width:90%;line-height:1.7;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.support-message.customer{background:#edf3f7;margin-left:auto}.support-message.admin{background:#e7f5eb;margin-right:auto}
-.support-message small{display:block;margin-top:8px;color:#71808c;font-size:10px}
-.support-conversation{max-height:450px;overflow-y:auto;padding:12px;margin:14px 0 19px;border:1px solid var(--line);border-radius:12px;background:#fafbfc}
+.support-message.customer{background:#edf3ef;margin-left:auto}
+.support-message.admin{background:#e7f5eb;margin-right:auto}
+.support-message small{display:block;margin-top:8px;color:#718078;font-size:10px}
+.support-conversation{max-height:450px;overflow-y:auto;padding:12px;margin:14px 0 19px;border:1px solid var(--line);border-radius:12px;background:#fafbfa}
 .order{border:1px solid var(--line);border-radius:13px;padding:18px;margin:15px 0;background:#fff}
 .product-row{display:flex;gap:15px;align-items:center;margin-bottom:16px}
-.product-image{width:105px;height:105px;object-fit:cover;border-radius:11px;background:#edf1f4;border:1px solid var(--line);flex-shrink:0}
-.image-missing{width:105px;height:105px;border-radius:11px;background:#edf1f4;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;flex-shrink:0}
-.order h3{margin:0 0 8px;font-size:16px}.order-details{font-size:13px;line-height:1.9;color:#526270}
-.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#edf1f4;color:#435363;font-size:11px;font-weight:bold;text-transform:capitalize;margin:4px 4px 4px 0}
+.product-image{width:105px;height:105px;object-fit:cover;border-radius:11px;background:#edf1ee;border:1px solid var(--line);flex-shrink:0}
+.image-missing{width:105px;height:105px;border-radius:11px;background:#edf1ee;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;flex-shrink:0}
+.order h3{margin:0 0 8px;font-size:16px}
+.order-details{font-size:13px;line-height:1.9;color:#526270}
+.status{display:inline-block;padding:6px 10px;border-radius:20px;background:#edf1ee;color:#435363;font-size:11px;font-weight:bold;text-transform:capitalize;margin:4px 4px 4px 0}
 .status.delivered,.status.paid,.status.completed,.status.qualified,.status.approved{background:#e2f5e9;color:#167442}
 .status.cancelled,.status.failed,.status.rejected{background:#fde9e7;color:#a52b22}
 .tracker{display:flex;justify-content:space-between;gap:5px;margin:22px 0 8px}
-.step{flex:1;text-align:center;font-size:10px;color:#8996a0;position:relative}.step-dot{width:19px;height:19px;border-radius:50%;background:#dce2e7;margin:0 auto 7px;position:relative;z-index:1}
-.step.done{color:var(--green);font-weight:bold}.step.done .step-dot{background:var(--green)}
-.step:not(:last-child)::after{content:"";height:3px;background:#dce2e7;position:absolute;top:8px;left:60%;width:80%}
+.step{flex:1;text-align:center;font-size:10px;color:#89968f;position:relative}
+.step-dot{width:19px;height:19px;border-radius:50%;background:#dce2dd;margin:0 auto 7px;position:relative;z-index:1}
+.step.done{color:var(--green);font-weight:bold}
+.step.done .step-dot{background:var(--green)}
+.step:not(:last-child)::after{content:"";height:3px;background:#dce2dd;position:absolute;top:8px;left:60%;width:80%}
 .step.done:not(:last-child)::after{background:var(--green)}
-.price-alert-intro{background:#f5f7f8;border-radius:12px;padding:16px;margin:15px 0;color:#526270;font-size:13px;line-height:1.7}
+.price-alert-intro{background:#f5f7f5;border-radius:12px;padding:16px;margin:15px 0;color:#526270;font-size:13px;line-height:1.7}
 .price-alert-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
 .price-alert-item strong{display:block;color:var(--navy);font-size:14px;margin-bottom:7px}
 .price-alert-item p{margin:4px 0;font-size:12px;color:#526270;line-height:1.6}
 .price-alert-item button{padding:9px 12px;font-size:11px;background:#fde9e7;color:#a52b22;flex-shrink:0}
 .price-alert-item button:hover{background:#f8d7d4}
-.price-alert-form{background:#f8fafb;border:1px solid var(--line);border-radius:13px;padding:18px;margin:17px 0}
+.price-alert-form{background:#f8faf8;border:1px solid var(--line);border-radius:13px;padding:18px;margin:17px 0}
 .price-alert-form label:first-child{margin-top:0}
 .price-alert-note{font-size:12px;color:var(--muted);line-height:1.6}
-
-/* SAVED PRODUCTS / WISHLIST */
-.wishlist-intro{background:#f5f7f8;border-radius:12px;padding:16px;margin:14px 0;color:#526270;font-size:13px;line-height:1.7}
+.wishlist-intro{background:#f5f7f5;border-radius:12px;padding:16px;margin:14px 0;color:#526270;font-size:13px;line-height:1.7}
 .wishlist-count{display:inline-block;background:var(--gold-light);color:#765c22;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
 .wishlist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
 .wishlist-item{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;min-width:0}
-.wishlist-item-image{width:100%;height:175px;object-fit:cover;display:block;background:#edf1f4}
+.wishlist-item-image{width:100%;height:175px;object-fit:cover;display:block;background:#edf1ee}
 .wishlist-item-content{padding:14px}
 .wishlist-item-title{font-size:14px;font-weight:bold;color:var(--navy);line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}
 .wishlist-item-price{font-size:16px;font-weight:bold;color:var(--green);margin:8px 0}
@@ -114,17 +166,32 @@ input[readonly]{background:#f5f7f8}textarea{min-height:115px;resize:vertical}
 .wishlist-error{padding:15px;background:#fff4f2;border-radius:10px;color:#a52b22;font-size:13px;line-height:1.7}
 footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px;line-height:1.9}
 footer strong{color:var(--navy);letter-spacing:1px}
-@media(min-width:760px){.loyalty-stats,.referral-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.wishlist-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){
+.loyalty-stats,.referral-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wishlist-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:600px){
-header{padding:18px 16px 32px}.header-inner{align-items:flex-start}.brand{font-size:14px;line-height:1.5}
-.header-links{justify-content:flex-end}.header-links a{font-size:11px;padding:8px 10px}
-.hero{margin-top:27px}.hero h1{font-size:26px;line-height:1.25}
-main{padding:0 12px 25px}.card{padding:19px;margin-bottom:15px;border-radius:14px}
-h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
-.referral-code{font-size:23px}.product-image,.image-missing{width:82px;height:82px}
-.tracker{gap:2px}.step{font-size:9px}.quick-nav{margin-bottom:16px}
-.support-message{max-width:96%}.dashboard-shortcuts{padding:0 12px}
-.shortcut-grid{grid-template-columns:1fr;gap:9px}.shortcut-card{min-height:76px;padding:13px 15px}
+header{padding:18px 16px 32px}
+.header-inner{align-items:flex-start}
+.brand{font-size:14px;line-height:1.5}
+.header-links{justify-content:flex-end}
+.header-links a{font-size:11px;padding:8px 10px}
+.hero{margin-top:27px}
+.hero h1{font-size:26px;line-height:1.25}
+main{padding:0 12px 25px}
+.card{padding:19px;margin-bottom:15px;border-radius:14px}
+h2{font-size:18px}
+.loyalty-card{padding:23px}
+.loyalty-balance{font-size:37px}
+.referral-code{font-size:23px}
+.product-image,.image-missing{width:82px;height:82px}
+.tracker{gap:2px}
+.step{font-size:9px}
+.quick-nav{margin-bottom:16px}
+.support-message{max-width:96%}
+.dashboard-shortcuts{padding:0 12px}
+.shortcut-grid{grid-template-columns:1fr;gap:9px}
+.shortcut-card{min-height:76px;padding:13px 15px}
 .price-alert-item{align-items:flex-start}
 .wishlist-grid{grid-template-columns:1fr 1fr;gap:10px}
 .wishlist-item-image{height:125px}
@@ -138,14 +205,18 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 <body>
 <header>
 <div class="header-inner">
-<div class="brand">AL-AMIN <span>LUXE GROUP</span></div>
-<div class="header-links"><a href="index.html">Visit Store</a><a href="luxury.html">Explore Luxury</a></div>
+<div class="brand">AL-AMIN <span>GLOBAL LUXE GROUP</span></div>
+<div class="header-links">
+<a href="index.html">Visit Store</a>
+<a href="luxury.html">Explore Luxury</a>
+</div>
 </div>
 <div class="hero">
 <div class="hero-label">YOUR PERSONAL ACCOUNT</div>
 <h1>Welcome to your dashboard.</h1>
 <p>Manage your purchases, rewards and account details in one place.</p>
-<div class="hero-note">Where Excellence Meets Elegance.</div><div class="hero-line"></div>
+<div class="hero-note">Where Excellence Meets Elegance.</div>
+<div class="hero-line"></div>
 </div>
 </header>
 
@@ -160,7 +231,7 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 </div>
 </section>
 
-<nav class="quick-nav">
+<nav class="quick-nav" aria-label="Account navigation">
 <a href="#profile">My Profile</a>
 <a href="#loyalty-wallet">Rewards Wallet</a>
 <a href="#loyalty-redemption">Redeem Points</a>
@@ -176,34 +247,70 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 <section class="card" id="profile">
 <div class="card-heading"><h2>My Profile</h2></div>
 <p id="customer-email" class="small profile-email">Loading account...</p>
-<label for="full-name">Full Name</label><input id="full-name" placeholder="Enter your full name" autocomplete="name">
-<label for="phone">Phone Number</label><input id="phone" type="tel" placeholder="+234..." autocomplete="tel">
-<button id="save-profile" class="gold">Save Profile</button><p id="message" aria-live="polite"></p>
+<label for="full-name">Full Name</label>
+<input id="full-name" placeholder="Enter your full name" autocomplete="name">
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" placeholder="+234..." autocomplete="tel">
+<button id="save-profile" class="gold" type="button">Save Profile</button>
+<p id="message" aria-live="polite"></p>
 </section>
 
 <section class="card" id="loyalty-wallet">
-<div class="card-heading"><h2>My Loyalty Wallet</h2></div><p class="small">Your shopping rewards, all in one place.</p>
-<div class="loyalty-card"><div class="loyalty-label">AVAILABLE POINTS</div><div id="loyalty-balance" class="loyalty-balance">0</div><div class="loyalty-subtitle">AL-AMIN REWARDS</div></div>
-<div class="loyalty-stats"><div class="loyalty-stat"><span class="small">Total Points Earned</span><strong id="loyalty-earned">0</strong></div><div class="loyalty-stat"><span class="small">Total Points Redeemed</span><strong id="loyalty-redeemed">0</strong></div></div>
-<h3>Recent Points Activity</h3><div id="loyalty-history" aria-live="polite" class="small">Loading rewards history...</div><button id="refresh-loyalty" class="secondary">Refresh Rewards</button>
+<div class="card-heading"><h2>My Loyalty Wallet</h2></div>
+<p class="small">Your shopping rewards, all in one place.</p>
+<div class="loyalty-card">
+<div class="loyalty-label">AVAILABLE POINTS</div>
+<div id="loyalty-balance" class="loyalty-balance">0</div>
+<div class="loyalty-subtitle">AL-AMIN REWARDS</div>
+</div>
+<div class="loyalty-stats">
+<div class="loyalty-stat"><span class="small">Total Points Earned</span><strong id="loyalty-earned">0</strong></div>
+<div class="loyalty-stat"><span class="small">Total Points Redeemed</span><strong id="loyalty-redeemed">0</strong></div>
+</div>
+<h3>Recent Points Activity</h3>
+<div id="loyalty-history" aria-live="polite" class="small">Loading rewards history...</div>
+<button id="refresh-loyalty" class="secondary" type="button">Refresh Rewards</button>
 </section>
 
 <section class="card" id="loyalty-redemption">
-<h2>Redeem Your Points</h2><p class="small">Every 100 points is worth ₦100 in requested discount value.</p>
-<div class="redemption-box"><label for="redemption-points">Points you want to redeem</label><input id="redemption-points" type="number" min="100" step="100" placeholder="Example: 100">
-<p class="redemption-estimate">Estimated discount: <strong id="redemption-estimate">₦0</strong></p><button id="request-redemption" class="gold">Request Redemption</button><p id="redemption-message" class="small" aria-live="polite"></p></div>
-<h3>My Redemption Requests</h3><div id="redemption-history" aria-live="polite">Loading redemption requests...</div><button id="refresh-redemptions" class="secondary">Refresh Redemption Requests</button>
+<h2>Redeem Your Points</h2>
+<p class="small">Every 100 points is worth ₦100 in requested discount value.</p>
+<div class="redemption-box">
+<label for="redemption-points">Points you want to redeem</label>
+<input id="redemption-points" type="number" min="100" step="100" placeholder="Example: 100">
+<p class="redemption-estimate">Estimated discount: <strong id="redemption-estimate">₦0</strong></p>
+<button id="request-redemption" class="gold" type="button">Request Redemption</button>
+<p id="redemption-message" class="small" aria-live="polite"></p>
+</div>
+<h3>My Redemption Requests</h3>
+<div id="redemption-history" aria-live="polite">Loading redemption requests...</div>
+<button id="refresh-redemptions" class="secondary" type="button">Refresh Redemption Requests</button>
 </section>
 
 <section class="card" id="referral-programme">
 <h2>Invite Friends & Earn Rewards</h2>
-<div class="referral-intro">Share AL-AMIN LUXE GROUP with friends and family. When someone creates an account using your referral link, their referral will appear here.<br><br>Referral rewards are credited after the required qualifying activity is securely verified.</div>
-<h3>Your Referral Code</h3><div class="referral-code-box"><div class="small">YOUR PERSONAL CODE</div><div id="my-referral-code" class="referral-code">Loading...</div><button id="copy-referral-code" class="secondary" disabled>Copy Referral Code</button></div>
-<h3>Your Referral Link</h3><input id="my-referral-link" type="text" readonly placeholder="Your referral link will appear here">
-<div class="actions"><button id="copy-referral-link" class="gold" disabled>Copy Referral Link</button><button id="share-referral-link" class="secondary" disabled>Share Referral Link</button></div>
+<div class="referral-intro">Share AL-AMIN GLOBAL LUXE GROUP with friends and family. When someone creates an account using your referral link, their referral will appear here.<br><br>Referral rewards are credited after the required qualifying activity is securely verified.</div>
+<h3>Your Referral Code</h3>
+<div class="referral-code-box">
+<div class="small">YOUR PERSONAL CODE</div>
+<div id="my-referral-code" class="referral-code">Loading...</div>
+<button id="copy-referral-code" class="secondary" type="button" disabled>Copy Referral Code</button>
+</div>
+<h3>Your Referral Link</h3>
+<input id="my-referral-link" type="text" readonly placeholder="Your referral link will appear here">
+<div class="actions">
+<button id="copy-referral-link" class="gold" type="button" disabled>Copy Referral Link</button>
+<button id="share-referral-link" class="secondary" type="button" disabled>Share Referral Link</button>
+</div>
 <p id="referral-message" class="small" aria-live="polite">Preparing your referral account...</p>
-<div class="referral-stats"><div class="referral-stat"><span class="small">People Referred</span><strong id="referral-total">0</strong></div><div class="referral-stat"><span class="small">Qualified Referrals</span><strong id="referral-qualified">0</strong></div><div class="referral-stat"><span class="small">Referral Points Earned</span><strong id="referral-points">0</strong></div></div>
-<h3>Referral Activity</h3><div id="referral-history" aria-live="polite" class="small">Loading referral activity...</div><button id="refresh-referrals" class="secondary">Refresh Referrals</button>
+<div class="referral-stats">
+<div class="referral-stat"><span class="small">People Referred</span><strong id="referral-total">0</strong></div>
+<div class="referral-stat"><span class="small">Qualified Referrals</span><strong id="referral-qualified">0</strong></div>
+<div class="referral-stat"><span class="small">Referral Points Earned</span><strong id="referral-points">0</strong></div>
+</div>
+<h3>Referral Activity</h3>
+<div id="referral-history" aria-live="polite" class="small">Loading referral activity...</div>
+<button id="refresh-referrals" class="secondary" type="button">Refresh Referrals</button>
 </section>
 
 <section class="card" id="price-alert-section">
@@ -215,21 +322,20 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 <label for="alert-target-price">Your target price (₦)</label>
 <input id="alert-target-price" type="number" min="1" step="any" placeholder="Enter the price you want">
 <p id="alert-current-price" class="price-alert-note">Select a product to see its current price.</p>
-<button id="create-price-alert" class="gold">Create Price Alert</button>
+<button id="create-price-alert" class="gold" type="button">Create Price Alert</button>
 <p id="price-alert-message" aria-live="polite"></p>
 </div>
 <h3>My Active Price Alerts</h3>
 <div id="price-alert-list" aria-live="polite" class="small">Loading your price alerts...</div>
-<button id="refresh-price-alerts" class="secondary">Refresh Price Alerts</button>
+<button id="refresh-price-alerts" class="secondary" type="button">Refresh Price Alerts</button>
 </section>
 
-<!-- SAVED PRODUCTS -->
 <section class="card" id="wishlist-section">
 <div class="card-heading">
 <h2>Saved Products</h2>
 <span id="wishlist-count" class="wishlist-count">0 saved</span>
 </div>
-<div class="wishlist-intro">Your favourite AL-AMIN LUXE GROUP products are kept here for easy access. You can revisit a product or remove it from your saved list whenever you like.</div>
+<div class="wishlist-intro">Your favourite AL-AMIN GLOBAL LUXE GROUP products are kept here for easy access. You can revisit a product or remove it from your saved list whenever you like.</div>
 <div class="actions">
 <button id="refresh-wishlist" class="secondary" type="button">Refresh Saved Products</button>
 </div>
@@ -238,30 +344,50 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 </section>
 
 <section class="card" id="my-notifications-section">
-<div class="card-heading"><h2>Notifications</h2><span id="unread-count" class="unread-count">0 unread</span></div>
+<div class="card-heading">
+<h2>Notifications</h2>
+<span id="unread-count" class="unread-count">0 unread</span>
+</div>
 <p class="small">Updates about payments, purchases and order progress.</p>
-<div class="actions"><button id="refresh-notifications" class="secondary">Refresh Notifications</button><button id="mark-all-read" class="gold">Mark All as Read</button></div>
+<div class="actions">
+<button id="refresh-notifications" class="secondary" type="button">Refresh Notifications</button>
+<button id="mark-all-read" class="gold" type="button">Mark All as Read</button>
+</div>
 <div id="my-notifications" aria-live="polite">Loading notifications...</div>
 </section>
 
 <section class="card" id="support-section">
-<h2>Customer Support Centre</h2><p class="small">Need assistance? Send us a message or complaint. Our support team will reply here.</p>
+<h2>Customer Support Centre</h2>
+<p class="small">Need assistance? Send us a message or complaint. Our support team will reply here.</p>
 <div id="support-messages" class="support-conversation" aria-live="polite">Loading your support conversation...</div>
-<label for="support-subject">Subject</label><input id="support-subject" placeholder="e.g. Payment issue, delivery, product enquiry">
-<label for="support-text">Your Message</label><textarea id="support-text" placeholder="Write your message here..."></textarea>
-<div class="actions"><button id="send-support" class="gold">Send Message</button><button id="refresh-support" class="secondary">Refresh Conversation</button></div>
+<label for="support-subject">Subject</label>
+<input id="support-subject" placeholder="e.g. Payment issue, delivery, product enquiry">
+<label for="support-text">Your Message</label>
+<textarea id="support-text" placeholder="Write your message here..."></textarea>
+<div class="actions">
+<button id="send-support" class="gold" type="button">Send Message</button>
+<button id="refresh-support" class="secondary" type="button">Refresh Conversation</button>
+</div>
 <p id="support-status" class="small" aria-live="polite"></p>
 </section>
 
 <section class="card" id="orders-section">
-<h2>My Orders</h2><p class="small">View your purchases, product pictures and delivery progress.</p>
-<button id="refresh-orders" class="secondary">Refresh Orders</button><div id="my-orders" aria-live="polite">Loading your orders...</div>
+<h2>My Orders</h2>
+<p class="small">View your purchases, product pictures and delivery progress.</p>
+<button id="refresh-orders" class="secondary" type="button">Refresh Orders</button>
+<div id="my-orders" aria-live="polite">Loading your orders...</div>
 </section>
 
-<div class="actions" style="padding:5px 0 20px"><button id="logout">Logout</button><button class="secondary" onclick="location.href='index.html'">Back to Home</button></div>
+<div class="actions" style="padding:5px 0 20px">
+<button id="logout" type="button">Logout</button>
+<button class="secondary" id="back-home" type="button">Back to Home</button>
+</div>
 </main>
 
-<footer><strong>AL-AMIN LUXE GROUP</strong><br>Where Excellence Meets Elegance.</footer>
+<footer>
+<strong>AL-AMIN GLOBAL LUXE GROUP</strong><br>
+Where Excellence Meets Elegance.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -270,92 +396,195 @@ h2{font-size:18px}.loyalty-card{padding:23px}.loyalty-balance{font-size:37px}
 (async function(){
 "use strict";
 
-const $=id=>document.getElementById(id);
-const message=$("message"),saveButton=$("save-profile"),ordersBox=$("my-orders"),refreshButton=$("refresh-orders");
-const notificationsBox=$("my-notifications"),refreshNotifications=$("refresh-notifications"),markAllReadButton=$("mark-all-read"),unreadCount=$("unread-count");
-const supportBox=$("support-messages"),supportText=$("support-text"),supportSubject=$("support-subject"),sendSupport=$("send-support"),refreshSupport=$("refresh-support"),supportStatus=$("support-status");
-const loyaltyBalance=$("loyalty-balance"),loyaltyEarned=$("loyalty-earned"),loyaltyRedeemed=$("loyalty-redeemed"),loyaltyHistory=$("loyalty-history"),refreshLoyalty=$("refresh-loyalty");
-const redemptionPointsInput=$("redemption-points"),redemptionEstimate=$("redemption-estimate"),redemptionButton=$("request-redemption"),redemptionMessage=$("redemption-message"),redemptionHistory=$("redemption-history"),refreshRedemptions=$("refresh-redemptions");
-let currentAvailablePoints=0;
-const referralCodeBox=$("my-referral-code"),referralLinkBox=$("my-referral-link"),referralMessage=$("referral-message"),referralTotal=$("referral-total"),referralQualified=$("referral-qualified"),referralPoints=$("referral-points"),referralHistory=$("referral-history"),copyReferralCode=$("copy-referral-code"),copyReferralLink=$("copy-referral-link"),shareReferralLink=$("share-referral-link"),refreshReferrals=$("refresh-referrals");
-let myReferralCode="",myReferralLink="";
-const alertProductSelect=$("alert-listing"),alertTargetInput=$("alert-target-price"),alertCurrentPrice=$("alert-current-price"),alertCreateButton=$("create-price-alert"),alertMessage=$("price-alert-message"),alertList=$("price-alert-list"),alertRefresh=$("refresh-price-alerts");
-const wishlistCount=$("wishlist-count"),wishlistMessage=$("wishlist-message"),wishlistItems=$("wishlist-items"),wishlistRefresh=$("refresh-wishlist");
+const $ = id => document.getElementById(id);
+const message = $("message");
+const saveButton = $("save-profile");
+const ordersBox = $("my-orders");
+const refreshButton = $("refresh-orders");
+const notificationsBox = $("my-notifications");
+const refreshNotifications = $("refresh-notifications");
+const markAllReadButton = $("mark-all-read");
+const unreadCount = $("unread-count");
+const supportBox = $("support-messages");
+const supportText = $("support-text");
+const supportSubject = $("support-subject");
+const sendSupport = $("send-support");
+const refreshSupport = $("refresh-support");
+const supportStatus = $("support-status");
+const loyaltyBalance = $("loyalty-balance");
+const loyaltyEarned = $("loyalty-earned");
+const loyaltyRedeemed = $("loyalty-redeemed");
+const loyaltyHistory = $("loyalty-history");
+const refreshLoyalty = $("refresh-loyalty");
+const redemptionPointsInput = $("redemption-points");
+const redemptionEstimate = $("redemption-estimate");
+const redemptionButton = $("request-redemption");
+const redemptionMessage = $("redemption-message");
+const redemptionHistory = $("redemption-history");
+const refreshRedemptions = $("refresh-redemptions");
 
-let availableAlertProducts=[];
-let wishlistLoading=false;
+let currentAvailablePoints = 0;
 
-if(!window.ALAMIN_SUPABASE_URL||!window.ALAMIN_SUPABASE_ANON_KEY){
-message.textContent="Database configuration is missing.";
+const referralCodeBox = $("my-referral-code");
+const referralLinkBox = $("my-referral-link");
+const referralMessage = $("referral-message");
+const referralTotal = $("referral-total");
+const referralQualified = $("referral-qualified");
+const referralPoints = $("referral-points");
+const referralHistory = $("referral-history");
+const copyReferralCode = $("copy-referral-code");
+const copyReferralLink = $("copy-referral-link");
+const shareReferralLink = $("share-referral-link");
+const refreshReferrals = $("refresh-referrals");
+
+let myReferralCode = "";
+let myReferralLink = "";
+
+const alertProductSelect = $("alert-listing");
+const alertTargetInput = $("alert-target-price");
+const alertCurrentPrice = $("alert-current-price");
+const alertCreateButton = $("create-price-alert");
+const alertMessage = $("price-alert-message");
+const alertList = $("price-alert-list");
+const alertRefresh = $("refresh-price-alerts");
+
+const wishlistCount = $("wishlist-count");
+const wishlistMessage = $("wishlist-message");
+const wishlistItems = $("wishlist-items");
+const wishlistRefresh = $("refresh-wishlist");
+
+let availableAlertProducts = [];
+let wishlistLoading = false;
+let currentTicketId = null;
+let channels = [];
+let signingOut = false;
+
+/* BASIC CONFIGURATION CHECKS */
+
+function showConfigurationError(text){
+document.body.innerHTML = "";
+const box = document.createElement("main");
+box.style.cssText = "max-width:650px;margin:60px auto;padding:25px;font-family:Arial,sans-serif;line-height:1.7";
+const heading = document.createElement("h2");
+heading.textContent = "Account temporarily unavailable";
+const paragraph = document.createElement("p");
+paragraph.textContent = text;
+const link = document.createElement("a");
+link.href = "index.html";
+link.textContent = "Return to homepage";
+box.append(heading,paragraph,link);
+document.body.appendChild(box);
+}
+
+if(!window.supabase || typeof window.supabase.createClient !== "function"){
+showConfigurationError("The Supabase library could not be loaded. Please check your internet connection and reload this page.");
 return;
 }
 
-const db=window.supabase.createClient(window.ALAMIN_SUPABASE_URL,window.ALAMIN_SUPABASE_ANON_KEY);
-const {data:sessionData,error:sessionError}=await db.auth.getSession();
-
-if(sessionError||!sessionData.session){
-location.href="index.html";
+if(!window.ALAMIN_SUPABASE_URL || !window.ALAMIN_SUPABASE_ANON_KEY){
+showConfigurationError("The Supabase configuration is missing. Please check that config.js is correctly installed and contains your project URL and public publishable key.");
 return;
 }
 
-const user=sessionData.session.user;
-const metadata=user.user_metadata||{};
-const accessToken=sessionData.session.access_token;
-
-$("customer-email").textContent="Email: "+(user.email||"Not available");
-$("full-name").value=metadata.full_name||metadata.name||"";
-
-const {data:profile,error:profileError}=await db.from("customer_profiles").select("*").eq("id",user.id).maybeSingle();
-if(profileError)message.textContent="Profile loading error: "+profileError.message;
-else if(profile){
-$("full-name").value=profile.full_name||$("full-name").value;
-$("phone").value=profile.phone||"";
+let db;
+try{
+db = window.supabase.createClient(
+window.ALAMIN_SUPABASE_URL,
+window.ALAMIN_SUPABASE_ANON_KEY
+);
+}catch(error){
+console.error("Supabase initialization error:",error);
+showConfigurationError("The database connection could not be initialized. Please check your Supabase configuration.");
+return;
 }
+
+/* SESSION CHECK */
+
+let sessionData;
+try{
+const result = await db.auth.getSession();
+if(result.error)throw result.error;
+sessionData = result.data;
+}catch(error){
+console.error("Session check error:",error);
+showConfigurationError("We could not verify your account session. Please reload the page or sign in again.");
+return;
+}
+
+if(!sessionData || !sessionData.session){
+location.href = "index.html";
+return;
+}
+
+let session = sessionData.session;
+let user = session.user;
+let metadata = user.user_metadata || {};
+let accessToken = session.access_token;
+
+$("customer-email").textContent = "Email: " + (user.email || "Not available");
+$("full-name").value = metadata.full_name || metadata.name || "";
+
+/* KEEP SESSION TOKEN FRESH */
+
+db.auth.onAuthStateChange((event,newSession)=>{
+if(newSession){
+session = newSession;
+user = newSession.user;
+metadata = user.user_metadata || {};
+accessToken = newSession.access_token;
+}else if(event==="SIGNED_OUT" && !signingOut){
+location.href = "index.html";
+}
+});
+
+/* GENERAL HELPERS */
 
 function formatMoney(amount){
-const n=Number(amount);
-return Number.isFinite(n)&&n>0?"₦"+n.toLocaleString("en-NG"):"Price unavailable";
+const n = Number(amount);
+return Number.isFinite(n) && n > 0
+? "₦" + n.toLocaleString("en-NG")
+: "Price unavailable";
 }
 
 function makeStatus(value){
-const s=String(value||"pending").toLowerCase().trim();
-const span=document.createElement("span");
-span.className="status "+s.replace(/[^a-z0-9_-]/g,"");
-span.textContent=s.replace(/_/g," ");
+const s = String(value || "pending").toLowerCase().trim();
+const span = document.createElement("span");
+span.className = "status " + s.replace(/[^a-z0-9_-]/g,"");
+span.textContent = s.replace(/_/g," ");
 return span;
 }
 
 function makeTracker(orderStatus){
-const steps=["pending","processing","shipped","delivered"];
-const current=String(orderStatus||"pending").toLowerCase().trim();
-const index=steps.indexOf(current);
-const tracker=document.createElement("div");
-tracker.className="tracker";
+const steps = ["pending","processing","shipped","delivered"];
+const current = String(orderStatus || "pending").toLowerCase().trim();
+const index = steps.indexOf(current);
+const tracker = document.createElement("div");
+tracker.className = "tracker";
 
-if(current==="cancelled"){
-const p=document.createElement("p");
-p.className="small";
-p.textContent="This order has been cancelled.";
+if(current === "cancelled"){
+const p = document.createElement("p");
+p.className = "small";
+p.textContent = "This order has been cancelled.";
 tracker.appendChild(p);
 return tracker;
 }
 
-if(index===-1){
-const p=document.createElement("p");
-p.className="small";
-p.textContent="Order status: "+current.replace(/_/g," ");
+if(index === -1){
+const p = document.createElement("p");
+p.className = "small";
+p.textContent = "Order status: " + current.replace(/_/g," ");
 tracker.appendChild(p);
 return tracker;
 }
 
 steps.forEach((step,i)=>{
-const item=document.createElement("div");
-item.className="step";
-if(i<=index)item.classList.add("done");
-const dot=document.createElement("div");
-dot.className="step-dot";
-const label=document.createElement("div");
-label.textContent=step.charAt(0).toUpperCase()+step.slice(1);
+const item = document.createElement("div");
+item.className = "step";
+if(i <= index)item.classList.add("done");
+const dot = document.createElement("div");
+dot.className = "step-dot";
+const label = document.createElement("div");
+label.textContent = step.charAt(0).toUpperCase() + step.slice(1);
 item.append(dot,label);
 tracker.appendChild(item);
 });
@@ -363,61 +592,119 @@ return tracker;
 }
 
 function getFirstImage(value){
-if(Array.isArray(value))return value.find(x=>typeof x==="string"&&x.trim())||"";
+if(Array.isArray(value)){
+return value.find(x=>typeof x==="string" && x.trim()) || "";
+}
 if(typeof value==="string"){
-const s=value.trim();
-if(!s)return"";
+const s = value.trim();
+if(!s)return "";
 try{
-const p=JSON.parse(s);
-if(Array.isArray(p))return p.find(x=>typeof x==="string"&&x.trim())||"";
+const parsed = JSON.parse(s);
+if(Array.isArray(parsed)){
+return parsed.find(x=>typeof x==="string" && x.trim()) || "";
+}
 }catch(_){}
 return s;
 }
-return"";
+return "";
 }
 
 function makeProductImage(url){
-if(url&&/^https?:\/\//i.test(url)){
-const img=document.createElement("img");
-img.className="product-image";
-img.alt="Product";
-img.loading="lazy";
-img.referrerPolicy="no-referrer";
-img.src=url;
-img.onerror=()=>{
-const p=document.createElement("div");
-p.className="image-missing";
-p.textContent="Image unavailable";
+if(url && /^https?:\/\//i.test(url)){
+const img = document.createElement("img");
+img.className = "product-image";
+img.alt = "Product";
+img.loading = "lazy";
+img.referrerPolicy = "no-referrer";
+img.src = url;
+img.onerror = ()=>{
+const p = document.createElement("div");
+p.className = "image-missing";
+p.textContent = "Image unavailable";
 img.replaceWith(p);
 };
 return img;
 }
-const p=document.createElement("div");
-p.className="image-missing";
-p.textContent="Image unavailable";
+const p = document.createElement("div");
+p.className = "image-missing";
+p.textContent = "Image unavailable";
 return p;
 }
 
 function getListingPrice(item){
-const numeric=Number(item?.price_amount);
-if(Number.isFinite(numeric)&&numeric>0)return numeric;
-
-const raw=String(item?.price||"").replace(/[₦,\s]/g,"").replace(/[^\d.]/g,"");
-const parsed=Number(raw);
-return Number.isFinite(parsed)&&parsed>0?parsed:null;
+const numeric = Number(item?.price_amount);
+if(Number.isFinite(numeric) && numeric > 0)return numeric;
+const raw = String(item?.price || "").replace(/[₦,\s]/g,"").replace(/[^\d.]/g,"");
+const parsed = Number(raw);
+return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 }
+
+function setButtonBusy(button,busy,busyText,normalText){
+button.disabled = busy;
+button.textContent = busy ? busyText : normalText;
+}
+
+/* PROFILE */
+
+const {data:profile,error:profileError} = await db
+.from("customer_profiles")
+.select("*")
+.eq("id",user.id)
+.maybeSingle();
+
+if(profileError){
+message.textContent = "Profile loading error: " + profileError.message;
+}else if(profile){
+$("full-name").value = profile.full_name || $("full-name").value;
+$("phone").value = profile.phone || "";
+}
+
+saveButton.onclick = async()=>{
+const full_name = $("full-name").value.trim();
+const phone = $("phone").value.trim();
+
+if(!full_name){
+message.textContent = "Please enter your full name.";
+return;
+}
+if(!phone){
+message.textContent = "Please enter your phone number.";
+return;
+}
+
+setButtonBusy(saveButton,true,"Saving...","Save Profile");
+message.textContent = "";
+
+try{
+const {error} = await db.from("customer_profiles").upsert({
+id:user.id,
+email:user.email || "",
+full_name,
+phone,
+updated_at:new Date().toISOString()
+},{onConflict:"id"});
+
+if(error)throw error;
+message.textContent = "Your profile has been saved successfully!";
+}catch(error){
+message.textContent = "Could not save your profile: " + error.message;
+console.error("Profile save error:",error);
+}finally{
+setButtonBusy(saveButton,false,"Saving...","Save Profile");
+}
+};
 
 /* SAVED PRODUCTS / WISHLIST */
 
 async function loadWishlist(){
 if(wishlistLoading)return;
-wishlistLoading=true;
-wishlistRefresh.disabled=true;
-wishlistMessage.textContent="Loading your saved products...";
-wishlistCount.textContent="...";
+wishlistLoading = true;
+wishlistRefresh.disabled = true;
+wishlistMessage.textContent = "Loading your saved products...";
+wishlistCount.textContent = "...";
 
 try{
-const {data:savedRows,error:savedError}=await db
+const {data:savedRows,error:savedError} = await db
 .from("customer_wishlist")
 .select("id,listing_id,created_at")
 .eq("user_id",user.id)
@@ -427,64 +714,57 @@ if(savedError)throw savedError;
 
 wishlistItems.replaceChildren();
 
-if(!savedRows||!savedRows.length){
-wishlistCount.textContent="0 saved";
-wishlistMessage.textContent="";
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent="You haven't saved any products yet. Explore our store and save products you love.";
+if(!savedRows || !savedRows.length){
+wishlistCount.textContent = "0 saved";
+wishlistMessage.textContent = "";
+const empty = document.createElement("div");
+empty.className = "empty";
+empty.textContent = "You haven't saved any products yet. Explore our store and save products you love.";
 wishlistItems.appendChild(empty);
 return;
 }
 
-const listingIds=[...new Set(savedRows.map(row=>String(row.listing_id)).filter(Boolean))];
+const listingIds = [...new Set(savedRows.map(row=>String(row.listing_id)).filter(Boolean))];
 
 if(!listingIds.length){
-wishlistCount.textContent="0 saved";
-wishlistMessage.textContent="No valid saved product references were found.";
+wishlistCount.textContent = savedRows.length + " saved";
+wishlistMessage.textContent = "No valid saved product references were found.";
 return;
 }
 
-const {data:listings,error:listingError}=await db
+const {data:listings,error:listingError} = await db
 .from("listings")
 .select("id,title,price,price_amount,category,location,condition,status,image_urls")
 .in("id",listingIds);
 
 if(listingError)throw listingError;
 
-const listingMap=new Map((listings||[]).map(item=>[String(item.id),item]));
+const listingMap = new Map((listings || []).map(item=>[String(item.id),item]));
+wishlistCount.textContent = savedRows.length + " saved";
 
-wishlistCount.textContent=savedRows.length+" saved";
-
-let displayed=0;
+let displayed = 0;
 
 savedRows.forEach(saved=>{
-const listing=listingMap.get(String(saved.listing_id));
-
-const card=document.createElement("article");
-card.className="wishlist-item";
+const listing = listingMap.get(String(saved.listing_id));
+const card = document.createElement("article");
+card.className = "wishlist-item";
 
 if(!listing){
-const content=document.createElement("div");
-content.className="wishlist-item-content";
-
-const title=document.createElement("p");
-title.className="wishlist-item-title";
-title.textContent="This product is no longer available.";
-
-const note=document.createElement("p");
-note.className="wishlist-item-meta";
-note.textContent="You can remove this saved item from your list.";
-
-const actions=document.createElement("div");
-actions.className="wishlist-item-actions";
-
-const remove=document.createElement("button");
-remove.type="button";
-remove.className="remove-wishlist";
-remove.textContent="Remove";
+const content = document.createElement("div");
+content.className = "wishlist-item-content";
+const title = document.createElement("p");
+title.className = "wishlist-item-title";
+title.textContent = "This product is no longer available.";
+const note = document.createElement("p");
+note.className = "wishlist-item-meta";
+note.textContent = "You can remove this saved item from your list.";
+const actions = document.createElement("div");
+actions.className = "wishlist-item-actions";
+const remove = document.createElement("button");
+remove.type = "button";
+remove.className = "remove-wishlist";
+remove.textContent = "Remove";
 remove.addEventListener("click",()=>removeWishlistItem(saved.id,remove));
-
 actions.appendChild(remove);
 content.append(title,note,actions);
 card.appendChild(content);
@@ -494,386 +774,380 @@ return;
 
 displayed++;
 
-const imageUrl=getFirstImage(listing.image_urls);
-if(imageUrl&&/^https?:\/\//i.test(imageUrl)){
-const img=document.createElement("img");
-img.className="wishlist-item-image";
-img.src=imageUrl;
-img.alt=listing.title||"Saved product";
-img.loading="lazy";
-img.referrerPolicy="no-referrer";
-img.onerror=()=>{
+const imageUrl = getFirstImage(listing.image_urls);
+if(imageUrl && /^https?:\/\//i.test(imageUrl)){
+const img = document.createElement("img");
+img.className = "wishlist-item-image";
+img.src = imageUrl;
+img.alt = listing.title || "Saved product";
+img.loading = "lazy";
+img.referrerPolicy = "no-referrer";
+img.onerror = ()=>{
 img.removeAttribute("src");
-img.alt="Product image unavailable";
-img.style.objectFit="contain";
-img.style.padding="25px";
-img.style.color="#73818c";
+img.alt = "Product image unavailable";
+img.style.objectFit = "contain";
+img.style.padding = "25px";
 };
 card.appendChild(img);
 }else{
-const placeholder=document.createElement("div");
-placeholder.className="wishlist-item-image";
-placeholder.style.display="flex";
-placeholder.style.alignItems="center";
-placeholder.style.justifyContent="center";
-placeholder.style.color="#73818c";
-placeholder.textContent="Image unavailable";
+const placeholder = document.createElement("div");
+placeholder.className = "wishlist-item-image";
+placeholder.style.display = "flex";
+placeholder.style.alignItems = "center";
+placeholder.style.justifyContent = "center";
+placeholder.style.color = "#73818c";
+placeholder.textContent = "Image unavailable";
 card.appendChild(placeholder);
 }
 
-const content=document.createElement("div");
-content.className="wishlist-item-content";
+const content = document.createElement("div");
+content.className = "wishlist-item-content";
+const title = document.createElement("p");
+title.className = "wishlist-item-title";
+title.textContent = listing.title || "Saved product";
 
-const title=document.createElement("p");
-title.className="wishlist-item-title";
-title.textContent=listing.title||"Saved product";
+const price = document.createElement("p");
+price.className = "wishlist-item-price";
+const amount = getListingPrice(listing);
+price.textContent = amount ? formatMoney(amount) : "Price on request";
 
-const price=document.createElement("p");
-price.className="wishlist-item-price";
-const amount=getListingPrice(listing);
-price.textContent=amount?formatMoney(amount):"Price on request";
+const metaLine = document.createElement("p");
+metaLine.className = "wishlist-item-meta";
+const details = [];
+if(listing.category)details.push("Category: " + String(listing.category).replace(/_/g," "));
+if(listing.location)details.push("Location: " + listing.location);
+if(listing.condition)details.push("Condition: " + listing.condition);
+if(listing.status)details.push("Status: " + listing.status);
+metaLine.textContent = details.join(" • ");
 
-const meta=document.createElement("p");
-meta.className="wishlist-item-meta";
-const details=[];
-if(listing.category)details.push("Category: "+String(listing.category).replace(/_/g," "));
-if(listing.location)details.push("Location: "+listing.location);
-if(listing.condition)details.push("Condition: "+listing.condition);
-if(listing.status)details.push("Status: "+listing.status);
-meta.textContent=details.join(" • ");
-
-const actions=document.createElement("div");
-actions.className="wishlist-item-actions";
-
-const view=document.createElement("button");
-view.type="button";
-view.className="secondary";
-view.textContent="View Product";
+const actions = document.createElement("div");
+actions.className = "wishlist-item-actions";
+const view = document.createElement("button");
+view.type = "button";
+view.className = "secondary";
+view.textContent = "View Product";
 view.addEventListener("click",()=>{
-const category=String(listing.category||"").toLowerCase();
-const page=category==="car"?"cars.html":
-category==="phone"?"phones.html":
-category==="property"?"real-estate.html":
-category==="luxury"?"luxury.html":"index.html";
-location.href=page;
+const category = String(listing.category || "").toLowerCase();
+const page = category==="car" ? "cars.html" :
+category==="phone" ? "phones.html" :
+category==="property" ? "real-estate.html" :
+category==="luxury" ? "luxury.html" : "index.html";
+location.href = page;
 });
 
-const remove=document.createElement("button");
-remove.type="button";
-remove.className="remove-wishlist";
-remove.textContent="Remove";
+const remove = document.createElement("button");
+remove.type = "button";
+remove.className = "remove-wishlist";
+remove.textContent = "Remove";
 remove.addEventListener("click",()=>removeWishlistItem(saved.id,remove));
 
 actions.append(view,remove);
-content.append(title,price,meta,actions);
+content.append(title,price,metaLine,actions);
 card.appendChild(content);
 wishlistItems.appendChild(card);
 });
 
-wishlistMessage.textContent=displayed+" product"+(displayed===1?"":"s")+" loaded from your saved list.";
+wishlistMessage.textContent = displayed + " product" + (displayed===1 ? "" : "s") + " loaded from your saved list.";
 
 }catch(error){
-wishlistCount.textContent="Unavailable";
-wishlistMessage.textContent="";
+wishlistCount.textContent = "Unavailable";
+wishlistMessage.textContent = "";
 wishlistItems.replaceChildren();
-
-const errorBox=document.createElement("div");
-errorBox.className="wishlist-error";
-errorBox.textContent="Could not load your saved products: "+error.message;
+const errorBox = document.createElement("div");
+errorBox.className = "wishlist-error";
+errorBox.textContent = "Could not load your saved products: " + error.message;
 wishlistItems.appendChild(errorBox);
-
 console.error("Wishlist loading error:",error);
 }finally{
-wishlistLoading=false;
-wishlistRefresh.disabled=false;
+wishlistLoading = false;
+wishlistRefresh.disabled = false;
 }
 }
 
 async function removeWishlistItem(rowId,button){
 if(!confirm("Remove this product from your saved products?"))return;
-
-button.disabled=true;
-button.textContent="Removing...";
+button.disabled = true;
+button.textContent = "Removing...";
 
 try{
-const {error}=await db
-.from("customer_wishlist")
+const {error} = await db.from("customer_wishlist")
 .delete()
 .eq("id",rowId)
 .eq("user_id",user.id);
 
 if(error)throw error;
-
-wishlistMessage.textContent="Product removed from your saved products.";
+wishlistMessage.textContent = "Product removed from your saved products.";
 await loadWishlist();
-
 }catch(error){
-wishlistMessage.textContent="Could not remove this product: "+error.message;
-button.disabled=false;
-button.textContent="Remove";
+wishlistMessage.textContent = "Could not remove this product: " + error.message;
+button.disabled = false;
+button.textContent = "Remove";
 console.error("Wishlist removal error:",error);
 }
 }
-
 wishlistRefresh.addEventListener("click",loadWishlist);
 
 /* PRICE-DROP ALERTS */
 
 async function priceAlertRequest(path,options={}){
-const response=await fetch(path,{
+const response = await fetch(path,{
 ...options,
 headers:{
-"Authorization":"Bearer "+accessToken,
-"Content-Type":"application/json",
-...(options.headers||{})
+"Authorization":"Bearer " + accessToken,
+...(options.body ? {"Content-Type":"application/json"} : {}),
+...(options.headers || {})
 }
 });
 
-let result={};
-try{result=await response.json();}catch(_){}
+let result = {};
+try{result = await response.json();}catch(_){}
 
-if(!response.ok||result.success===false){
-throw new Error(result.message||"Price alert request failed ("+response.status+").");
+if(!response.ok || result.success===false){
+throw new Error(result.message || "Price alert request failed (" + response.status + ").");
 }
 return result;
 }
 
 async function loadAlertProducts(){
-alertProductSelect.innerHTML="";
-const placeholder=document.createElement("option");
-placeholder.value="";
-placeholder.textContent="Loading available products...";
+alertProductSelect.replaceChildren();
+const placeholder = document.createElement("option");
+placeholder.value = "";
+placeholder.textContent = "Loading available products...";
 alertProductSelect.appendChild(placeholder);
 
 try{
-const {data,error}=await db.from("listings")
+const {data,error} = await db.from("listings")
 .select("id,title,price,price_amount,status")
 .eq("status","available")
 .order("created_at",{ascending:false});
 
 if(error)throw error;
-
-availableAlertProducts=(data||[]).filter(item=>item.id);
+availableAlertProducts = (data || []).filter(item=>item.id);
 alertProductSelect.replaceChildren();
 
-const first=document.createElement("option");
-first.value="";
-first.textContent=availableAlertProducts.length?"Select a product":"No available products found";
+const first = document.createElement("option");
+first.value = "";
+first.textContent = availableAlertProducts.length ? "Select a product" : "No available products found";
 alertProductSelect.appendChild(first);
 
 availableAlertProducts.forEach(item=>{
-const option=document.createElement("option");
-option.value=String(item.id);
-option.textContent=(item.title||"Product")+" — "+formatMoney(getListingPrice(item));
+const option = document.createElement("option");
+option.value = String(item.id);
+option.textContent = (item.title || "Product") + " — " + formatMoney(getListingPrice(item));
 alertProductSelect.appendChild(option);
 });
-
 updateSelectedAlertProduct();
 
 }catch(error){
-alertProductSelect.innerHTML='<option value="">Could not load products</option>';
-alertMessage.textContent="Could not load products: "+error.message;
+alertProductSelect.replaceChildren();
+const option = document.createElement("option");
+option.value = "";
+option.textContent = "Could not load products";
+alertProductSelect.appendChild(option);
+alertMessage.textContent = "Could not load products: " + error.message;
 console.error("Price alert products:",error);
 }
 }
 
 function updateSelectedAlertProduct(){
-const item=availableAlertProducts.find(p=>String(p.id)===alertProductSelect.value);
+const item = availableAlertProducts.find(p=>String(p.id)===alertProductSelect.value);
 if(!item){
-alertCurrentPrice.textContent="Select a product to see its current price.";
+alertCurrentPrice.textContent = "Select a product to see its current price.";
 return;
 }
-const price=getListingPrice(item);
-alertCurrentPrice.textContent="Current price: "+(price?formatMoney(price):"Not available");
+const price = getListingPrice(item);
+alertCurrentPrice.textContent = "Current price: " + (price ? formatMoney(price) : "Not available");
 }
 
 alertProductSelect.addEventListener("change",updateSelectedAlertProduct);
 
 async function loadPriceAlerts(){
-alertList.textContent="Loading your price alerts...";
-alertRefresh.disabled=true;
+alertList.textContent = "Loading your price alerts...";
+alertRefresh.disabled = true;
 
 try{
-const result=await priceAlertRequest("/api/price-alerts");
-const alerts=Array.isArray(result.alerts)?result.alerts:[];
+const result = await priceAlertRequest("/api/price-alerts");
+const alerts = Array.isArray(result.alerts) ? result.alerts : [];
 alertList.replaceChildren();
 
 if(!alerts.length){
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent="You have no active price alerts yet. Choose a product above to create one.";
+const empty = document.createElement("div");
+empty.className = "empty";
+empty.textContent = "You have no active price alerts yet. Choose a product above to create one.";
 alertList.appendChild(empty);
 return;
 }
 
 alerts.forEach(alert=>{
-const item=document.createElement("div");
-item.className="price-alert-item";
+const item = document.createElement("div");
+item.className = "price-alert-item";
+const info = document.createElement("div");
 
-const info=document.createElement("div");
-const title=document.createElement("strong");
-title.textContent=alert.listing?.title||("Product #"+alert.listing_id);
-
-const target=document.createElement("p");
-target.textContent="Your target price: "+formatMoney(alert.target_price);
-
-const current=alert.listing?.price_amount||alert.listing?.price;
-const currentLine=document.createElement("p");
-currentLine.textContent="Latest listed price: "+(current?formatMoney(current):"Unavailable");
-
-const date=document.createElement("p");
-date.textContent="Created: "+(alert.created_at?new Date(alert.created_at).toLocaleDateString("en-NG"):"");
+const title = document.createElement("strong");
+title.textContent = alert.listing?.title || ("Product #" + alert.listing_id);
+const target = document.createElement("p");
+target.textContent = "Your target price: " + formatMoney(alert.target_price);
+const current = alert.listing?.price_amount ?? alert.listing?.price;
+const currentLine = document.createElement("p");
+currentLine.textContent = "Latest listed price: " + (current ? formatMoney(current) : "Unavailable");
+const date = document.createElement("p");
+date.textContent = "Created: " + (alert.created_at ? new Date(alert.created_at).toLocaleDateString("en-NG") : "");
 
 info.append(title,target,currentLine,date);
 
-const remove=document.createElement("button");
-remove.type="button";
-remove.textContent="Remove";
-
+const remove = document.createElement("button");
+remove.type = "button";
+remove.textContent = "Remove";
 remove.addEventListener("click",async()=>{
 if(!confirm("Remove this price alert?"))return;
-remove.disabled=true;
-remove.textContent="Removing...";
+remove.disabled = true;
+remove.textContent = "Removing...";
 try{
 await priceAlertRequest("/api/price-alerts/remove",{
 method:"POST",
 body:JSON.stringify({alertId:alert.id})
 });
-alertMessage.textContent="Price alert removed.";
+alertMessage.textContent = "Price alert removed.";
 await loadPriceAlerts();
 }catch(error){
-alertMessage.textContent="Could not remove alert: "+error.message;
-remove.disabled=false;
-remove.textContent="Remove";
+alertMessage.textContent = "Could not remove alert: " + error.message;
+remove.disabled = false;
+remove.textContent = "Remove";
 }
 });
-
 item.append(info,remove);
 alertList.appendChild(item);
 });
-
 }catch(error){
-alertList.textContent="Could not load price alerts: "+error.message;
+alertList.textContent = "Could not load price alerts: " + error.message;
 console.error("Price alerts:",error);
 }finally{
-alertRefresh.disabled=false;
+alertRefresh.disabled = false;
 }
 }
 
-alertCreateButton.onclick=async function(){
-const listingId=alertProductSelect.value;
-const targetPrice=Number(alertTargetInput.value);
-const product=availableAlertProducts.find(p=>String(p.id)===listingId);
+alertCreateButton.onclick = async()=>{
+const listingId = alertProductSelect.value;
+const targetPrice = Number(alertTargetInput.value);
+const product = availableAlertProducts.find(p=>String(p.id)===listingId);
 
-if(!listingId||!product){
-alertMessage.textContent="Please select an available product.";
+if(!listingId || !product){
+alertMessage.textContent = "Please select an available product.";
 return;
 }
-if(!Number.isFinite(targetPrice)||targetPrice<=0){
-alertMessage.textContent="Enter a valid target price.";
+if(!Number.isFinite(targetPrice) || targetPrice<=0){
+alertMessage.textContent = "Enter a valid target price.";
 return;
 }
-const currentPrice=getListingPrice(product);
+const currentPrice = getListingPrice(product);
 if(!currentPrice){
-alertMessage.textContent="This product does not have a valid current price.";
+alertMessage.textContent = "This product does not have a valid current price.";
 return;
 }
 if(targetPrice>=currentPrice){
-alertMessage.textContent="Your target price must be lower than the current price ("+formatMoney(currentPrice)+").";
+alertMessage.textContent = "Your target price must be lower than the current price (" + formatMoney(currentPrice) + ").";
 return;
 }
 
-alertCreateButton.disabled=true;
-alertCreateButton.textContent="Creating...";
-alertMessage.textContent="";
+setButtonBusy(alertCreateButton,true,"Creating...","Create Price Alert");
+alertMessage.textContent = "";
 
 try{
-const result=await priceAlertRequest("/api/price-alerts",{
+const result = await priceAlertRequest("/api/price-alerts",{
 method:"POST",
 body:JSON.stringify({listingId,targetPrice})
 });
-alertMessage.textContent=result.message||"Your price alert has been created successfully.";
-alertTargetInput.value="";
+alertMessage.textContent = result.message || "Your price alert has been created successfully.";
+alertTargetInput.value = "";
 await loadPriceAlerts();
 }catch(error){
-alertMessage.textContent="Could not create price alert: "+error.message;
+alertMessage.textContent = "Could not create price alert: " + error.message;
 console.error("Create price alert:",error);
 }finally{
-alertCreateButton.disabled=false;
-alertCreateButton.textContent="Create Price Alert";
+setButtonBusy(alertCreateButton,false,"Creating...","Create Price Alert");
 }
 };
-
-alertRefresh.onclick=loadPriceAlerts;
+alertRefresh.onclick = loadPriceAlerts;
 
 /* LOYALTY WALLET AND REDEMPTION */
 
 function updateRedemptionEstimate(){
-const points=Number(redemptionPointsInput.value||0);
-redemptionEstimate.textContent=Number.isInteger(points)&&points>=100&&points%100===0?formatMoney(points):"₦0";
+const points = Number(redemptionPointsInput.value || 0);
+redemptionEstimate.textContent = Number.isInteger(points) && points>=100 && points%100===0
+? formatMoney(points)
+: "₦0";
 }
 redemptionPointsInput.addEventListener("input",updateRedemptionEstimate);
 
 async function loadLoyaltyWallet(){
-loyaltyHistory.textContent="Loading rewards history...";
-redemptionHistory.textContent="Loading redemption requests...";
-refreshLoyalty.disabled=true;
-refreshRedemptions.disabled=true;
+loyaltyHistory.textContent = "Loading rewards history...";
+redemptionHistory.textContent = "Loading redemption requests...";
+refreshLoyalty.disabled = true;
+refreshRedemptions.disabled = true;
 
 try{
-const [tr,rr]=await Promise.all([
-db.from("loyalty_transactions").select("points,description,order_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}),
-db.from("loyalty_redemptions").select("id,points_requested,discount_amount,redemption_status,created_at,processed_at").eq("user_id",user.id).order("created_at",{ascending:false})
+const [tr,rr] = await Promise.all([
+db.from("loyalty_transactions")
+.select("points,description,order_id,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false}),
+db.from("loyalty_redemptions")
+.select("id,points_requested,discount_amount,redemption_status,created_at,processed_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
 ]);
 
 if(tr.error)throw tr.error;
 if(rr.error)throw rr.error;
 
-const transactions=tr.data||[];
-const redemptions=rr.data||[];
+const transactions = tr.data || [];
+const redemptions = rr.data || [];
 
-const balance=transactions.reduce((s,x)=>s+Number(x.points||0),0);
-const earned=transactions.filter(x=>Number(x.points)>0).reduce((s,x)=>s+Number(x.points),0);
-const redeemed=transactions.filter(x=>Number(x.points)<0).reduce((s,x)=>s+Math.abs(Number(x.points)),0);
-const reserved=redemptions.filter(x=>["pending","approved"].includes(String(x.redemption_status||"").toLowerCase())).reduce((s,x)=>s+Number(x.points_requested||0),0);
+const balance = transactions.reduce((sum,x)=>sum+Number(x.points || 0),0);
+const earned = transactions.filter(x=>Number(x.points)>0).reduce((sum,x)=>sum+Number(x.points),0);
+const redeemed = transactions.filter(x=>Number(x.points)<0).reduce((sum,x)=>sum+Math.abs(Number(x.points)),0);
 
-currentAvailablePoints=Math.max(0,balance-reserved);
+/*
+Pending and approved redemption requests are treated as reserved.
+This assumes the database does not already subtract these requests
+from loyalty_transactions when they are created. Verify this against
+the request_loyalty_redemption SQL function before changing the rule.
+*/
+const reserved = redemptions
+.filter(x=>["pending","approved"].includes(String(x.redemption_status || "").toLowerCase()))
+.reduce((sum,x)=>sum+Number(x.points_requested || 0),0);
 
-loyaltyBalance.textContent=currentAvailablePoints.toLocaleString("en-NG");
-loyaltyEarned.textContent=earned.toLocaleString("en-NG");
-loyaltyRedeemed.textContent=redeemed.toLocaleString("en-NG");
+currentAvailablePoints = Math.max(0,balance-reserved);
+loyaltyBalance.textContent = currentAvailablePoints.toLocaleString("en-NG");
+loyaltyEarned.textContent = earned.toLocaleString("en-NG");
+loyaltyRedeemed.textContent = redeemed.toLocaleString("en-NG");
 
 loyaltyHistory.replaceChildren();
 
 if(!transactions.length){
-loyaltyHistory.textContent="No rewards activity yet. Your points will appear here when you qualify.";
+loyaltyHistory.textContent = "No rewards activity yet. Your points will appear here when you qualify.";
 }else{
 transactions.slice(0,10).forEach(x=>{
-const entry=document.createElement("div");
-entry.className="loyalty-entry";
-
-const title=document.createElement("div");
-title.className="loyalty-entry-title";
-title.textContent=x.description||"Loyalty transaction";
-
-const p=document.createElement("p");
-p.className="loyalty-points";
-const value=Number(x.points||0);
-
+const entry = document.createElement("div");
+entry.className = "loyalty-entry";
+const title = document.createElement("div");
+title.className = "loyalty-entry-title";
+title.textContent = x.description || "Loyalty transaction";
+const p = document.createElement("p");
+p.className = "loyalty-points";
+const value = Number(x.points || 0);
 if(value>0){
 p.classList.add("points-earned");
-p.textContent="+"+value.toLocaleString("en-NG")+" points";
+p.textContent = "+" + value.toLocaleString("en-NG") + " points";
 }else if(value<0){
 p.classList.add("points-redeemed");
-p.textContent=value.toLocaleString("en-NG")+" points";
+p.textContent = value.toLocaleString("en-NG") + " points";
 }else{
-p.textContent="0 points";
+p.textContent = "0 points";
 }
-
-const date=document.createElement("p");
-date.className="small";
-date.textContent=x.created_at?new Date(x.created_at).toLocaleString("en-NG"):"";
-
+const date = document.createElement("p");
+date.className = "small";
+date.textContent = x.created_at ? new Date(x.created_at).toLocaleString("en-NG") : "";
 entry.append(title,p,date);
 loyaltyHistory.appendChild(entry);
 });
@@ -882,237 +1156,219 @@ loyaltyHistory.appendChild(entry);
 redemptionHistory.replaceChildren();
 
 if(!redemptions.length){
-redemptionHistory.textContent="You have not made any redemption requests yet.";
+redemptionHistory.textContent = "You have not made any redemption requests yet.";
 }else{
 redemptions.slice(0,10).forEach(x=>{
-const entry=document.createElement("div");
-entry.className="redemption-entry";
-
-const heading=document.createElement("strong");
-heading.textContent="Redemption Request #"+x.id;
-
-const statusText=String(x.redemption_status||"pending").toLowerCase();
-const status=document.createElement("span");
-status.className="redemption-status "+statusText.replace(/[^a-z0-9_-]/g,"");
-status.textContent=statusText.replace(/_/g," ");
-
-const points=document.createElement("div");
-points.textContent="Points requested: "+Number(x.points_requested).toLocaleString("en-NG");
-
-const discount=document.createElement("div");
-discount.textContent="Discount value: "+formatMoney(x.discount_amount);
-
-const date=document.createElement("div");
-date.className="small";
-date.textContent=x.created_at?"Requested: "+new Date(x.created_at).toLocaleString("en-NG"):"";
-
+const entry = document.createElement("div");
+entry.className = "redemption-entry";
+const heading = document.createElement("strong");
+heading.textContent = "Redemption Request #" + x.id;
+const statusText = String(x.redemption_status || "pending").toLowerCase();
+const status = document.createElement("span");
+status.className = "redemption-status " + statusText.replace(/[^a-z0-9_-]/g,"");
+status.textContent = statusText.replace(/_/g," ");
+const points = document.createElement("div");
+points.textContent = "Points requested: " + Number(x.points_requested || 0).toLocaleString("en-NG");
+const discount = document.createElement("div");
+discount.textContent = "Discount value: " + formatMoney(x.discount_amount);
+const date = document.createElement("div");
+date.className = "small";
+date.textContent = x.created_at ? "Requested: " + new Date(x.created_at).toLocaleString("en-NG") : "";
 entry.append(heading,status,points,discount,date);
-
 if(x.processed_at){
-const processed=document.createElement("div");
-processed.className="small";
-processed.textContent="Last processed: "+new Date(x.processed_at).toLocaleString("en-NG");
+const processed = document.createElement("div");
+processed.className = "small";
+processed.textContent = "Last processed: " + new Date(x.processed_at).toLocaleString("en-NG");
 entry.appendChild(processed);
 }
 redemptionHistory.appendChild(entry);
 });
 }
-
 updateRedemptionEstimate();
 
 }catch(error){
-loyaltyHistory.textContent="Could not load rewards: "+error.message;
-redemptionHistory.textContent="Could not load redemption requests: "+error.message;
+loyaltyHistory.textContent = "Could not load rewards: " + error.message;
+redemptionHistory.textContent = "Could not load redemption requests: " + error.message;
 console.error("Loyalty wallet error:",error);
 }finally{
-refreshLoyalty.disabled=false;
-refreshRedemptions.disabled=false;
+refreshLoyalty.disabled = false;
+refreshRedemptions.disabled = false;
 }
 }
 
-refreshLoyalty.onclick=loadLoyaltyWallet;
-refreshRedemptions.onclick=loadLoyaltyWallet;
+refreshLoyalty.onclick = loadLoyaltyWallet;
+refreshRedemptions.onclick = loadLoyaltyWallet;
 
-redemptionButton.onclick=async function(){
-const points=Number(redemptionPointsInput.value);
-
-if(!Number.isInteger(points)||points<100||points%100!==0){
-redemptionMessage.textContent="Enter at least 100 points in multiples of 100.";
+redemptionButton.onclick = async()=>{
+const points = Number(redemptionPointsInput.value);
+if(!Number.isInteger(points) || points<100 || points%100!==0){
+redemptionMessage.textContent = "Enter at least 100 points in multiples of 100.";
 return;
 }
 if(points>currentAvailablePoints){
-redemptionMessage.textContent="Insufficient available points. Your available balance is "+currentAvailablePoints.toLocaleString("en-NG")+".";
+redemptionMessage.textContent = "Insufficient available points. Your available balance is " + currentAvailablePoints.toLocaleString("en-NG") + ".";
 return;
 }
-if(!confirm("Request redemption of "+points+" points for a ₦"+points.toLocaleString("en-NG")+" discount?"))return;
+if(!confirm("Request redemption of " + points + " points for a ₦" + points.toLocaleString("en-NG") + " discount?"))return;
 
-redemptionButton.disabled=true;
-redemptionButton.textContent="Submitting...";
-redemptionMessage.textContent="";
+setButtonBusy(redemptionButton,true,"Submitting...","Request Redemption");
+redemptionMessage.textContent = "";
 
 try{
-const {data,error}=await db.rpc("request_loyalty_redemption",{p_points:points});
+const {data,error} = await db.rpc("request_loyalty_redemption",{p_points:points});
 if(error)throw error;
-if(!data||data.success!==true)throw new Error(data?.message||"The request was not confirmed.");
+if(!data || data.success!==true)throw new Error(data?.message || "The request was not confirmed.");
 
-redemptionMessage.textContent="Your redemption request #"+data.redemption_id+" has been submitted successfully. It is awaiting administrator review.";
-redemptionPointsInput.value="";
+redemptionMessage.textContent = "Your redemption request #" + data.redemption_id + " has been submitted successfully. It is awaiting administrator review.";
+redemptionPointsInput.value = "";
 updateRedemptionEstimate();
 await loadLoyaltyWallet();
-
 }catch(error){
-redemptionMessage.textContent="Could not submit redemption request: "+error.message;
+redemptionMessage.textContent = "Could not submit redemption request: " + error.message;
 console.error("Redemption request error:",error);
 }finally{
-redemptionButton.disabled=false;
-redemptionButton.textContent="Request Redemption";
+setButtonBusy(redemptionButton,false,"Submitting...","Request Redemption");
 }
 };
 
 /* REFERRALS */
 
 async function loadReferralCode(){
-referralMessage.textContent="Preparing your referral code...";
-copyReferralCode.disabled=true;
-copyReferralLink.disabled=true;
-shareReferralLink.disabled=true;
+referralMessage.textContent = "Preparing your referral code...";
+copyReferralCode.disabled = true;
+copyReferralLink.disabled = true;
+shareReferralLink.disabled = true;
 
 try{
-const {data,error}=await db.rpc("get_my_referral_code");
+const {data,error} = await db.rpc("get_my_referral_code");
 if(error)throw error;
-if(!data||typeof data!=="string")throw new Error("The referral code could not be generated.");
+if(!data || typeof data!=="string")throw new Error("The referral code could not be generated.");
 
-myReferralCode=data.trim().toUpperCase();
+myReferralCode = data.trim().toUpperCase();
 if(!myReferralCode)throw new Error("Your referral code is empty.");
 
-myReferralLink=window.location.origin+"/?ref="+encodeURIComponent(myReferralCode);
-referralCodeBox.textContent=myReferralCode;
-referralLinkBox.value=myReferralLink;
-
-copyReferralCode.disabled=false;
-copyReferralLink.disabled=false;
-shareReferralLink.disabled=false;
-
-referralMessage.textContent="Your personal referral code is ready. Share your link with friends.";
-
+myReferralLink = window.location.origin + "/?ref=" + encodeURIComponent(myReferralCode);
+referralCodeBox.textContent = myReferralCode;
+referralLinkBox.value = myReferralLink;
+copyReferralCode.disabled = false;
+copyReferralLink.disabled = false;
+shareReferralLink.disabled = false;
+referralMessage.textContent = "Your personal referral code is ready. Share your link with friends.";
 }catch(error){
-referralCodeBox.textContent="Unavailable";
-referralLinkBox.value="";
-referralMessage.textContent="Could not load your referral code: "+error.message;
+referralCodeBox.textContent = "Unavailable";
+referralLinkBox.value = "";
+referralMessage.textContent = "Could not load your referral code: " + error.message;
 console.error("Referral code error:",error);
 }
 }
 
 async function copyReferralText(value,success){
 try{
-if(navigator.clipboard&&window.isSecureContext){
+if(navigator.clipboard && window.isSecureContext){
 await navigator.clipboard.writeText(value);
 }else{
-const t=document.createElement("textarea");
-t.value=value;
-t.style.position="fixed";
-t.style.opacity="0";
-document.body.appendChild(t);
-t.select();
-const copied=document.execCommand("copy");
-t.remove();
+const textarea = document.createElement("textarea");
+textarea.value = value;
+textarea.style.position = "fixed";
+textarea.style.opacity = "0";
+document.body.appendChild(textarea);
+textarea.select();
+const copied = document.execCommand("copy");
+textarea.remove();
 if(!copied)throw new Error("Copy was not successful.");
 }
-referralMessage.textContent=success;
+referralMessage.textContent = success;
 }catch(error){
-referralMessage.textContent="Copy failed. Please select and copy the text manually.";
+referralMessage.textContent = "Copy failed. Please select and copy the text manually.";
 console.error("Copy error:",error);
 }
 }
 
-copyReferralCode.onclick=()=>myReferralCode&&copyReferralText(myReferralCode,"Your referral code has been copied.");
-copyReferralLink.onclick=()=>myReferralLink&&copyReferralText(myReferralLink,"Your referral link has been copied. Share it with your friends.");
+copyReferralCode.onclick = ()=>myReferralCode && copyReferralText(myReferralCode,"Your referral code has been copied.");
+copyReferralLink.onclick = ()=>myReferralLink && copyReferralText(myReferralLink,"Your referral link has been copied. Share it with your friends.");
 
-shareReferralLink.onclick=async function(){
+shareReferralLink.onclick = async()=>{
 if(!myReferralLink)return;
 try{
 if(navigator.share){
 await navigator.share({
-title:"Join AL-AMIN LUXE GROUP",
-text:"Discover cars, phones, real estate and luxury products with AL-AMIN LUXE GROUP. Use my referral link to create your account:",
+title:"Join AL-AMIN GLOBAL LUXE GROUP",
+text:"Discover cars, phones, real estate and luxury products with AL-AMIN GLOBAL LUXE GROUP. Use my referral link to create your account:",
 url:myReferralLink
 });
-referralMessage.textContent="Referral link shared successfully.";
+referralMessage.textContent = "Referral link shared successfully.";
 }else{
 await copyReferralText(myReferralLink,"Sharing is unavailable. Your referral link has been copied instead.");
 }
 }catch(error){
-if(error.name!=="AbortError")referralMessage.textContent="Could not open sharing. Please copy your referral link instead.";
+if(error.name!=="AbortError"){
+referralMessage.textContent = "Could not open sharing. Please copy your referral link instead.";
+}
 }
 };
 
 async function loadReferrals(){
-referralHistory.textContent="Loading referral activity...";
-refreshReferrals.disabled=true;
+referralHistory.textContent = "Loading referral activity...";
+refreshReferrals.disabled = true;
 
 try{
-const {data,error}=await db.from("referral_rewards")
+const {data,error} = await db.from("referral_rewards")
 .select("referral_code,reward_points,reward_status,created_at,qualified_at")
 .eq("referrer_id",user.id)
 .order("created_at",{ascending:false});
 
 if(error)throw error;
 
-const referrals=data||[];
-const qualified=referrals.filter(x=>["qualified","approved","completed","paid"].includes(String(x.reward_status||"").toLowerCase())).length;
-const totalPoints=referrals.reduce((s,x)=>s+Math.max(0,Number(x.reward_points)||0),0);
+const referrals = data || [];
+const qualified = referrals.filter(x=>["qualified","approved","completed","paid"].includes(String(x.reward_status || "").toLowerCase())).length;
+const totalPoints = referrals
+.filter(x=>["qualified","approved","completed","paid"].includes(String(x.reward_status || "").toLowerCase()))
+.reduce((sum,x)=>sum+Math.max(0,Number(x.reward_points)||0),0);
 
-referralTotal.textContent=referrals.length.toLocaleString("en-NG");
-referralQualified.textContent=qualified.toLocaleString("en-NG");
-referralPoints.textContent=totalPoints.toLocaleString("en-NG");
+referralTotal.textContent = referrals.length.toLocaleString("en-NG");
+referralQualified.textContent = qualified.toLocaleString("en-NG");
+referralPoints.textContent = totalPoints.toLocaleString("en-NG");
 referralHistory.replaceChildren();
 
 if(!referrals.length){
-referralHistory.textContent="No referrals yet. Share your personal link to invite your first customer.";
+referralHistory.textContent = "No referrals yet. Share your personal link to invite your first customer.";
 return;
 }
 
 referrals.forEach((x,i)=>{
-const entry=document.createElement("div");
-entry.className="referral-entry";
-
-const heading=document.createElement("strong");
-heading.textContent="Referral #"+(i+1);
-
-const statusText=String(x.reward_status||"pending").toLowerCase().replace(/_/g," ");
-const status=document.createElement("span");
-status.className="referral-status "+statusText.replace(/[^a-z0-9_-]/g,"");
-status.textContent=statusText;
-
-const points=document.createElement("div");
-points.textContent="Reward points: "+Number(x.reward_points||0);
-
-const date=document.createElement("div");
-date.className="small";
-date.textContent=x.created_at?"Joined: "+new Date(x.created_at).toLocaleDateString("en-NG"):"";
-
+const entry = document.createElement("div");
+entry.className = "referral-entry";
+const heading = document.createElement("strong");
+heading.textContent = "Referral #" + (i+1);
+const statusText = String(x.reward_status || "pending").toLowerCase().replace(/_/g," ");
+const status = document.createElement("span");
+status.className = "referral-status " + statusText.replace(/[^a-z0-9_-]/g,"");
+status.textContent = statusText;
+const points = document.createElement("div");
+points.textContent = "Reward points: " + Number(x.reward_points || 0);
+const date = document.createElement("div");
+date.className = "small";
+date.textContent = x.created_at ? "Joined: " + new Date(x.created_at).toLocaleDateString("en-NG") : "";
 entry.append(heading,status,points,date);
-
 if(x.qualified_at){
-const q=document.createElement("div");
-q.className="small";
-q.textContent="Qualified: "+new Date(x.qualified_at).toLocaleDateString("en-NG");
+const q = document.createElement("div");
+q.className = "small";
+q.textContent = "Qualified: " + new Date(x.qualified_at).toLocaleDateString("en-NG");
 entry.appendChild(q);
 }
 referralHistory.appendChild(entry);
 });
-
 }catch(error){
-referralHistory.textContent="Could not load referral activity: "+error.message;
+referralHistory.textContent = "Could not load referral activity: " + error.message;
 console.error("Referral history error:",error);
 }finally{
-refreshReferrals.disabled=false;
+refreshReferrals.disabled = false;
 }
 }
 
 function clearReferralFromAddress(){
 try{
-const url=new URL(window.location.href);
+const url = new URL(window.location.href);
 url.searchParams.delete("ref");
 window.history.replaceState({},document.title,url.toString());
 }catch(error){
@@ -1122,365 +1378,343 @@ console.warn("Could not clean referral URL:",error);
 
 async function claimReferralAfterLogin(){
 try{
-const params=new URLSearchParams(window.location.search);
-const code=(params.get("ref")||sessionStorage.getItem("alamin_referral_code")||metadata.referral_code||"").trim().toUpperCase();
-
+const params = new URLSearchParams(window.location.search);
+let storedCode = "";
+try{storedCode = sessionStorage.getItem("alamin_referral_code") || "";}catch(_){}
+const code = (params.get("ref") || storedCode || metadata.referral_code || "").trim().toUpperCase();
 if(!code)return;
 
-sessionStorage.setItem("alamin_referral_code",code);
-referralMessage.textContent="Checking your referral code...";
+try{sessionStorage.setItem("alamin_referral_code",code);}catch(_){}
+referralMessage.textContent = "Checking your referral code...";
 
-const response=await fetch("/api/referrals/claim",{
+const response = await fetch("/api/referrals/claim",{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
-"Authorization":"Bearer "+accessToken
+"Authorization":"Bearer " + accessToken
 },
 body:JSON.stringify({referralCode:code})
 });
 
-let result={};
-try{result=await response.json();}catch(_){}
+let result = {};
+try{result = await response.json();}catch(_){}
 
-if(response.ok&&result.success===true){
-sessionStorage.removeItem("alamin_referral_code");
+if(response.ok && result.success===true){
+try{sessionStorage.removeItem("alamin_referral_code");}catch(_){}
 clearReferralFromAddress();
-referralMessage.textContent="Your referral code has been successfully recorded. Your referral rewards will become eligible after your first qualifying verified purchase.";
+referralMessage.textContent = "Your referral code has been successfully recorded. Your referral rewards will become eligible after your first qualifying verified purchase.";
 await loadReferrals();
 return;
 }
 
 if(response.status===409){
-sessionStorage.removeItem("alamin_referral_code");
+try{sessionStorage.removeItem("alamin_referral_code");}catch(_){}
 clearReferralFromAddress();
-referralMessage.textContent="A referral has already been recorded for this account. No duplicate referral reward was created.";
+referralMessage.textContent = "A referral has already been recorded for this account. No duplicate referral reward was created.";
 await loadReferrals();
 return;
 }
 
-throw new Error(result.message||"The referral code could not be recorded. Please try again.");
-
+throw new Error(result.message || "The referral code could not be recorded. Please try again.");
 }catch(error){
-referralMessage.textContent="Referral claim could not be completed: "+error.message+" Your referral code has been kept so you can try again.";
+referralMessage.textContent = "Referral claim could not be completed: " + error.message + " Your referral code has been kept so you can try again.";
 console.error("Referral claim error:",error);
 }
 }
 
-refreshReferrals.onclick=async()=>{
+refreshReferrals.onclick = async()=>{
 await Promise.all([loadReferralCode(),loadReferrals()]);
 };
 
 /* NOTIFICATIONS */
 
 async function loadNotifications(){
-notificationsBox.textContent="Loading notifications...";
-refreshNotifications.disabled=true;
+notificationsBox.textContent = "Loading notifications...";
+refreshNotifications.disabled = true;
 
 try{
-const {data,error}=await db.from("customer_notifications")
+const {data,error} = await db.from("customer_notifications")
 .select("*")
 .eq("user_id",user.id)
 .order("created_at",{ascending:false});
 
 if(error)throw error;
-
 notificationsBox.replaceChildren();
 
-const unread=(data||[]).filter(x=>!x.is_read).length;
-unreadCount.textContent=unread+" unread";
-markAllReadButton.disabled=unread===0;
+const unread = (data || []).filter(x=>!x.is_read).length;
+unreadCount.textContent = unread + " unread";
+markAllReadButton.disabled = unread===0;
 
-if(!data||!data.length){
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent="You don't have any notifications yet. We'll notify you when your payment or order changes.";
+if(!data || !data.length){
+const empty = document.createElement("div");
+empty.className = "empty";
+empty.textContent = "You don't have any notifications yet. We'll notify you when your payment or order changes.";
 notificationsBox.appendChild(empty);
 return;
 }
 
 data.forEach(n=>{
-const card=document.createElement("article");
-card.className="notification";
+const card = document.createElement("article");
+card.className = "notification";
 if(!n.is_read)card.classList.add("unread");
 
-const title=document.createElement("h3");
-title.textContent=n.title||"Notification";
-
-const content=document.createElement("p");
-content.textContent=n.message||"";
-
-const date=document.createElement("p");
-date.className="small";
-date.textContent=n.created_at?new Date(n.created_at).toLocaleString("en-NG"):"";
-
+const title = document.createElement("h3");
+title.textContent = n.title || "Notification";
+const content = document.createElement("p");
+content.textContent = n.message || "";
+const date = document.createElement("p");
+date.className = "small";
+date.textContent = n.created_at ? new Date(n.created_at).toLocaleString("en-NG") : "";
 card.append(title,content,date);
 
 if(!n.is_read){
-const actions=document.createElement("div");
-actions.className="notification-actions";
-
-const btn=document.createElement("button");
-btn.className="secondary";
-btn.textContent="Mark as Read";
-
-btn.onclick=async()=>{
-btn.disabled=true;
-const {error:updateError}=await db.from("customer_notifications")
+const actions = document.createElement("div");
+actions.className = "notification-actions";
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "secondary";
+btn.textContent = "Mark as Read";
+btn.onclick = async()=>{
+btn.disabled = true;
+const {error:updateError} = await db.from("customer_notifications")
 .update({is_read:true})
 .eq("id",n.id)
 .eq("user_id",user.id);
-
 if(updateError){
-btn.disabled=false;
-alert("Could not update notification: "+updateError.message);
+btn.disabled = false;
+alert("Could not update notification: " + updateError.message);
 return;
 }
 await loadNotifications();
 };
-
 actions.appendChild(btn);
 card.appendChild(actions);
 }else{
-const read=document.createElement("p");
-read.className="small";
-read.textContent="Read";
+const read = document.createElement("p");
+read.className = "small";
+read.textContent = "Read";
 card.appendChild(read);
 }
-
 notificationsBox.appendChild(card);
 });
-
 }catch(error){
-notificationsBox.textContent="Could not load notifications: "+error.message;
+notificationsBox.textContent = "Could not load notifications: " + error.message;
 console.error("Notification error:",error);
 }finally{
-refreshNotifications.disabled=false;
+refreshNotifications.disabled = false;
 }
 }
 
-markAllReadButton.onclick=async()=>{
-markAllReadButton.disabled=true;
-markAllReadButton.textContent="Updating...";
-
-const {error}=await db.from("customer_notifications")
+markAllReadButton.onclick = async()=>{
+markAllReadButton.disabled = true;
+markAllReadButton.textContent = "Updating...";
+try{
+const {error} = await db.from("customer_notifications")
 .update({is_read:true})
 .eq("user_id",user.id)
 .eq("is_read",false);
-
-markAllReadButton.textContent="Mark All as Read";
-
-if(error){
-alert("Could not mark notifications as read: "+error.message);
+if(error)throw error;
 await loadNotifications();
-return;
+}catch(error){
+alert("Could not mark notifications as read: " + error.message);
+}finally{
+markAllReadButton.textContent = "Mark All as Read";
 }
-await loadNotifications();
 };
-
-refreshNotifications.onclick=loadNotifications;
+refreshNotifications.onclick = loadNotifications;
 
 /* ORDERS */
 
 async function loadOrders(){
-ordersBox.textContent="Loading your orders...";
-refreshButton.disabled=true;
-refreshButton.textContent="Refreshing...";
+ordersBox.textContent = "Loading your orders...";
+refreshButton.disabled = true;
+refreshButton.textContent = "Refreshing...";
 
 try{
-const {data:orders,error}=await db.from("customer_orders")
+const {data:orders,error} = await db.from("customer_orders")
 .select("*")
 .eq("user_id",user.id)
 .order("created_at",{ascending:false});
 
 if(error)throw error;
-
 ordersBox.replaceChildren();
 
-if(!orders||!orders.length){
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent="You have no orders yet. Visit our store to discover something special.";
+if(!orders || !orders.length){
+const empty = document.createElement("div");
+empty.className = "empty";
+empty.textContent = "You have no orders yet. Visit our store to discover something special.";
 ordersBox.appendChild(empty);
 return;
 }
 
-const ids=[...new Set(orders.map(x=>x.listing_id).filter(Boolean))];
-let byId={};
+const ids = [...new Set(orders.map(x=>x.listing_id).filter(Boolean))];
+const byId = {};
 
 if(ids.length){
-const {data,error:listingError}=await db.from("listings")
+const {data,error:listingError} = await db.from("listings")
 .select("id,image_urls")
 .in("id",ids);
 
-if(!listingError&&data){
-data.forEach(x=>byId[String(x.id)]=x);
+if(!listingError && data){
+data.forEach(x=>byId[String(x.id)] = x);
 }else{
 console.warn("Product pictures could not be loaded:",listingError?.message);
 }
 }
 
 orders.forEach(order=>{
-const card=document.createElement("article");
-card.className="order";
+const card = document.createElement("article");
+card.className = "order";
+const listing = order.listing_id ? byId[String(order.listing_id)] : null;
 
-const listing=order.listing_id?byId[String(order.listing_id)]:null;
-
-const row=document.createElement("div");
-row.className="product-row";
+const row = document.createElement("div");
+row.className = "product-row";
 row.appendChild(makeProductImage(getFirstImage(listing?.image_urls)));
 
-const info=document.createElement("div");
-const title=document.createElement("h3");
-title.textContent=order.product_name||"Product Order";
-
-const category=document.createElement("p");
-category.className="small";
-category.textContent=listing?"Product image loaded from your store":"Product order";
-
+const info = document.createElement("div");
+const title = document.createElement("h3");
+title.textContent = order.product_name || "Product Order";
+const category = document.createElement("p");
+category.className = "small";
+category.textContent = listing ? "Product image loaded from your store" : "Product order";
 info.append(title,category);
 row.appendChild(info);
 
-const details=document.createElement("div");
-details.className="order-details";
+const details = document.createElement("div");
+details.className = "order-details";
 
 [
-["Order Number: ",order.order_number||"Pending"],
-["Quantity: ",order.quantity||1],
+["Order Number: ",order.order_number || "Pending"],
+["Quantity: ",order.quantity || 1],
 ["Total: ",formatMoney(order.total_amount)],
-["Date: ",order.created_at?new Date(order.created_at).toLocaleDateString("en-NG"):"Not available"]
+["Date: ",order.created_at ? new Date(order.created_at).toLocaleDateString("en-NG") : "Not available"]
 ].forEach(([a,b])=>{
-const d=document.createElement("div");
-d.textContent=a+b;
+const d = document.createElement("div");
+d.textContent = a+b;
 details.appendChild(d);
 });
 
-const payment=document.createElement("p");
-payment.textContent="Payment: ";
+const payment = document.createElement("p");
+payment.textContent = "Payment: ";
 payment.appendChild(makeStatus(order.payment_status));
 
-const status=document.createElement("p");
-status.textContent="Order status: ";
+const status = document.createElement("p");
+status.textContent = "Order status: ";
 status.appendChild(makeStatus(order.order_status));
 
 card.append(row,details,payment,status,makeTracker(order.order_status));
 ordersBox.appendChild(card);
 });
-
 }catch(error){
-ordersBox.textContent="Could not load orders: "+error.message;
+ordersBox.textContent = "Could not load orders: " + error.message;
+console.error("Orders error:",error);
 }finally{
-refreshButton.disabled=false;
-refreshButton.textContent="Refresh Orders";
+refreshButton.disabled = false;
+refreshButton.textContent = "Refresh Orders";
 }
 }
-
-refreshButton.onclick=loadOrders;
+refreshButton.onclick = loadOrders;
 
 /* CUSTOMER SUPPORT */
 
-let currentTicketId=null;
-
 function displaySupportMessage(item){
-const bubble=document.createElement("div");
-bubble.className="support-message "+(item.sender==="admin"?"admin":"customer");
-
-const heading=document.createElement("strong");
-heading.textContent=item.sender==="admin"?"AL-AMIN Support":"You";
-
-const content=document.createElement("div");
-content.textContent=item.message||"";
-
-const date=document.createElement("small");
-date.textContent=item.created_at?new Date(item.created_at).toLocaleString("en-NG"):"";
-
+const bubble = document.createElement("div");
+bubble.className = "support-message " + (item.sender==="admin" ? "admin" : "customer");
+const heading = document.createElement("strong");
+heading.textContent = item.sender==="admin" ? "AL-AMIN Support" : "You";
+const content = document.createElement("div");
+content.textContent = item.message || "";
+const date = document.createElement("small");
+date.textContent = item.created_at ? new Date(item.created_at).toLocaleString("en-NG") : "";
 bubble.append(heading,content,date);
 supportBox.appendChild(bubble);
 }
 
 async function loadSupportMessages(){
-supportBox.textContent="Loading conversation...";
-
-const {data,error}=await db.from("customer_support_messages")
+supportBox.textContent = "Loading conversation...";
+try{
+const {data,error} = await db.from("customer_support_messages")
 .select("*")
 .eq("user_id",user.id)
 .order("created_at",{ascending:false});
 
-if(error){
-supportBox.textContent="Could not load support messages: "+error.message;
-return;
-}
-
+if(error)throw error;
 supportBox.replaceChildren();
 
-if(!data||!data.length){
-currentTicketId=null;
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent="No support conversation yet. Send us a message to get started.";
+if(!data || !data.length){
+currentTicketId = null;
+const empty = document.createElement("div");
+empty.className = "empty";
+empty.textContent = "No support conversation yet. Send us a message to get started.";
 supportBox.appendChild(empty);
 return;
 }
 
-currentTicketId=data[0].ticket_id;
+currentTicketId = data[0].ticket_id;
 data.filter(x=>x.ticket_id===currentTicketId).reverse().forEach(displaySupportMessage);
 
-const note=document.createElement("p");
-note.className="small";
-note.textContent="You are viewing your latest support conversation.";
+const note = document.createElement("p");
+note.className = "small";
+note.textContent = "You are viewing your latest support conversation.";
 supportBox.appendChild(note);
-supportBox.scrollTop=supportBox.scrollHeight;
+supportBox.scrollTop = supportBox.scrollHeight;
+}catch(error){
+supportBox.textContent = "Could not load support messages: " + error.message;
+console.error("Support loading error:",error);
+}
 }
 
-sendSupport.onclick=async()=>{
-const text=supportText.value.trim();
-const subject=supportSubject.value.trim();
+sendSupport.onclick = async()=>{
+const text = supportText.value.trim();
+const subject = supportSubject.value.trim();
 
 if(!text){
-supportStatus.textContent="Please enter your message.";
+supportStatus.textContent = "Please enter your message.";
 return;
 }
-if(!currentTicketId&&!subject){
-supportStatus.textContent="Please enter a subject for your first message.";
+if(!currentTicketId && !subject){
+supportStatus.textContent = "Please enter a subject for your first message.";
 return;
 }
 
-sendSupport.disabled=true;
-sendSupport.textContent="Sending...";
-supportStatus.textContent="";
+setButtonBusy(sendSupport,true,"Sending...","Send Message");
+supportStatus.textContent = "";
 
 try{
-if(!currentTicketId){
-if(!crypto.randomUUID)throw new Error("Your browser does not support secure ticket creation. Please update your browser.");
-currentTicketId=crypto.randomUUID();
+let ticketId = currentTicketId;
+if(!ticketId){
+if(!window.crypto || typeof window.crypto.randomUUID!=="function"){
+throw new Error("Your browser does not support secure ticket creation. Please update your browser.");
+}
+ticketId = window.crypto.randomUUID();
 }
 
-const {error}=await db.from("customer_support_messages").insert({
-ticket_id:currentTicketId,
+const {error} = await db.from("customer_support_messages").insert({
+ticket_id:ticketId,
 user_id:user.id,
-subject:subject||"Customer Support",
+subject:subject || "Customer Support",
 message:text,
 sender:"customer"
 });
-
 if(error)throw error;
 
-supportText.value="";
-supportSubject.value="";
-supportStatus.textContent="Your message has been sent successfully!";
+currentTicketId = ticketId;
+supportText.value = "";
+supportSubject.value = "";
+supportStatus.textContent = "Your message has been sent successfully!";
 await loadSupportMessages();
-
 }catch(error){
-supportStatus.textContent="Could not send message: "+error.message;
+supportStatus.textContent = "Could not send message: " + error.message;
+console.error("Support message error:",error);
 }finally{
-sendSupport.disabled=false;
-sendSupport.textContent="Send Message";
+setButtonBusy(sendSupport,false,"Sending...","Send Message");
 }
 };
-
-refreshSupport.onclick=loadSupportMessages;
+refreshSupport.onclick = loadSupportMessages;
 
 /* INITIAL LOAD */
 
+try{
 await Promise.all([
 loadOrders(),
 loadNotifications(),
@@ -1495,10 +1729,11 @@ await claimReferralAfterLogin();
 await loadReferrals();
 })()
 ]);
+}catch(error){
+console.error("Account initial loading error:",error);
+}
 
 /* LIVE UPDATES */
-
-const channels=[];
 
 function addChannel(channel){
 channels.push(channel);
@@ -1577,59 +1812,30 @@ filter:"user_id=eq."+user.id
 },loadWishlist).subscribe()
 );
 
-/* SAVE PROFILE */
-
-saveButton.onclick=async()=>{
-const full_name=$("full-name").value.trim();
-const phone=$("phone").value.trim();
-
-if(!full_name){
-message.textContent="Please enter your full name.";
-return;
-}
-if(!phone){
-message.textContent="Please enter your phone number.";
-return;
-}
-
-saveButton.disabled=true;
-saveButton.textContent="Saving...";
-message.textContent="";
-
-try{
-const {error}=await db.from("customer_profiles").upsert({
-id:user.id,
-email:user.email||"",
-full_name,
-phone,
-updated_at:new Date().toISOString()
-},{onConflict:"id"});
-
-if(error)throw error;
-
-message.textContent="Your profile has been saved successfully!";
-}catch(error){
-message.textContent="Could not save: "+error.message;
-}finally{
-saveButton.disabled=false;
-saveButton.textContent="Save Profile";
-}
-};
-
 /* LOGOUT */
 
-$("logout").onclick=async()=>{
+$("logout").onclick = async()=>{
+if(signingOut)return;
+signingOut = true;
+const logoutButton = $("logout");
+logoutButton.disabled = true;
+logoutButton.textContent = "Logging out...";
+
+try{
 await Promise.all(channels.map(channel=>db.removeChannel(channel)));
-
-const {error}=await db.auth.signOut();
-
-if(error){
-message.textContent="Logout error: "+error.message;
-return;
+const {error} = await db.auth.signOut();
+if(error)throw error;
+location.href = "index.html";
+}catch(error){
+signingOut = false;
+logoutButton.disabled = false;
+logoutButton.textContent = "Logout";
+message.textContent = "Logout error: " + error.message;
+console.error("Logout error:",error);
 }
-
-location.href="index.html";
 };
+
+$("back-home").onclick = ()=>location.href = "index.html";
 
 })();
 </script>
