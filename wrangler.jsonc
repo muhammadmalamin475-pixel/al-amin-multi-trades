@@ -1,4 +1,3 @@
-
 {
   "name": "frosty-band-2854",
   "main": "src/index.js",
@@ -6,7 +5,9 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
   "ai": {
     "binding": "AI"
