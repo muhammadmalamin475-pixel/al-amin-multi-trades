@@ -1234,11 +1234,6 @@ async function claimReferral(request, env) {
 // CUSTOMER LOYALTY BALANCE
 // --------------------------------------------------
 
-
-// --------------------------------------------------
-// CUSTOMER LOYALTY BALANCE
-// --------------------------------------------------
-
 async function getLoyaltyBalance(request, env) {
   const { customer } = await getCustomer(request, env);
 
