@@ -4,815 +4,245 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172b3a">
-
 <title>AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle</title>
-
 <meta name="description" content="Discover practical buying guides and helpful advice on smartphones, cars, real estate and luxury products in Nigeria from AL-AMIN LUXE GROUP.">
 <meta name="keywords" content="Nigeria smartphone buying guide, used cars Nigeria, buying land in Nigeria, luxury products, AL-AMIN LUXE GROUP">
-
+<link rel="canonical" href="https://alaminluxegroup.com/blog.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AL-AMIN LUXE JOURNAL | Buying Guides & Lifestyle">
 <meta property="og:description" content="Knowledge and practical buying guides for smarter decisions about technology, automobiles, property and luxury.">
 <meta property="og:site_name" content="AL-AMIN LUXE GROUP">
-
+<meta property="og:url" content="https://alaminluxegroup.com/blog.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AL-AMIN LUXE JOURNAL">
 <meta name="twitter:description" content="Practical buying guides from AL-AMIN LUXE GROUP.">
-
 <link rel="icon" href="/logo.png">
-
 <style>
-:root {
-  --navy:#172b3a;
-  --navy2:#29465a;
-  --gold:#c5aa78;
-  --bg:#f5f7f8;
-  --white:#fff;
-  --text:#27343d;
-  --muted:#687783;
-  --border:#e5e9ec;
-  --shadow:0 12px 35px rgba(23,43,58,.07);
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.7;
-}
-
-a {
-  text-decoration:none;
-  color:inherit;
-}
-
-button,input {
-  font:inherit;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline:3px solid var(--gold);
-  outline-offset:3px;
-}
-
-header {
-  background:rgba(255,255,255,.97);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-
-.nav {
-  max-width:1150px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:18px;
-}
-
-.brand {
-  color:var(--navy);
-  font-weight:800;
-  font-size:17px;
-  letter-spacing:.5px;
-  white-space:nowrap;
-}
-
-.brand span {
-  color:#a98b55;
-}
-
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:17px;
-  align-items:center;
-}
-
-nav a {
-  color:var(--navy);
-  font-size:13px;
-  font-weight:600;
-}
-
-nav a:hover,
-nav a.active {
-  color:#a98b55;
-}
-
-.hero {
-  background:
-    radial-gradient(circle at 80% 20%,rgba(197,170,120,.17),transparent 30%),
-    linear-gradient(120deg,#172b3a,#304d60);
-  color:white;
-  padding:85px 20px;
-  text-align:center;
-}
-
-.hero .eyebrow {
-  color:#e1c99d;
-  letter-spacing:3px;
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-
-.hero h1 {
-  font-size:clamp(34px,6vw,56px);
-  line-height:1.15;
-  margin:17px 0;
-}
-
-.hero p {
-  max-width:680px;
-  margin:auto;
-  color:#e1e8ed;
-  font-size:16px;
-}
-
-.hero-tag {
-  margin-top:23px;
-  display:inline-block;
-  border:1px solid rgba(255,255,255,.3);
-  border-radius:30px;
-  padding:8px 17px;
-  color:#e9d6b2;
-  font-size:12px;
-}
-
-.container {
-  max-width:1100px;
-  margin:auto;
-  padding:48px 20px;
-}
-
-.section-title {
-  color:var(--navy);
-  font-size:28px;
-  line-height:1.3;
-  margin-bottom:9px;
-}
-
-.section-intro {
-  color:var(--muted);
-  margin-bottom:25px;
-}
-
-.journal-tools {
-  background:white;
-  padding:22px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin-bottom:30px;
-}
-
-.search-box {
-  position:relative;
-  margin-bottom:18px;
-}
-
-.search-box input {
-  width:100%;
-  padding:15px 17px 15px 45px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:#fbfcfd;
-  color:var(--text);
-  font-size:14px;
-}
-
-.search-box input:focus {
-  border-color:var(--navy2);
-  outline:none;
-  box-shadow:0 0 0 3px rgba(41,70,90,.1);
-}
-
-.search-icon {
-  position:absolute;
-  left:15px;
-  top:11px;
-  font-size:19px;
-  color:var(--muted);
-}
-
-.categories {
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
-
-.filter-btn {
-  background:white;
-  border:1px solid var(--border);
-  padding:9px 16px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:bold;
-  color:var(--navy);
-  cursor:pointer;
-  transition:.2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-
-.results-info {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:15px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-}
-
-.article-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.article-card:hover {
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-}
-
-.article-image {
-  height:190px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
-}
-
-.article-image span {
-  font-size:65px;
-  filter:drop-shadow(0 8px 12px rgba(0,0,0,.12));
-}
-
-.image-tech {
-  background:linear-gradient(135deg,#dbe8ef,#a8c0cf);
-}
-
-.image-car {
-  background:linear-gradient(135deg,#d9e0e4,#a9b9c3);
-}
-
-.image-property {
-  background:linear-gradient(135deg,#e5e9df,#bdcbb5);
-}
-
-.image-luxury {
-  background:linear-gradient(135deg,#eee7d9,#cbb992);
-}
-
-.featured-label {
-  position:absolute;
-  top:13px;
-  left:13px;
-  background:white;
-  color:var(--navy);
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:.5px;
-}
-
-.article-content {
-  padding:22px;
-}
-
-.category {
-  color:#a48754;
-  text-transform:uppercase;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-
-.article-card h3 {
-  color:var(--navy);
-  font-size:18px;
-  line-height:1.4;
-  margin:10px 0;
-}
-
-.article-card p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.read-link {
-  display:inline-block;
-  margin-top:17px;
-  color:var(--navy);
-  font-weight:bold;
-  font-size:13px;
-}
-
-.read-link:hover {
-  color:#a48754;
-}
-
-.no-results {
-  display:none;
-  background:white;
-  padding:35px 20px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  text-align:center;
-  margin-top:20px;
-}
-
-.no-results h3 {
-  color:var(--navy);
-  margin-bottom:8px;
-}
-
-.no-results p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.cta {
-  background:#eaf0f3;
-  border-radius:12px;
-  padding:35px 25px;
-  text-align:center;
-  margin-top:40px;
-}
-
-.cta h2 {
-  color:var(--navy);
-  font-size:25px;
-}
-
-.cta p {
-  color:var(--muted);
-  margin:10px auto 20px;
-  max-width:600px;
-}
-
-.btn {
-  display:inline-block;
-  background:var(--navy);
-  color:white;
-  padding:13px 23px;
-  border-radius:6px;
-  font-weight:bold;
-  font-size:13px;
-  transition:.2s;
-}
-
-.btn:hover {
-  background:var(--navy2);
-  transform:translateY(-2px);
-}
-
-footer {
-  background:var(--navy);
-  color:white;
-  padding:38px 20px;
-  text-align:center;
-}
-
-footer p {
-  color:#d3dce2;
-  font-size:13px;
-  margin:8px 0;
-}
-
-.footer-links {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin:20px 0;
-}
-
-.footer-links a {
-  color:#e3cda4;
-  font-size:13px;
-}
-
-.footer-links a:hover {
-  color:white;
-}
-
-.back-top {
-  display:inline-block;
-  margin-top:10px;
-  color:#e3cda4;
-  font-size:12px;
-}
-
-@media(max-width:850px) {
-  .grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .nav {
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  nav {
-    gap:13px;
-  }
-}
-
-@media(max-width:580px) {
-  .grid {
-    grid-template-columns:1fr;
-  }
-
-  .hero {
-    padding:60px 20px;
-  }
-
-  .container {
-    padding:35px 16px;
-  }
-
-  .journal-tools {
-    padding:17px;
-  }
-
-  .article-image {
-    height:180px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior:auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition:none !important;
-  }
-}
+:root{
+  --navy:#172b3a;--navy2:#29465a;--gold:#c5aa78;--gold-dark:#a48754;
+  --bg:#f5f7f8;--white:#fff;--text:#27343d;--muted:#687783;
+  --border:#e5e9ec;--shadow:0 12px 35px rgba(23,43,58,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{color:var(--navy);font-weight:800;font-size:17px;letter-spacing:.5px;white-space:nowrap}
+.brand span{color:var(--gold-dark)}
+nav{display:flex;flex-wrap:wrap;gap:17px;align-items:center}
+nav a{color:var(--navy);font-size:13px;font-weight:600}
+nav a:hover,nav a.active{color:var(--gold-dark)}
+.hero{background:radial-gradient(circle at 80% 20%,rgba(197,170,120,.17),transparent 30%),linear-gradient(120deg,#172b3a,#304d60);color:white;padding:85px 20px;text-align:center}
+.hero .eyebrow{color:#e1c99d;letter-spacing:3px;font-size:11px;font-weight:bold;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.15;margin:17px 0}
+.hero p{max-width:680px;margin:auto;color:#e1e8ed;font-size:16px}
+.hero-tag{margin-top:23px;display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:8px 17px;color:#e9d6b2;font-size:12px}
+.container{max-width:1100px;margin:auto;padding:48px 20px}
+.section-title{color:var(--navy);font-size:28px;line-height:1.3;margin-bottom:9px}
+.section-intro{color:var(--muted);margin-bottom:25px}
+.journal-tools{background:white;padding:22px;border:1px solid var(--border);border-radius:12px;margin-bottom:30px}
+.search-box{position:relative;margin-bottom:18px}
+.search-box input{width:100%;padding:15px 17px 15px 45px;border:1px solid var(--border);border-radius:8px;background:#fbfcfd;color:var(--text);font-size:14px}
+.search-box input:focus{border-color:var(--navy2);outline:none;box-shadow:0 0 0 3px rgba(41,70,90,.1)}
+.search-icon{position:absolute;left:15px;top:11px;font-size:19px;color:var(--muted);pointer-events:none}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{background:white;border:1px solid var(--border);padding:9px 16px;border-radius:30px;font-size:12px;font-weight:bold;color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.results-info{color:var(--muted);font-size:12px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.article-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.article-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.article-image{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.article-icon{font-size:65px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.12))}
+.image-tech{background:linear-gradient(135deg,#dbe8ef,#a8c0cf)}
+.image-car{background:linear-gradient(135deg,#d9e0e4,#a9b9c3)}
+.image-property{background:linear-gradient(135deg,#e5e9df,#bdcbb5)}
+.image-luxury{background:linear-gradient(135deg,#eee7d9,#cbb992)}
+.featured-label{position:absolute;top:13px;left:13px;background:white;color:var(--navy);padding:5px 10px;border-radius:20px;font-size:10px;font-weight:bold;letter-spacing:.5px}
+.article-content{padding:22px}
+.category{color:var(--gold-dark);text-transform:uppercase;font-size:10px;font-weight:bold;letter-spacing:1px}
+.article-card h3{color:var(--navy);font-size:18px;line-height:1.4;margin:10px 0}
+.article-card p{color:var(--muted);font-size:13px}
+.read-link{display:inline-block;margin-top:17px;color:var(--navy);font-weight:bold;font-size:13px}
+.read-link:hover{color:var(--gold-dark)}
+.no-results{display:none;background:white;padding:35px 20px;border:1px solid var(--border);border-radius:12px;text-align:center;margin-top:20px}
+.no-results h3{color:var(--navy);margin-bottom:8px}
+.no-results p{color:var(--muted);font-size:14px}
+.cta{background:#eaf0f3;border-radius:12px;padding:35px 25px;text-align:center;margin-top:40px}
+.cta h2{color:var(--navy);font-size:25px}
+.cta p{color:var(--muted);margin:10px auto 20px;max-width:600px}
+.btn{display:inline-block;background:var(--navy);color:white;padding:13px 23px;border-radius:6px;font-weight:bold;font-size:13px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--navy2);transform:translateY(-2px)}
+footer{background:var(--navy);color:white;padding:38px 20px;text-align:center}
+footer p{color:#d3dce2;font-size:13px;margin:8px 0}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:20px 0}
+.footer-links a{color:#e3cda4;font-size:13px}
+.footer-links a:hover{color:white}
+.back-top{display:inline-block;margin-top:10px;color:#e3cda4;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{flex-direction:column;align-items:flex-start}nav{gap:13px}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.hero{padding:60px 20px}.container{padding:35px 16px}.journal-tools{padding:17px}.article-image{height:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="nav">
-    <a class="brand" href="index.html">
-      AL-AMIN <span>LUXE GROUP</span>
-    </a>
-
+    <a class="brand" href="index.html" aria-label="AL-AMIN LUXE GROUP home">AL-AMIN <span>LUXE GROUP</span></a>
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="cars.html">Cars</a>
-      <a href="phones.html">Phones</a>
-      <a href="real-estate.html">Property</a>
-      <a href="luxury.html">Luxury</a>
-      <a class="active" href="blog.html">Journal</a>
+      <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a>
+      <a href="real-estate.html">Property</a><a href="luxury.html">Luxury</a><a class="active" href="blog.html" aria-current="page">Journal</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="eyebrow">AL-AMIN LUXE GROUP</div>
-
   <h1>The AL-AMIN<br>LUXE Journal</h1>
-
-  <p>
-    Knowledge, buying guides and useful ideas to help you make
-    better decisions about technology, automobiles, property
-    and everyday luxury.
-  </p>
-
+  <p>Knowledge, buying guides and useful ideas to help you make better decisions about technology, automobiles, property and everyday luxury.</p>
   <div class="hero-tag">Where Excellence Meets Elegance.</div>
 </section>
 
 <main class="container">
-
   <h2 class="section-title">Explore Our Journal</h2>
-
-  <p class="section-intro">
-    Practical information for smarter shopping and better decisions.
-  </p>
+  <p class="section-intro">Practical information for smarter shopping and better decisions.</p>
 
   <section class="journal-tools" aria-label="Journal search and filters">
-
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">⌕</span>
-
-      <input
-        type="search"
-        id="articleSearch"
-        placeholder="Search buying guides and articles..."
-        aria-label="Search journal articles"
-      >
+      <input type="search" id="articleSearch" placeholder="Search buying guides and articles..." aria-label="Search journal articles" autocomplete="off">
     </div>
-
     <div class="categories" aria-label="Filter articles">
-
-      <button class="filter-btn active" type="button" data-filter="all">
-        All Articles
-      </button>
-
-      <button class="filter-btn" type="button" data-filter="smartphones">
-        Smartphones
-      </button>
-
-      <button class="filter-btn" type="button" data-filter="cars">
-        Automobiles
-      </button>
-
-      <button class="filter-btn" type="button" data-filter="property">
-        Real Estate
-      </button>
-
-      <button class="filter-btn" type="button" data-filter="luxury">
-        Luxury
-      </button>
-
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Articles</button>
+      <button class="filter-btn" type="button" data-filter="smartphones" aria-pressed="false">Smartphones</button>
+      <button class="filter-btn" type="button" data-filter="cars" aria-pressed="false">Automobiles</button>
+      <button class="filter-btn" type="button" data-filter="property" aria-pressed="false">Real Estate</button>
+      <button class="filter-btn" type="button" data-filter="luxury" aria-pressed="false">Luxury</button>
     </div>
-
-    <p class="results-info" id="resultsInfo" aria-live="polite">
-      Showing all articles.
-    </p>
-
+    <p class="results-info" id="resultsInfo" aria-live="polite" role="status">Showing all articles.</p>
   </section>
 
   <div class="grid" id="articleGrid">
-
-    <!-- SMARTPHONE GUIDE -->
     <article class="article-card" data-category="smartphones">
-
       <div class="article-image image-tech">
-        <span aria-hidden="true">📱</span>
+        <span class="article-icon" aria-hidden="true">📱</span>
         <span class="featured-label">FEATURED GUIDE</span>
       </div>
-
       <div class="article-content">
-
         <div class="category">Technology</div>
-
         <h3>How to Choose the Right Smartphone in Nigeria</h3>
-
-        <p>
-          Learn what to check before buying a new or fairly used
-          smartphone, including battery, storage and performance.
-        </p>
-
-        <a class="read-link" href="smartphone-buying-guide.html">
-          Read Full Guide →
-        </a>
-
+        <p>Learn what to check before buying a new or fairly used smartphone, including battery, storage and performance.</p>
+        <a class="read-link" href="smartphone-buying-guide.html">Read Full Guide →</a>
       </div>
     </article>
 
-    <!-- USED CAR GUIDE -->
     <article class="article-card" data-category="cars">
-
-      <div class="article-image image-car">
-        <span aria-hidden="true">🚘</span>
-      </div>
-
+      <div class="article-image image-car"><span class="article-icon" aria-hidden="true">🚘</span></div>
       <div class="article-content">
-
         <div class="category">Automobiles</div>
-
         <h3>What to Check Before Buying a Used Car</h3>
-
-        <p>
-          A practical checklist for inspecting a used vehicle
-          before making a purchase decision.
-        </p>
-
-        <a class="read-link" href="used-car-buying-guide.html">
-          Read Full Guide →
-        </a>
-
+        <p>A practical checklist for inspecting a used vehicle before making a purchase decision.</p>
+        <a class="read-link" href="used-car-buying-guide.html">Read Full Guide →</a>
       </div>
     </article>
 
-    <!-- LAND BUYING GUIDE -->
     <article class="article-card" data-category="property">
-
-      <div class="article-image image-property">
-        <span aria-hidden="true">🏡</span>
-      </div>
-
+      <div class="article-image image-property"><span class="article-icon" aria-hidden="true">🏡</span></div>
       <div class="article-content">
-
         <div class="category">Real Estate</div>
-
         <h3>Important Things to Check Before Buying Land</h3>
-
-        <p>
-          Understand land documents, ownership checks,
-          survey plans and professional advice.
-        </p>
-
-        <a class="read-link" href="land-buying-guide.html">
-          Read Full Guide →
-        </a>
-
+        <p>Understand land documents, ownership checks, survey plans and professional advice.</p>
+        <a class="read-link" href="land-buying-guide.html">Read Full Guide →</a>
       </div>
     </article>
 
-    <!-- LUXURY BUYING GUIDE -->
     <article class="article-card" data-category="luxury">
-
-      <div class="article-image image-luxury">
-        <span aria-hidden="true">⌚</span>
-      </div>
-
+      <div class="article-image image-luxury"><span class="article-icon" aria-hidden="true">⌚</span></div>
       <div class="article-content">
-
         <div class="category">Luxury & Lifestyle</div>
-
         <h3>How to Choose Quality Perfumes and Watches</h3>
-
-        <p>
-          Learn how to assess fragrance, product quality,
-          authenticity and value before buying luxury accessories.
-        </p>
-
-        <a class="read-link" href="luxury-buying-guide.html">
-          Read Full Guide →
-        </a>
-
+        <p>Learn how to assess fragrance, product quality, authenticity and value before buying luxury accessories.</p>
+        <a class="read-link" href="luxury-buying-guide.html">Read Full Guide →</a>
       </div>
     </article>
-
   </div>
 
-  <div class="no-results" id="noResults">
+  <div class="no-results" id="noResults" role="status" aria-live="polite">
     <h3>No matching articles found</h3>
     <p>Try another search word or select a different category.</p>
   </div>
 
   <section class="cta">
-
     <h2>Discover AL-AMIN LUXE GROUP</h2>
-
-    <p>
-      Explore automobiles, smartphones, real estate and
-      luxury products. Contact us to make an enquiry.
-    </p>
-
-    <a
-      class="btn"
-      href="https://wa.me/2349166606745"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Contact Us on WhatsApp
-    </a>
-
+    <p>Explore automobiles, smartphones, real estate and luxury products. Contact us to make an enquiry.</p>
+    <a class="btn" href="https://wa.me/2349166606745?text=Hello%20AL-AMIN%20LUXE%20GROUP%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Contact Us on WhatsApp</a>
   </section>
-
 </main>
 
 <footer>
-
   <strong>AL-AMIN LUXE GROUP</strong>
-
   <p>Where Excellence Meets Elegance.</p>
-
   <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="cars.html">Cars</a>
-    <a href="phones.html">Phones</a>
-    <a href="real-estate.html">Property</a>
-    <a href="luxury.html">Luxury</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="blog.html">Journal</a>
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="phones.html">Phones</a>
+    <a href="real-estate.html">Property</a><a href="luxury.html">Luxury</a><a href="privacy.html">Privacy Policy</a><a href="blog.html">Journal</a>
   </div>
-
-  <p>
-    © <span id="year"></span> AL-AMIN LUXE GROUP.
-    All rights reserved.
-  </p>
-
-  <a class="back-top" href="#">Back to top ↑</a>
-
+  <p>© <span id="year"></span> AL-AMIN LUXE GROUP. All rights reserved.</p>
+  <a class="back-top" href="#top" id="backTop">Back to top ↑</a>
 </footer>
 
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+(function(){
+  "use strict";
 
-const searchInput =
-  document.getElementById("articleSearch");
+  const yearElement = document.getElementById("year");
+  const searchInput = document.getElementById("articleSearch");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+  const cards = Array.from(document.querySelectorAll(".article-card"));
+  const noResults = document.getElementById("noResults");
+  const resultsInfo = document.getElementById("resultsInfo");
 
-const filterButtons =
-  document.querySelectorAll(".filter-btn");
+  yearElement.textContent = new Date().getFullYear();
+  let selectedCategory = "all";
 
-const cards =
-  document.querySelectorAll(".article-card");
+  function filterJournal(){
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
 
-const noResults =
-  document.getElementById("noResults");
+    cards.forEach(card => {
+      const category = card.dataset.category || "";
+      const searchableText = card.textContent.toLocaleLowerCase();
+      const categoryMatch = selectedCategory === "all" || category === selectedCategory;
+      const searchMatch = !query || searchableText.includes(query);
+      const show = categoryMatch && searchMatch;
 
-const resultsInfo =
-  document.getElementById("resultsInfo");
-
-let selectedCategory = "all";
-
-function filterJournal() {
-
-  const query =
-    searchInput.value.trim().toLowerCase();
-
-  let visibleCount = 0;
-
-  cards.forEach(card => {
-
-    const category = card.dataset.category;
-
-    const text = card.textContent.toLowerCase();
-
-    const categoryMatch =
-      selectedCategory === "all" ||
-      category === selectedCategory;
-
-    const searchMatch =
-      !query || text.includes(query);
-
-    const show =
-      categoryMatch && searchMatch;
-
-    card.style.display = show ? "" : "none";
-
-    if (show) {
-      visibleCount++;
-    }
-
-  });
-
-  noResults.style.display =
-    visibleCount === 0 ? "block" : "none";
-
-  if (visibleCount === 0) {
-
-    resultsInfo.textContent = "No matching articles.";
-
-  } else {
-
-    resultsInfo.textContent =
-      "Showing " + visibleCount +
-      (visibleCount === 1 ? " article." : " articles.");
-
-  }
-}
-
-filterButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    selectedCategory = button.dataset.filter;
-
-    filterButtons.forEach(item => {
-      item.classList.remove("active");
+      card.hidden = !show;
+      if(show) visibleCount++;
     });
 
-    button.classList.add("active");
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+    resultsInfo.textContent = visibleCount === 0
+      ? "No matching articles."
+      : "Showing " + visibleCount + (visibleCount === 1 ? " article." : " articles.");
+  }
 
-    filterJournal();
-
+  filterButtons.forEach(button => {
+    button.addEventListener("click",() => {
+      selectedCategory = button.dataset.filter || "all";
+      filterButtons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",String(active));
+      });
+      filterJournal();
+    });
   });
 
-});
-
-searchInput.addEventListener("input", filterJournal);
-
-filterJournal();
+  searchInput.addEventListener("input",filterJournal);
+  filterJournal();
+})();
 </script>
-
 </body>
 </html>
