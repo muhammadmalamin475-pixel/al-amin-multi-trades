@@ -202,6 +202,7 @@ img{max-width:100%}
 #alamin-auth input:focus{border-color:var(--bronze)}
 #alamin-auth button{width:100%;padding:12px;border:1px solid var(--green);border-radius:5px;background:var(--green);color:white;margin-top:9px;font-weight:750}
 #alamin-auth button.google,#alamin-auth button.close{background:white;color:var(--green);border-color:var(--border)}
+#alamin-auth button:disabled{opacity:.65;cursor:wait}
 #alamin-auth-message{font-size:12px;color:var(--success);min-height:20px}
 
 /* Responsive */
@@ -524,9 +525,9 @@ img{max-width:100%}
    <h2 id="auth-title">Welcome</h2>
    <p>AL-AMIN LUXE GROUP customer account</p>
   </div>
-  <input id="alamin-email" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address">
+  <input id="alamin-email" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address" inputmode="email">
   <input id="alamin-password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password" aria-label="Password">
-  <input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off" aria-label="Referral code">
+  <input id="alamin-referral-code" type="text" placeholder="Referral code (optional)" autocomplete="off" autocapitalize="characters" aria-label="Referral code">
   <button id="alamin-signup" type="button">Create Account</button>
   <button id="alamin-login" type="button">Login</button>
   <button id="alamin-google" class="google" type="button">Continue with Google</button>
@@ -1064,7 +1065,14 @@ loadHomepageListings();
  });
 
  function returnTo(){
-  return requestedReturn&&requestedReturn.startsWith("/")&&!requestedReturn.startsWith("//")?requestedReturn:"/account.html";
+  if(!requestedReturn)return "/account.html";
+  try{
+   const destination=new URL(requestedReturn,location.origin);
+   if(destination.origin!==location.origin)return "/account.html";
+   return destination.pathname+destination.search+destination.hash;
+  }catch(_){
+   return "/account.html";
+  }
  }
 
  function redirectUrl(code=""){
@@ -1131,8 +1139,11 @@ loadHomepageListings();
   const code=referralInput.value.trim().toUpperCase();
 
   message.textContent="Creating your account...";
+  const submitButton=document.getElementById("alamin-signup");
+  submitButton.disabled=true;
 
   if(!email||password.length<6){
+   submitButton.disabled=false;
    message.textContent="Enter your email and a password of at least 6 characters.";
    return;
   }
@@ -1157,6 +1168,8 @@ loadHomepageListings();
    }
   }catch(error){
    message.textContent=error.message||"Account creation failed. Please try again.";
+  }finally{
+   submitButton.disabled=false;
   }
  });
 
@@ -1165,8 +1178,11 @@ loadHomepageListings();
   const password=passwordInput.value;
 
   message.textContent="Signing you in...";
+  const submitButton=document.getElementById("alamin-login");
+  submitButton.disabled=true;
 
   if(!email||!password){
+   submitButton.disabled=false;
    message.textContent="Enter your email and password.";
    return;
   }
@@ -1179,6 +1195,8 @@ loadHomepageListings();
    location.replace(returnTo());
   }catch(error){
    message.textContent=error.message||"Login failed. Please try again.";
+  }finally{
+   submitButton.disabled=false;
   }
  });
 
